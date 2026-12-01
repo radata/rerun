@@ -119,8 +119,16 @@ describe('email templates in the reader\'s language', () => {
         expect(text).not.toContain('YOUR TRIAL HAS ENDED')
     })
 
+    it('renders translated Dutch email text and falls back for the rest', async () => {
+        const preview = EMAIL_PREVIEWS.find(entry => entry.id === 'trial-ended/with-summary')!
+        const element = preview.element as React.ReactElement<{ locale?: string; unsubscribeUrl?: string }>
+        const { text } = await renderEmail(React.cloneElement(element, { locale: 'nl', unsubscribeUrl: 'https://example.test/unsubscribe' }))
+        expect(text).toContain('YOUR TRIAL HAS ENDED')
+        expect(text).toContain('Afmelden')
+    })
+
     // A key missing from a pack, or a message the ICU parser refuses, would print its key path.
-    it.each(['fr', 'es', 'pt', 'de', 'tr', 'ar', 'zh', 'zh-TW', 'he', 'ko', 'ro', 'uk'] as const)('renders every preview in %s with no missing or broken message', async locale => {
+    it.each(['fr', 'es', 'pt', 'de', 'tr', 'ar', 'zh', 'zh-TW', 'he', 'ko', 'ro', 'uk', 'nl'] as const)('renders every preview in %s with no missing or broken message', async locale => {
         const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
         for (const preview of EMAIL_PREVIEWS) {
             const { html, text } = await renderEmail(React.cloneElement(preview.element as React.ReactElement<{ locale?: string }>, { locale }))

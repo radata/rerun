@@ -1,0 +1,33 @@
+{
+    "settings": {
+        "coworkersLanguage": "Taal van coworkers",
+        "coworkersLanguageHint": "De taal waarin je coworkers schrijven als ze zelfstandig werken, volgens een planning of trigger.",
+        "reduceMotion": "Minder animaties",
+        "reduceMotionHint": "Alleen op dit apparaat",
+        "reduceMotionSystem": "Je systeem beperkt animaties al",
+        "fallbackName": "Werkruimte",
+        "adminOnly": "Alleen een beheerder kan werkruimte-instellingen wijzigen",
+        "nameRequired": "Een naam is verplicht",
+        "nameTooLong": "Gebruik maximaal {max} tekens",
+        "title": "Instellingen werkruimte",
+        "description": "De naam en het logo van je werkruimte, zoals je team en genodigden die zien.",
+        "uploadLogo": "Logo uploaden",
+        "name": "Naam",
+        "namePlaceholder": "bijv. Acme Inc.",
+        "logoLink": "Logo via een website of link",
+        "noLogoFound": "Geen logo gevonden op dit adres",
+        "pickIllustration": "Of kies een illustratie",
+        "showLess": "Minder tonen",
+        "showAll": "Alle {count} tonen",
+        "illustrationOption": "Illustratie {number}"
+    },
+    "access": {
+        "paused": "Neem eerst een abonnement om je werkruimte te herstellen",
+        "restoring": "Beschikbaar zodra je werkruimte is hersteld",
+        "paymentFailed": "Werk eerst je betaling bij om je werkruimte te herstellen",
+        "sandboxArchived": "Beschikbaar zodra je sandbox weer actief is",
+        "sandboxNone": "De sandbox van een expert heeft die niet",
+        "adminsOnly": "Alleen voor beheerders",
+        "sandboxSingleBox": "Een sandbox heeft één Box"
+    }
+}

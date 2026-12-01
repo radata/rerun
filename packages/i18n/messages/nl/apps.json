@@ -1,0 +1,219 @@
+{
+    "menu": {
+        "label": "Apps"
+    },
+    "linkedToRerun": "{provider} gekoppeld aan {brand}",
+    "slotPrice": {
+        "monthly": "{price}/mnd",
+        "yearly": "{price}/jaar"
+    },
+    "blocked": {
+        "notSubscribed": "Neem eerst een {brand}-abonnement",
+        "paused": "Je werkruimte is gepauzeerd",
+        "trialSlot": "Een proefperiode bevat één {provider}-plaats. Upgrade je abonnement voor meer plaatsen.",
+        "lifetimeTrialSlot": "Je gratis proefperiode bevat één {provider}-plaats. Voeg er meer toe als die eindigt.",
+        "adminOnly": "Alleen een beheerder kan betaalde apps beheren"
+    },
+    "slots": {
+        "footer": "<b>{used} van {total, plural, one {# plaats} other {# plaatsen}} gebruikt</b>, {description}",
+        "subscriberTrial": "de eerste gratis tot {date}, daarna {price}",
+        "workspaceTrial": "$0 tijdens je proefperiode, daarna via je abonnement gefactureerd",
+        "paid": "{price} per stuk, via je abonnement gefactureerd",
+        "lifetime": "{price} per stuk, maandelijkse factuur",
+        "lifetimeTrial": "gratis tijdens je proefperiode, daarna {price} per stuk",
+        "lifetimeEnding": "ze eindigen op {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "{days} dagen gratis",
+            "detail": "Daarna {price} per account, via je abonnement gefactureerd"
+        },
+        "workspaceTrial": {
+            "headline": "$0 tijdens je proefperiode",
+            "detail": "Daarna {price} per account, via je abonnement gefactureerd"
+        },
+        "lifetimeTrial": {
+            "detail": "Daarna {price} per account, maandelijks gefactureerd"
+        },
+        "freeSlot": {
+            "headline": "Er is een plaats vrij",
+            "detail": "Die zit al in je abonnement",
+            "detailLifetime": "Al inbegrepen in je maandelijkse plaatsen",
+            "detailLifetimeEnding": "Je plaatsen eindigen op {date}"
+        },
+        "buySlot": {
+            "headline": "{price} per account",
+            "detail": "Toegevoegd aan je abonnement, vandaag gefactureerd voor de rest van de periode"
+        },
+        "lifetimeSlot": {
+            "detail": "Maandelijks gefactureerd, los van je levenslange abonnement"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Log opnieuw in als {label}",
+        "subscriberTrial": "{days} dagen gratis, daarna {price}",
+        "workspaceTrial": "$0 tijdens je proefperiode, daarna {price} via je abonnement",
+        "default": "Het account waarmee je coworkers werken"
+    },
+    "addSlot": {
+        "title": "Een {provider}-plaats toevoegen?",
+        "description": "{price} wordt toegevoegd aan je abonnement. Vandaag betaal je voor de rest van de huidige periode.",
+        "descriptionLifetime": "{price} wordt toegevoegd aan je maandelijkse plaatsen. Vandaag betaal je voor de rest van de maand.",
+        "confirm": "Plaats toevoegen",
+        "button": "Plaats toevoegen",
+        "startTrial": "Gratis proefperiode starten"
+    },
+    "intro": {
+        "connect": "{provider} koppelen"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Je coworkers zoeken prospects via je LinkedIn-account. Ze schrijven, leggen contacten en volgen die voor je op.",
+            "whatsapp": "Je coworkers antwoorden via je WhatsApp-nummer. Ze lezen het gesprek, reageren en volgen het voor je op."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Berichten en uitnodigingen",
+                "text": "Schrijft naar prospects en volgt ze op, binnen de dagelijkse limieten van LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Profielen zoeken en lezen",
+                "text": "Vindt de juiste personen en leest hun profiel voordat er een bericht wordt gestuurd."
+            },
+            "linkedinReplies": {
+                "title": "Reageert op antwoorden",
+                "text": "Een antwoord of geaccepteerde uitnodiging start de coworker direct."
+            },
+            "whatsappReplies": {
+                "title": "Antwoorden en opvolgen",
+                "text": "Antwoordt op berichten met tekst, bestanden en spraakberichten."
+            },
+            "whatsappMessages": {
+                "title": "Reageert op berichten",
+                "text": "Een nieuw bericht start de coworker direct."
+            },
+            "whatsappCareful": {
+                "title": "Voorzichtig met je nummer",
+                "text": "Blijft binnen de dagelijkse limieten van WhatsApp en schrijft nooit naar vreemden."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Je werkruimte is gepauzeerd. De {provider}-accounts zijn daarom uitgelogd. Herstel de werkruimte en koppel ze opnieuw.",
+        "freeSlot": "Vrije plaats",
+        "freeSlotHint": {
+            "subscriberTrial": "Koppel een account, {days} dagen gratis",
+            "workspaceTrial": "Koppel een account, $0 tijdens je proefperiode",
+            "default": "Koppel een {provider}-account om de plaats te vullen"
+        },
+        "addAnother": "Nog een account toevoegen",
+        "addAnotherHint": "Voegt plaats van {price} toe aan je abonnement",
+        "addAnotherHintLifetime": "Voegt een plaats van {price} toe",
+        "status": {
+            "connected": "Gereed",
+            "needsReconnect": "Opnieuw inloggen",
+            "paused": "Gepauzeerd",
+            "connecting": "Verbinden",
+            "disconnected": "Verbinding verbroken"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Uitgelogd tijdens pauzering van de werkruimte",
+            "signedOut": "{provider} heeft dit account uitgelogd",
+            "rateLimited": "Een dag rust: {provider} vroeg om het rustiger aan te doen",
+            "unpaid": "De plaats is niet betaald",
+            "unused": "Nog geen coworker gebruikt dit. Kies het bij de diensten van een coworker.",
+            "usedBy": "Gebruikt door {names}"
+        },
+        "defaultName": "{provider}-account",
+        "reconnect": "Opnieuw koppelen",
+        "resume": "Hervatten",
+        "disconnectLabel": "{name} ontkoppelen",
+        "disconnectTitle": "{name} ontkoppelen?",
+        "disconnectDescription": "De coworkers verliezen direct hun {provider}-tools. De plaats blijft in je abonnement tot je die verwijdert bij Facturering.",
+        "disconnectDescriptionLifetime": "De coworkers verliezen direct hun {provider}-tools. De plaats blijft van jou tot je die hier teruggeeft.",
+        "disconnect": "Verbinding verbreken",
+        "disconnectTooltip": "Dit account ontkoppelen",
+        "giveBack": "Teruggeven",
+        "giveBackTitle": "Deze {provider}-plaats teruggeven?",
+        "giveBackDescription": "Vanaf de volgende verlenging wordt die niet meer gefactureerd. Tot die tijd blijft de plaats bruikbaar."
+    },
+    "success": {
+        "connectedIcon": "{provider} gekoppeld",
+        "title": "{app} staat aan",
+        "body": "<b>{label}</b> is gekoppeld. Kies dit account bij de diensten van een coworker om het te gebruiken.",
+        "yourAccount": "Je account",
+        "done": "Klaar"
+    },
+    "linkedin": {
+        "method": {
+            "password": "E-mail en wachtwoord",
+            "cookie": "Sessiecookie"
+        },
+        "cookieLabel": "Sessiecookie (li_at)",
+        "cookieHelp": "Voor een account dat je opent met Google of Apple. Kopieer de li_at-cookie van linkedin.com uit je browser.",
+        "emailLabel": "LinkedIn-e-mail",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "LinkedIn-wachtwoord",
+        "passwordPlaceholder": "Je LinkedIn-wachtwoord",
+        "signInFrom": "Inloggen vanuit",
+        "signInFromHelp": "LinkedIn vertrouwt een aanmelding vanuit het land waar je meestal werkt.",
+        "searchCountry": "Land zoeken",
+        "noCountry": "Geen land gevonden",
+        "neverStored": "{brand} slaat je wachtwoord of cookie nooit op.",
+        "connect": "Koppelen",
+        "approval": {
+            "figureLabel": "Een telefoon met het aanmeldverzoek en de goedkeuringsknop opgelicht",
+            "title": "Keur goed op je telefoon",
+            "body": "LinkedIn stuurde een aanmeldverzoek naar je telefoon. Open de LinkedIn-app en tik op <b>Ja</b>.",
+            "approved": "Ik heb goedgekeurd",
+            "polling": "Wachten op je goedkeuring",
+            "slow": "Nog niets? Controleer de LinkedIn-app en tik hieronder."
+        },
+        "code": {
+            "title": "Voer de code in",
+            "description": "De {length}-cijferige code {where}.",
+            "where": {
+                "authenticator": "uit je authenticator-app",
+                "sentTo": "die LinkedIn naar je {sentTo} stuurde",
+                "sms": "die LinkedIn per sms stuurde",
+                "email": "die LinkedIn per e-mail stuurde"
+            },
+            "resend": "Nieuwe code verzenden",
+            "verify": "Controleren"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "WhatsApp-nummer",
+            "invalidPhone": "Dit lijkt geen volledig telefoonnummer.",
+            "linkBy": "Koppelen via",
+            "linkByQr": "Je scant de code hier met je telefoon.",
+            "linkByCode": "Staat deze pagina open op die telefoon? Voer dan een code in WhatsApp in.",
+            "method": {
+                "qr": "QR-code scannen",
+                "code": "Code invoeren"
+            },
+            "linkedDevice": "{brand} wordt gekoppeld als apparaat, net als WhatsApp Web. Je telefoon blijft gewoon werken.",
+            "submit": "Code ophalen"
+        },
+        "link": {
+            "steps": {
+                "open": "Open WhatsApp op de telefoon",
+                "settings": "Instellingen, dan Gekoppelde apparaten, dan Een apparaat koppelen",
+                "pointQr": "Richt de telefoon op deze code",
+                "typeCode": "Tik op Koppelen met telefoonnummer en voer deze code in"
+            },
+            "expiredTitle": "Deze code is verlopen",
+            "scanTitle": "Scan met WhatsApp",
+            "typeTitle": "Voer deze code in WhatsApp in",
+            "expiredBody": "Codes zijn drie minuten geldig. Vraag een nieuwe aan en koppel de telefoon direct.",
+            "onPhone": "Op de telefoon van <b>{phone}</b>",
+            "waiting": "Wachten op de telefoon",
+            "switchToCode": "In plaats daarvan code invoeren",
+            "switchToQr": "In plaats daarvan QR-code scannen",
+            "newCode": "Nieuwe code",
+            "codeLabel": "Code {code}",
+            "qrAlt": "QR-code om WhatsApp te koppelen"
+        }
+    }
+}

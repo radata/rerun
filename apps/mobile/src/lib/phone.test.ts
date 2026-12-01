@@ -47,6 +47,14 @@ describe('phone helpers', () => {
         expect(countryByCode('AU', 'zh').name).toBe('澳大利亚')
     })
 
+    it('names the countries in Dutch by their short name, not the formal one the ISO table gives first', () => {
+        expect(countryByCode('DE', 'nl').name).toBe('Duitsland')
+        expect(countryByCode('GB', 'nl').name).toBe('Verenigd Koninkrijk')
+        expect(searchCountries('duits', 'nl').map(country => country.code)).toContain('DE')
+        expect(searchCountries('bondsrepubliek', 'nl')).toHaveLength(0)
+        expect(countryByCode('AC', 'nl').name).toBe('Ascension')
+    })
+
     it('names the countries the Brazilian way, not the European one the ISO table ships', () => {
         expect(countryByCode('IR', 'pt').name).toBe('Irã')
         expect(countryByCode('CD', 'pt').name).toBe('República Democrática do Congo')

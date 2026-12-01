@@ -1,0 +1,190 @@
+{
+    "title": "Account",
+    "tabs": {
+        "profile": {
+            "label": "Profiel",
+            "description": "Je foto en je naam, zoals je teamleden die zien."
+        },
+        "signIn": {
+            "label": "Inloggen",
+            "description": "De manieren waarop je op dit account kunt inloggen."
+        },
+        "security": {
+            "label": "Beveiliging",
+            "description": "Tweestapsverificatie, toegangssleutels en waar je bent ingelogd."
+        },
+        "language": {
+            "label": "Taal",
+            "description": "De taal waarin {brand} met je praat."
+        },
+        "desktop": {
+            "label": "Desktopapp",
+            "description": "Hoe de Rerun-app zich gedraagt op deze computer."
+        },
+        "delete": {
+            "label": "Account verwijderen",
+            "description": "Sluit je {brand}-account definitief."
+        }
+    },
+    "language": {
+        "field": "Taal",
+        "automatic": "Automatisch",
+        "automaticHint": "Volgt je browser: {language}.",
+        "failed": "Kon de taal niet wijzigen. Opnieuw proberen."
+    },
+    "profile": {
+        "photo": "Foto",
+        "photoHelp": "Zichtbaar voor je teamleden, naast je berichten en je cursor.",
+        "dropPhoto": "Sleep je foto hierheen",
+        "changePhoto": "Foto wijzigen",
+        "uploadPhoto": "Foto uploaden",
+        "removePhoto": "Verwijderen",
+        "name": "Naam",
+        "namePlaceholder": "bijv. Ada Lovelace",
+        "save": "Opslaan",
+        "notAnImage": "Kies een afbeeldingsbestand.",
+        "nameUpdated": "Naam bijgewerkt",
+        "failed": "Er is iets misgegaan. Probeer het opnieuw."
+    },
+    "signIn": {
+        "email": {
+            "title": "E-mail",
+            "empty": "Niet verbonden. Voeg een e-mailadres toe om in te loggen met een code in je inbox."
+        },
+        "phone": {
+            "title": "Telefoon",
+            "empty": "Niet verbonden. Voeg een nummer toe om in te loggen met een code via WhatsApp of sms.",
+            "otherAccount": "Dit nummer hoort bij een ander {brand}-account. Wijzig het om hier via je telefoon in te loggen."
+        },
+        "change": "Wijzigen",
+        "add": "Toevoegen",
+        "connect": "Koppelen",
+        "disconnect": "Ontkoppelen",
+        "connected": "Verbonden",
+        "notConnected": "Niet verbonden.",
+        "onlyMethod": "{provider} is de enige inlogmethode die met dit account verbonden is.",
+        "disconnectTitle": "{provider} ontkoppelen?",
+        "disconnectDescription": "Je kunt niet meer met {provider} op dit account inloggen. Je andere inlogmethoden blijven werken.",
+        "linkError": {
+            "identityTaken": "Dit {provider}-account is al gekoppeld aan een ander {brand}-account.",
+            "denied": "{provider} is niet verbonden.",
+            "failed": "Kon {provider} niet koppelen. Opnieuw proberen."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Gedeelde werkruimten",
+                "description": "Je verlaat elke werkruimte die je deelt met teamleden. Zij behouden die, met de coworkers en bestanden erin."
+            },
+            "own": {
+                "title": "Je eigen werkruimten",
+                "description": "Een werkruimte waar alleen jij in zit stopt definitief: de coworkers worden uitgeschakeld en de machine wordt samen met zijn bestanden verwijderd."
+            },
+            "signIn": {
+                "title": "Inloggen",
+                "description": "Je wordt overal uitgelogd. Je e-mailadres, Google-account en telefoonnummer komen vrij, zodat je later opnieuw een account kunt maken."
+            }
+        },
+        "blocker": {
+            "current": "Het abonnement wordt nog verlengd. Annuleer het via Facturering voordat je je account verwijdert.",
+            "other": "Het abonnement wordt nog verlengd. Schakel over naar deze werkruimte en annuleer het via Facturering voordat je je account verwijdert.",
+            "openBilling": "Facturering openen"
+        },
+        "submit": "Account verwijderen",
+        "failed": "Kon je account niet verwijderen."
+    },
+    "security": {
+        "twoStep": "Tweestapsverificatie",
+        "hint": "Een extra stap nadat je inlogt.",
+        "on": "Aan",
+        "remove": "Verwijderen",
+        "app": {
+            "title": "Authenticator-app",
+            "description": "Een 6-cijferige code uit je app.",
+            "added": "Toegevoegd {date}",
+            "setUp": "Instellen",
+            "removeTitle": "Authenticator-app verwijderen?",
+            "removeDescription": "Bij het inloggen wordt niet meer om deze code gevraagd."
+        },
+        "passkeys": {
+            "title": "Toegangssleutels",
+            "description": "Touch ID, Face ID of een beveiligingssleutel.",
+            "add": "Toevoegen",
+            "addInBrowser": "Voeg een toegangssleutel toe via je browser: deze app heeft geen toegang tot Touch ID of Windows Hello.",
+            "notHere": "Toegangssleutels zijn niet beschikbaar op dit adres.",
+            "rename": "Hernoemen",
+            "used": "Toegevoegd {added} · gebruikt {used}",
+            "neverUsed": "Toegevoegd {added} · nooit gebruikt",
+            "removeTitle": "{name} verwijderen?",
+            "removeDescription": "Deze toegangssleutel opent je account niet meer.",
+            "failed": "Toegangssleutel niet toegevoegd. Probeer opnieuw."
+        },
+        "lastMethod": "Dit is je laatste methode: tweestapsverificatie wordt uitgeschakeld en je herstelcodes werken niet meer.",
+        "backup": {
+            "title": "Herstelcodes",
+            "description": "{left, number} van {total, number} over.",
+            "newCodes": "Nieuwe codes",
+            "newTitle": "Nieuwe herstelcodes maken?",
+            "newDescription": "Je opgeslagen codes werken dan niet meer."
+        },
+        "sessions": {
+            "title": "Waar je bent ingelogd",
+            "thisDevice": "Dit apparaat",
+            "signOut": "Uitloggen",
+            "signOutOthers": "Overal elders uitloggen",
+            "signOutOthersTitle": "Overal elders uitloggen?",
+            "signOutOthersDescription": "Elke andere browser en app die bij dit account is ingelogd, moet opnieuw inloggen.",
+            "signedOut": "Uitgelogd",
+            "activeNow": "Nu actief",
+            "device": {
+                "browserOn": "{browser} op {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Browser op {os}",
+                "desktopOn": "{brand} desktop op {os}",
+                "desktop": "{brand} desktop",
+                "ios": "{brand} voor iPhone",
+                "android": "{brand} voor Android",
+                "unknown": "Onbekend apparaat"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Authenticator-app instellen",
+                "scan": "Scan met je app of voer de sleutel in.",
+                "copyKey": "Sleutel kopiëren",
+                "keyCopied": "Sleutel gekopieerd",
+                "codeLabel": "De 6-cijferige code die je app toont",
+                "confirm": "Bevestigen",
+                "wrong": "Deze code klopt niet. Controleer de tijd op je telefoon en probeer de volgende code.",
+                "qrAlt": "QR-code om te scannen met je authenticator-app"
+            },
+            "codes": {
+                "title": "Sla je herstelcodes op",
+                "intro": "Als je je telefoon en toegangssleutels verliest, opent elke code je account één keer. Ze worden niet opnieuw getoond.",
+                "copy": "Kopiëren",
+                "download": "Downloaden",
+                "saved": "Ik heb ze opgeslagen",
+                "copied": "Codes gekopieerd",
+                "fileHeading": "{brand}-herstelcodes voor {account}. Elke code opent je account één keer."
+            },
+            "passkey": {
+                "title": "Geef deze sleutel een naam",
+                "renameTitle": "Toegangssleutel hernoemen",
+                "added": "Sleutel toegevoegd",
+                "hint": "Geef een naam die je in de lijst herkent.",
+                "save": "Opslaan"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Beveiligingssleutel",
+            "passkey": "Toegangssleutel"
+        }
+    }
+}

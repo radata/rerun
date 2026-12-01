@@ -1,0 +1,80 @@
+{
+    "intake": {
+        "steps": {
+            "company": {
+                "title": "Wat is je bedrijfswebsite?",
+                "description": "We lezen die om te begrijpen wat je verkoopt en aan wie."
+            },
+            "industry": {
+                "title": "In welke branche werk je?",
+                "description": "Dit bepaalt welke teams we op je board tekenen."
+            },
+            "role": {
+                "title": "En wat doe je daar?",
+                "description": "Dit bepaalt wie we als eerste voor je bouwen."
+            },
+            "name": {
+                "title": "Als laatste: je voornaam?",
+                "description": "Dan praten we niet tegen een werkruimte."
+            }
+        },
+        "progress": "Vraag {current} van {total}",
+        "website": {
+            "label": "Bedrijfswebsite",
+            "placeholder": "acme.com",
+            "none": "Ik heb geen website"
+        },
+        "industry": {
+            "placeholder": "Je branche"
+        },
+        "industries": {
+            "agencies": "Bureaus",
+            "ecommerce": "E-commerce",
+            "saas": "SaaS",
+            "sales": "Verkoop",
+            "recruiting": "Werving",
+            "real-estate": "Vastgoed",
+            "legal": "Juridisch en compliance",
+            "creators": "Creators",
+            "productivity": "Productiviteit",
+            "other": "Overig"
+        },
+        "role": {
+            "placeholder": "Hoofd groei"
+        },
+        "name": {
+            "placeholder": "Jan"
+        },
+        "back": "Terug",
+        "next": "Volgende",
+        "continue": "Doorgaan",
+        "saveFailed": "We konden dit niet opslaan. Probeer opnieuw."
+    },
+    "setup": {
+        "starting": {
+            "title": "Je werkruimte instellen",
+            "body": "Je Chief of Staff wakker maken…"
+        },
+        "failed": {
+            "title": "Dat is niet gelukt",
+            "body": "Er is niets verloren gegaan. Probeer het zo opnieuw."
+        },
+        "blocked": {
+            "title": "Deze werkruimte kan hier niet starten",
+            "body": "Rond de installatie af op {host}."
+        },
+        "tryAgain": "Opnieuw proberen"
+    },
+    "waitlist": {
+        "title": "We zitten momenteel vol",
+        "body": "Alle machines zijn bezet. Je staat op de wachtlijst en je antwoorden zijn opgeslagen. Dit opent vanzelf zodra een machine vrijkomt."
+    },
+    "noPlan": {
+        "title": "Deze werkruimte is gepauzeerd",
+        "body": "Wissel van werkruimte of account via de menu's hierboven."
+    },
+    "update": {
+        "title": "Update vereist",
+        "body": "Deze versie wordt niet meer ondersteund."
+    }
+}

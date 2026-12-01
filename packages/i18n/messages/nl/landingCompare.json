@@ -1,0 +1,77 @@
+{
+    "pages": {
+        "claude-cowork": {
+            "metaTitle": "Rerun vs Claude Cowork: een team van agents (2026)",
+            "metaDescription": "Rerun vs Claude Cowork: modellen, gepland werk en prijs. Houd je Claude-abonnement en draai er een team van agents op, of op elk ander model.",
+            "headline": "Rerun vs Claude Cowork",
+            "intro": "Cowork is in september 2026 opgegaan in de Claude-app en laat Claude taken voor je uitvoeren, op Claude-modellen. Rerun draait een team van agents op een machine die altijd aan staat, op elk model, ook op het Claude-abonnement waar je al voor betaalt.",
+            "verdict": "Kies Claude als je wilt dat Claude taken op zich neemt vanuit de app waarin je al chat, met zijn connectors, skills, schema's in de cloud en de Docs en Slides die Claude nu in het gesprek schrijft. Kies Rerun als je meerdere agents wilt met hun eigen taken, die voor het hele team werken vanaf een machine die altijd aan staat, op het model van jouw keuze. De twee passen bij elkaar: log een agent in met je Claude-abonnement en Rerun draait hem op Claude.",
+            "chooseRerun": {
+                "1": "Je wilt dat sommige agents op GPT of Gemini draaien, niet alleen op Claude",
+                "2": "Meerdere agents moeten gegevens delen en werk aan elkaar overdragen",
+                "3": "Agents hebben bestanden en databases nodig op een machine die altijd aan blijft staan",
+                "4": "Het hele team moet de agents kunnen zien en beantwoorden, zonder een plaats per persoon"
+            },
+            "chooseThem": {
+                "1": "Je wilt dat Claude taken afhandelt in de app waarin je al chat",
+                "2": "Je werk staat in bestanden op je eigen computer",
+                "3": "Je hebt alleen Claude-modellen nodig"
+            },
+            "differences": {
+                "1": {
+                    "title": "Elk model, ook je Claude-abonnement",
+                    "desc": "Claude draait op Claude-modellen. Elke Rerun-agent kan inloggen met je Claude-abonnement, of draaien op GPT, Gemini of een ander model met je eigen sleutel, en je kunt per agent of per geplande taak wisselen."
+                },
+                "2": {
+                    "title": "Een machine die aan blijft staan",
+                    "desc": "De geplande taken van Claude draaien in de cloud op elk betaald abonnement, met een uur als kortste interval, maar een taak die een map of app op je computer nodig heeft, draait alleen daar, zolang hij aan staat. Rerun-agents draaien op de privé-machine van je werkruimte, tot op de minuut nauwkeurig, waar hun bestanden, databases en browser staan, dag en nacht."
+                },
+                "3": {
+                    "title": "Een team, niet één assistent",
+                    "desc": "Vertel de Chief of Staff, de assistent die je agents aanstuurt, wat je in gedachten hebt: hij geeft elke taak aan de agent die ervoor verantwoordelijk is, of stelt een nieuwe voor. Agents delen één map, één database en één bedrijfsbrein, zodat de inbox-agent een nieuwe lead kan doorgeven aan de sales-agent."
+                },
+                "4": {
+                    "title": "Het hele team antwoordt",
+                    "desc": "Bij Claude werkt iedereen met een eigen abonnement, vanaf $20 per plaats. Bij Rerun hoort elke agent bij de werkruimte, plaatsen zijn gratis en onbeperkt, teamgenoten zien wat hij heeft gedaan en een van hen kan antwoorden als hij stopt om iets te vragen. Met Autopilot aan antwoordt de Chief of Staff volgens jouw regels terwijl iedereen weg is."
+                }
+            },
+            "switchSteps": {
+                "1": {
+                    "title": "Houd je Claude-abonnement",
+                    "desc": "Log een agent in met je Claude-account, zodat het werk draait op het abonnement waar je al voor betaalt."
+                },
+                "2": {
+                    "title": "Splits het werk in taken",
+                    "desc": "Geef elke terugkerende taak een eigen agent, of installeer een kant-en-klare agent uit de bibliotheek."
+                },
+                "3": {
+                    "title": "Plan het in en doe je laptop dicht",
+                    "desc": "Agents draaien op hun machine volgens een schema of een webhook, en vragen het team wanneer ze een beslissing nodig hebben."
+                }
+            },
+            "theirPricing": "Cowork maakt deel uit van de betaalde abonnementen van Claude: Pro is $20 per maand ($17 bij jaarlijkse betaling), Max vanaf $100 met $100 tot $200 aan API-tegoed, Team $25 per plaats ($20 bij jaarlijkse betaling, minimaal twee plaatsen) met tot $500 aan gedeeld API-tegoed, en Enterprise $20 per plaats waarbij het gebruik tegen API-tarieven wordt afgerekend. Elk abonnement heeft zijn eigen gebruikslimieten. Rerun heeft één abonnement vanaf {price} per maand voor een onbeperkt aantal agents die je team deelt, plaatsen inbegrepen, en de agents kunnen draaien op een Claude-abonnement dat je al hebt.",
+            "faq": {
+                "1": {
+                    "question": "Is Rerun een alternatief voor Claude Cowork?",
+                    "answer": "Het is eerder een aanvulling. Claude voert taken uit voor de gebruiker, op Claude-modellen. Rerun draait een team van agents op een machine die altijd aan staat, op elk model, en kan ze op je Claude-abonnement laten draaien."
+                },
+                "2": {
+                    "question": "Werkt mijn Claude-abonnement met Rerun?",
+                    "answer": "Ja. Log een agent in met je Claude-account en hij draait op je abonnement, binnen de gebruikslimieten van dat abonnement. Rerun voegt daar zelf geen limiet aan toe."
+                },
+                "3": {
+                    "question": "Kan ik Rerun een takenlijst geven?",
+                    "answer": "Ja. Schrijf of dicteer wat je in gedachten hebt aan de Chief of Staff, de assistent die je agents aanstuurt, of houd Space ingedrukt en zeg het. Hij geeft elke taak aan de juiste agent, stelt een nieuwe agent voor als geen enkele het kan, en houdt wat alleen jij kunt doen bij in je takenlijst."
+                },
+                "4": {
+                    "question": "Bestaat Claude Cowork nog?",
+                    "answer": "Anthropic heeft Cowork op 16 september 2026 in de Claude-app opgenomen. Wat Cowork deed, is nu beschikbaar vanuit elk Claude-gesprek: Pro en Max kregen het eerst, daarna volgden Team en Free."
+                },
+                "5": {
+                    "question": "Draaien Rerun-agents door als mijn computer uit staat?",
+                    "answer": "Ja. Ze draaien op de privé-machine van je werkruimte in de cloud, volgens een schema of een webhook, of je laptop nu open is of niet. Bij Claude draait een taak die een lokale map of app nodig heeft alleen op je eigen computer."
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,385 @@
+{
+    "labels": {
+        "shell_exec": "Terminal",
+        "fs_read": "Bestand lezen",
+        "fs_write": "Bestand schrijven",
+        "fs_edit": "Bestand bewerken",
+        "fs_list": "Bestanden weergeven",
+        "fs_search": "Bestanden zoeken",
+        "shared_read": "Gedeeld bestand lezen",
+        "shared_write": "Gedeeld bestand schrijven",
+        "shared_edit": "Gedeeld bestand bewerken",
+        "shared_list": "Gedeelde bestanden tonen",
+        "shared_search": "Gedeelde bestanden zoeken",
+        "browser_navigate": "Op het web bladeren",
+        "computer": "Gebruikte de computer",
+        "computer_open_app": "Opende een app",
+        "web_fetch": "Pagina ophalen",
+        "web_search": "Zoeken op het web",
+        "WebSearch": "Zoeken op het web",
+        "leads_people_search": "Personen zoeken",
+        "leads_email_find": "E-mail zoeken",
+        "leads_email_verify": "E-mail verifiëren",
+        "leads_phone_find": "Telefoonnummer zoeken",
+        "google_serp": "Google-resultaten",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Betaalde gegevens",
+        "paid_data_catalog": "Catalogus met betaalde data",
+        "paid_data_read": "Betaalde gegevens lezen",
+        "tool_result_read": "Volledig resultaat lezen",
+        "download": "Downloaden",
+        "memory_write": "Opslaan in geheugen",
+        "memory_recall": "Herinnering ophalen",
+        "brain_search": "Zoeken in de Brain",
+        "brain_read": "De Brain lezen",
+        "brain_propose": "Voorstel voor de Brain",
+        "brain_write": "Schrijven naar de Brain",
+        "brain_delete": "Verwijderen uit de Brain",
+        "brain_proposals": "Wijzigingen in Brain beoordelen",
+        "brain_decide": "Brain-wijziging beoordelen",
+        "vision_analyze": "Afbeelding analyseren",
+        "delegate_tasks": "Taken delegeren",
+        "call_agent": "Coworker aanroepen",
+        "team_status": "Teamstatus",
+        "team_list_schedules": "Schema's van een coworker tonen",
+        "team_list_triggers": "Triggers van een coworker tonen",
+        "team_list_runs": "Uitvoeringen van coworker tonen",
+        "team_get_run": "Uitvoering van coworker lezen",
+        "ai_status": "AI-providers controleren",
+        "schedule_list": "Schema's weergeven",
+        "schedule_create": "Schema maken",
+        "schedule_update": "Schema bijwerken",
+        "schedule_delete": "Schema verwijderen",
+        "trigger_list": "Triggers weergeven",
+        "trigger_create": "Trigger maken",
+        "trigger_get": "Trigger lezen",
+        "trigger_update": "Trigger bijwerken",
+        "trigger_rotate_token": "Triggergeheim vervangen",
+        "trigger_delete": "Trigger verwijderen",
+        "skill_list": "Skills weergeven",
+        "skill_read": "Skill lezen",
+        "skill_read_file": "Skillbestand lezen",
+        "skill_write_file": "Skillbestand schrijven",
+        "skill_delete_file": "Skillbestand verwijderen",
+        "skill_create": "Skill maken",
+        "skill_import": "Skill importeren",
+        "skill_edit": "Skill bewerken",
+        "skill_update": "Skill bijwerken",
+        "skill_delete": "Skill verwijderen",
+        "skill_propose": "Skillvoorstel",
+        "soul_update": "Persoonlijkheid bijwerken",
+        "verbosity_set": "Antwoordlengte aanpassen",
+        "tool_install": "Tool installeren",
+        "mcp_register": "Integratie koppelen",
+        "mcp_login": "Inloggen bij integratie",
+        "mcp_login_complete": "Aanmelding afronden",
+        "mcp_status": "Integratiestatus",
+        "mcp_search": "Tools zoeken",
+        "card_table": "Een tabel weergeven",
+        "card_file": "Een bestand weergeven",
+        "image_generation": "Een afbeelding maken",
+        "table_view_save": "Tabelweergave opslaan",
+        "table_view_delete": "Tabelweergave verwijderen",
+        "rerun_hub_service_search": "Apps zoeken",
+        "rerun_hub_service_details": "Appdetails",
+        "rerun_hub_service_install": "App installeren",
+        "rerun_hub_service_list_installed": "Apps weergeven",
+        "rerun_hub_service_uninstall": "App verwijderen",
+        "rerun_hub_publish_file": "Bestand publiceren",
+        "rerun_hub_unpublish_file": "Publicatie bestand stoppen",
+        "rerun_hub_list_published": "Gepubliceerde bestanden tonen",
+        "task_complete": "Taak afgerond",
+        "list_spaces": "Boxes weergeven",
+        "list_agents": "Coworkers weergeven",
+        "get_agent": "Coworker lezen",
+        "create_agent": "Coworker maken",
+        "update_agent": "Coworker bijwerken",
+        "delete_agent": "Coworker verwijderen",
+        "list_ai_connections": "AI-providers weergeven",
+        "set_default_model": "Standaardmodel instellen",
+        "list_skills": "Skills weergeven",
+        "get_skill": "Skill lezen",
+        "upsert_skill": "Skill schrijven",
+        "delete_skill": "Skill verwijderen",
+        "list_schedules": "Geplande taken weergeven",
+        "upsert_schedule": "Taak inplannen",
+        "run_schedule_now": "Taak nu uitvoeren",
+        "delete_schedule": "Geplande taak verwijderen",
+        "list_runs": "Uitvoeringen tonen",
+        "get_run": "Uitvoering lezen",
+        "search_connectors": "Apps zoeken",
+        "list_agent_connectors": "Apps weergeven",
+        "attach_connector": "App toevoegen",
+        "detach_connector": "App verwijderen",
+        "list_vault": "De Vault lezen",
+        "attach_vault_entry": "Lenen uit de Vault",
+        "detach_vault_entry": "Terugnemen uit de Vault",
+        "share_vault_entry": "Vault-item delen",
+        "rename_vault_entry": "Vault-item hernoemen",
+        "delete_vault_entry": "Vault-item verwijderen",
+        "add_vault_entry": "Toevoegen aan de Vault",
+        "open_vault": "De Vault openen",
+        "send_message": "Coworker een bericht sturen",
+        "list_pending_cards": "Je inbox lezen",
+        "answer_card": "Kaart beantwoorden",
+        "create_boxes": "Boxes maken",
+        "build_team": "Team bouwen",
+        "write_agent": "SOUL en installatie schrijven",
+        "rename_box": "Box hernoemen",
+        "delete_box": "Box verwijderen",
+        "focus_agent": "Coworker openen",
+        "show_agents": "Coworkers weergeven",
+        "open_connector_setup": "Appinstellingen openen",
+        "open_settings": "Instellingen openen",
+        "recenter_board": "Board centreren",
+        "open_brain_page": "De Brain openen",
+        "read_attachment": "Bijlage lezen",
+        "search_docs": "Documentatie zoeken",
+        "rerun_hub_search_docs": "Documentatie zoeken",
+        "analyze_website": "Website lezen",
+        "save_company_website": "Bedrijfswebsite opslaan",
+        "save_profile": "Profiel opslaan",
+        "save_needs": "Behoeften opslaan",
+        "list_templates": "Sjablonen bekijken",
+        "propose_plan": "Plan schrijven",
+        "install_template": "Sjabloon installeren",
+        "install_shared_agent": "Gedeelde coworker installeren",
+        "open_template_card": "Sjabloon openen",
+        "start_agent_setup": "Installatie overdragen",
+        "open_checkout": "Proefperiode starten",
+        "open_template_purchase": "Sjabloon kopen",
+        "ask_choice": "Vroeg het de gebruiker",
+        "ask_either": "Vroeg het de gebruiker",
+        "ask_input": "Vroeg het de gebruiker",
+        "show_templates": "Toonde sjablonen",
+        "show_plan": "Toonde het plan",
+        "show_starter_pack": "Toonde het startpakket",
+        "contact_team": "Bood het team aan",
+        "ask_user": "Vroeg het de gebruiker",
+        "request_approval": "Vroeg om goedkeuring",
+        "suggest_service": "Stelde een app voor",
+        "request_secret": "Vroeg om inloggegevens",
+        "request_mcp_sign_in": "Vroeg je om in te loggen bij een MCP-server",
+        "request_takeover": "Vroeg je de browser over te nemen",
+        "request_spend": "Vroeg om credits uit te geven",
+        "notify_user": "Stuurde je een melding",
+        "install_complete": "Rondde de installatie af",
+        "remote_computers": "Bekeek de gekoppelde computers",
+        "remote_exec": "{program, select, none {Voerde een opdracht uit} other {Voerde {program} uit}} op #{computer}",
+        "request_computer_access": "Vroeg om gebruik van #{computer}",
+        "remote_job": "Controleerde een taak op #{computer}",
+        "remote_file_list": "Toonde bestanden op #{computer}",
+        "remote_file_read": "Las een bestand op #{computer}",
+        "remote_file_write": "Schreef een bestand op #{computer}",
+        "remote_transfer": "Kopieerde een bestand met #{computer}",
+        "request_feature": "Maakte een conceptverzoek voor het {brand}-team"
+    },
+    "activities": {
+        "shell_exec": "Een opdracht uitvoeren",
+        "fs_read": "Een bestand lezen",
+        "fs_write": "Een bestand schrijven",
+        "fs_edit": "Een bestand bewerken",
+        "fs_list": "Bestanden weergeven",
+        "fs_search": "Bestanden zoeken",
+        "shared_read": "Een gedeeld bestand lezen",
+        "shared_write": "Een gedeeld bestand schrijven",
+        "shared_edit": "Een gedeeld bestand bewerken",
+        "shared_list": "Gedeelde bestanden tonen",
+        "shared_search": "Gedeelde bestanden zoeken",
+        "browser_navigate": "Op het web bladeren",
+        "computer": "De computer gebruiken",
+        "computer_open_app": "Een app openen",
+        "web_fetch": "Een pagina lezen",
+        "web_search": "Zoeken op het web",
+        "WebSearch": "Zoeken op het web",
+        "leads_people_search": "Personen zoeken",
+        "leads_email_find": "Een e-mail zoeken",
+        "leads_email_verify": "Een e-mail verifiëren",
+        "leads_phone_find": "Een telefoonnummer zoeken",
+        "google_serp": "Zoeken op Google",
+        "google_maps_search": "Zoeken op Google Maps",
+        "download": "Downloaden",
+        "memory_write": "Opslaan in geheugen",
+        "memory_recall": "Herinnering ophalen",
+        "brain_search": "Zoeken in de Brain",
+        "brain_read": "De Brain lezen",
+        "brain_propose": "Brain-wijziging voorstellen",
+        "brain_write": "Schrijven naar de Brain",
+        "vision_analyze": "Een afbeelding bekijken",
+        "image_generation": "Een afbeelding maken",
+        "delegate_tasks": "Taken delegeren",
+        "call_agent": "Een coworker aanroepen",
+        "team_status": "Het team controleren",
+        "team_list_runs": "Uitvoeringen van coworker lezen",
+        "team_get_run": "Uitvoering van coworker lezen",
+        "ai_status": "AI-providers controleren",
+        "skill_read": "Een skill lezen",
+        "skill_read_file": "Een skill lezen",
+        "skill_create": "Een skill maken",
+        "skill_edit": "Een skill bewerken",
+        "skill_update": "Een skill bijwerken",
+        "mcp_search": "Tools zoeken",
+        "rerun_hub_service_search": "Apps zoeken",
+        "rerun_hub_service_install": "Een app installeren",
+        "list_agents": "Het team bekijken",
+        "create_agent": "Een coworker maken",
+        "update_agent": "Een coworker bijwerken",
+        "send_message": "Een coworker berichten",
+        "list_pending_cards": "Je inbox lezen",
+        "answer_card": "Een kaart beantwoorden",
+        "build_team": "Het team bouwen",
+        "search_docs": "De documentatie doorzoeken",
+        "rerun_hub_search_docs": "De documentatie doorzoeken",
+        "analyze_website": "De website lezen",
+        "save_company_website": "De bedrijfswebsite lezen",
+        "list_templates": "Sjablonen bekijken",
+        "propose_plan": "Het plan schrijven",
+        "install_template": "Een sjabloon installeren",
+        "remote_computers": "De gekoppelde computers bekijken",
+        "remote_exec": "{program, select, none {Een opdracht uitvoeren} other {{program} uitvoeren}} op #{computer}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Personen zoeken",
+            "email": {
+                "find": "E-mails zoeken",
+                "verify": "E-mails verifiëren"
+            },
+            "phone": {
+                "find": "Telefoonnummers zoeken"
+            },
+            "enrich": "Persoonsgegevens aanvullen",
+            "identity": {
+                "resolve": "LinkedIn-profielen zoeken"
+            }
+        },
+        "companies": {
+            "search": "Bedrijven zoeken",
+            "enrich": "Bedrijfsgegevens aanvullen",
+            "similar": "Vergelijkbare bedrijven zoeken",
+            "jobs": {
+                "search": "Vacatures lezen"
+            },
+            "news": "Bedrijfsnieuws lezen"
+        },
+        "google": {
+            "serp": {
+                "organic": "Google-resultaten lezen",
+                "maps": "Zoeken op Google Maps",
+                "local": "Lokale ranglijsten lezen",
+                "news": "Google News lezen"
+            },
+            "keywords": {
+                "volume": "Zoekvolumes controleren",
+                "ideas": "Zoekwoordideeën zoeken",
+                "trends": "Google Trends lezen"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Backlinks lezen",
+                "list": "Backlinks weergeven"
+            },
+            "anchors": {
+                "list": "Ankerteksten lezen"
+            },
+            "url": {
+                "metrics": "Domeinautoriteit controleren"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "LinkedIn lezen",
+                "posts": "LinkedIn-berichten lezen"
+            },
+            "company": {
+                "profile": "LinkedIn lezen"
+            },
+            "post": {
+                "detail": "LinkedIn-berichten lezen",
+                "comments": "LinkedIn-opmerkingen lezen",
+                "reactions": "LinkedIn-reacties lezen"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "TikTok lezen",
+                "videos": "TikTok-video's lezen"
+            },
+            "search": {
+                "users": "TikTok doorzoeken",
+                "videos": "TikTok doorzoeken"
+            },
+            "video": {
+                "detail": "TikTok-video's lezen",
+                "comments": "TikTok-opmerkingen lezen"
+            },
+            "comment": {
+                "replies": "TikTok-opmerkingen lezen"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Instagram lezen",
+                "posts": "Instagram-berichten lezen",
+                "reels": "Instagram-reels lezen"
+            },
+            "search": {
+                "users": "Instagram doorzoeken",
+                "reels": "Instagram doorzoeken"
+            },
+            "hashtag": {
+                "posts": "Instagram-hashtags lezen"
+            },
+            "post": {
+                "detail": "Instagram-berichten lezen",
+                "comments": "Instagram-opmerkingen lezen"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "X lezen",
+                "posts": "X-berichten lezen"
+            },
+            "search": {
+                "posts": "X doorzoeken"
+            },
+            "post": {
+                "comments": "Antwoorden op X lezen"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "YouTube lezen",
+                "videos": "YouTube-video's lezen"
+            },
+            "search": {
+                "videos": "YouTube doorzoeken"
+            },
+            "video": {
+                "detail": "YouTube-video's lezen",
+                "comments": "YouTube-opmerkingen lezen"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Facebook lezen",
+                "posts": "Facebook-berichten lezen"
+            },
+            "post": {
+                "comments": "Facebook-opmerkingen lezen"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Reddit lezen"
+            },
+            "post": {
+                "detail": "Reddit lezen"
+            }
+        }
+    },
+    "errors": {
+        "notFound": "Tool niet gevonden"
+    }
+}

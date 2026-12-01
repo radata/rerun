@@ -1,0 +1,209 @@
+{
+    "appAccount": {
+        "addAccount": "Account toevoegen",
+        "connectTitle": "Een {provider}-account koppelen",
+        "connectHint": "Koppel één keer voor de werkruimte, daarna kan elke coworker het gebruiken.",
+        "connect": "{provider} koppelen",
+        "actsAs": "Werkt als",
+        "accountName": "{provider}-account",
+        "selected": "Deze coworker werkt als dit account",
+        "lastAccount": "Verwijder {app} om het laatste account van deze coworker te verwijderen",
+        "appAccount": "{app}-account",
+        "needsAttention": "Vraagt aandacht in {app}",
+        "wakeWhen": "Activeer deze coworker wanneer",
+        "wakeWhenAccount": "Activeer deze coworker vanuit {account} wanneer",
+        "done": "Klaar",
+        "timing": {
+            "rightAway": "Direct",
+            "everyFewHours": "Elke paar uur gecontroleerd"
+        },
+        "unavailable": "{app} is nog niet beschikbaar in deze werkruimte.",
+        "wakeEvents": {
+            "message_received": "Er komt een bericht binnen",
+            "accepted_invitation": "Een uitnodiging is geaccepteerd",
+            "invitation_received": "Er komt een uitnodiging binnen"
+        }
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Inloggen",
+            "key": "API-sleutel",
+            "stdio": "Lokaal",
+            "app": "Werkruimteaccount",
+            "other": "Verbinden"
+        },
+        "description": {
+            "oauth": "Log in via een beveiligd venster.",
+            "key": "Plak een API-sleutel van de dienst.",
+            "stdio": "Wordt lokaal op je engine uitgevoerd.",
+            "app": "Kies een account dat aan de werkruimte is gekoppeld.",
+            "other": "Geen inloggegevens nodig."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Autorisatie mislukt",
+        "startFailed": "Verbinding starten mislukt",
+        "startOAuthFailed": "OAuth starten mislukt",
+        "connectedAs": "Verbonden als {account}",
+        "connected": "Verbonden",
+        "retry": "Opnieuw proberen",
+        "secureTitle": "Beveiligde verbinding",
+        "secureBody": "Een van onze vertrouwde partners verzorgt deze verbinding.",
+        "waiting": "Wachten op autorisatie…",
+        "connect": "Verbinden"
+    },
+    "credentialGuide": {
+        "title": "Zo krijg je je {label}"
+    },
+    "customMcp": {
+        "custom": "Aangepast",
+        "connect": "Verbinden",
+        "edit": "{name} bewerken",
+        "remove": "{name} verwijderen",
+        "removeTitle": "{name} verwijderen?",
+        "removeDescription": "De coworker verliest alle tools van deze server en de aanmelding wordt gewist.",
+        "removeConfirm": "Verwijderen",
+        "status": {
+            "connected": "Verbonden · {count, plural, one {# tool} other {# tools}}",
+            "needsAuth": "Aanmelding nodig",
+            "unreachable": "Onbereikbaar",
+            "noAnswer": "De server antwoordde niet."
+        }
+    },
+    "requestApp": {
+        "required": "Beschrijf de app die je nodig hebt",
+        "sent": "Verzoek verzonden. Bedankt, we kijken ernaar.",
+        "title": "Een app aanvragen",
+        "description": "Vertel welke app je nodig hebt en hoe je die zou gebruiken. Wij gaan ermee aan de slag.",
+        "placeholder": "Beschrijf de app die je nodig hebt…",
+        "cancel": "Annuleren",
+        "send": "Verzoek verzenden"
+    },
+    "alternatives": {
+        "label": "Werkt ook met"
+    },
+    "configForm": {
+        "configured": "{name} ingesteld",
+        "connectTitle": "{name} koppelen",
+        "signInOAuth": "Log in bij {name} zodat je agent het kan gebruiken.",
+        "signInManaged": "Log in met {name} zodat je agent het kan gebruiken. {brand} verzorgt de verbinding voor je.",
+        "setUp": "{name} instellen",
+        "authentication": "Authenticatie",
+        "backToMethods": "Terug naar methoden",
+        "connecting": "Verbinden…",
+        "connect": "Verbinden",
+        "installing": "Installeren…",
+        "chooseAccount": "Kies een account",
+        "install": "Installeren",
+        "noTarget": "Deze dienst vereist aanmelding maar gaf geen verbindingsdoel terug.",
+        "missingFields": "Sommige verplichte velden ontbreken nog."
+    },
+    "fields": {
+        "selectPlaceholder": "Selecteren…",
+        "chooseFile": "of kies het bestand",
+        "dropFile": "Sleep bestand hierheen om dit veld te vullen",
+        "fileTooLarge": "Dit bestand is te groot voor inloggegevens."
+    },
+    "installed": {
+        "title": "{name} geïnstalleerd",
+        "nextTurn": "Beschikbaar vanaf de volgende beurt: {tools}"
+    },
+    "list": {
+        "addAccount": "Account toevoegen",
+        "needsSignIn": "Aanmelding nodig",
+        "needsSetup": "Instellen nodig",
+        "add": "Toevoegen"
+    },
+    "suggestion": {
+        "loading": "Voorgestelde apps laden…",
+        "loadFailed": "{name} kon niet worden geladen.",
+        "notFoundSkipped": "Niet in de catalogus gevonden, overgeslagen.",
+        "notNow": "Niet nu",
+        "connect": "Koppelen",
+        "cancel": "Annuleren",
+        "connected": "{name} gekoppeld",
+        "reconnect": "Opnieuw koppelen",
+        "notFound": "Niet in de catalogus gevonden.",
+        "skipped": "Overgeslagen.",
+        "skip": "Overslaan",
+        "finish": "Afronden",
+        "nextApp": "Volgende app",
+        "fromVault": "Staat al in de Vault",
+        "useAccount": "{label} gebruiken",
+        "connectNew": "Nieuw account"
+    },
+    "signInPopup": {
+        "connecting": "Verbinden met {name}…",
+        "connected": "Verbonden. Je kunt dit venster sluiten.",
+        "connectedAs": "Verbonden als {account}. Je kunt dit venster sluiten."
+    },
+    "categories": {
+        "payments": "Betalingen",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Marketing",
+        "seo": "SEO",
+        "analytics": "Analyse",
+        "dev": "Ontwikkelaars",
+        "productivity": "Productiviteit",
+        "other": "Overig"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Testen",
+            "success": "Geslaagd",
+            "danger": "Mislukt",
+            "warning": "Geen antwoord"
+        },
+        "step": {
+            "key": "Sleutel",
+            "server": "Server",
+            "tools": "Tools"
+        },
+        "running": {
+            "key": "Sleutel controleren…",
+            "server": "Server bereiken…",
+            "tools": "Tools ophalen…"
+        },
+        "value": {
+            "key": "Volledige sleutel"
+        },
+        "problem": {
+            "masked": {
+                "title": "Deze sleutel lijkt afgeschermd.",
+                "detail": "Kopieer de volledige sleutel van {name}."
+            },
+            "rejected": {
+                "title": "{name} weigerde deze sleutel.",
+                "detail": "Controleer of je de juiste hebt gekopieerd."
+            },
+            "forbidden": {
+                "title": "Toestemming ontbreekt.",
+                "detail": "Deze sleutel kan je {name}-account niet lezen."
+            },
+            "unreachable": {
+                "title": "Server onbereikbaar.",
+                "detail": "Geen antwoord op {host}."
+            },
+            "outage": {
+                "title": "{name} antwoordt niet.",
+                "detail": "Sleutel bewaard. Probeer het zo opnieuw."
+            },
+            "failed": {
+                "title": "{name} is niet geslaagd voor de test.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Verbindingstest geslaagd.",
+        "connected": "{name} is verbonden",
+        "tools": "{count, plural, one {# tool} other {# tools}}",
+        "badge": {
+            "testing": "Testen",
+            "connected": "Verbonden",
+            "notTested": "Niet getest",
+            "notConnected": "Niet verbonden"
+        },
+        "close": "Sluiten",
+        "tryAgain": "Opnieuw proberen"
+    }
+}

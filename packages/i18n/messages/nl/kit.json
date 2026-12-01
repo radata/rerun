@@ -1,0 +1,520 @@
+{
+    "close": "Sluiten",
+    "chat": {
+        "actionApproval": {
+            "title": "Goedkeuring vereist",
+            "previous": "Vorige goedkeuring",
+            "next": "Volgende goedkeuring",
+            "decline": "Niet nu",
+            "explain": "Uitleggen",
+            "approve": "Goedkeuren",
+            "approved": "Goedgekeurd"
+        },
+        "alert": {
+            "title": "Melding",
+            "markAsRead": "Markeren als gelezen"
+        },
+        "approval": {
+            "title": "Goedkeuring vereist: {label}",
+            "responded": "Geantwoord: <b>{choice}</b>",
+            "choices": {
+                "once": "Eenmalig toestaan",
+                "session": "Deze sessie",
+                "always": "Altijd",
+                "deny": "Weigeren"
+            }
+        },
+        "decline": {
+            "placeholder": "Waarom niet? (optioneel)",
+            "back": "Terug",
+            "confirm": "Bevestigen"
+        },
+        "question": {
+            "typeAnswer": "Typ je antwoord…",
+            "somethingElse": "Iets anders",
+            "attachFiles": "Bestanden bijvoegen",
+            "dropFiles": "Sleep bestanden hierheen als bijlage",
+            "record": "Antwoord met je stem",
+            "useRecording": "Gebruik deze opname",
+            "discardRecording": "Opname verwijderen",
+            "selectAll": "Selecteer wat van toepassing is",
+            "dismiss": "Vragen sluiten",
+            "skip": "Overslaan",
+            "submit": "Antwoorden verzenden",
+            "next": "Volgende vraag"
+        },
+        "reasoning": {
+            "thinking": "Denken...",
+            "thoughtFor": "{duration} nagedacht",
+            "thought": "Nagedacht"
+        },
+        "secret": {
+            "saveFailed": "Kon de inloggegevens niet opslaan",
+            "titleOne": "Inloggegeven nodig",
+            "titleMany": "Inloggegevens nodig",
+            "dismiss": "Verzoek om inloggegevens sluiten",
+            "storedAs": "Opgeslagen als {key}",
+            "replacePlaceholder": "Al opgeslagen. Voer een waarde in om die te vervangen",
+            "placeholder": "Plak de waarde",
+            "whereToFind": "Waar vind je dit?",
+            "storageNote": "Opgeslagen op je engine als coworkervariabele. Nooit naar het model gestuurd.",
+            "vaultNote": "Opgeslagen in de Vault van je werkruimte. Nooit naar het model gestuurd.",
+            "skip": "Overslaan",
+            "saving": "Opslaan…",
+            "save": "Opslaan"
+        },
+        "skillProposal": {
+            "remembering": "Onthouden",
+            "remembered": "Onthouden",
+            "failed": "Kon dit niet onthouden",
+            "retry": "Opnieuw",
+            "dismiss": "Sluiten",
+            "notRemembered": "Niet onthouden",
+            "remember": "Onthouden",
+            "no": "Nee",
+            "view": "Bekijken",
+            "hideDetails": "Details verbergen",
+            "showDetails": "Details tonen"
+        },
+        "steps": {
+            "previous": "Vorige stap",
+            "next": "Volgende stap",
+            "goTo": "Ga naar stap {step}"
+        },
+        "table": {
+            "boxDatabase": "Box-database",
+            "coworkerDatabase": "Coworker-database",
+            "rows": "{count, plural, one {# rij} other {# rijen}}",
+            "columnsHidden": "enkele kolommen verborgen",
+            "groupedBy": "gegroepeerd op {column}",
+            "open": "Database openen",
+            "empty": "Nog geen rijen.",
+            "more": "+ {count} meer",
+            "rating": "{value} van de 5"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Inzoomen",
+        "zoomOut": "Uitzoomen",
+        "recenter": "Centreren",
+        "recenterView": "Weergave centreren"
+    },
+    "consent": {
+        "rejectAll": "Alles weigeren",
+        "acceptAll": "Alles accepteren",
+        "region": "Cookietoestemming",
+        "title": "Cookies",
+        "short": "We gebruiken {ads, select, true {analyse- en advertentiecookies} other {analysecookies}}. <policy>Cookiebeleid</policy>",
+        "long": "{ads, select, true {We gebruiken analyse- en advertentiecookies om te begrijpen hoe {brand} wordt gebruikt en om onze advertenties te meten.} other {We gebruiken analysecookies om te begrijpen hoe {brand} wordt gebruikt.}} Cookies die nodig zijn om je aan te melden, de supportchat te laten werken en je voorkeuren te onthouden, staan altijd aan. <policy>Cookiebeleid</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "Je identiteit",
+                    "description": "Je foto, banner, naam en hoe je werkt."
+                },
+                "about": {
+                    "title": "Over jou",
+                    "description": "Waar je bent en wat je doet."
+                },
+                "pricing": {
+                    "title": "Tarieven en beschikbaarheid",
+                    "description": "Je beschikbaarheid en een indicatie van je tarieven."
+                },
+                "expertise": {
+                    "title": "Je expertise",
+                    "description": "De skills en talen waarmee je werkt. Optioneel."
+                },
+                "links": {
+                    "title": "Links en publiceren",
+                    "description": "Voeg je links toe en publiceer je profiel."
+                }
+            },
+            "name": "Naam",
+            "namePlaceholder": "Bijv. Mira Labs",
+            "email": "E-mail",
+            "emailHelper": "Privé. Alleen het Rerun-team kan dit zien.",
+            "type": "Type",
+            "location": "Locatie",
+            "locationPlaceholder": "Bijv. Parijs",
+            "bio": "Bio",
+            "bioPlaceholder": "Wat je bouwt en wie je helpt.",
+            "availability": "Beschikbaarheid",
+            "budget": "Budget",
+            "budgetPlaceholder": "Kies een bereik",
+            "skills": "Skills",
+            "skillsPlaceholder": "Selecteer skills",
+            "languages": "Talen",
+            "languagesPlaceholder": "Selecteer talen",
+            "website": "Website",
+            "back": "Terug",
+            "continue": "Doorgaan"
+        },
+        "types": {
+            "studio": {
+                "title": "Studio",
+                "description": "Een bureau of team dat voor klanten bouwt"
+            },
+            "freelancer": {
+                "title": "Freelancer",
+                "description": "Een zelfstandige die alleen bouwt"
+            },
+            "expert": {
+                "title": "Expert",
+                "description": "Een specialist die advies en begeleiding biedt"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Beschikbaar",
+                "hint": "Neemt nu nieuw werk aan"
+            },
+            "soon": {
+                "label": "Binnenkort beschikbaar",
+                "hint": "Binnenkort weer ruimte"
+            },
+            "unavailable": {
+                "label": "Niet beschikbaar",
+                "hint": "Voorlopig volgeboekt"
+            }
+        },
+        "validation": {
+            "nameRequired": "Naam is verplicht",
+            "nameTooLong": "Naam is te lang",
+            "nameInvalid": "Naam mag geen < of > bevatten",
+            "emailRequired": "E-mail is verplicht",
+            "emailInvalid": "Ongeldig e-mailadres",
+            "bioTooLong": "Bio is te lang",
+            "budgetInvalid": "Ongeldig budget",
+            "skillInvalid": "Ongeldige skill",
+            "languageInvalid": "Ongeldige taal"
+        },
+        "images": {
+            "title": "Foto en banner",
+            "drop": "Loslaten",
+            "dropBanner": "Laat je banner los",
+            "dropPhoto": "Laat je foto los",
+            "upload": "Uploaden",
+            "uploading": "Uploaden…",
+            "changeBanner": "Banner wijzigen",
+            "uploadPhoto": "Foto uploaden",
+            "remove": "Verwijderen",
+            "notAnImage": "Kies een afbeeldingsbestand."
+        },
+        "card": {
+            "location": "Locatie",
+            "status": "Status",
+            "links": "Links",
+            "namePlaceholder": "Je naam",
+            "rolePlaceholder": "Rerun-expert"
+        },
+        "preview": {
+            "hire": "Inhuren"
+        },
+        "skills": {
+            "agentDesign": "Agentontwerp",
+            "workflowAutomation": "Workflowautomatisering",
+            "ragKnowledgeBases": "RAG en kennisbanken",
+            "integrationsApis": "Integraties en API's",
+            "mcpServers": "MCP-servers",
+            "promptEngineering": "Prompt engineering",
+            "dataPipelines": "Datapijplijnen",
+            "chatbotsSupport": "Chatbots en support",
+            "voiceAgents": "Spraakagents",
+            "leadGenOutreach": "Leads vinden en benaderen",
+            "crmAutomation": "CRM-automatisering",
+            "webScraping": "Webscraping",
+            "ecommerceAutomation": "E-commerceautomatisering",
+            "analyticsReporting": "Analyse en rapportage",
+            "fineTuning": "Fine-tuning",
+            "noCodeAutomation": "No-code-automatisering"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Vraag je Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Vraag alles over je werkruimte",
+            "description": "Je Chief of Staff bouwt en beheert samen met jou je coworkers"
+        },
+        "header": {
+            "closeChat": "Chat sluiten",
+            "resize": "Chatgrootte wijzigen"
+        },
+        "tabs": {
+            "assistant": "Vragen",
+            "tasks": "Taken",
+            "routines": "Routines",
+            "card": "Kaart"
+        },
+        "periods": {
+            "running": "Bezig",
+            "morning": "Vanochtend",
+            "afternoon": "Vanmiddag",
+            "tonight": "Vanavond",
+            "tomorrow": "Morgen",
+            "week": "Deze week",
+            "later": "Later",
+            "paused": "Gepauzeerd"
+        },
+        "routines": {
+            "setupFirst": "Rond eerst de installatie af",
+            "pause": "{name} pauzeren",
+            "resume": "{name} hervatten",
+            "nameLabel": "Routinenaam",
+            "runningJustNow": "Bezig · <1m",
+            "runningMinutes": "Bezig · {minutes}m",
+            "runningHours": "Bezig · {hours}h",
+            "startsNow": "Begint nu",
+            "startsInMinutes": "Begint over {minutes}m",
+            "startsInHours": "Begint over {hours}h"
+        },
+        "agentPicker": {
+            "openTab": "Open {tab} voor {name}"
+        }
+    },
+    "forms": {
+        "optional": "Optioneel",
+        "hidePassword": "Wachtwoord verbergen",
+        "showPassword": "Wachtwoord tonen",
+        "select": "Selecteren…",
+        "search": "Typ om te zoeken…",
+        "noResults": "Geen resultaten",
+        "dropFile": "Zet je bestand hier neer",
+        "remove": "{item} verwijderen"
+    },
+    "primitives": {
+        "loading": "Laden",
+        "scrollLeft": "Scroll naar links",
+        "scrollRight": "Scroll naar rechts",
+        "carousel": {
+            "previous": "Vorige {label}",
+            "next": "Volgende {label}",
+            "goTo": "Ga naar {label} {index}"
+        }
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Aantal",
+            "totalTokens": "Totaal tokens",
+            "inputTokens": "Invoertokens",
+            "outputTokens": "Uitvoertokens",
+            "cachedInputTokens": "Gecachte tokens",
+            "reasoningTokens": "Redeneertokens",
+            "cost": "Kosten",
+            "avgDurationMs": "Gem. duur",
+            "errorCount": "Fouten",
+            "errorRate": "Foutpercentage"
+        },
+        "live": "Live",
+        "runStatus": {
+            "running": "Bezig",
+            "done": "Klaar",
+            "error": "Fout",
+            "cancelled": "Geannuleerd"
+        },
+        "runs": {
+            "emptyTitle": "Nog geen uitvoeringen",
+            "emptyDescription": "Elke uitvoering van de coworker wordt hier vastgelegd",
+            "steps": "{count, plural, one {# stap} other {# stappen}}",
+            "tokens": "{tokens} tokens"
+        },
+        "agentStatus": {
+            "idle": "Inactief",
+            "working": "Aan het werk",
+            "error": "Fout",
+            "waiting_human": "Wacht op antwoord",
+            "offline": "Offline",
+            "empty": "Geen coworkers om weer te geven."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "{count} uitvoeringen",
+                "runSteps": "{count} uitvoeringsstappen",
+                "toolCalls": "{count} toolaanroepen",
+                "sessions": "{count} sessies"
+            },
+            "other": "Overig",
+            "loading": "Laden...",
+            "noData": "Geen gegevens in deze periode."
+        },
+        "usage": {
+            "input": "Invoer",
+            "output": "Uitvoer",
+            "cached": "Gecacht",
+            "cost": "Kosten",
+            "tokens": "Tokens",
+            "totalCost": "Totale kosten",
+            "totalTokens": "Totaal tokens",
+            "runs": "{count, plural, one {# uitvoering} other {# uitvoeringen}}",
+            "noUsage": "Geen gebruik in deze periode."
+        }
+    },
+    "inbox": {
+        "title": "Meldingen",
+        "resize": "Grootte meldingen wijzigen",
+        "close": "Meldingen sluiten",
+        "preferences": "Voorkeuren",
+        "preferencesUnavailable": "Voorkeuren zijn hier niet beschikbaar",
+        "markAllRead": "Alles markeren als gelezen",
+        "nothingToMark": "Niets om als gelezen te markeren",
+        "markRead": "Markeren als gelezen",
+        "noUpdates": "Geen updates",
+        "pillLabel": "Meldingen: {summary}",
+        "pillLabelEmpty": "Meldingen: geen updates",
+        "needsYouRow": "Je bent nodig",
+        "needsYouCount": "{count, plural, one {# heeft je nodig} other {# hebben je nodig}}",
+        "doneCount": "{count, plural, other {# klaar}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> heeft je nodig} other {<b>#</b> hebben je nodig}}",
+        "doneRich": "{count, plural, other {<b>#</b> klaar}}",
+        "newUpdates": "{count, plural, one {<b>#</b> nieuwe update} other {<b>#</b> nieuwe updates}}",
+        "running": "{count, plural, one {<n>#</n> taak bezig} other {<n>#</n> taken bezig}}",
+        "empty": {
+            "title": "Niets te behandelen",
+            "description": "Als een coworker je nodig heeft of een taak afrondt, verschijnt dat hier."
+        },
+        "sections": {
+            "needsYou": "Je bent nodig",
+            "headsUps": "Ter info",
+            "errors": "Fouten",
+            "done": "Klaar"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} stelde je een vraag",
+            "awaiting_approval": "{agent} heeft je goedkeuring nodig",
+            "awaiting_connector": "{agent} heeft een gekoppelde app nodig",
+            "waiting_human": "{agent} wacht op je",
+            "awaiting_ack": "{agent} heeft iets voor je gemarkeerd",
+            "error": "{agent} kwam een fout tegen",
+            "done": "{agent} heeft de uitvoering afgerond"
+        }
+    },
+    "richText": {
+        "bold": "Vet",
+        "italic": "Cursief",
+        "heading": "Kop",
+        "subheading": "Subkop",
+        "bulletList": "Opsomming",
+        "numberedList": "Genummerde lijst",
+        "quote": "Citaat",
+        "inlineCode": "Inline code",
+        "codeBlock": "Codeblok",
+        "link": "Link",
+        "linkPrompt": "Link-URL"
+    },
+    "theme": {
+        "label": "Thema",
+        "options": {
+            "system": "Systeem",
+            "light": "Licht",
+            "dark": "Donker"
+        }
+    },
+    "newAgent": {
+        "create": "{name} maken",
+        "createCoworker": "Coworker maken",
+        "apps": "Apps",
+        "pickedApps": "Apps: {apps}",
+        "or": "Of",
+        "browseTemplates": "Sjablonen bekijken",
+        "job": {
+            "placeholder": "Beschrijf de taak zoals je die aan een teamgenoot zou uitleggen.",
+            "label": "Wat moet je nieuwe coworker doen?"
+        },
+        "name": {
+            "placeholder": "Geef je coworker een naam",
+            "label": "Naam coworker"
+        },
+        "forYou": {
+            "heading": "Of begin met een suggestie voor jou",
+            "closeToIdea": "Past bij je idee",
+            "otherIdeas": "Andere ideeën"
+        },
+        "appsPicker": {
+            "search": "Apps zoeken",
+            "all": "Alles",
+            "empty": "Geen app met die naam.",
+            "limit": "Begin met maximaal {max} apps. Je agent kan er later meer koppelen.",
+            "categories": {
+                "payments": "Betalingen",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Marketing",
+                "seo": "SEO",
+                "analytics": "Analyse",
+                "dev": "Ontwikkelaar",
+                "productivity": "Productiviteit",
+                "other": "Overig"
+            }
+        },
+        "schedule": {
+            "button": "Inplannen",
+            "readFromDescription": "Afgeleid uit je beschrijving",
+            "onASchedule": "Volgens schema",
+            "custom": "Aangepast",
+            "noSchedule": "Geen schema",
+            "onDemand": "Alleen als ik het vraag",
+            "timeOfDay": "Tijdstip",
+            "presets": {
+                "weekday": {
+                    "label": "Elke werkdag om 9:00",
+                    "detail": "Maandag t/m vrijdag"
+                },
+                "monday": {
+                    "label": "Elke maandag om 9:00",
+                    "detail": "Een keer per week"
+                }
+            },
+            "everyDay": "Elke dag om {time}",
+            "everyWeekday": "Elke werkdag om {time}",
+            "everyDays": "Elke {days} om {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Coworker-board",
+        "addBlock": "Voeg aan deze kant een blok toe",
+        "status": {
+            "idle": "Inactief",
+            "working": "Aan het werk",
+            "error": "Fout",
+            "offline": "Offline",
+            "waiting_human": "Wacht op jou",
+            "disabled": "Uitgeschakeld",
+            "paused": "Gepauzeerd",
+            "restoring": "Herstellen"
+        },
+        "countdown": {
+            "seconds": "{count}s",
+            "minutes": "{count}m",
+            "hours": "{count}h",
+            "days": "{count}d"
+        },
+        "untitledBox": "Naamloze Box",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} other {, # te behandelen}}{results, plural, =0 {} one {, # nieuw resultaat} other {, # nieuwe resultaten}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Bezig",
+            "approval": "Je bent nodig",
+            "success": "Klaar",
+            "done": "Klaar"
+        },
+        "approve": "Goedkeuren",
+        "edit": "Bewerken"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Verkoop",
+            "ops": "Operatie"
+        },
+        "roles": {
+            "headOfGrowth": "Hoofd groei",
+            "accountExecutive": "Accountmanager",
+            "operationsSpecialist": "Operationeel specialist"
+        }
+    }
+}

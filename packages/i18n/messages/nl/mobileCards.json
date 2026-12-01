@@ -1,0 +1,102 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Open Chat voor {name}} actions {Open Te behandelen voor {name}} services {Open Apps voor {name}} mcp {Open MCP voor {name}} skills {Open Skills voor {name}} data {Open Database voor {name}} memories {Open Kennis voor {name}} files {Open Bestanden voor {name}} scheduled {Open Routines voor {name}} triggers {Open Triggers voor {name}} other {{name}}}"
+    },
+    "connect": {
+        "added": "{name} toegevoegd",
+        "connectedNote": "Gekoppeld, de coworker kan het gebruiken",
+        "signInNote": "Log één keer in zodat de coworker het kan gebruiken",
+        "connected": "Gekoppeld",
+        "signingIn": "Inloggen…",
+        "signIn": "Inloggen",
+        "connectNew": "Nieuw account",
+        "signInNeeded": "Inloggen nodig",
+        "unreachable": "Onbereikbaar",
+        "couldNotConnect": "Kon {name} niet koppelen",
+        "notAdded": "Niet toegevoegd",
+        "customServer": "Aangepaste MCP-server",
+        "customServerAt": "Aangepaste MCP-server · {host}",
+        "connecting": "Verbinden…",
+        "connect": "Verbinden",
+        "installed": "{name} geïnstalleerd",
+        "availableNextTurn": "Beschikbaar bij de volgende beurt: {tools}"
+    },
+    "event": {
+        "notification": "Stuurde je een melding",
+        "setUp": "{name} is ingesteld",
+        "setupComplete": "Installatie voltooid",
+        "schedules": "{count, plural, one {# schema aan} other {# schema's aan}}",
+        "triggers": "{count, plural, one {# trigger aan} other {# triggers aan}}",
+        "newBrainPage": "Nieuwe Brain-pagina: {title}",
+        "brainChange": "Wijziging in de Brain: {title}",
+        "proposedNote": "Voorgesteld ter beoordeling. Er verandert niets totdat iemand het accepteert.",
+        "undone": "Ongedaan gemaakt: {title}",
+        "undoneNote": "De vorige versie is terug.",
+        "undo": "Ongedaan maken",
+        "undoFailed": "Kon deze wijziging niet terugdraaien",
+        "tryAgainShortly": "Probeer het zo opnieuw."
+    },
+    "brain": {
+        "saved": "Brain bijgewerkt: {title}",
+        "created": "Nieuwe Brain-pagina: {title}",
+        "deleted": "Verwijderd uit de Brain: {title}",
+        "accepted": "Wijziging geaccepteerd: {title}",
+        "acceptedBy": "Wijziging van {name} geaccepteerd: {title}",
+        "dismissed": "Wijziging afgewezen: {title}",
+        "dismissedBy": "Wijziging van {name} afgewezen: {title}",
+        "notes": {
+            "saved": "Opgeslagen. Elke coworker leest dit vanaf de volgende uitvoering.",
+            "deleted": "Geen coworker leest dit nog. De geschiedenis blijft bewaard.",
+            "accepted": "Opgeslagen. Elke coworker leest dit vanaf de volgende uitvoering.",
+            "dismissed": "De pagina is ongewijzigd."
+        }
+    },
+    "file": {
+        "open": "Open {name}",
+        "title": "{count, plural, =0 {Bestand} one {Bestand} other {# bestanden}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Onthouden",
+        "remembered": "Onthouden",
+        "failed": "Kon dit niet onthouden",
+        "retry": "Opnieuw",
+        "dismiss": "Sluiten",
+        "notRemembered": "Niet onthouden",
+        "remember": "Onthouden",
+        "no": "Nee",
+        "hideDetails": "Details verbergen",
+        "showDetails": "Details tonen"
+    },
+    "sources": {
+        "count": "{count, plural, one {# bron} other {# bronnen}}"
+    },
+    "table": {
+        "partial": "{shown} van {total}"
+    },
+    "published": {
+        "asksPublic": "{coworker} wil dat iedereen met de link deze kan openen",
+        "keepPrivate": "Privé houden",
+        "makePublic": "Openbaar maken",
+        "madePublicByYou": "Door jou openbaar gemaakt",
+        "madePublic": "Openbaar gemaakt",
+        "keptFor": "Behouden voor leden van {workspace}",
+        "unpublished": "Publicatie gestopt",
+        "copy": "Link kopiëren",
+        "copied": "Gekopieerd",
+        "open": "Openen",
+        "updateFailed": "Kon de link niet bijwerken",
+        "fallbackCoworker": "Je coworker",
+        "fallbackWorkspace": "Werkruimte",
+        "access": {
+            "public": "Iedereen met de link",
+            "workspace": "Leden van {workspace}",
+            "password": "Iedereen met het wachtwoord",
+            "invited": "Alleen wie je uitnodigt"
+        }
+    }
+}

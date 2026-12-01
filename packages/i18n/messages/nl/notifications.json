@@ -1,0 +1,175 @@
+{
+    "toast": {
+        "close": "Melding sluiten",
+        "openConversation": "Gesprek openen",
+        "coworker": "Coworker",
+        "scheduledTask": "{name} · Geplande taak"
+    },
+    "inbox": {
+        "unknownCoworker": "Coworker",
+        "detail": {
+            "close": "Sluiten",
+            "back": "Terug",
+            "seeAll": "Alles bekijken",
+            "seeAllCount": "Alle {count} bekijken",
+            "markRead": "Markeren als gelezen",
+            "notInList": "Deze update staat nog niet in je lijst",
+            "openConversation": "Gesprek openen",
+            "noCoworker": "Deze update is niet aan een coworker gekoppeld",
+            "status": {
+                "error": "Fout",
+                "awaiting_question": "Vraag",
+                "awaiting_approval": "Goedkeuring",
+                "awaiting_ack": "Ongelezen",
+                "done": "Afgerond",
+                "waiting_human": "Wachten"
+            }
+        },
+        "peek": {
+            "close": "Sluiten",
+            "back": "Terug",
+            "openConversation": "Gesprek openen",
+            "showMore": "Meer weergeven",
+            "showLess": "Minder weergeven",
+            "sent": "Verzonden naar {agent}",
+            "stale": "Dit is al beantwoord.",
+            "openToAnswer": "Open het gesprek om te antwoorden.",
+            "busy": "{agent} is nog aan het werk. Probeer het zo opnieuw.",
+            "failed": "Je antwoord is niet verzonden. Probeer opnieuw."
+        },
+        "markAll": {
+            "label": "Meldingen als gelezen markeren",
+            "markRead": "{count, plural, one {# melding als gelezen markeren} other {# meldingen als gelezen markeren}}",
+            "nothingToMark": "Geen melding om te markeren",
+            "clearAll": "{count, plural, one {Alles wissen, inclusief # verzoek} other {Alles wissen, inclusief # verzoeken}}",
+            "confirmTitle": "Alle meldingen wissen?",
+            "confirmDescription": "{count, plural, one {# wachtend verzoek verdwijnt zonder antwoord uit de inbox en je coworker blijft erop wachten.} other {# wachtende verzoeken verdwijnen zonder antwoord uit de inbox en je coworkers blijven erop wachten.}}",
+            "confirm": "Alles wissen"
+        },
+        "rowMenu": {
+            "options": "Meldingsopties",
+            "undo": "Ongedaan maken",
+            "unfollow": "Geplande taken niet meer volgen",
+            "unfollowed": "Je volgt de geplande taken van {name} niet meer.",
+            "mute": "{name} dempen",
+            "muted": "{name} is gedempt.",
+            "settings": "Meldingsinstellingen"
+        },
+        "untitledSession": "Naamloze sessie",
+        "reasons": {
+            "mine": "Je startte deze uitvoering",
+            "participant": "Je neemt deel aan dit gesprek",
+            "followed": "Je volgt de geplande taken van {agentName}",
+            "allActivity": "Je ontvangt alle activiteit van {agentName}",
+            "everything": "Je ontvangt elke uitvoering in de werkruimte",
+            "workspace": "Dit gaat over je werkruimte"
+        }
+    },
+    "settings": {
+        "scopeTitle": "Meldingen over",
+        "recommended": "Aanbevolen",
+        "notificationsFor": "Meldingen voor {name}",
+        "scopes": {
+            "everything": {
+                "label": "Alles",
+                "detail": "Elke uitvoering in de werkruimte, ongeacht wie die startte."
+            },
+            "mine": {
+                "label": "Mijn uitvoeringen en wat ik volg",
+                "detail": "Uitvoeringen die ik start, gesprekken waarin ik zit en coworkers die ik volg."
+            },
+            "needed": {
+                "label": "Alleen als ik nodig ben",
+                "detail": "Vragen, goedkeuringen en fouten in mijn uitvoeringen. Geen melding als een uitvoering klaar is."
+            },
+            "nothing": {
+                "label": "Niets",
+                "detail": "Ik bekijk zelf de inbox."
+            }
+        },
+        "modes": {
+            "default": {
+                "label": "Standaard",
+                "yourSetting": "Je instelling: \"{scope}\"."
+            },
+            "everything": {
+                "label": "Alle activiteit",
+                "hint": "Elke uitvoering, ongeacht wie die startte."
+            },
+            "muted": {
+                "label": "Gedempt",
+                "hint": "Niets. Het board toont dit nog wel."
+            }
+        },
+        "bell": {
+            "title": "Meldingen over {name}",
+            "follow": "Geplande taken volgen",
+            "noSchedule": "{name} heeft nog geen geplande taak",
+            "nothingScheduled": "Nog niets gepland.",
+            "scheduled": "{count} gepland, je ontvangt die zoals je eigen uitvoeringen.",
+            "allSettings": "Alle meldingsinstellingen"
+        },
+        "perCoworker": {
+            "title": "Per coworker",
+            "detail": "Ook in te stellen via de bel bij elke coworker.",
+            "add": "Toevoegen",
+            "allListed": "Alle coworkers staan al in de lijst",
+            "empty": "Elke coworker volgt de regel hierboven.",
+            "following": "Volgt geplande taken",
+            "alreadyDefault": "{name} volgt je instelling al",
+            "reset": "{name} herstellen"
+        },
+        "channels": {
+            "title": "Hoe",
+            "toast": {
+                "label": "Melding in de app",
+                "description": "Verschijnt boven je inbox zolang {brand} openstaat."
+            },
+            "sound": {
+                "label": "Geluid",
+                "description": "Alleen als een coworker je nodig heeft of er iets misgaat.",
+                "play": "Meldingsgeluid afspelen"
+            },
+            "email": {
+                "label": "E-mail",
+                "description": "Als je nodig bent terwijl je weg bent. Eén e-mail per incident, maximaal 3 per dag."
+            }
+        },
+        "accountEmails": {
+            "title": "Accountmails",
+            "billing": {
+                "label": "Proefperiode en facturering",
+                "description": "Herinneringen aan je proefperiode, factuurmeldingen en meldingen als een AI-account of je tegoed je coworkers stillegt."
+            },
+            "product": {
+                "label": "Productupdates",
+                "description": "Nieuwe functies, tips en af en toe productnieuws."
+            }
+        },
+        "saveFailed": "Kon je meldingsinstellingen niet opslaan",
+        "networkError": "Netwerkfout"
+    },
+    "emailPreferences": {
+        "coworkerTitle": "Coworkermeldingen",
+        "email": {
+            "label": "E-mail",
+            "description": "Als een coworker je nodig heeft of vastloopt terwijl je weg bent. Eén e-mail per incident, maximaal 3 per dag."
+        },
+        "saveFailed": "Kon voorkeuren niet opslaan",
+        "saving": "Opslaan…",
+        "saved": "Alle wijzigingen opgeslagen"
+    },
+    "notices": {
+        "slotsPaused": "Je abonnement heeft nu {slots, plural, one {# {provider}-plaats} other {# {provider}-plaatsen}}, dus {paused, plural, one {# gekoppeld account is} other {# gekoppelde accounts zijn}} gepauzeerd. Voeg bij Facturering een plaats toe om {paused, plural, one {het} other {ze}} te herstellen.",
+        "workspaceBack": "Je werkruimte is terug. Koppel je {provider}-account opnieuw via Instellingen → Apps zodat je coworkers het weer kunnen gebruiken.",
+        "trialEndsSoon": "Je gratis {provider}-plaats eindigt op {endsAt, date, long}. Daarna wordt het een betaalde plaats in je abonnement. Ontkoppel het account vóór die tijd via Instellingen → Apps als je het niet wilt houden.",
+        "trialEndedPlanInactive": "Je gratis {provider}-plaats is geëindigd terwijl je abonnement niet actief is. Daarom is {account, select, none {het account} other {{account}}} gepauzeerd. Voeg binnen een week een plaats toe bij Facturering, anders wordt het ontkoppeld.",
+        "trialEndedDeclined": "Je gratis {provider}-plaats is geëindigd en de kaart is geweigerd. Daarom is {account, select, none {het account} other {{account}}} gepauzeerd. Voeg binnen een week een plaats toe bij Facturering, anders wordt het ontkoppeld.",
+        "rateLimited": "{provider} vroeg {account, select, none {een van je accounts} other {{account}}} om rustiger aan te doen. Je coworkers gebruiken het 24 uur niet, zodat het account veilig blijft.",
+        "signedOut": "{provider} heeft {account, select, none {een van je accounts} other {{account}}} uitgelogd. Koppel het opnieuw via Instellingen → Apps zodat je coworkers het weer kunnen gebruiken.",
+        "budgetExhausted": "Je {brand}-credits voor deze maand zijn op. Geplande en getriggerde uitvoeringen met {brand}-modellen zijn gepauzeerd en coworkers kunnen geen leads, SEO- of sociale gegevens kopen tot de credits terug zijn of je credits toevoegt.",
+        "rerunCreditNotIncluded": "Je abonnement bevat geen {brand}-credits. Coworkers kunnen dus geen {brand}-modellen gebruiken of leads, SEO- of sociale gegevens kopen. Laat ze je eigen AI gebruiken via AI-providers of koop {brand}-tegoed.",
+        "managedCreditOut": "Het tegoed van deze werkruimte is op. Vraag {manager} om meer: tot die tijd zijn geplande en getriggerde uitvoeringen gepauzeerd en kunnen coworkers geen leads, SEO- of sociale gegevens kopen.",
+        "managedCreditNotGiven": "{manager} gaf deze werkruimte geen tegoed. Coworkers kunnen dus geen {manager}-modellen gebruiken of leads, SEO- of sociale gegevens kopen. Laat ze je eigen AI gebruiken via AI-providers."
+    }
+}

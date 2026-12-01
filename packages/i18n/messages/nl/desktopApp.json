@@ -1,0 +1,137 @@
+{
+    "menu": {
+        "app": {
+            "about": "Over {name}",
+            "hide": "{name} verbergen",
+            "hideOthers": "Andere verbergen",
+            "showAll": "Alles tonen",
+            "quit": "{name} stoppen",
+            "checkForUpdates": "Zoek naar updates…",
+            "changeServer": "Server wijzigen…"
+        },
+        "file": {
+            "title": "Bestand",
+            "closeWindow": "Venster sluiten",
+            "newWindow": "Nieuw venster"
+        },
+        "edit": {
+            "title": "Bewerken",
+            "undo": "Ongedaan maken",
+            "redo": "Opnieuw",
+            "cut": "Knippen",
+            "copy": "Kopiëren",
+            "paste": "Plakken",
+            "pasteAndMatchStyle": "Plakken met aangepaste stijl",
+            "delete": "Verwijderen",
+            "selectAll": "Alles selecteren",
+            "find": "Zoeken…"
+        },
+        "view": {
+            "title": "Weergave",
+            "reload": "Herladen",
+            "forceReload": "Geforceerd herladen",
+            "toggleDevTools": "Ontwikkelaarstools wisselen",
+            "actualSize": "Werkelijke grootte",
+            "zoomIn": "Inzoomen",
+            "zoomOut": "Uitzoomen",
+            "toggleFullScreen": "Schermvullend wisselen"
+        },
+        "window": {
+            "title": "Venster",
+            "minimize": "Minimaliseren",
+            "zoom": "Vergroten",
+            "front": "Alles naar voren brengen"
+        },
+        "help": {
+            "title": "Help",
+            "docs": "Documentatie"
+        }
+    },
+    "offline": {
+        "title": "Kan Rerun niet bereiken",
+        "body": "Controleer je verbinding. De app maakt zelf opnieuw verbinding met {host}.",
+        "unavailable": "{host} antwoordt nu niet. De app probeert het vanzelf opnieuw.",
+        "retry": "Opnieuw proberen"
+    },
+    "incompatible": {
+        "title": "Werk Rerun bij om door te gaan",
+        "body": "Deze versie van de app is te oud voor {host}.",
+        "download": "Download de nieuwste versie",
+        "downloading": "Update downloaden… {percent}%",
+        "restart": "Herstart om bij te werken"
+    },
+    "unload": {
+        "message": "Deze pagina verlaten?",
+        "detail": "Een coworker is nog bezig of een bestand heeft niet-opgeslagen wijzigingen.",
+        "leave": "Verlaten",
+        "stay": "Blijven"
+    },
+    "find": {
+        "placeholder": "Zoeken op pagina",
+        "matches": "{active} van {total}",
+        "noMatches": "Geen resultaten",
+        "previous": "Vorige overeenkomst",
+        "next": "Volgende overeenkomst",
+        "close": "Sluiten"
+    },
+    "server": {
+        "title": "Verbind met je server",
+        "description": "Voer het adres in van de Rerun-server die je gebruikt.",
+        "label": "Serveradres",
+        "connect": "Verbinden",
+        "invalid": "Voer een adres in zoals rerun.example.com.",
+        "unreachable": "Op dit adres antwoordde niets.",
+        "notRerun": "Dit adres is geen Rerun-server.",
+        "tooOld": "Deze server heeft versie {version} van de app of nieuwer nodig.",
+        "insecure": "Dit adres is niet versleuteld. Gebruik https:// tenzij de server op deze computer draait.",
+        "useRerunCloud": "Gebruik Rerun Cloud",
+        "cancel": "Annuleren"
+    },
+    "updates": {
+        "upToDate": "Je bent up-to-date",
+        "upToDateDetail": "Rerun {version} is de nieuwste versie.",
+        "failed": "Kon niet op updates controleren",
+        "readyToInstall": "Rerun {version} staat klaar om te installeren",
+        "readyDetail": "De app herstart om de update af te ronden.",
+        "restartNow": "Nu herstarten",
+        "later": "Later"
+    },
+    "tray": {
+        "open": "Open {name}",
+        "waiting": "{count, plural, one {# wacht op je} other {# wachten op je}}",
+        "openAtLogin": "Openen bij inloggen",
+        "stillRunning": "{name} blijft hier actief. Stop de app via dit pictogram.",
+        "quickAsk": "Snel vragen",
+        "quickAskVoice": "Snel vragen met stem"
+    },
+    "context": {
+        "addToDictionary": "Aan woordenboek toevoegen",
+        "openLink": "Link openen in browser",
+        "copyLink": "Link kopiëren",
+        "copyImage": "Afbeelding kopiëren",
+        "saveImage": "Afbeelding opslaan"
+    },
+    "computer": {
+        "defaultName": "Mijn computer",
+        "chooseFolder": "Kies de map waarin coworkers werken",
+        "trayOnline": "Deze computer: online",
+        "trayOffline": "Deze computer: offline",
+        "trayPaused": "Deze computer: gepauzeerd",
+        "trayJobs": "{count, plural, one {Deze computer: # taak bezig} other {Deze computer: # taken bezig}}",
+        "pause": "Coworkers op deze computer pauzeren",
+        "resume": "Coworkers op deze computer hervatten",
+        "quitWithJobs": "{count, plural, one {Een coworkertaak is bezig op deze computer} other {# coworkertaken zijn bezig op deze computer}}",
+        "quitWithJobsDetail": "Als je Rerun stopt, stopt de taak. Sluit het venster om die te laten doorgaan.",
+        "quitAnyway": "Toch stoppen",
+        "keepRunning": "Actief houden"
+    },
+    "dock": {
+        "collapse": "Inklappen",
+        "expand": "Uitklappen",
+        "moveLeft": "Naar linkerrand verplaatsen",
+        "moveRight": "Naar rechterrand verplaatsen",
+        "hide": "Dock verbergen",
+        "hideCoworker": "{name} uit dock verbergen",
+        "showInDock": "In dock tonen"
+    }
+}

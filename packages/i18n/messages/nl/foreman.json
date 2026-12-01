@@ -1,0 +1,355 @@
+{
+    "welcome": {
+        "title": "Hoi, klaar om je eerste taak uit handen te geven?",
+        "preparing": "Je werkruimte voorbereiden..."
+    },
+    "header": {
+        "closeDisabled": "Rond de installatie af om de chat te sluiten",
+        "move": "Verplaatsen",
+        "moveChat": "Chat verplaatsen",
+        "position": {
+            "dockLeft": "Links vastzetten",
+            "dockRight": "Rechts vastzetten",
+            "float": "Zwevend"
+        },
+        "newConversation": "Nieuw gesprek",
+        "conversations": "Gesprekken"
+    },
+    "threads": {
+        "general": "Algemeen",
+        "back": "Terug naar Algemeen",
+        "untitled": "Nieuw gesprek"
+    },
+    "history": {
+        "title": "Gesprekken",
+        "close": "Sluiten",
+        "empty": "Nog geen gesprek."
+    },
+    "resize": "Chatgrootte wijzigen",
+    "modelPill": {
+        "hubReason": "Deze chat gebruikt altijd {brand} Balanced"
+    },
+    "nextSteps": {
+        "turnOn": "Mijn coworker inschakelen",
+        "yourInstallStarted": "De installatie van je coworker is gestart",
+        "installStarted": "Installatie van {name} is gestart",
+        "startInstallingMine": "Installatie van mijn coworker starten",
+        "startInstalling": "Installatie van {name} starten",
+        "startTrial": "Gratis proefperiode starten",
+        "startPlan": "Mijn abonnement starten",
+        "starting": "Starten…",
+        "openChat": "Chat openen",
+        "installFailed": "Kon de installatie niet starten"
+    },
+    "notification": {
+        "title": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "waiting": "{named, select, yes {{name} wacht op je.} other {Je Chief of Staff wacht op je.}}"
+    },
+    "dock": {
+        "tooltip": "{named, select, yes {Zoek of vraag het aan {name}} other {Zoek of vraag het aan je Chief of Staff}} <key>{shortcut}</key>",
+        "failedReply": "Daarbij is iets misgegaan."
+    },
+    "nudge": {
+        "approval": "Je goedkeuring is nodig",
+        "question": "Je antwoord is nodig",
+        "more": "+{count} meer",
+        "review": "Beoordelen",
+        "answer": "Antwoorden",
+        "later": "Later"
+    },
+    "reply": {
+        "open": "Het gesprek openen",
+        "dismiss": "Sluiten"
+    },
+    "voice": {
+        "listening": "Luisteren · laat spatie los om te verzenden",
+        "transcribing": "Transcriberen...",
+        "nothingHeard": "Ik kon niets horen in die opname.",
+        "sendFailed": "Kon je spraakbericht niet verzenden."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Wat is vannacht uitgevoerd?",
+            "failedRun": "Waarom mislukte die uitvoering?",
+            "newCoworker": "Maak een nieuwe coworker voor me"
+        },
+        "ask": "{named, select, yes {Vraag {name}} other {Vraag je Chief of Staff}}",
+        "send": "Verzenden"
+    },
+    "routines": {
+        "resumeFailed": "Kon {name} niet hervatten",
+        "pauseFailed": "Kon {name} niet pauzeren",
+        "renameFailed": "Kon {name} niet hernoemen",
+        "runFailed": "Kon {name} niet uitvoeren",
+        "started": "{name} gestart",
+        "emptyTitle": "Nog geen routines",
+        "emptyDescription": "Vraag een coworker om iets volgens een schema te doen, zoals een dagelijks rapport of weekoverzicht. Het verschijnt dan hier.",
+        "unknownCoworker": "Onbekende coworker",
+        "options": "Opties voor {name}",
+        "rename": "Hernoemen",
+        "edit": "Bewerken",
+        "runNow": "Nu uitvoeren"
+    },
+    "ownEntry": "Ik weet wat ik nodig heb",
+    "ownEntryPlaceholder": "Ik weet wat ik nodig heb…",
+    "gettingStarted": {
+        "title": "Aan de slag",
+        "hide": "Verbergen",
+        "pillLabel": "Aan de slag: {done} van {total} klaar",
+        "steps": {
+            "phone": {
+                "title": "Verifieer je telefoonnummer",
+                "description": "Beveilig je account en ontvang berichten van je coworkers via WhatsApp of sms."
+            },
+            "first_agent": {
+                "title": "Maak je eerste coworker",
+                "description": "Een teamgenoot die werkt terwijl je weg bent."
+            },
+            "ai_provider": {
+                "title": "Koppel je AI-abonnement",
+                "description": "Claude, ChatGPT, Gemini of je eigen API-sleutel."
+            },
+            "invite": {
+                "title": "Nodig een teamgenoot uit",
+                "description": "Deel je coworkers met de mensen met wie je werkt."
+            },
+            "schedule": {
+                "title": "Plan een terugkerende taak",
+                "description": "Zet een van je coworkers op de automatische piloot."
+            },
+            "payment_method": {
+                "title": "Voeg een betaalmethode toe",
+                "description": "Laat je coworkers doorwerken na je proefperiode. Vandaag wordt niets in rekening gebracht."
+            }
+        },
+        "reward": {
+            "grantedTitle": "{days} dagen aan je proefperiode toegevoegd",
+            "grantedDescription": "Je werkruimte is klaar. Geniet van de extra tijd.",
+            "claimingTitle": "{days} dagen toevoegen aan je proefperiode",
+            "claimingDescription": "Een moment.",
+            "doneTitle": "Je werkruimte is klaar",
+            "doneDescription": "Je coworkers kunnen nu zelfstandig werken.",
+            "lockedTitle": "Krijg {days} extra dagen gratis op proef",
+            "lockedDescription": "Voltooi de {total} stappen hierboven. Nog {remaining} te gaan."
+        },
+        "prompts": {
+            "first_agent": "Help me mijn eerste coworker te maken",
+            "ai_provider": "Help me mijn Claude- of ChatGPT-abonnement of een API-sleutel te koppelen",
+            "invite": "Help me een teamgenoot uit te nodigen in mijn werkruimte",
+            "schedule": "Plan een terugkerende taak voor een van mijn coworkers"
+        }
+    },
+    "contact": {
+        "defaultSummary": "Ik loop vast bij het instellen van mijn eerste coworker en heb hulp nodig.",
+        "sentWithEmail": "Verzonden naar het {brand}-team. Ze antwoorden in de chat en via {email}.",
+        "sent": "Verzonden naar het {brand}-team. Ze antwoorden in de chat.",
+        "openChat": "Open de chat",
+        "stillStuck": "Loop je nog vast? Iemand van het team kan helpen.",
+        "send": "Verstuur naar het team",
+        "title": "Praat met iemand van {brand}",
+        "description": "Dit gaat met je accountgegevens naar het team. Ze antwoorden je in de chat.",
+        "notNow": "Niet nu"
+    },
+    "template": {
+        "skipped": "Overgeslagen",
+        "buildingElse": "Iets anders bouwen",
+        "installing": "Dit sjabloon installeren",
+        "install": "Installeer dit sjabloon",
+        "buildElse": "Maak iets anders voor me",
+        "buildElseDescription": "Geen van deze past. Ontwerp iets op basis van wat ik je heb verteld.",
+        "notNow": "Niet nu",
+        "somethingCustom": "Iets op maat",
+        "label": "Sjabloon",
+        "agents": "{count, plural, one {# agent} other {# agents}}"
+    },
+    "question": {
+        "fallback": "Eén vraag",
+        "skipped": "Overgeslagen",
+        "neither": "Geen van beide",
+        "typed": "Beantwoord in chat"
+    },
+    "plan": {
+        "defaultTitle": "Je eerste coworker",
+        "skipped": "Overgeslagen",
+        "confirmed": "Bevestigd",
+        "askedChanges": "Om wijzigingen gevraagd",
+        "goesAfter": "<label>Richt zich op:</label> {need}",
+        "thisWeek": "Wat je deze week krijgt",
+        "previousBox": "Vorige Box",
+        "nextBox": "Volgende Box",
+        "build": "Bouw mijn coworker",
+        "change": "Iets wijzigen",
+        "standingBy": "Staat klaar",
+        "lifeWorking": "Bezig",
+        "lifeDelivered": "Aan jou overgedragen",
+        "scene": {
+            "planned": "{name}, gepland",
+            "plannedBox": "Geplande Box"
+        }
+    },
+    "starterPack": {
+        "title": "Je startteam",
+        "subtitle": "Kies er maximaal {max}. Zodra ze op je board staan, stellen ze zich samen met jou in.",
+        "fullTitle": "Je proefperiode biedt {max} coworkers",
+        "fullDescription": "Verwijder er een om deze te kiezen. De anderen kunnen meedoen zodra je een abonnement hebt.",
+        "pickAtLeastOne": "Kies er minstens één",
+        "hireOne": "Neem deze aan",
+        "hireMany": "Neem deze {count} aan",
+        "progress": "{count} van {max} gekozen",
+        "picked": "Gekozen",
+        "trialFull": "Proefperiode vol",
+        "pick": "Kiezen"
+    },
+    "agentTabs": {
+        "chat": "Chat",
+        "actions": "Te behandelen",
+        "services": "Apps",
+        "mcp": "MCP",
+        "skills": "Skills",
+        "data": "Database",
+        "memories": "Kennis",
+        "files": "Bestanden",
+        "published": "Gepubliceerd",
+        "scheduled": "Routines",
+        "triggers": "Triggers",
+        "tools": "Mogelijkheden",
+        "monitoring": "Monitoring",
+        "logs": "Logboeken",
+        "setup": "Installatie",
+        "settings": "Instellingen"
+    },
+    "arrival": {
+        "youPicked": "Je koos",
+        "by": "door {name}",
+        "gestures": {
+            "account": "Account",
+            "trial": "Gratis proberen",
+            "template": "Sjabloon",
+            "installed": "Geïnstalleerd"
+        },
+        "headings": {
+            "account": {
+                "title": "Zet {name} aan het werk",
+                "description": "Maak je account aan en {name} wordt voor je geïnstalleerd. Geen installatieformulier of vragen vooraf."
+            },
+            "phone": {
+                "title": "Nog één stap",
+                "description": "Voeg je nummer toe. Daarna is {name} aan de beurt."
+            },
+            "trial": {
+                "title": "Probeer {name} {days} dagen",
+                "description": "{name} wordt geïnstalleerd zodra je proefperiode begint."
+            },
+            "purchase": {
+                "title": "Haal {name}",
+                "description": "Je proefperiode loopt. Dit sjabloon heeft een eigen prijs en wordt meteen daarna geïnstalleerd."
+            },
+            "installing": {
+                "title": "{name} installeren",
+                "description": "Je hoeft niets te doen. Dit duurt minder dan een minuut."
+            }
+        }
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "working": "{count} nu aan het werk"
+    },
+    "trialGate": {
+        "plan": "Start je abonnement om door te gaan.",
+        "trial": "Start je gratis proefperiode om door te gaan.",
+        "talk": "Praat met het team"
+    },
+    "trial": {
+        "badge": {
+            "cardless": "Geen kaart nodig",
+            "card_trial": "{days} dagen gratis proberen",
+            "paid": "Gratis proefperiode al gebruikt"
+        },
+        "titleTrial": "Start je gratis proefperiode: {days} dagen",
+        "titlePlan": "Start je abonnement",
+        "pitchPaidInstall": "{subject} wordt meteen daarna geïnstalleerd. Zeg op wanneer je wilt via de werkruimte.",
+        "pitchPaidTeam": "Je team wordt meteen daarna gebouwd. Zeg op wanneer je wilt via de werkruimte.",
+        "pitchCardInstall": "Kaart vereist, vandaag $0. Op {date} wordt {price} afgeschreven, tenzij je eerder opzegt. {subject} wordt meteen daarna geïnstalleerd.",
+        "pitchCardTeam": "Kaart vereist, vandaag $0. Op {date} wordt {price} afgeschreven, tenzij je eerder opzegt. Je team wordt meteen daarna gebouwd.",
+        "pitchCardlessInstall": "Geen kaart nodig, vandaag $0. Voeg er vóór {date} een toe om door te gaan voor {price}/maand. {subject} wordt meteen daarna geïnstalleerd.",
+        "pitchCardlessTeam": "Geen kaart nodig, vandaag $0. Voeg er vóór {date} een toe om door te gaan voor {price}/maand. Je team wordt meteen daarna gebouwd.",
+        "includes": "Je proefperiode bevat {agents} coworkers en {credits, plural, one {# credit} other {# credits}}.",
+        "thenPay": "Daarna {price} voor dit sjabloon, apart gefactureerd.",
+        "dueToday": "Vandaag verschuldigd",
+        "withCard": "Met een kaart",
+        "dueOn": "Op {date}",
+        "then": "Daarna",
+        "perMonth": "/maand",
+        "today": "Vandaag",
+        "todayInstall": "Je proefperiode begint en {subject} wordt geïnstalleerd.",
+        "todayTeam": "Je proefperiode begint en je team wordt gebouwd.",
+        "reminder": "We mailen je, zodat het einde je niet verrast.",
+        "chargeCardless": "Voeg een kaart toe om door te gaan voor {price}/maand. Zonder kaart stoppen je coworkers en betaal je niets.",
+        "chargeCard": "{price} wordt van je toegevoegde kaart afgeschreven, en daarna elke maand. Zeg eerder op en je betaalt niets.",
+        "startingTrial": "Je proefperiode starten…",
+        "opening": "Openen…",
+        "startAndInstall": "Start mijn proefperiode en installeer",
+        "startTrial": "Start mijn gratis proefperiode",
+        "startPlan": "Start mijn abonnement"
+    },
+    "checkout": {
+        "started": "Proefperiode gestart",
+        "cardUsed": "Deze kaart is al gebruikt voor een proefperiode",
+        "startPlan": "Start mijn abonnement",
+        "pending": "Nog aan het wachten op Stripe",
+        "notStarted": "Proefperiode niet gestart. Tot die tijd kan niets worden gebouwd.",
+        "startTrial": "Start gratis proefperiode"
+    },
+    "purchase": {
+        "owned": "{title} is van jou",
+        "recurring": "Maandelijks gefactureerd",
+        "oneTime": "Eenmalige aankoop",
+        "billedTo": "Gefactureerd aan {name}, los van je {brand}-abonnement. Het wordt geïnstalleerd zodra de betaling is gelukt.",
+        "billedToWorkspace": "Gefactureerd aan je werkruimte, los van je {brand}-abonnement. Het wordt geïnstalleerd zodra de betaling is gelukt.",
+        "dueToday": "Vandaag verschuldigd",
+        "perMonth": "/maand",
+        "opening": "Openen…",
+        "subscribe": "Abonneer voor {price}",
+        "pay": "Betaal {price}"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Hoi, ik ben {name}} other {Hoi, ik ben je Chief of Staff}}",
+        "greetingNamed": "{named, select, yes {Hoi {firstName}, ik ben {name}} other {Hoi {firstName}, ik ben je Chief of Staff}}",
+        "greetingWithTeam": "{greeting}. Dit is je team.",
+        "emptySubtitle": "Je hebt nog geen coworkers. Vertel welke taak je wilt uitbesteden en ik maak de eerste.",
+        "buildPrompt": "Maak een coworker voor me die ",
+        "buildFirst": {
+            "title": "Bouw mijn eerste coworker",
+            "description": "Beschrijf de taak in één zin"
+        },
+        "template": {
+            "title": "Begin met een sjabloon",
+            "description": "Kant-en-klare coworkers voor jouw soort bedrijf",
+            "send": "Toon me sjablonen die bij mijn bedrijf passen"
+        },
+        "guide": {
+            "title": "Hoe werkt dit?",
+            "description": "Coworkers, Boxes en routines in twee minuten",
+            "send": "Hoe werkt {brand}?"
+        },
+        "checkWorking": {
+            "title": "Wat doet {name}?",
+            "description": "Nu aan het werk",
+            "send": "Wat doet {mention} op dit moment?"
+        },
+        "checkIdle": {
+            "title": "Wat deed {name} vandaag?",
+            "description": "Bekijk de laatste uitvoeringen",
+            "send": "Wat deed {mention} vandaag?"
+        },
+        "handOff": {
+            "title": "Geef {name} een taak",
+            "description": "Ik geef instructies en volg de taak",
+            "prefill": "Vraag {mention} om "
+        },
+        "build": {
+            "title": "Bouw een nieuwe coworker",
+            "description": "Voor een taak die niemand in het team nog doet"
+        }
+    }
+}

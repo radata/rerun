@@ -195,6 +195,21 @@ import ukMobileSettings from '@rerun/i18n/messages/uk/mobileSettings.json'
 import ukMobileSteps from '@rerun/i18n/messages/uk/mobileSteps.json'
 import ukSubRuns from '@rerun/i18n/messages/uk/subRuns.json'
 import ukTools from '@rerun/i18n/messages/uk/tools.json'
+import nlChatErrors from '@rerun/i18n/messages/nl/chatErrors.json'
+import nlErrors from '@rerun/i18n/messages/nl/errors.json'
+import nlMobileAuth from '@rerun/i18n/messages/nl/mobileAuth.json'
+import nlMobileCards from '@rerun/i18n/messages/nl/mobileCards.json'
+import nlMobileChat from '@rerun/i18n/messages/nl/mobileChat.json'
+import nlMobileCommon from '@rerun/i18n/messages/nl/mobileCommon.json'
+import nlMobileCoworker from '@rerun/i18n/messages/nl/mobileCoworker.json'
+import nlMobileHitl from '@rerun/i18n/messages/nl/mobileHitl.json'
+import nlMobileHome from '@rerun/i18n/messages/nl/mobileHome.json'
+import nlMobileOnboarding from '@rerun/i18n/messages/nl/mobileOnboarding.json'
+import nlMobileProviders from '@rerun/i18n/messages/nl/mobileProviders.json'
+import nlMobileSettings from '@rerun/i18n/messages/nl/mobileSettings.json'
+import nlMobileSteps from '@rerun/i18n/messages/nl/mobileSteps.json'
+import nlSubRuns from '@rerun/i18n/messages/nl/subRuns.json'
+import nlTools from '@rerun/i18n/messages/nl/tools.json'
 
 // Only the app's own namespaces ship in the bundle: the web's strings would weigh on every launch.
 const english = fillBrand({ chatErrors: enChatErrors, errors: enErrors, mobileAuth: enMobileAuth, mobileCards: enMobileCards, mobileChat: enMobileChat, mobileCommon: enMobileCommon, mobileCoworker: enMobileCoworker, mobileHitl: enMobileHitl, mobileHome: enMobileHome, mobileOnboarding: enMobileOnboarding, mobileProviders: enMobileProviders, mobileSettings: enMobileSettings, mobileSteps: enMobileSteps, subRuns: enSubRuns, tools: enTools })
@@ -214,6 +229,11 @@ const ukrainian = { chatErrors: ukChatErrors, errors: ukErrors, mobileAuth: ukMo
 export type MobileMessages = typeof english
 
 const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian }
+const dutch = { chatErrors: nlChatErrors, errors: nlErrors, mobileAuth: nlMobileAuth, mobileCards: nlMobileCards, mobileChat: nlMobileChat, mobileCommon: nlMobileCommon, mobileCoworker: nlMobileCoworker, mobileHitl: nlMobileHitl, mobileHome: nlMobileHome, mobileOnboarding: nlMobileOnboarding, mobileProviders: nlMobileProviders, mobileSettings: nlMobileSettings, mobileSteps: nlMobileSteps, subRuns: nlSubRuns, tools: nlTools }
+
+export type MobileMessages = typeof english
+
+const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, nl: dutch }
 
 const merged = new Map<Locale, MobileMessages>()
 

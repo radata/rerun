@@ -1,0 +1,281 @@
+{
+    "loading": "Laden...",
+    "theme": "Thema",
+    "language": "Taal",
+    "signIn": "Inloggen",
+    "purchaseCancelled": "Aankoop geannuleerd",
+    "help": {
+        "label": "Hulp",
+        "contactSupport": "Contact met support"
+    },
+    "menu": {
+        "whatsNew": "Wat is nieuw",
+        "gettingStarted": "Aan de slag",
+        "docs": "Documentatie",
+        "community": "Community",
+        "shortcuts": "Sneltoetsen",
+        "installApp": "App installeren",
+        "desktopApp": "Desktopapp downloaden",
+        "hireExpert": "Expert inhuren"
+    },
+    "power": {
+        "menuItem": "Machine herstarten",
+        "cancel": "Annuleren",
+        "failed": "Er is iets misgegaan",
+        "restart": {
+            "title": "Machine herstarten?",
+            "description": "Alle coworkers in deze werkruimte zijn enkele minuten onbereikbaar.",
+            "confirmLabel": "Herstarten",
+            "pending": "Machine wordt herstart…",
+            "success": "Herstart gestart. De machine is over enkele minuten terug."
+        }
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers} heeft problemen.",
+            "many": "{providers} hebben problemen."
+        },
+        "headlineLong": {
+            "one": "{providers} heeft problemen. Je coworkers kunnen trager zijn of mislukken.",
+            "many": "{providers} hebben problemen. Je coworkers kunnen trager zijn of mislukken."
+        },
+        "viewStatus": "Status bekijken",
+        "dismiss": "Providerstatus sluiten"
+    },
+    "sidePanel": {
+        "close": "Paneel sluiten",
+        "resize": "Grootte paneel wijzigen"
+    },
+    "paused": {
+        "title": "Werkruimte gepauzeerd.",
+        "paymentFailed": "Betaling mislukt, werkruimte gepauzeerd.",
+        "saved": "Je coworkers en hun gegevens zijn bewaard.",
+        "savedUntil": "Je coworkers en hun gegevens zijn bewaard tot {date}.",
+        "updatePayment": "Betaling bijwerken",
+        "subscribe": "Abonneren en herstellen"
+    },
+    "sandboxArchived": {
+        "title": "Sandbox gearchiveerd na 30 dagen zonder gebruik.",
+        "requested": "Heractivatie aangevraagd.",
+        "declined": "Heractivatie afgewezen.",
+        "declinedHint": "Neem contact op als je denkt dat dit niet klopt.",
+        "savedUntil": "Je coworkers en hun gegevens zijn bewaard tot {date}.",
+        "expired": "De bewaarde gegevens zijn verlopen. Heractivatie begint met een lege sandbox.",
+        "requestedReason": "We bekijken je aanvraag",
+        "request": "Heractivatie aanvragen"
+    },
+    "restoring": {
+        "title": "Je werkruimte wordt hersteld…",
+        "waitingApproved": "Heractivatie goedgekeurd, je bent als eerste aan de beurt.",
+        "waitingPaid": "Betaling ontvangen, je bent als eerste aan de beurt.",
+        "waitingHint": "Binnen enkele minuten komt alles vanzelf terug.",
+        "failed": "We moeten je herstel controleren.",
+        "failedApproved": "We hebben een melding ontvangen en herstellen je sandbox handmatig.",
+        "failedPaid": "Betaling ontvangen. We hebben een melding ontvangen en herstellen je werkruimte handmatig.",
+        "steps": {
+            "machine": "Machine toegewezen",
+            "machineActive": "Machine toewijzen",
+            "data": "Je gegevens herstellen",
+            "agents": "Je coworkers wekken"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Werkruimte",
+        "summary": {
+            "sandbox": "Expertsandbox",
+            "seats": "{count, plural, one {# plek} other {# plekken}}",
+            "unlimitedSeats": "onbeperkt aantal plekken",
+            "limits": "{agents} coworkers · {seats}",
+            "trial": "Proefperiode · {limits}",
+            "lifetime": "Levenslang · {limits}",
+            "limitsUnlimited": "onbeperkt aantal coworkers · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Alleen een beheerder kan API-sleutels beheren",
+            "settings": "Alleen een beheerder kan werkruimte-instellingen wijzigen",
+            "servers": "Alleen een beheerder kan servers beheren",
+            "billing": "Alleen een beheerder kan facturatie beheren"
+        },
+        "needsPlan": "Beschikbaar zodra je gratis proefperiode begint",
+        "apiKeys": "API-sleutels & MCP",
+        "settings": "Instellingen",
+        "members": "Leden",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, one {# voorstel om te beoordelen} other {# voorstellen om te beoordelen}}",
+        "aiProviders": "AI-providers",
+        "vault": "Vault",
+        "vaultSignedOut": "Een app in de Vault is uitgelogd",
+        "computers": "Computers",
+        "usage": "Gebruik",
+        "servers": "Servers",
+        "billing": "Facturatie",
+        "inviteFriends": "Vrienden uitnodigen",
+        "freeMonth": "Gratis maand",
+        "newWorkspace": "Nieuwe werkruimte",
+        "templates": "Sjablonen",
+        "myTemplates": "Mijn sjablonen",
+        "newTemplate": "Nieuw sjabloon",
+        "expert": "Expert",
+        "sandbox": "Sandbox",
+        "preparingSandbox": "Sandbox voorbereiden…",
+        "publicProfile": "Openbaar profiel",
+        "admin": "Beheerder",
+        "adminPanel": "Beheerpaneel",
+        "notifications": "Meldingen",
+        "account": "Account",
+        "signOut": "Uitloggen"
+    },
+    "update": {
+        "reload": "Opnieuw laden",
+        "available": {
+            "title": "Nieuwe versie beschikbaar",
+            "description": "Laad opnieuw voor de nieuwste {brand}."
+        },
+        "required": {
+            "title": "{brand} is bijgewerkt",
+            "description": "Er is een nieuwe versie. Laad opnieuw om door te gaan."
+        }
+    },
+    "controlCenter": {
+        "title": "Bedieningscentrum",
+        "description": "{named, select, yes {Ga naar een agent, instelling of gesprek, of vraag het aan {name}.} other {Ga naar een agent, instelling of gesprek, of vraag het aan je Chief of Staff.}}",
+        "back": "Terug",
+        "askRerun": "{named, select, yes {Vraag het aan {name}} other {Vraag het aan je Chief of Staff}}",
+        "quotedQuery": "“{query}”",
+        "unnamedBox": "Box zonder naam",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, one {# agent} other {# agents}}",
+        "status": {
+            "off": "Uit",
+            "waiting_human": "Heeft je nodig",
+            "working": "Aan het werk",
+            "error": "Fout",
+            "offline": "Offline"
+        },
+        "headings": {
+            "actions": "Acties",
+            "settings": "Instellingen",
+            "agents": "Agents",
+            "needsYou": "Hebben je nodig",
+            "recent": "Recent",
+            "boxes": "Boxes",
+            "conversations": "Gesprekken",
+            "recentConversations": "Recente gesprekken",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Openen",
+            "moveTo": "Verplaatsen naar",
+            "bestMatches": "Beste resultaten"
+        },
+        "agent": {
+            "desktop": "Desktop",
+            "desktopDetail": "Neem het scherm van deze coworker over",
+            "move": "Verplaatsen naar een andere Box",
+            "notifications": "Meldingen",
+            "notificationsDetail": "Als deze agent je iets meldt"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Zoek of vraag het aan {name}…} other {Zoek of vraag het aan je Chief of Staff…}}",
+            "root": "Zoek in de hele werkruimte…",
+            "agent": "Zoek in {name}…",
+            "agentUnknown": "Zoek in deze agent…",
+            "box": "Zoek agents in deze Box…",
+            "move": "Kies een Box…"
+        },
+        "empty": {
+            "box": "Nog geen agents in deze Box.",
+            "noMatch": "Geen resultaten.",
+            "nothingMentions": "Niets in deze werkruimte noemt “{query}”."
+        },
+        "notice": {
+            "unavailable": "Souls, skills, bestanden, de Brain en tabellen konden niet worden doorzocht.",
+            "partial": "De zoekopdracht stopte te vroeg. Sommige resultaten ontbreken misschien."
+        },
+        "hints": {
+            "open": "Openen",
+            "more": "Meer",
+            "searchPage": "Druk nogmaals op <keys></keys> om op de pagina te zoeken",
+            "nextSource": "Volgende bron"
+        },
+        "commands": {
+            "new_agent": "Nieuwe agent",
+            "browse_templates": "Sjablonen bekijken",
+            "new_box": "Nieuwe Box",
+            "ask_assistant": "{named, select, yes {Vraag het aan {name}} other {Vraag het aan je Chief of Staff}}",
+            "contact_support": "Contact met support",
+            "recenter_board": "Bord centreren",
+            "toggle_theme_light": "Licht thema inschakelen",
+            "toggle_theme_dark": "Donker thema inschakelen",
+            "workspace": "Instellingen werkruimte",
+            "members": "Leden",
+            "billing": "Facturatie",
+            "ai_providers": "AI-providers",
+            "api_keys": "API-sleutels & MCP",
+            "company_brain": "Company Brain",
+            "shared_files": "Gedeelde bestanden",
+            "account": "Account",
+            "notifications": "Meldingen",
+            "shortcuts": "Sneltoetsen",
+            "whats_new": "Wat is nieuw"
+        },
+        "sources": {
+            "all": "Alles",
+            "coworker": "Coworkers",
+            "skill": "Skills",
+            "file": "Bestanden",
+            "brain": "Brain",
+            "table": "Tabellen",
+            "conversation": "Gesprekken"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Gedeeld",
+            "soul": "{box} · Soul",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · regel {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · rij {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Of kies een naam",
+    "dashboard": {
+        "metaTitle": "Dashboard",
+        "metaDescription": "Je Boxes en coworkers op {brand}."
+    },
+    "site": {
+        "title": "{brand} | Laat AI je taken uitvoeren, ook terwijl je slaapt",
+        "description": "Kies of maak een AI-agent, koppel je tools en laat hem 24/7 op je privémachine in de cloud werken. Probeer {trialDays} dagen gratis."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "De schijf van je machine is {percent} vol",
+            "canAdd": "{used} van {total} GB gebruikt. Voeg opslag toe voordat de schijf vol is. De schijf groeit direct, zonder herstart.",
+            "cannotAdd": "{used} van {total} GB gebruikt. Verwijder bestanden die je coworkers niet meer nodig hebben voordat de schijf vol is."
+        },
+        "full": {
+            "title": "De schijf van je machine is bijna vol",
+            "canAdd": "{used} van {total} GB gebruikt. Als de schijf vol is, kunnen je coworkers hun werk niet meer opslaan. Voeg opslag toe: de schijf groeit direct, zonder herstart.",
+            "cannotAdd": "{used} van {total} GB gebruikt. Als de schijf vol is, kunnen je coworkers hun werk niet meer opslaan. Verwijder bestanden die ze niet meer nodig hebben."
+        },
+        "addStorage": "{gb} GB toevoegen · {price}/mnd",
+        "dismiss": "Schijfwaarschuwing sluiten",
+        "cleaned": "De machine heeft zelf al {size} GB aan cachebestanden gewist."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "Je machine is overbelast",
+            "description": "De machine heeft het te druk om te antwoorden: er draait te veel tegelijk. Zodra de belasting daalt, herstelt dit vanzelf. Mensen die schrijven hebben voorrang."
+        },
+        "memory": {
+            "title": "Het geheugen van je machine is vol",
+            "description": "Opdrachten stoppen als de {limit} GB die coworkers delen op is. Sluit browsers die ze niet meer nodig hebben of geef ze kleinere stappen.",
+            "top": "{name} gebruikt het meest: {size} GB."
+        },
+        "cpu": {
+            "title": "Je machine draait op volle kracht",
+            "description": "Alle processors zijn bezet: de coworkers werken trager en mensen die schrijven houden voorrang op routines."
+        },
+        "upgrade": "Grotere machine",
+        "noUpgrade": "Vraag een beheerder van de werkruimte om een grotere machine."
+    }
+}

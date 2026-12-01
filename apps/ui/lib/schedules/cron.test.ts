@@ -7,6 +7,7 @@ import { humanCron, nextRunAt, routineFrequency, scheduleSummary } from '@/lib/s
 
 const english = englishTranslator('agent')
 const french = createTranslator({ locale: 'fr', messages: await loadMessages('fr'), namespace: 'agent' })
+const dutch = createTranslator({ locale: 'nl', messages: await loadMessages('nl'), namespace: 'agent' })
 
 const NOW = new Date('2026-09-30T10:00:00.000Z')
 const RECURRING = { enabled: true, cron: '0 9 * * *', runAt: null, timezone: 'Europe/Paris', lastRunAt: null }
@@ -81,6 +82,20 @@ describe('in the reader\'s language', () => {
 
     it('keeps cronstrue in English for a language without a pack', () => {
         expect(humanCron('0 9 * * *', 'en-XA')).toBe('At 09:00 AM')
+    })
+
+    it('describes the common routine shapes in Dutch', () => {
+        const cron = (expression: string) => routineFrequency({ cron: expression, runAt: null }, dutch, 'nl')
+        expect(humanCron('0 9 * * *', 'nl')).toBe('Om 09:00')
+        expect(humanCron('0 9-17 * * *', 'nl')).toBe('Elk uur, tussen 09:00 en 17:00')
+        expect(cron('15 8 * * *')).toBe('Elke dag om 8:15')
+        expect(cron('0 9 * * 1')).toBe('Elke maandag om 9:00')
+        expect(cron('30 10 * * 1-5')).toBe('Op werkdagen om 10:30')
+        expect(cron('0 6 1 * *')).toBe('Elke maand op dag 1 om 6:00')
+        expect(cron('*/15 * * * *')).toBe('Elke 15 minuten')
+        expect(cron('*/1 * * * *')).toBe('Elke minuut')
+        expect(routineFrequency({ cron: null, runAt: '2026-10-24T11:00:00.000Z' }, dutch, 'nl')).toMatch(/^Eenmalig, /)
+        expect(scheduleSummary({ cron: null, runAt: '2026-10-24T11:00:00.000Z', timezone: null }, dutch, 'nl')).toMatch(/^eenmalig · /)
     })
 })
 

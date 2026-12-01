@@ -1,0 +1,558 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "\"{title}\" is niet meer beschikbaar",
+        "buyFailed": "Kon \"{title}\" niet kopen",
+        "alreadyOnBoard": "\"{title}\" staat al op je board",
+        "alreadyOnBoardHint": "De coworkers openen waar je ze achterliet.",
+        "notImported": "{name} kon niet worden geïmporteerd.",
+        "inactiveCount": "{count, plural, one {# daarvan is inactief: je abonnement heeft geen vrije coworkerplaats.} other {# daarvan zijn inactief: je abonnement heeft geen vrije coworkerplaats.}}",
+        "landed": "{count, plural, one {# coworker van \"{title}\" staat op je board} other {# coworkers van \"{title}\" staan op je board}}",
+        "openOne": "Open er een en start de installatie: die koppelt samen met jou wat nodig is.",
+        "landedInactive": "Die is inactief geplaatst: je abonnement heeft geen vrije coworkerplaats.",
+        "agentLanded": "\"{name}\" staat op je board",
+        "openIt": "Open deze en start de installatie: die koppelt samen met jou wat nodig is.",
+        "webhooksMoved": "{count, plural, one {# webhook kreeg een nieuwe URL: laat je diensten naar het eigen adres van de kopie verwijzen.} other {# webhooks kregen een nieuwe URL: laat je diensten naar het eigen adres van de kopie verwijzen.}}",
+        "schedulesDoubled": "{count, plural, one {# schema draait ook op de kopie. Schakel het uit als het werk niet twee keer moet gebeuren.} other {# schema's draaien ook op de kopie. Schakel ze uit als het werk niet twee keer moet gebeuren.}}",
+        "copyReady": "De kopie bevat alles van het origineel en is klaar voor gebruik.",
+        "prepareBoxFailed": "Kon je Box niet voorbereiden",
+        "settingUp": "\"{title}\" instellen",
+        "settingUpHint": "Je coworkers verschijnen zo op het board.",
+        "setUpFailed": "Kon \"{title}\" niet instellen"
+    },
+    "price": {
+        "free": "Gratis",
+        "monthly": "{amount}/mnd",
+        "useForFree": "Gratis gebruiken",
+        "hire": "{count, plural, one {Deze coworker aannemen · {price}} other {Deze # coworkers aannemen · {price}}}",
+        "hireCard": "Aannemen · {price}",
+        "purchased": "Gekocht",
+        "expired": "Verlopen",
+        "install": "Installeren",
+        "renew": "Verlengen"
+    },
+    "connectors": {
+        "none": "Geen apps nodig",
+        "label": "Apps: {names}"
+    },
+    "creator": {
+        "templateCount": "{count, plural, one {# sjabloon} other {# sjablonen}}",
+        "rerunTeam": "{brand}-team",
+        "verified": "Geverifieerde creator"
+    },
+    "spotlight": {
+        "viewProfile": "Profiel van {name} bekijken",
+        "workWith": "Samenwerken met {name}",
+        "badge": "Creator van de week",
+        "website": "Website",
+        "socialLabel": "{name} op {network}",
+        "openTemplate": "Sjabloon openen",
+        "recognizedFor": "Bekend om"
+    },
+    "about": {
+        "showMore": "Meer weergeven",
+        "showLess": "Minder weergeven"
+    },
+    "agentCard": {
+        "comesWith": "Inbegrepen",
+        "apps": "Apps",
+        "skills": "Skills",
+        "schedules": "Geplande taken",
+        "webhooks": "Webhooks",
+        "more": "+{count} meer"
+    },
+    "detail": {
+        "price": "Prijs",
+        "coworkers": "Coworkers",
+        "useCases": "Toepassingen",
+        "alsoDoes": "{coworker} doet ook",
+        "apps": "Apps",
+        "setupTime": "Installatietijd",
+        "minutes": "{minutes} min",
+        "category": "Categorie",
+        "about": "Over",
+        "whatYouNeed": "Wat je nodig hebt",
+        "carousel": "coworkers in dit sjabloon",
+        "securityTitle": "Beveiliging",
+        "securityBody": "Inloggegevens en privégegevens zijn uit dit sjabloon verwijderd. Apps zijn niet verbonden; je autoriseert ze na het importeren.",
+        "cancelAnytime": "Altijd opzegbaar via je factuurinstellingen."
+    },
+    "library": {
+        "title": "Sjabloonbibliotheek",
+        "templates": "Sjablonen",
+        "hideDetails": "Details verbergen",
+        "newCoworker": "Nieuwe coworker",
+        "createCoworker": "Nieuwe coworker maken",
+        "viewProfile": "Profiel bekijken",
+        "filters": {
+            "app": "App",
+            "status": "Status"
+        },
+        "search": {
+            "placeholder": "Sjablonen zoeken",
+            "clear": "Zoekopdracht wissen"
+        },
+        "mode": {
+            "coworkers": "Coworkers",
+            "use-cases": "Toepassingen"
+        },
+        "nav": {
+            "discover": "Ontdekken",
+            "all": "Alles"
+        },
+        "heading": {
+            "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+            "useCases": "{count, plural, one {# toepassing} other {# toepassingen}}",
+            "results": "Resultaten voor \"{query}\"",
+            "discoverEmpty": "De sjablonen die je maakt komen hier terecht.",
+            "discover": "Kant-en-klare coworkers, gemaakt door mensen die ermee werken.",
+            "creator": "Creator"
+        },
+        "discover": {
+            "seeAll": "Alles bekijken",
+            "creators": "Creators",
+            "creatorsSubtitle": "De mensen achter de sjablonen.",
+            "allCreators": "Alle creators",
+            "forYou": "Voor jou",
+            "forYouSubtitle": "Afgestemd op je branche en de apps die je gebruikt.",
+            "featured": "Uitgelicht",
+            "featuredSubtitle": "Met zorg gekozen om eerst te bekijken.",
+            "justAdded": "Zojuist toegevoegd",
+            "justAddedSubtitle": "De nieuwste sjablonen op {brand}."
+        },
+        "empty": {
+            "filtered": "Geen sjabloon gevonden voor deze filters",
+            "none": "Nog geen sjabloon hier",
+            "selfHosted": "Neem een coworker aan en sla die op als sjabloon.",
+            "cloud": "Maak het zelf en verkoop het op Rerun.",
+            "become": "Word een Rerun-expert"
+        }
+    },
+    "scratch": {
+        "title": "Vanaf nul beginnen",
+        "description": "Geen sjabloon. Geef je coworker een naam en zet hem op het raster."
+    },
+    "section": {
+        "back": "Terug naar alle sjablonen",
+        "filterBy": "Filteren op {title}"
+    },
+    "authoring": {
+        "prefill": "Slim invullen",
+        "altText": "Alternatieve tekst schrijven",
+        "content": {
+            "title": "Inhoud",
+            "tagline": "Korte omschrijving",
+            "taglineHelp": "{count}/{limit}, één zin.",
+            "taglinePlaceholder": "Vindt prospects, legt het eerste contact en volgt op tot ze antwoorden.",
+            "longDescription": "Lange beschrijving",
+            "longDescriptionPlaceholder": "Wat dit sjabloon doet, voor wie het is en wat het nodig heeft om te werken."
+        },
+        "faq": {
+            "title": "FAQ",
+            "hint": "Getoond op de openbare pagina en als gestructureerde FAQ-gegevens naar zoekmachines gestuurd.",
+            "empty": "Nog geen vraag. Vul ze vooraf in of voeg er zelf een toe.",
+            "question": "Vraag",
+            "questionPlaceholder": "Welke accounts moet ik koppelen?",
+            "answer": "Antwoord",
+            "answerPlaceholder": "Twee of drie zinnen die de vraag op zichzelf beantwoorden.",
+            "remove": "Deze vraag verwijderen",
+            "add": "Vraag toevoegen"
+        },
+        "media": {
+            "title": "Media",
+            "videoUrl": "Video-URL",
+            "videoPlaceholder": "https://youtube.com/watch?v=… of een Loom-link",
+            "ogImage": "Eigen OG-afbeelding",
+            "ogImagePlaceholder": "Laat leeg om er een te maken",
+            "ogImageHelp": "Vul alleen in voor een eigen sociale kaart.",
+            "gallery": "Galerij",
+            "galleryHelp": "Optioneel: kaarten tonen anders het coworkerboard. Deze afbeeldingen staan op de detailpagina, met de eerste als omslag en een gegenereerde afbeelding erbij. Sla op om te bewaren. Alternatieve tekst is aanbevolen: de pagina wordt geïndexeerd.",
+            "altCover": "Alt-tekst (omslag)",
+            "alt": "Alt-tekst",
+            "cover": "Omslag",
+            "remove": "Verwijderen",
+            "dropOverlay": "Afbeeldingen neerzetten",
+            "uploading": "Uploaden…",
+            "drop": "Sleep afbeeldingen hierheen of klik om te kiezen"
+        },
+        "meta": {
+            "title": "Metadata",
+            "titleLabel": "Titel",
+            "titlePlaceholder": "Verkoopmedewerker",
+            "slug": "Slug",
+            "category": "Categorie",
+            "setupTime": "Installatietijd (minuten)",
+            "setupTimeHelp": "Op de openbare pagina. Wees eerlijk over de installatie van apps.",
+            "tags": "Tags",
+            "tagsPlaceholder": "acquisitie, verkoop, automatisering",
+            "tagsHelp": "Gescheiden door komma's. Gebruikt voor filters op de openbare pagina.",
+            "metaTitle": "Metatitel",
+            "metaTitlePlaceholder": "{title}, AI-coworkersjabloon",
+            "metaTitleDefault": "Standaard de titel",
+            "metaDescription": "Metabeschrijving",
+            "metaDescriptionHelp": "{count}/{limit}, tussen {min} en {limit} tekens om te publiceren.",
+            "metaDescriptionPlaceholder": "Een of twee zinnen voor zoekresultaten."
+        }
+    },
+    "capture": {
+        "failedRequest": "Het verzoek is niet gelukt. Controleer je verbinding en probeer opnieuw.",
+        "steps": {
+            "select": {
+                "title": "Coworkers vastleggen",
+                "description": "Kies de coworkers waarvan de map dit sjabloon moet worden."
+            },
+            "review": {
+                "title": "Beveiligingscontrole",
+                "description": "Controleer wat elke coworker meeneemt en bevestig dit vóór het vastleggen."
+            },
+            "done": {
+                "title": "Vastgelegd",
+                "description": "De archieven zijn opgeslagen en het sjabloon beschrijft nu deze coworkers."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "Geef je sjabloon een naam",
+                "description": "Het concept wordt opgeslagen zodra je bevestigt.",
+                "points": {
+                    "private": "Privé tot publicatie",
+                    "signed": "Ondertekend met je naam"
+                }
+            },
+            "select": {
+                "title": "Kies je coworkers",
+                "description": "Er wordt een momentopname van de coworkermap gemaakt.",
+                "points": {
+                    "snapshot": "Een momentopname, geen link",
+                    "edits": "Latere wijzigingen blijven bij jou"
+                }
+            },
+            "review": {
+                "title": "Beveiligingscontrole",
+                "description": "Geheimen worden verwijderd voordat iets de machine verlaat.",
+                "points": {
+                    "env": "Omgevingswaarden gewist",
+                    "apps": "Apps gereset",
+                    "scan": "Bestanden en paden op geheimen scannen",
+                    "memories": "Herinneringen blijven achter"
+                }
+            },
+            "done": {
+                "title": "Vastleggen",
+                "description": "Het archief wordt privé opgeslagen en beschrijft het sjabloon.",
+                "points": {
+                    "stored": "Afgeschermd opgeslagen",
+                    "warnings": "Waarschuwingen, geen verrassingen"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "Geen coworker om vast te leggen",
+            "emptyDescription": "Maak eerst een coworker in een Box en kom dan terug.",
+            "box": "Box",
+            "boxPlaceholder": "Kies de Box met de coworkers",
+            "boxFallback": "Box",
+            "coworkers": "Coworkers",
+            "coworkersIn": "Coworkers in {box}",
+            "search": "Zoek op naam of gebruikersnaam",
+            "selected": "{selected} van {total} geselecteerd",
+            "clear": "Wissen",
+            "selectAll": "Alles selecteren",
+            "noMatch": "Geen coworker voor deze zoekopdracht."
+        },
+        "review": {
+            "reviewed": "{approved} van {total, plural, one {# coworker} other {# coworkers}} beoordeeld",
+            "files": "{kept} van {total} bestanden, {size}",
+            "tools": "Tools",
+            "apps": "Apps",
+            "skills": "Skills",
+            "schedules": "Schema's",
+            "oneShot": "Eenmalig",
+            "webhooks": "Webhooks",
+            "memories": "Herinneringen",
+            "memoriesNote": "{count} vastgelegd, standaard uitgesloten van het archief",
+            "removed": "Verwijderd bij het exporteren",
+            "toProvide": "Opnieuw opgeven bij een kopie",
+            "envKeys": "Omgevingssleutels",
+            "flagged": "Gemarkeerde bestanden",
+            "flaggedKept": "{kept} van {total} bestanden die inloggegevens lijken te bevatten zijn nog inbegrepen. Ze komen mee in het archief.",
+            "flaggedOut": "Vanwege mogelijke inloggegevens buiten het archief: {count, plural, one {# bestand} other {# bestanden}}.",
+            "install": "Installeren",
+            "filesGroup": "Bestanden",
+            "hideFolder": "Map verbergen",
+            "showFolder": "Map weergeven",
+            "kept": "{kept} van {total} behouden",
+            "confirm": "Ik heb gecontroleerd wat deze coworker meeneemt",
+            "answerFirst": "Beantwoord eerst de installatievraag hierboven.",
+            "writeFirst": "Schrijf eerst de installatie-instructies hierboven.",
+            "flaggedTravel": "{count} gemarkeerde bestanden gaan mee in het archief.",
+            "nothingSecret": "Geen item op deze lijst is een geheim dat achter moet blijven.",
+            "more": "+{count} meer"
+        },
+        "tree": {
+            "collapse": "Invouwen",
+            "expand": "Uitvouwen",
+            "flagged": "{count} gemarkeerd"
+        },
+        "done": "{count, plural, one {# coworker} other {# coworkers}} vastgelegd. Hun skills, schema's en apps beschrijven nu dit sjabloon.",
+        "panel": {
+            "inspect": "{count, plural, =0 {Coworkers} one {# coworker} other {# coworkers}} controleren",
+            "reviewEach": "Controleer elke agent om vastleggen mogelijk te maken ({approved}/{total})",
+            "back": "Terug",
+            "capture": "Vastleggen"
+        },
+        "dialog": {
+            "cancel": "Annuleren",
+            "done": "Klaar"
+        }
+    },
+    "expert": {
+        "agents": {
+            "title": "Coworkers ({count})",
+            "empty": "Nog geen coworker vastgelegd. Leg er een vast uit je sandbox zodat mensen deze opstelling kunnen installeren.",
+            "noRole": "Nog geen rol",
+            "connectors": "{count, plural, one {# connector} other {# connectors}}",
+            "setup": {
+                "guided": "Begeleide installatie",
+                "none": "Geen installatie",
+                "missing": "Installatieantwoord ontbreekt"
+            },
+            "removeTitle": "{name} verwijderen?",
+            "removeDescription": "Ook het archief van de map wordt verwijderd. Om de coworker terug te zetten moet je die opnieuw vastleggen.",
+            "removeConfirm": "Verwijderen",
+            "removeLabel": "{name} verwijderen",
+            "capture": "Vastleggen vanuit je sandbox",
+            "removeNote": "Bij het verwijderen van een coworker wordt ook het archief van de map verwijderd. Om die terug te zetten moet je opnieuw vastleggen."
+        },
+        "list": {
+            "newTemplate": "Nieuw sjabloon",
+            "emptyTitle": "Nog geen sjablonen",
+            "emptyDescription": "Beschrijf een coworkeropstelling één keer. We beoordelen die voordat ze op de marktplaats komt."
+        },
+        "row": {
+            "agents": "{count, plural, one {# agent} other {# agenten}}"
+        },
+        "tabs": {
+            "details": "Details",
+            "pricing": "Prijzen",
+            "media": "Media",
+            "faq": "FAQ",
+            "agents": "Coworkers"
+        },
+        "dialog": {
+            "title": "Mijn sjablonen",
+            "description": "Maak een conceptsjabloon vanuit je sandbox en dien het in. We beoordelen het voordat het live gaat.",
+            "pickTitle": "Kies een sjabloon",
+            "pickDescription": "Of maak een nieuw sjabloon om een coworker uit je sandbox vast te leggen."
+        },
+        "toasts": {
+            "saved": "Sjabloon opgeslagen.",
+            "submitted": "Ingediend. We komen erop terug."
+        },
+        "footer": {
+            "requirements": {
+                "title": "Een titel",
+                "tagline": "Korte omschrijving",
+                "description": "Een beschrijving",
+                "metaDescription": "Een metabeschrijving van {min} tot {max} tekens",
+                "agent": "Minstens één vastgelegde coworker",
+                "installAnswers": "Een installatieantwoord voor elke coworker",
+                "payouts": "Een Stripe-account dat uitbetalingen kan ontvangen"
+            },
+            "live": "Dit sjabloon staat live op de marktplaats. Neem contact op met het Rerun-team om het te wijzigen.",
+            "inReview": "We beoordelen dit sjabloon. Trek het in om verder te bewerken.",
+            "withdraw": "Intrekken",
+            "completeChecklist": "Vul eerst de controlelijst in",
+            "saveFirst": "Sla eerst je wijzigingen op",
+            "sentBack": "We hebben dit teruggestuurd",
+            "deleteTitle": "Dit sjabloon definitief verwijderen?",
+            "deleteDescription": "Het sjabloon, de media en alle vastgelegde coworkers worden verwijderd. Dit kun je niet ongedaan maken.",
+            "deleteTooltip": "Dit sjabloon definitief verwijderen",
+            "deleteLabel": "Sjabloon verwijderen",
+            "checklistLabel": "Controlelijst voor indienen: {met} van {total} klaar",
+            "ready": "Klaar om in te dienen",
+            "checklistHint": "Wat een sjabloon nodig heeft voor onze beoordeling.",
+            "setUpPayouts": "Uitbetalingen instellen",
+            "save": "Opslaan",
+            "submit": "Indienen ter beoordeling"
+        }
+    },
+    "pricing": {
+        "title": "Prijzen",
+        "models": {
+            "free": "Gratis",
+            "one_time": "Eenmalige aankoop",
+            "recurring": "Maandelijks abonnement"
+        },
+        "helpers": {
+            "free": "Met een Rerun-abonnement kun je dit installeren.",
+            "one_time": "Eenmalige betaling. De koper behoudt het voorgoed.",
+            "recurring": "Maandelijkse betaling. Toegang eindigt als de koper opzegt."
+        },
+        "modelHelp": "{helper} Kopers hebben een actief Rerun-abonnement nodig om een sjabloon te installeren.",
+        "priceLabel": "Prijs (USD)",
+        "priceHelp": "Minimaal {min}. Latere wijzigingen gelden alleen voor nieuwe kopers.",
+        "payoutsTitle": "Uitbetalingen staan niet aan",
+        "payoutsBody": "Je kunt deze prijs nu opslaan, maar een betaald sjabloon kan pas ter beoordeling worden ingediend als Stripe-uitbetalingen zijn ingeschakeld.",
+        "setUpPayouts": "Uitbetalingen instellen",
+        "payout": {
+            "yourPrice": "Je prijs{recurring, select, true { per maand} other {}}",
+            "fee": "Rerun-kosten ({fee})",
+            "earn": "Je verdient{recurring, select, true { per maand} other {}}",
+            "vat": "Btw komt bij het afrekenen boven op je prijs en wordt door de koper betaald. Het gaat dus niet van jouw opbrengst af. Je verdient overal hetzelfde."
+        }
+    },
+    "payouts": {
+        "expired": "Je instellink is verlopen, Stripe wordt opnieuw geopend.",
+        "title": "Uitbetalingen",
+        "subtitle": "Waar het geld van je betaalde sjablonen terechtkomt.",
+        "yourPrice": "Je prijs",
+        "yourPriceValue": "Je stelt die per sjabloon in, exclusief btw",
+        "commission": "Rerun-commissie",
+        "schedule": "Uitbetalingsschema",
+        "scheduleValue": "Stripe-standaard",
+        "planNote": "Kopers hebben nog steeds een actief Rerun-abonnement nodig om een sjabloon te installeren. Een aankoop geeft alleen toegang tot het sjabloon.",
+        "states": {
+            "not_started": {
+                "headline": "Verdien met je sjablonen",
+                "body": "Rerun houdt {fee} van elke verkoop. De rest komt via Stripe op je bankrekening.",
+                "cta": "Uitbetalingen instellen"
+            },
+            "incomplete": {
+                "headline": "Rond je Stripe-installatie af",
+                "body": "Stripe heeft nog enkele gegevens nodig voordat het kan uitbetalen.",
+                "cta": "Installatie afronden"
+            },
+            "pending_verification": {
+                "headline": "Stripe controleert je gegevens",
+                "body": "Dit duurt meestal enkele minuten. Je kunt ondertussen verder werken aan sjablonen.",
+                "cta": "Status controleren"
+            },
+            "restricted": {
+                "headline": "Uitbetalingen zijn gepauzeerd",
+                "body": "Stripe heeft dit account beperkt. Je gepubliceerde sjablonen blijven online, maar niemand kan ze kopen tot dit is opgelost.",
+                "cta": "Oplossen bij Stripe"
+            },
+            "ready": {
+                "headline": "Uitbetalingen zijn ingesteld",
+                "body": "Geef een sjabloon een prijs en het gaat na onze beoordeling in de verkoop. Rerun houdt {fee} van elke verkoop.",
+                "cta": "Stripe-dashboard openen"
+            }
+        },
+        "stripeReported": "Stripe meldt: {reason}",
+        "terms": "Door verder te gaan accepteer je de <link>marktplaatsvoorwaarden voor creators</link>, inclusief hoe terugbetalingen en terugboekingen worden afgehandeld.",
+        "sidebar": {
+            "payouts": "Uitbetalingen",
+            "revenue": "Omzet"
+        },
+        "stateLabels": {
+            "not_started": "Niet ingesteld",
+            "incomplete": "Actie nodig",
+            "pending_verification": "In beoordeling",
+            "restricted": "Beperkt",
+            "ready": "Gereed"
+        },
+        "requirements": {
+            "business_profile": {
+                "url": "Een bedrijfswebsite",
+                "mcc": "Je bedrijfsactiviteit"
+            },
+            "external_account": "Een bankrekening",
+            "individual": {
+                "verification": {
+                    "document": "Een identiteitsbewijs",
+                    "additional_document": "Een adresbewijs"
+                },
+                "id_number": "Je nationale identiteitsnummer",
+                "address": {
+                    "line1": "Je adres"
+                },
+                "dob": {
+                    "day": "Je geboortedatum"
+                }
+            },
+            "tos_acceptance": {
+                "date": "De Stripe-voorwaarden accepteren"
+            }
+        },
+        "saleKinds": {
+            "one_time": "Eenmalig",
+            "recurring": "Maandelijks",
+            "refund": "Terugbetaling"
+        }
+    },
+    "revenue": {
+        "ranges": {
+            "30d": "30 dagen",
+            "12m": "12 maanden",
+            "all": "Alles"
+        },
+        "noAccountTitle": "Nog geen uitbetalingsaccount",
+        "noAccountDescription": "Stel uitbetalingen in om je sjablonen te verkopen.",
+        "setUpPayouts": "Uitbetalingen instellen",
+        "title": "Omzet",
+        "openDashboard": "Stripe-dashboard openen",
+        "youEarned": "Je verdiende",
+        "noSales": "Geen verkoop in deze periode.",
+        "recentSales": "Recente verkopen",
+        "date": "Datum",
+        "template": "Sjabloon",
+        "type": "Type",
+        "sales": "Verkoop",
+        "gross": "Bruto",
+        "fee": "Rerun-kosten",
+        "pending": "Wacht op uitbetaling",
+        "available": "Nu beschikbaar",
+        "subscriptions": "{count, plural, one {# actief abonnement} other {# actieve abonnementen}}",
+        "perMonth": "{amount}/mnd"
+    },
+    "categories": {
+        "agencies": "Bureaus",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Verkoop",
+        "recruiting": "Werving",
+        "real-estate": "Vastgoed",
+        "legal": "Juridisch en naleving",
+        "creators": "Creators",
+        "productivity": "Productiviteit",
+        "other": "Overig"
+    },
+    "status": {
+        "draft": "Concept",
+        "in_review": "In beoordeling",
+        "published": "Gepubliceerd",
+        "unlisted": "Niet vermeld",
+        "archived": "Gearchiveerd"
+    },
+    "creatorKind": {
+        "studio": "Studio",
+        "freelancer": "Freelancer",
+        "expert": "Expert"
+    },
+    "cta": {
+        "place": "{count, plural, one {# coworker plaatsen} other {# coworkers plaatsen}}",
+        "placeCaption": "{count, plural, one {Sleep die naar je board, klaar voor gebruik.} other {Sleep ze naar je board, klaar voor gebruik.}}",
+        "trialInstall": "Gratis proberen en installeren",
+        "trialThenSubscribe": "Gratis proefperiode, dan abonnement {price}/mnd",
+        "trialThenPay": "Gratis proefperiode, dan {price} betalen",
+        "planInstall": "Abonneren voor {plan}/mnd en installeren",
+        "planThenSubscribe": "Abonneren voor {plan}/mnd, dan voor {price}/mnd",
+        "planThenPay": "Abonneren voor {plan}/mnd, dan {price} betalen",
+        "subscribe": "Abonneren voor {price}/mnd",
+        "pay": "{price} betalen",
+        "payCaption": "Dit sjabloon wordt apart gefactureerd.",
+        "useTemplate": "Dit sjabloon gebruiken",
+        "nothingCaptured": "Er is nog geen coworker in dit sjabloon vastgelegd.",
+        "open": "{name} openen",
+        "alreadyOnBoard": "Staat al op je board.",
+        "installAgain": "Opnieuw installeren",
+        "sandboxCannotBuy": "Schakel naar een werkruimte om sjablonen te kopen.",
+        "trialBilledSeparately": "{terms} Dit sjabloon wordt apart gefactureerd.",
+        "trialUsedBilledSeparately": "Je gratis proefperiode is gebruikt. Vandaag gefactureerd; dit sjabloon wordt apart gefactureerd.",
+        "resubscribe": "Opnieuw abonneren voor {price}/mnd",
+        "lapsed": "Je abonnement is beëindigd. De coworkers die dit sjabloon installeerde zijn uitgeschakeld.",
+        "billedTo": "Gefactureerd aan {workspace}. Je {brand}-abonnement is al actief.",
+        "yours": "Jouw sjabloon, gratis."
+    },
+    "boardAlt": "Coworkerboard van {title}"
+}

@@ -1,0 +1,13 @@
+{
+    "states": {
+        "done": "Klaar",
+        "error": "Mislukt",
+        "question": "Vraag",
+        "approval": "Goedkeuring nodig",
+        "connector": "App nodig",
+        "info": "Update"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "je coworker"
+}

@@ -1,0 +1,94 @@
+{
+    "title": "Vault",
+    "description": "Log één keer in bij een app en kies welke coworkers die gebruiken.",
+    "search": "Zoeken in de Vault",
+    "noMatch": "Niets gevonden",
+    "groups": {
+        "apps": "Apps"
+    },
+    "add": "Toevoegen",
+    "emptyTitle": "Log één keer in en deel met je coworkers",
+    "otherApp": "Andere app",
+    "row": {
+        "everyone": "Elke coworker",
+        "everyoneShort": "Alle",
+        "unused": "Nog geen coworker",
+        "usedBy": "{names}",
+        "usedByMore": "{names} en {count, plural, one {# ander} other {# anderen}}"
+    },
+    "status": {
+        "connected": "Verbonden",
+        "needsAuth": "Uitgelogd",
+        "signInRequired": "Aanmelding vereist",
+        "needsConfig": "Niet ingesteld"
+    },
+    "detail": {
+        "signedOut": "Uitgelogd: coworkers kunnen {name} niet gebruiken tot iemand opnieuw inlogt.",
+        "signInRequired": "Log in bij {name} zodat coworkers het kunnen gebruiken.",
+        "notSetUp": "{name} is nog niet ingesteld.",
+        "reconnect": "Opnieuw koppelen",
+        "everyone": "Elke coworker",
+        "everyoneHint": "Latere coworkers krijgen dit ook.",
+        "coworkers": "Coworkers",
+        "noCoworkers": "Nog geen coworker in deze werkruimte.",
+        "hiddenCoworkers": "{count, plural, one {# coworker} other {# coworkers}} in Boxes die je niet kunt zien",
+        "variables": "Variabelen",
+        "rename": "Account hernoemen",
+        "accountName": "Accountnaam",
+        "namePlaceholder": "Geef dit account een naam"
+    },
+    "delete": {
+        "button": "Verwijderen",
+        "title": "{name} verwijderen?",
+        "loses": "Deze coworkers verliezen het: {names}.",
+        "nobody": "Geen coworker gebruikt het.",
+        "confirm": "Verwijderen",
+        "deleted": "{name} verwijderd"
+    },
+    "reasons": {
+        "adminOnly": "Alleen een beheerder kan dit doen",
+        "manageBox": "Je beheert de Box van deze coworker niet",
+        "manageAny": "Beheer een Box om toe te voegen aan de Vault",
+        "paidAppEveryone": "Een betaalde app wordt per coworker gekoppeld",
+        "updateBox": "De machine van je werkruimte kan na de volgende update accounts hernoemen"
+    },
+    "addPage": {
+        "title": "Toevoegen aan de Vault",
+        "search": "Apps zoeken",
+        "mcp": "MCP-server",
+        "secret": "Geheim"
+    },
+    "errors": {
+        "changeFailed": "Kon de wijziging niet opslaan"
+    },
+    "addSecret": {
+        "name": "Naam",
+        "namePlaceholder": "Stripe live-sleutel",
+        "variable": "Variabele",
+        "variableHint": "Coworkers lezen dit onder deze naam.",
+        "variableInvalid": "Letters, cijfers en onderstrepingstekens, niet beginnend met een cijfer",
+        "value": "Waarde",
+        "valueHint": "Die wordt niet opnieuw getoond.",
+        "add": "Geheim toevoegen"
+    },
+    "addMcp": {
+        "name": "Naam",
+        "namePlaceholder": "Bedrijfsdocumenten",
+        "target": "Adres of opdracht",
+        "targetHint": "Een https-adres of de opdracht die de machine start.",
+        "header": "Header",
+        "headerValue": "Waarde",
+        "variable": "Variabele",
+        "add": "Server toevoegen",
+        "addServers": "{count} servers toevoegen",
+        "incomplete": "Geef elke server een naam en een adres of opdracht",
+        "partlyAdded": "{count, plural, one {# server toegevoegd, de volgende is mislukt: {reason}} other {# servers toegevoegd, de volgende is mislukt: {reason}}}"
+    },
+    "paid": {
+        "managedInApp": "De plaats en facturering staan in het {provider}-venster van het Apps-menu.",
+        "paused": "Gepauzeerd",
+        "connecting": "Verbinden",
+        "disconnectDescription": "De coworkers verliezen direct hun {provider}-tools. De plaats blijft in je abonnement, klaar voor een ander account.",
+        "disconnected": "{name} ontkoppeld"
+    }
+}

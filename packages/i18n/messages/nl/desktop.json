@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Desktop van {name}",
+        "titleFallback": "Desktop",
+        "description": "Het scherm waarop deze coworker werkt. Wat je hier doet, ziet de coworker later.",
+        "takeoverDescription": "Je zit in de browser van je coworker. Druk op Klaar als die verder kan.",
+        "takeoverHoldsBrowser": "De browser van je coworker is al open voor dit verzoek.",
+        "clipboardDenied": "Je browser stond {brand} niet toe het klembord te lezen.",
+        "disconnectedDescription": "De verbinding met de machine is gesloten. Er is niets verloren gegaan.",
+        "reconnect": "Opnieuw verbinden",
+        "tryAgain": "Opnieuw proberen"
+    },
+    "screen": {
+        "connecting": "Verbinden met het scherm...",
+        "unavailable": "Het scherm is niet beschikbaar",
+        "wentAway": "Het scherm is weggevallen",
+        "resize": "Schermgrootte wijzigen"
+    },
+    "notch": {
+        "browser": "Browser",
+        "closeBrowser": "Browser sluiten",
+        "files": "Bestanden",
+        "terminal": "Terminal",
+        "paste": "Plakken",
+        "done": "Klaar",
+        "close": "Sluiten"
+    },
+    "screenCard": {
+        "openBrowser": "Browser openen",
+        "takeControl": "Besturing overnemen"
+    },
+    "typing": {
+        "placeholder": "Typ op het scherm",
+        "send": "Typen",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Backspace",
+            "return": "Enter"
+        }
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "close": "Sluiten",
+    "back": "Terug",
+    "moreOptions": "Meer opties",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Opdrachtenmenu",
+        "description": "Zoek een opdracht om uit te voeren..."
+    },
+    "combobox": {
+        "placeholder": "Kies een optie",
+        "placeholderMultiple": "Kies opties",
+        "search": "Zoeken…",
+        "empty": "Geen resultaten gevonden",
+        "selected": "Geselecteerd",
+        "remove": "{option} verwijderen",
+        "reorder": "Verplaats {option}"
+    },
+    "filter": {
+        "search": "Zoek {label}…",
+        "empty": "Geen resultaat",
+        "clear": "Wissen"
+    },
+    "phone": {
+        "code": "Landnummer, typ een nummer of land",
+        "noCountry": "Geen land gevonden"
+    },
+    "markdown": {
+        "openEditor": "Volledige editor openen",
+        "done": "Klaar"
+    },
+    "upload": {
+        "menu": "Uploaden",
+        "files": "Bestanden uploaden",
+        "folder": "Map uploaden",
+        "failed": "Uploaden mislukt",
+        "finishing": "Afronden",
+        "waiting": "Wacht · {size}",
+        "progress": "Voortgang upload",
+        "uploadingFile": "{name} uploaden",
+        "totalProgress": "Totale voortgang upload",
+        "retry": "Opnieuw proberen",
+        "cancel": "Annuleren",
+        "cancelAll": "Alles annuleren",
+        "dismiss": "Sluiten",
+        "headingFailed": "{failed} van {total} bestanden konden niet worden geüpload",
+        "headingDone": "{count, plural, one {# bestand geüpload} other {# bestanden geüpload}}",
+        "headingUploading": "{current} van {total} uploaden",
+        "more": "+ {count} meer"
+    },
+    "waveform": {
+        "live": "Live audiogolf",
+        "processing": "Audio verwerken",
+        "idle": "Audiogolf in rust"
+    },
+    "colorPicker": {
+        "saturationBrightness": "Verzadiging en helderheid",
+        "saturationBrightnessValue": "{saturation}% verzadiging, {brightness}% helderheid",
+        "hue": "Kleurtoon",
+        "hex": "Hex-kleur"
+    }
+}

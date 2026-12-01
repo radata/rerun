@@ -1,0 +1,111 @@
+{
+    "update": {
+        "ready": "Rerun {version} staat klaar",
+        "description": "Herstart de app om de nieuwe versie te gebruiken.",
+        "restart": "Herstarten"
+    },
+    "downloads": {
+        "done": "{filename} gedownload",
+        "failed": "Kon {filename} niet downloaden",
+        "show": "Tonen in map"
+    },
+    "handoff": {
+        "title": "Inloggen bij {app}",
+        "body": "Doorgaan naar {app} als {account}?",
+        "continue": "Doorgaan",
+        "switchAccount": "Een ander account gebruiken",
+        "doneTitle": "Terug naar {app}",
+        "doneBody": "{app} rondt het inloggen vanzelf af. Je kunt dit tabblad sluiten.",
+        "codeHint": "Is {app} niet geopend? Plak dan deze code in de app:",
+        "copyCode": "Code kopiëren",
+        "failed": "Kon de app niet aanmelden. Probeer het opnieuw.",
+        "invalidTitle": "Deze link is verlopen",
+        "invalidBody": "Begin opnieuw met inloggen vanuit de desktopapp."
+    },
+    "signIn": {
+        "waitingTitle": "Ga verder in je browser",
+        "waitingBody": "Log in het geopende browservenster in en kom dan hier terug.",
+        "reopen": "Open de browser opnieuw",
+        "pasteCode": "Plak in plaats daarvan een code",
+        "codeLabel": "Code uit de browser",
+        "submit": "Inloggen",
+        "back": "Terug",
+        "errors": {
+            "expired": "Deze code is verlopen. Begin opnieuw.",
+            "invalid": "Deze code is ongeldig. Begin opnieuw.",
+            "state-mismatch": "Deze aanmelding is vanuit een ander venster gestart. Begin opnieuw.",
+            "network": "Kon Rerun niet bereiken. Controleer je verbinding.",
+            "cancelled": "De aanmelding is geannuleerd."
+        }
+    },
+    "settings": {
+        "openAtLogin": "Openen bij inloggen",
+        "openAtLoginMac": "Rerun start met je Mac, in de menubalk.",
+        "openAtLoginOther": "Rerun start met je computer, in het systeemvak.",
+        "closeToTray": "Actief blijven na sluiten",
+        "closeToTrayHint": "Als je het venster sluit, blijft Rerun in het systeemvak zodat meldingen blijven binnenkomen.",
+        "updates": "Updates",
+        "version": "Rerun {version}",
+        "checking": "Controleren op updates…",
+        "downloading": "Update downloaden… {percent}%",
+        "updateFailed": "Kon niet op updates controleren.",
+        "check": "Controleren op updates",
+        "restart": "Herstart om bij te werken naar {version}",
+        "quickAsk": "Snel vragen",
+        "quickAskHint": "{shortcut} opent vanuit elke app een veld voor je Chief of Staff.",
+        "quickAskOn": "Opent vanuit elke app een veld voor je Chief of Staff.",
+        "quickAskOff": "Uit. Stel een sneltoets in om dit in te schakelen.",
+        "shortcut": {
+            "record": "Sneltoets instellen",
+            "typing": "Typ een sneltoets",
+            "tryAnother": "Probeer een andere",
+            "recordingHint": "Esc annuleert, ⌫ schakelt uit",
+            "change": "Sneltoets {keys}, klik om te wijzigen",
+            "needsModifier": "Voeg een modificatietoets toe, zoals {key}",
+            "reserved": "{keys} wordt gebruikt door {owner, select, spotlight {Spotlight} finder {Finder-zoeken} inputSources {invoerbronnen} appSwitcher {de appkiezer} screenshot {schermafbeeldingen} windowMenu {het venstermenu} system {het systeem} other {alle apps}}",
+            "taken": "{keys} wordt gebruikt door een andere app"
+        },
+        "quickAskVoice": "Snel vragen met stem",
+        "quickAskVoiceOn": "Praat vanuit elke app met je Chief of Staff.",
+        "coworkerDock": "Coworker-dock",
+        "coworkerDockHint": "Je coworkers aan de schermrand, boven alle apps."
+    },
+    "openInApp": {
+        "title": "Deze pagina openen in {app}?",
+        "open": "Openen"
+    },
+    "quickAsk": {
+        "placeholder": "Vraag je Chief of Staff…",
+        "hint": "Enter verzendt, Esc sluit",
+        "send": "Verzenden",
+        "holdToTalk": "Houd <key>Spatie</key> vast om te spreken",
+        "releaseToSend": "Loslaten: verzenden, Esc: annuleren",
+        "sent": "Verzonden naar je Chief of Staff",
+        "nothingHeard": "Niets gehoord. Houd spatie vast en spreek.",
+        "transcriptionFailed": "Kon dit niet omzetten naar tekst. Probeer opnieuw of typ.",
+        "micDeniedTitle": "Rerun kan je niet horen",
+        "micDeniedBody": "Sta de microfoon voor Rerun toe in je systeeminstellingen.",
+        "openSettings": "Instellingen openen",
+        "typeInstead": "In plaats daarvan typen",
+        "toggleHint": "Enter: verzenden, Esc: annuleren",
+        "cancel": "Annuleren"
+    },
+    "server": {
+        "otherServer": "Gebruik een andere Rerun-server"
+    },
+    "coworkerDock": {
+        "newCoworker": "Nieuwe coworker",
+        "move": "Verplaatsen",
+        "show": "Coworkers tonen",
+        "resize": "Grootte wijzigen",
+        "allNotifications": "Alle meldingen",
+        "allCoworkers": "Alle coworkers",
+        "nothingWaiting": "Er wacht niets op je.",
+        "openInRerun": "Openen in Rerun",
+        "replyTo": "Antwoord aan {name}",
+        "send": "Verzenden",
+        "markRead": "Markeren als gelezen",
+        "dismiss": "Sluiten",
+        "said": "<who>{name}</who> <verb>{status, select, awaiting_question {vraagt} awaiting_approval {heeft je akkoord nodig} done {is klaar} error {loopt vast} other {heeft je nodig}}</verb>"
+    }
+}

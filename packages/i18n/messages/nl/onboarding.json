@@ -1,0 +1,276 @@
+{
+    "metaTitle": "Welkom",
+    "back": "Terug",
+    "continue": "Doorgaan",
+    "sector": {
+        "title": "Vertel ons wat je doet",
+        "description": "Kies wat het beste past of zoek je werkveld.",
+        "search": "Zoek je werkveld",
+        "placeholder": "Zoek, bijv. student, bakkerij…",
+        "more": "Meer weergeven",
+        "use": "\"{words}\" gebruiken",
+        "notListed": "Niets gevonden onder die naam? Geen probleem, we gebruiken jouw woorden.",
+        "panel": {
+            "heading": "Je startteam",
+            "anyone": "Elk bedrijf",
+            "title": "Je team verandert mee.",
+            "line": "Een bureau begint met iemand die klanten zoekt, een winkel met iemand die de verkoop bekijkt en een advocatenkantoor met iemand die contracten beoordeelt. Je kunt ze later allemaal aanpassen."
+        }
+    },
+    "sectors": {
+        "freelance": {
+            "label": "Freelance",
+            "keywords": "zelfstandig zzp'er freelancer eenmanszaak opdrachtnemer alleen"
+        },
+        "agency": {
+            "label": "Bureau",
+            "keywords": "studio marketing ontwerp branding web ontwikkeling pr communicatie reclame"
+        },
+        "consulting": {
+            "label": "Advies en coaching",
+            "keywords": "consultant coach adviseur trainer mentor"
+        },
+        "creators": {
+            "label": "Creator en media",
+            "keywords": "youtube podcast nieuwsbrief influencer inhoud schrijver auteur kunstenaar muzikant fotograaf"
+        },
+        "ecommerce": {
+            "label": "Webwinkel",
+            "keywords": "winkel webshop shopify amazon etsy detailhandel d2c merk dropshipping"
+        },
+        "saas": {
+            "label": "Software en techniek",
+            "keywords": "startup software app saas ontwikkelaar it platform"
+        },
+        "sales": {
+            "label": "Verkoop en B2B",
+            "keywords": "verkoop team bedrijfsontwikkeling leads werving acquisitie"
+        },
+        "real-estate": {
+            "label": "Vastgoed",
+            "keywords": "makelaar vastgoed verhuur verhuurder airbnb"
+        },
+        "legal": {
+            "label": "Juridisch en naleving",
+            "keywords": "advocaat jurist advocatenkantoor notaris"
+        },
+        "finance": {
+            "label": "Boekhouding en financiën",
+            "keywords": "accountant boekhouder belasting cfo belegging bank verzekering"
+        },
+        "recruiting": {
+            "label": "Werving en HR",
+            "keywords": "recruiter werving personeel talent mensen"
+        },
+        "health": {
+            "label": "Gezondheid en welzijn",
+            "keywords": "arts tandarts kliniek therapeut fysio sportschool yoga fitness schoonheidssalon spa"
+        },
+        "education": {
+            "label": "Onderwijs en opleiding",
+            "keywords": "school leraar bijles cursus academie"
+        },
+        "hospitality": {
+            "label": "Restaurant en horeca",
+            "keywords": "café bar bakkerij hotel catering evenementen bruiloft"
+        },
+        "trades": {
+            "label": "Vakwerk en diensten aan huis",
+            "keywords": "loodgieter elektricien aannemer bouw schoonmaak reparatie hovenier schilder"
+        },
+        "nonprofit": {
+            "label": "Non-profit",
+            "keywords": "vereniging ngo goed doel stichting kerk club"
+        },
+        "personal": {
+            "label": "Persoonlijk gebruik",
+            "keywords": "mezelf leven hobby nevenproject gezin thuis"
+        },
+        "student": {
+            "label": "Student",
+            "keywords": "studie school universiteit hogeschool promotie scriptie onderzoek leren"
+        }
+    },
+    "promises": {
+        "briefMeEveryMorning": "Praat me elke ochtend bij",
+        "chaseMyUnpaidInvoices": "Volg mijn onbetaalde facturen op",
+        "keepMyProjectsOnTrack": "Houd mijn projecten op koers",
+        "closeMyBooksEveryMonth": "Sluit mijn boeken elke maand af",
+        "findMyNextHire": "Vind mijn volgende medewerker",
+        "findOwnersAboutToSell": "Vind eigenaren die willen verkopen",
+        "runYourRentalsWithoutTheChasing": "Beheer je verhuur zonder gedoe met opvolgen",
+        "knowIfADealIsWorthIt": "Weet of een deal de moeite waard is",
+        "findYourNextClients": "Vind je volgende klanten",
+        "getFoundOnGoogle": "Word gevonden op Google",
+        "deliverClientProjectsOnTime": "Lever klantprojecten op tijd op",
+        "bookMoreDemos": "Plan meer demo's",
+        "saveAccountsBeforeTheyChurn": "Behoud klanten voordat ze vertrekken",
+        "makeTheNextLaunchLand": "Laat je volgende lancering slagen",
+        "bookMoreMeetings": "Plan meer afspraken",
+        "seeThePipelineBeforeYourMondayCall": "Bekijk de pijplijn voor je gesprek op maandag",
+        "walkIntoEveryMeetingPrepared": "Ga voorbereid naar elke vergadering",
+        "knowWhatYourStoreDidThisWeek": "Weet hoe je winkel deze week presteerde",
+        "winBackTheAbandonedCarts": "Win verlaten winkelwagens terug",
+        "getTheOrdersOutTheDoor": "Verstuur de bestellingen",
+        "postEverywhereWithoutDoingItTwice": "Plaats overal zonder dubbel werk",
+        "neverRunOutOfContentIdeas": "Altijd ideeën voor inhoud",
+        "turnOneIdeaIntoAFinishedArticle": "Maak van één idee een afgerond artikel",
+        "reviewContractsBeforeYouSign": "Beoordeel contracten voor je tekent",
+        "stayAuditReady": "Blijf klaar voor controles",
+        "buildACaseFileFromAClientMatter": "Maak een dossier van een klantzaak",
+        "findAndScreenYourNextHires": "Vind en screen je volgende medewerkers",
+        "onboardEveryNewHireProperly": "Werk elke nieuwe medewerker goed in",
+        "runPayrollWithoutTheErrors": "Verwerk de salarisadministratie foutloos",
+        "keepMyCourseworkOnTrack": "Houd mijn studie op koers"
+    },
+    "team": {
+        "title": "Nodig je team uit",
+        "description": "Je coworkers werken voor jullie allemaal.",
+        "label": "E-mail van een teamlid",
+        "placeholder": "name@company.com",
+        "invite": "Uitnodigen",
+        "invited": "Uitgenodigd",
+        "link": "Uitnodigingslink",
+        "copy": "Kopiëren",
+        "copied": "Gekopieerd",
+        "skip": "Voorlopig overslaan",
+        "panel": {
+            "title": "Eén team, voor jullie allemaal.",
+            "line": "Iedereen die je uitnodigt werkt met dezelfde coworkers, ziet wat ze deden en kan ze werk geven. Nodig je hele team gratis uit.",
+            "shared": "Elke coworker werkt voor jullie allemaal",
+            "more": "{count, plural, one {+# meer} other {+# meer}}"
+        }
+    },
+    "view": {
+        "title": "Hoe wil je je team zien?",
+        "description": "Kies een weergave, je kunt altijd wisselen.",
+        "options": {
+            "simple": {
+                "line": "Je coworkers in een lijst, met de chat ernaast."
+            },
+            "board": {
+                "line": "Je team op een 3D-board, in een Box per team of klant."
+            }
+        },
+        "perks": {
+            "messaging": "Voelt als een berichtenapp",
+            "smallScreen": "Werkt goed op een klein scherm",
+            "glance": "Zie iedereen in één oogopslag",
+            "live": "Bekijk ze live aan het werk"
+        },
+        "continue": {
+            "simple": "Doorgaan met klassiek",
+            "board": "Doorgaan met het board"
+        },
+        "hint": "Wissel wanneer je wilt via je werkruimtemenu.",
+        "panel": {
+            "simple": {
+                "title": "Praat met je team.",
+                "line": "Je coworkers in een lijst, met de chat ernaast, zoals in de berichtenapps die je al gebruikt."
+            },
+            "board": {
+                "title": "Bekijk ze aan het werk.",
+                "line": "Je coworkers wonen in Boxes, één per team of klant, en je teamleden werken naast ze. Ze lichten op als ze werken en steken een hand op als ze je nodig hebben."
+            },
+            "app": {
+                "growth": "Groei",
+                "backOffice": "Administratie",
+                "triage": "Inbox sorteren",
+                "report": "Weekrapport",
+                "now": "nu",
+                "lines": {
+                    "nova": "Jij: Stuur die twee.",
+                    "atlas": "14 leads gekwalificeerd vanochtend",
+                    "iris": "Concept klaar voor donderdag",
+                    "pico": "Factuur #2214 opvolgen"
+                },
+                "messages": {
+                    "first": "Ik heb de 34 e-mails van vannacht doorgenomen. Negen zijn antwoorden in het prijzengesprek. Ik heb antwoorden opgesteld en bij je concepten gezet.",
+                    "second": "Stuur die twee van Acme, houd de rest aan.",
+                    "third": "Verzonden. De zeven andere wachten op je in Gmail en ik doe de volgende ronde om 9:00.",
+                    "fourth": "Kun je ook de twee offertes van vorige week opvolgen?",
+                    "fifth": "Gedaan, en er is al één antwoord binnen. Ik heb het bovenaan je inbox gezet en volg de andere donderdag op als het stil blijft."
+                },
+                "foreman": "Beheert je werkruimte samen met jou",
+                "workspace": "Acme"
+            }
+        }
+    },
+    "trial": {
+        "proof": {
+            "title": "Sluit je aan bij {count} teams met coworkers",
+            "line": "Ze begonnen allemaal zo: een paar dagen proberen, daarna bleven hun coworkers werken."
+        }
+    },
+    "engine": {
+        "title": "Je werkruimte instellen",
+        "milestones": {
+            "trial": "Je proefperiode bevestigen…",
+            "machine": "Je machine reserveren…",
+            "engine": "Je Chief of Staff activeren…"
+        },
+        "ready": "Laten we samen je team bouwen.",
+        "greeting": "Hoi, ik ben je Chief of Staff",
+        "greetingNamed": "Hoi {name}, ik ben je Chief of Staff",
+        "failed": "Je machine doet er langer over dan normaal.",
+        "retry": "Opnieuw proberen",
+        "enterAnyway": "Toch doorgaan",
+        "enter": "Aan de slag",
+        "wait": "Een moment"
+    },
+    "showcase": {
+        "connect": {
+            "tab": "Je AI-abonnement",
+            "title": "Koppel je AI-abonnement.",
+            "line": "Je coworkers gebruiken het Claude-, ChatGPT- of OpenCode-abonnement waarvoor je al betaalt. Liever per token betalen? Gebruik een Anthropic-, OpenAI-, Google- of OpenRouter-sleutel, of een model dat je zelf host."
+        },
+        "create": {
+            "tab": "Coworkers",
+            "title": "Maak coworkers.",
+            "line": "Koppel ze aan elke app die je gebruikt: Gmail, Slack, Notion, HubSpot en 200 andere in de catalogus, en elke andere tool met een API of MCP-server, ook een die niemand heeft vermeld.",
+            "job": "Beantwoord mijn klantmails in Gmail {when} en plaats een samenvatting in Slack",
+            "when": "elke werkdag om 8 uur",
+            "schedule": "Elke werkdag om 8:00"
+        },
+        "task": {
+            "tab": "Elke taak",
+            "title": "Geef ze elke taak.",
+            "line": "Zeg het in één zin. Eenmalig, of elke maandag om negen uur.",
+            "conversation": "CFO's in Dubai",
+            "placeholder": "Vraag {name} wat je wilt…",
+            "ask": "Vind 30 CFO's bij logistieke bedrijven in Dubai en voeg ze toe aan HubSpot.",
+            "answer": "30 CFO's gevonden en toegevoegd aan HubSpot. Ik heb voor elk een introductiemail opgesteld in Gmail.",
+            "added": "In HubSpot",
+            "columns": {
+                "name": "Naam",
+                "company": "Bedrijf",
+                "title": "Functie",
+                "status": "Status"
+            }
+        },
+        "done": {
+            "tab": "Klaar",
+            "title": "Krijg het werk gedaan.",
+            "line": "Ze werken 's nachts, in het weekend en terwijl je laptop dicht is.",
+            "routine": "Ochtendinbox",
+            "instructions": "Lees de ongelezen e-mails, stel antwoorden op, markeer wat mij nodig heeft en plaats een samenvatting in Slack.",
+            "answer": "Klaar voordat je wakker werd: 34 e-mails gelezen, 9 antwoorden opgesteld, 1 voor jou. De samenvatting staat in Slack.",
+            "draftReady": "Concept klaar",
+            "needsYou": "Je bent nodig",
+            "columns": {
+                "from": "Van",
+                "subject": "Onderwerp",
+                "status": "Status"
+            },
+            "subjects": {
+                "invoice": "Factuur #2214",
+                "renewal": "Prijs bij verlenging",
+                "delivery": "Levering aan Lyon",
+                "call": "Kennismakingsgesprek"
+            }
+        }
+    },
+    "trust": {
+        "users": "<b>{count}+ gebruikers</b> vertrouwen op {brand} voor hun bedrijf"
+    }
+}

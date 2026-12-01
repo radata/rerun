@@ -1,0 +1,512 @@
+{
+    "default-seo": {
+        "title": "Automatiseer mijn SEO",
+        "description": "Nuttige verbeteringen op volgorde, met briefs.",
+        "name": "Assistent voor SEO",
+        "kickoff": "Onderzoek de SEO van mijn website. Noem de tien verbeteringen met de meeste impact, gerangschikt naar inspanning. Maak daarna contentbriefs voor de pagina's die er een nodig hebben."
+    },
+    "default-inbox": {
+        "title": "Sorteer mijn inbox",
+        "description": "Wat vandaag je aandacht vraagt, met conceptantwoorden.",
+        "name": "Assistent voor inbox",
+        "kickoff": "Help me mijn inbox te verwerken. Vraag me welk account je moet gebruiken, sorteer wat binnenkomt, vertel wat vandaag echt mijn aandacht nodig heeft en maak antwoorden die ik zo kan versturen."
+    },
+    "default-research": {
+        "title": "Doe onderzoek voor me",
+        "description": "Een briefing waarmee je verder kunt, met bronnen.",
+        "name": "Assistent voor onderzoek",
+        "kickoff": "Ik wil dat je onderwerpen voor me onderzoekt. Vraag me eerst wat je moet onderzoeken, lees je in en kom terug met een briefing waarmee ik verder kan, inclusief bronnen."
+    },
+    "default-content": {
+        "title": "Schrijf mijn content",
+        "description": "Het volgende stuk als concept, plus drie ideeën voor daarna.",
+        "name": "Schrijver voor content",
+        "kickoff": "Help me content te schrijven. Vraag me wat ik publiceer, wie het leest en wat mijn toon is. Schrijf daarna het volgende stuk en stel er nog drie voor."
+    },
+    "default-meeting-notes": {
+        "title": "Maak taken van mijn overleg",
+        "description": "Notities en wie wat wanneer doet.",
+        "name": "Notulist voor overleg",
+        "kickoff": "Maak van mijn vergaderingen notities en taken. Vraag me waar de opnames of transcripties staan, vat ze samen en maak een lijst van wie wat wanneer moet doen."
+    },
+    "default-daily-brief": {
+        "title": "Brief me elke ochtend",
+        "description": "Je dag: vergaderingen, e-mails en deadlines.",
+        "name": "Dagelijkse briefing",
+        "kickoff": "Vertel me elke ochtend hoe mijn dag eruitziet: mijn vergaderingen, de e-mails die mijn aandacht nodig hebben en wat af moet."
+    },
+    "default-follow-ups": {
+        "title": "Volg open vragen op",
+        "description": "Op wiens antwoord je wacht en een herinnering om te sturen.",
+        "name": "Assistent voor opvolging",
+        "kickoff": "Houd bij waar ik op wacht. Vertel me elke ochtend van wie ik antwoord verwacht en schrijf voor ieder een herinnering."
+    },
+    "default-weekly-report": {
+        "title": "Maak mijn weekrapport",
+        "description": "Elke vrijdag de cijfers opgehaald en uitgewerkt.",
+        "name": "Maker van rapporten",
+        "kickoff": "Haal elke vrijdag de cijfers van de week uit mijn spreadsheet en schrijf het rapport dat ik naar het team stuur."
+    },
+    "agencies-client-report": {
+        "title": "Rapporteer aan mijn klanten",
+        "description": "Een wekelijks overzicht van de cijfers, geschreven voor de klant.",
+        "name": "Rapporteur voor klanten",
+        "kickoff": "Help me een wekelijks klantrapport op te zetten. Vraag me met welke klant we beginnen en waar de cijfers staan. Haal de cijfers op, schrijf een duidelijke samenvatting en vertel wat er sinds vorige week is veranderd."
+    },
+    "agencies-proposal": {
+        "title": "Maak mijn voorstellen",
+        "description": "Omvang, prijs en planning, in je gebruikelijke toon.",
+        "name": "Schrijver van voorstellen",
+        "kickoff": "Ik wil dat je voorstellen voor nieuwe klanten opstelt. Vraag me naar de omvang, het budget en de resultaten. Schrijf daarna het voorstel met prijzen en planning, in de toon die we bij klanten gebruiken."
+    },
+    "agencies-meeting-notes": {
+        "title": "Maak actielijsten van calls",
+        "description": "Notities en verantwoordelijken na elk klantgesprek.",
+        "name": "Notulist voor overleg",
+        "kickoff": "Na elk klantgesprek wil ik notities en actiepunten. Vraag me waar de opnames of transcripties staan, vat ze samen, noem wie wat wanneer moet doen en wijs op wijzigingen in de opdracht."
+    },
+    "agencies-seo": {
+        "title": "Automatiseer mijn SEO",
+        "description": "Nuttige verbeteringen op volgorde, met briefs.",
+        "name": "Assistent voor SEO",
+        "kickoff": "Onderzoek de SEO van mijn website. Noem de tien verbeteringen met de meeste impact, gerangschikt naar inspanning. Maak daarna contentbriefs voor de pagina's die er een nodig hebben."
+    },
+    "agencies-lead-responder": {
+        "title": "Beantwoord nieuwe leads",
+        "description": "Elke aanvraag beantwoord en gedeeld met het team.",
+        "name": "Assistent voor leads",
+        "kickoff": "Beantwoord elke nieuwe aanvraag via ons contactformulier. Vraag me waar ze binnenkomen, antwoord binnen enkele minuten, stel de kwalificatievragen en plaats de lead in Slack."
+    },
+    "agencies-case-studies": {
+        "title": "Schrijf mijn klantcases",
+        "description": "Een concept over het project, klaar voor publicatie.",
+        "name": "Schrijver van klantcases",
+        "kickoff": "Schrijf na afloop van een project een concept voor de klantcase. Vraag waar de projectnotities staan, schrijf het verhaal, de resultaten en een uitgelicht citaat en vertel wat nog nodig is voor publicatie."
+    },
+    "agencies-inbox": {
+        "title": "Sorteer onze gedeelde inbox",
+        "description": "Elke ochtend wat het team vandaag nodig heeft.",
+        "name": "Assistent voor inbox",
+        "kickoff": "Sorteer elke ochtend onze gedeelde inbox en vertel ons in Slack wat vandaag onze aandacht vraagt. Maak conceptantwoorden voor berichten die ik zo kan versturen."
+    },
+    "agencies-invoices": {
+        "title": "Volg open facturen op",
+        "description": "Wie te laat is en de herinnering om te sturen.",
+        "name": "Assistent voor facturen",
+        "kickoff": "Help me openstaande facturen op te volgen. Vraag waar mijn facturen staan, vertel me elke maandag wie te laat is en schrijf voor ieder een herinnering."
+    },
+    "ecommerce-product-copy": {
+        "title": "Schrijf productpagina's",
+        "description": "Titels en beschrijvingen die bij je catalogus passen.",
+        "name": "Schrijver voor producten",
+        "kickoff": "Ik wil dat je productbeschrijvingen voor mijn winkel schrijft. Vraag met welke producten je begint en schrijf titels, beschrijvingen en opsommingen in de stijl van de rest van de catalogus."
+    },
+    "ecommerce-abandoned-cart": {
+        "title": "Win winkelwagens terug",
+        "description": "De opvolgreeks en wanneer elke e-mail uitgaat.",
+        "name": "Herstel van winkelwagens",
+        "kickoff": "Help me verlaten winkelwagens terug te winnen. Vraag hoe mijn huidige proces eruitziet, schrijf de e-mailreeks, vertel wanneer elke e-mail moet worden verstuurd en stel voor wat ik eerst moet testen."
+    },
+    "ecommerce-reviews": {
+        "title": "Vat klantreviews samen",
+        "description": "Elke week waar kopers steeds over klagen.",
+        "name": "Overzicht van reviews",
+        "kickoff": "Lees mijn recente klantreviews en supportberichten, groepeer ze op het achterliggende probleem en geef me wekelijks een overzicht van waar kopers over klagen en wat ze waarderen."
+    },
+    "ecommerce-sales-report": {
+        "title": "Volg mijn verkoop dagelijks",
+        "description": "Omzet, bestellingen en opvallende veranderingen.",
+        "name": "Rapport voor verkoop",
+        "kickoff": "Geef me dagelijks een verkooprapport. Vraag waar mijn verkoopgegevens staan en stuur me elke ochtend de omzet, bestellingen en bestsellers. Benoem ook opvallende veranderingen."
+    },
+    "ecommerce-support": {
+        "title": "Beantwoord mijn klanten",
+        "description": "Bestelvragen beantwoord en uitzonderingen gemarkeerd.",
+        "name": "Assistent voor support",
+        "kickoff": "Help me e-mails van klanten te beantwoorden. Vraag waar ze binnenkomen en wat mijn beleid is. Maak een conceptantwoord op elke bestelvraag en markeer de vragen die mijn aandacht nodig hebben."
+    },
+    "ecommerce-ads": {
+        "title": "Bewaak advertentiekosten",
+        "description": "Wat elke campagne opleverde en wat je kunt pauzeren.",
+        "name": "Bewaker van reclame",
+        "kickoff": "Houd mijn advertentiecampagnes in de gaten. Vertel me elke maandag wat elke campagne kostte en opleverde en welke ik moet pauzeren of versterken."
+    },
+    "ecommerce-newsletter": {
+        "title": "Schrijf mijn nieuwsbrief",
+        "description": "De e-mail van deze week, met nieuws uit de winkel.",
+        "name": "Schrijver van nieuwsbrieven",
+        "kickoff": "Schrijf mijn wekelijkse nieuwsbrief. Vraag wat er nieuw is in de winkel en wat mijn gebruikelijke toon is. Schrijf daarna de e-mail en stel twee onderwerpregels voor."
+    },
+    "ecommerce-stock": {
+        "title": "Waarschuw bij lage voorraad",
+        "description": "Elke week lage voorraad en trage verkoop.",
+        "name": "Bewaker van voorraad",
+        "kickoff": "Houd mijn voorraad in de gaten. Vertel me elke week welke producten bij het huidige tempo bijna op zijn en welke niet meer verkopen."
+    },
+    "saas-changelog": {
+        "title": "Schrijf mijn changelog",
+        "description": "Release notes die klanten echt kunnen lezen.",
+        "name": "Schrijver van changelogs",
+        "kickoff": "Ik wil een changelog op basis van wat we uitbrengen. Vraag waar onze repository en releases staan en maak van het samengevoegde werk release notes die klanten begrijpen, gegroepeerd naar wat er voor hen verandert."
+    },
+    "saas-issue-triage": {
+        "title": "Sorteer mijn issues",
+        "description": "Gelabeld, ontdubbeld en op aandacht gerangschikt.",
+        "name": "Assistent voor issues",
+        "kickoff": "Help me binnenkomende issues te sorteren. Vraag waar ze binnenkomen, geef elk een label, beoordeel de urgentie, zoek dubbele issues en vertel me elke ochtend wat vandaag aandacht verdient."
+    },
+    "saas-onboarding-emails": {
+        "title": "Verwelkom nieuwe gebruikers",
+        "description": "De e-mailreeks na aanmelding, geschreven en ingepland.",
+        "name": "E-mails voor onboarding",
+        "kickoff": "Ontwerp de e-mailreeks voor nieuwe gebruikers. Vraag wat het product doet en wat het eerste succes is. Schrijf daarna elke e-mail en vertel wanneer die moet worden verstuurd."
+    },
+    "saas-seo": {
+        "title": "Automatiseer mijn SEO",
+        "description": "Nuttige verbeteringen op volgorde, met briefs.",
+        "name": "Assistent voor SEO",
+        "kickoff": "Onderzoek de SEO van mijn website. Noem de tien verbeteringen met de meeste impact, gerangschikt naar inspanning. Maak daarna contentbriefs voor de pagina's die er een nodig hebben."
+    },
+    "saas-churn": {
+        "title": "Vind klanten die afhaken",
+        "description": "Wie stil is geworden en wat je kunt sturen.",
+        "name": "Bewaker van klantbehoud",
+        "kickoff": "Help me accounts te vinden die dreigen af te haken. Vraag waar gebruiks- en factuurgegevens staan, vertel me elke week wie stil is geworden en schrijf het bericht dat ik kan sturen."
+    },
+    "saas-support": {
+        "title": "Beantwoord supporttickets",
+        "description": "Conceptantwoorden uit de docs en bugs vastgelegd.",
+        "name": "Assistent voor support",
+        "kickoff": "Help me met support. Vraag waar tickets binnenkomen, maak voor elk ticket een conceptantwoord op basis van onze documentatie en open een issue voor echte bugs."
+    },
+    "saas-errors": {
+        "title": "Sorteer mijn fouten",
+        "description": "Nieuwe fouten gegroepeerd, met de vermoedelijke oorzaak.",
+        "name": "Assistent voor fouten",
+        "kickoff": "Lees elke ochtend de nieuwe fouten in Sentry, groepeer ze op oorzaak en vertel me in Slack welke vandaag de moeite waard zijn om op te lossen."
+    },
+    "saas-metrics": {
+        "title": "Stuur mijn weekcijfers",
+        "description": "Aanmeldingen, activatie en omzet, met veranderingen.",
+        "name": "Overzicht van cijfers",
+        "kickoff": "Stuur me elke maandag de belangrijkste cijfers: aanmeldingen, activatie, omzet en klantverloop. Vertel wat er sinds vorige week veranderde en waarom."
+    },
+    "sales-prospect-research": {
+        "title": "Onderzoek mijn prospects",
+        "description": "Een briefing over het bedrijf voor elk gesprek.",
+        "name": "Onderzoek naar prospects",
+        "kickoff": "Voor elk gesprek wil ik een briefing over de prospect. Vraag wie je eerst moet onderzoeken en vertel me over het bedrijf, de mensen, recente aankondigingen en een goede opening voor het gesprek."
+    },
+    "sales-follow-ups": {
+        "title": "Volg mijn contacten op",
+        "description": "Wie stil is geworden en het bericht om te sturen.",
+        "name": "Assistent voor opvolging",
+        "kickoff": "Help me opvolgingen bij te houden. Vraag waar mijn pijplijn staat, vertel me elke ochtend wie stil is geworden en schrijf voor ieder een opvolgbericht."
+    },
+    "sales-outreach": {
+        "title": "Schrijf koude acquisitie",
+        "description": "Een eerste e-mail en twee opvolgberichten per prospect.",
+        "name": "Schrijver voor acquisitie",
+        "kickoff": "Ik wil dat je koude acquisitie voor me schrijft. Vraag aan wie en wat we verkopen. Schrijf daarna een eerste e-mail en twee opvolgberichten, persoonlijk per prospect in plaats van een sjabloon."
+    },
+    "sales-crm-hygiene": {
+        "title": "Houd mijn CRM netjes",
+        "description": "Ontbrekende velden, verouderde fases en duplicaten, wekelijks.",
+        "name": "Assistent voor CRM",
+        "kickoff": "Houd mijn CRM actueel. Vraag welk CRM ik gebruik, zoek records met ontbrekende velden, verouderde fases of duplicaten en geef me wekelijks een lijst met wat moet worden opgelost."
+    },
+    "sales-reply-sorter": {
+        "title": "Sorteer campagneantwoorden",
+        "description": "Geïnteresseerde prospects gemarkeerd, antwoorden gemaakt.",
+        "name": "Sorteerder van reacties",
+        "kickoff": "Sorteer elk antwoord op mijn koude campagnes, schrijf mijn antwoord aan geïnteresseerden en stuur me een bericht in Slack als een prospect wil praten."
+    },
+    "sales-lead-responder": {
+        "title": "Beantwoord inkomende leads",
+        "description": "Elk formulier binnen enkele minuten beantwoord.",
+        "name": "Assistent voor leads",
+        "kickoff": "Beantwoord elk nieuw contactformulier binnen vijf minuten. Vraag waar ze binnenkomen, antwoord, kwalificeer de lead en plaats die in Slack."
+    },
+    "sales-call-notes": {
+        "title": "Leg verkoopgesprekken vast",
+        "description": "Notities en vervolgstappen vastgelegd in het CRM.",
+        "name": "Notulist voor calls",
+        "kickoff": "Schrijf na elk verkoopgesprek de notities en vervolgstappen en leg ze vast bij de deal. Vraag me eerst waar mijn opnames staan."
+    },
+    "sales-pipeline": {
+        "title": "Bekijk mijn pijplijn",
+        "description": "Elke maandag risicodeals en wat je kunt doen.",
+        "name": "Beoordelaar van pijplijn",
+        "kickoff": "Bekijk elke maandag mijn pijplijn en vertel welke deals risico lopen, welke vastzitten en wat ik deze week bij elke deal moet doen."
+    },
+    "recruiting-screening": {
+        "title": "Screen mijn kandidaten",
+        "description": "Elke sollicitatie gelezen, samengevat en gerangschikt.",
+        "name": "Screener van kandidaten",
+        "kickoff": "Help me sollicitanten te screenen. Vraag naar de functie en wat daarin het belangrijkst is. Beoordeel elke sollicitatie daarop, vat de kandidaat in vijf regels samen en rangschik ze voor me."
+    },
+    "recruiting-sourcing": {
+        "title": "Zoek mijn kandidaten",
+        "description": "Passende profielen en een eerste bericht voor elk.",
+        "name": "Zoeker van kandidaten",
+        "kickoff": "Ik wil dat je kandidaten zoekt voor een openstaande functie. Vraag naar de functie, het ervaringsniveau en de markt. Zoek passende profielen en schrijf voor ieder een eerste bericht."
+    },
+    "recruiting-job-posts": {
+        "title": "Schrijf mijn vacatures",
+        "description": "De functie beschreven zoals je echt praat.",
+        "name": "Schrijver van vacatures",
+        "kickoff": "Schrijf een vacature voor een functie die ik openstel. Vraag wat het werk echt inhoudt en wat we bieden. Schrijf de vacature zoals wij praten, niet zoals vacaturesites dat doen."
+    },
+    "recruiting-scheduling": {
+        "title": "Plan sollicitatiegesprekken",
+        "description": "Tijden voorgesteld, uitnodigingen en herinneringen verstuurd.",
+        "name": "Planner voor interviews",
+        "kickoff": "Regel de planning van sollicitatiegesprekken. Vraag waar mijn agenda en kandidaten staan, stel tijden voor, verstuur de uitnodigingen en herinner me de dag vóór elk gesprek."
+    },
+    "recruiting-updates": {
+        "title": "Houd kandidaten op hoogte",
+        "description": "Niemand blijft op een antwoord wachten.",
+        "name": "Updates voor kandidaten",
+        "kickoff": "Houd kandidaten op de hoogte. Vraag waar mijn pijplijn staat, vertel me elke week wie op antwoord wacht en schrijf voor ieder een update."
+    },
+    "recruiting-interview-prep": {
+        "title": "Bereid interviews voor",
+        "description": "Het profiel en de vragen, vóór elk gesprek.",
+        "name": "Voorbereider van gesprek",
+        "kickoff": "Stuur me vóór elk sollicitatiegesprek in mijn agenda een briefing over de kandidaat en de vragen die ik voor deze functie moet stellen."
+    },
+    "recruiting-references": {
+        "title": "Controleer referenties",
+        "description": "Referenten benaderd, antwoorden samengevat.",
+        "name": "Controleur van referenties",
+        "kickoff": "Regel de referentiechecks. Vraag me naar de kandidaat en referenten, schrijf ieder aan, volg de antwoorden op en vat samen wat ze zeggen."
+    },
+    "recruiting-offers": {
+        "title": "Maak mijn aanbiedingen",
+        "description": "De aanbiedingsbrief, klaar voor ondertekening.",
+        "name": "Schrijver van aanbod",
+        "kickoff": "Maak concepten voor aanbiedingsbrieven. Vraag naar de functie, arbeidsvoorwaarden en startdatum. Schrijf de brief vanuit ons sjabloon en maak die klaar voor ondertekening."
+    },
+    "real-estate-leads": {
+        "title": "Volg mijn leads op",
+        "description": "Elke aanvraag dezelfde dag beantwoord en beoordeeld.",
+        "name": "Opvolger van leads",
+        "kickoff": "Help me nieuwe leads op te volgen. Vraag waar aanvragen binnenkomen, antwoord snel op elk verzoek, stel de kwalificatievragen en vertel wie ik vandaag het best kan bellen."
+    },
+    "real-estate-listings": {
+        "title": "Schrijf mijn advertenties",
+        "description": "Beschrijvingen en hoogtepunten zonder clichés.",
+        "name": "Schrijver van aanbod",
+        "kickoff": "Ik wil dat je vastgoedadvertenties schrijft. Vraag naar de details van het pand en schrijf de beschrijving, hoogtepunten en een korte versie voor sociale media, zonder de gebruikelijke clichés."
+    },
+    "real-estate-market-watch": {
+        "title": "Volg mijn markt",
+        "description": "Elke week nieuw aanbod, prijswijzigingen en verkopen.",
+        "name": "Bewaker van de markt",
+        "kickoff": "Houd mijn markt in de gaten. Vraag in welke gebieden en prijsklassen ik werk en stuur me wekelijks een overzicht van nieuw aanbod, prijswijzigingen en verkopen."
+    },
+    "real-estate-documents": {
+        "title": "Bereid mijn documenten voor",
+        "description": "Documenten ingevuld vanuit de deal en wat nog niet is getekend.",
+        "name": "Assistent voor documenten",
+        "kickoff": "Help me met de documenten voor elke deal. Vraag welke documenten ik gebruik, bereid ze voor met de dealgegevens, controleer of niets ontbreekt en houd bij wat nog niet is getekend."
+    },
+    "real-estate-viewings": {
+        "title": "Plan mijn bezichtigingen",
+        "description": "Tijden plannen, bevestigen en herinneringen sturen.",
+        "name": "Planner voor bezichtigingen",
+        "kickoff": "Regel bezichtigingen voor me. Vraag waar mijn agenda staat, stel elke koper tijden voor, bevestig ze en herinner iedereen een dag van tevoren."
+    },
+    "real-estate-seller-updates": {
+        "title": "Update mijn verkopers",
+        "description": "Een wekelijkse update over bezoeken en feedback.",
+        "name": "Updates voor verkopers",
+        "kickoff": "Schrijf elke vrijdag elke verkoper een update over het pand: bezoeken, feedback en wat ik als volgende stap voorstel. Vraag me eerst waar ik dit bijhoud."
+    },
+    "real-estate-social": {
+        "title": "Deel mijn aanbod",
+        "description": "Van elk nieuw pand berichten maken.",
+        "name": "Berichten voor aanbod",
+        "kickoff": "Maak van een nieuwe vastgoedadvertentie berichten voor mijn sociale kanalen, met een tekst voor elk platform."
+    },
+    "real-estate-nurture": {
+        "title": "Houd oud-klanten betrokken",
+        "description": "Wie je deze maand belt en waarom.",
+        "name": "Contact met klanten",
+        "kickoff": "Help me contact te houden met eerdere klanten. Vertel me elke maand met wie ik contact moet opnemen en waarom, en schrijf het bericht."
+    },
+    "legal-contract-review": {
+        "title": "Beoordeel mijn contracten",
+        "description": "Risicovolle bepalingen, hiaten en onderhandelpunten.",
+        "name": "Beoordelaar van contracten",
+        "kickoff": "Beoordeel contracten voor me. Vraag wat je eerst moet bekijken en wat onze gebruikelijke standpunten zijn. Markeer risicovolle bepalingen, wat ontbreekt en waarover ik moet onderhandelen."
+    },
+    "legal-drafting": {
+        "title": "Maak mijn documenten",
+        "description": "Een concept uit je sjablonen, met open beslissingen.",
+        "name": "Schrijver van documenten",
+        "kickoff": "Ik wil dat je juridische documenten opstelt vanuit onze sjablonen. Vraag welk document en voor welke zaak. Maak daarna het concept en noem elk punt waarover ik nog moet beslissen."
+    },
+    "legal-summaries": {
+        "title": "Vat mijn dossiers samen",
+        "description": "Feiten, datums en verplichtingen, met verwijzingen.",
+        "name": "Samenvatter van dossiers",
+        "kickoff": "Vat lange documenten en dossiers voor me samen. Vraag waar ze staan en geef me de feiten, datums, verplichtingen en open vragen, met verwijzingen naar de bron."
+    },
+    "legal-deadlines": {
+        "title": "Volg mijn deadlines",
+        "description": "Een lijst met datums en een waarschuwing vooraf.",
+        "name": "Bewaker van deadlines",
+        "kickoff": "Houd deadlines en verlengingen voor me bij. Vraag waar de contracten en zaken staan, houd een lijst met datums bij en waarschuw me ruim voordat iets af moet."
+    },
+    "legal-intake": {
+        "title": "Regel mijn klantintake",
+        "description": "Nieuwe aanvragen beoordeeld vóór het eerste gesprek.",
+        "name": "Assistent voor intake",
+        "kickoff": "Behandel nieuwe aanvragen van klanten. Vraag wat ik moet weten voordat ik een zaak aanneem, verzamel die informatie per aanvraag en vertel wie ik het best kan bellen."
+    },
+    "legal-signatures": {
+        "title": "Volg handtekeningen op",
+        "description": "Wat nog niet is getekend en de herinnering.",
+        "name": "Bewaker van ondertekening",
+        "kickoff": "Houd bij wat ter ondertekening uitstaat. Vertel me elke ochtend welke documenten nog niet zijn getekend en stuur herinneringen voor de documenten die te laat zijn."
+    },
+    "legal-research": {
+        "title": "Onderzoek een rechtsvraag",
+        "description": "Wat de bronnen zeggen, met verwijzingen.",
+        "name": "Juridisch onderzoek",
+        "kickoff": "Ik wil dat je juridische vragen voor me onderzoekt. Vraag naar de vraag en de jurisdictie en kom terug met wat de bronnen zeggen, inclusief verwijzingen die ik kan controleren."
+    },
+    "legal-time-entries": {
+        "title": "Bereid mijn uren voor",
+        "description": "Het werk van de week als factureerbare regels.",
+        "name": "Assistent voor uren",
+        "kickoff": "Bekijk elke vrijdag mijn agenda en e-mails en maak per zaak concept-urenregistraties voor de week, zodat ik ze kan controleren."
+    },
+    "creators-content-calendar": {
+        "title": "Plan mijn content",
+        "description": "Een maand berichten, elk met een pakkende opening en invalshoek.",
+        "name": "Planner voor content",
+        "kickoff": "Help me mijn content te plannen. Vraag wat ik publiceer en voor wie, en maak een kalender voor de komende maand met een pakkende opening en invalshoek voor elk bericht."
+    },
+    "creators-repurpose": {
+        "title": "Hergebruik mijn content",
+        "description": "Eén stuk herschreven voor elk platform waarop je zit.",
+        "name": "Assistent voor hergebruik",
+        "kickoff": "Ik wil meer halen uit elk stuk dat ik publiceer. Vraag om een recent stuk en maak er berichten van voor elk platform waarop ik zit, herschreven voor dat platform in plaats van gekopieerd."
+    },
+    "creators-newsletter": {
+        "title": "Schrijf mijn nieuwsbrief",
+        "description": "Een concept in jouw toon en wat eruit kan.",
+        "name": "Schrijver van nieuwsbrieven",
+        "kickoff": "Help me mijn nieuwsbrief te schrijven. Vraag wat de editie moet behandelen en wat mijn gebruikelijke toon is. Schrijf daarna een concept en vertel wat ik kan schrappen."
+    },
+    "creators-seo": {
+        "title": "Automatiseer mijn SEO",
+        "description": "Nuttige verbeteringen op volgorde, met briefs.",
+        "name": "Assistent voor SEO",
+        "kickoff": "Onderzoek de SEO van mijn website. Noem de tien verbeteringen met de meeste impact, gerangschikt naar inspanning. Maak daarna contentbriefs voor de pagina's die er een nodig hebben."
+    },
+    "creators-comments": {
+        "title": "Beantwoord mijn reacties",
+        "description": "Conceptantwoorden en de reacties die je aandacht verdienen.",
+        "name": "Assistent voor reacties",
+        "kickoff": "Help me reacties bij te houden. Lees elke dag de nieuwe reacties op mijn video's, schrijf conceptantwoorden en vertel welke een antwoord van mij verdienen."
+    },
+    "creators-scheduler": {
+        "title": "Plan mijn berichten",
+        "description": "De week ingepland op elk platform.",
+        "name": "Planner voor berichten",
+        "kickoff": "Neem elke maandag de berichten die ik klaar heb en plan ze voor de week op mijn platforms in, op de tijden die het best werken."
+    },
+    "creators-ideas": {
+        "title": "Vind mijn volgende ideeën",
+        "description": "Wat je publiek vraagt, elke week.",
+        "name": "Zoeker van ideeën",
+        "kickoff": "Bekijk elke week wat mensen in mijn niche vragen en bespreken. Geef me vijf ideeën voor een bericht, met voor elk een invalshoek."
+    },
+    "creators-analytics": {
+        "title": "Lees mijn cijfers",
+        "description": "Wat deze week werkte en wat je kunt herhalen.",
+        "name": "Rapport voor publiek",
+        "kickoff": "Vertel me elke maandag hoe de content van vorige week presteerde: wat groeide, wat flopte en waar ik meer van moet maken."
+    },
+    "productivity-inbox": {
+        "title": "Sorteer mijn inbox",
+        "description": "Wat vandaag je aandacht vraagt, met conceptantwoorden.",
+        "name": "Assistent voor inbox",
+        "kickoff": "Help me mijn inbox te verwerken. Vraag me welk account je moet gebruiken, sorteer wat binnenkomt, vertel wat vandaag echt mijn aandacht nodig heeft en maak antwoorden die ik zo kan versturen."
+    },
+    "productivity-meeting-notes": {
+        "title": "Maak taken van mijn overleg",
+        "description": "Notities en wie wat wanneer doet.",
+        "name": "Notulist voor overleg",
+        "kickoff": "Maak van mijn vergaderingen notities en taken. Vraag me waar de opnames of transcripties staan, vat ze samen en maak een lijst van wie wat wanneer moet doen."
+    },
+    "productivity-weekly-review": {
+        "title": "Maak mijn weekoverzicht",
+        "description": "Elke vrijdag wat vooruitging en wat vastzit.",
+        "name": "Wekelijks overzicht",
+        "kickoff": "Bereid mijn weekoverzicht voor. Vraag waar mijn werk wordt bijgehouden en vertel me elke vrijdag wat vooruitging, wat vastzit en wat ik zei te doen maar niet deed."
+    },
+    "productivity-research": {
+        "title": "Doe onderzoek voor me",
+        "description": "Een briefing waarmee je verder kunt, met bronnen.",
+        "name": "Assistent voor onderzoek",
+        "kickoff": "Ik wil dat je onderwerpen voor me onderzoekt. Vraag me eerst wat je moet onderzoeken, lees je in en kom terug met een briefing waarmee ik verder kan, inclusief bronnen."
+    },
+    "productivity-daily-brief": {
+        "title": "Brief me elke ochtend",
+        "description": "Je dag: vergaderingen, e-mails en deadlines.",
+        "name": "Dagelijkse briefing",
+        "kickoff": "Vertel me elke ochtend hoe mijn dag eruitziet: mijn vergaderingen, de e-mails die mijn aandacht nodig hebben en wat af moet."
+    },
+    "productivity-follow-ups": {
+        "title": "Volg open vragen op",
+        "description": "Op wiens antwoord je wacht en een herinnering om te sturen.",
+        "name": "Assistent voor opvolging",
+        "kickoff": "Houd bij waar ik op wacht. Vertel me elke ochtend van wie ik antwoord verwacht en schrijf voor ieder een herinnering."
+    },
+    "productivity-weekly-report": {
+        "title": "Maak mijn weekrapport",
+        "description": "Elke vrijdag de cijfers opgehaald en uitgewerkt.",
+        "name": "Maker van rapporten",
+        "kickoff": "Haal elke vrijdag de cijfers van de week uit mijn spreadsheet en schrijf het rapport dat ik naar het team stuur."
+    },
+    "productivity-docs": {
+        "title": "Houd mijn docs actueel",
+        "description": "Verouderde pagina's gevonden, updates gemaakt.",
+        "name": "Beheerder van docs",
+        "kickoff": "Houd onze interne documentatie actueel. Zoek elke week verouderde pagina's en maak voor elke pagina een update."
+    },
+    "support-help-center": {
+        "title": "Houd mijn hulpcentrum bij",
+        "description": "Veelgestelde vragen omgezet in artikelen.",
+        "name": "Schrijver voor hulpcentrum",
+        "kickoff": "Help me mijn hulpcentrum actueel te houden. Vraag waar supportvragen binnenkomen, vertel me elke week welke blijven terugkomen en schrijf een artikel dat elke vraag beantwoordt."
+    },
+    "support-escalations": {
+        "title": "Meld ontevreden klanten",
+        "description": "Wie vandaag ontevreden is, waarom en wat je kunt zeggen.",
+        "name": "Bewaker van escalaties",
+        "kickoff": "Houd mijn supportinbox in de gaten voor ontevreden klanten. Vertel me elke ochtend wie ontevreden is en waarom, en schrijf wat ik ieder kan antwoorden."
+    },
+    "finance-cash-brief": {
+        "title": "Toon mijn kas wekelijks",
+        "description": "Inkomsten, uitgaven en betalingen die eraan komen.",
+        "name": "Financiële briefing",
+        "kickoff": "Vertel me elke maandag hoe mijn geld ervoor staat: wat er vorige week binnenkwam en uitging en welke betalingen de komende twee weken verschuldigd zijn."
+    },
+    "finance-expenses": {
+        "title": "Sorteer mijn bonnetjes",
+        "description": "Elk bonnetje opgeslagen en wat er ontbreekt.",
+        "name": "Sorteerder van bonnetjes",
+        "kickoff": "Help me mijn bonnetjes op orde te houden. Vraag waar ze binnenkomen, leg elk bonnetje vast in mijn spreadsheet met bedrag, datum en categorie, en vertel me aan het einde van de maand welke ontbreken."
+    },
+    "finance-failed-payments": {
+        "title": "Volg mislukte betalingen op",
+        "description": "Elke mislukte afschrijving met een e-mail voor opvolging.",
+        "name": "Herstel van betalingen",
+        "kickoff": "Help me mislukte betalingen op te volgen. Maak elke ochtend een lijst van de afschrijvingen die gisteren mislukten en schrijf de e-mail die ik aan elke klant kan sturen."
+    }
+}

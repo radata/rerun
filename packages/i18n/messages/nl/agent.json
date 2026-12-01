@@ -1,0 +1,1188 @@
+{
+    "untitledBox": "Naamloze Box",
+    "agentCard": {
+        "destinations": {
+            "services": "Apps",
+            "skills": "Skills",
+            "memories": "Kennis",
+            "scheduled": "Routines",
+            "files": "Bestanden",
+            "data": "Database",
+            "monitoring": "Activiteit",
+            "settings": "Instellingen"
+        },
+        "delete": "Deze coworker verwijderen",
+        "share": "Delen",
+        "close": "Kaart sluiten",
+        "nameField": "Naam van de coworker",
+        "rename": "{name} hernoemen",
+        "customize": "Aanpassen",
+        "customizeMe": "Pas me aan!",
+        "customizeName": "{name} aanpassen",
+        "lookTitle": "De look van {name}",
+        "lookDescription": "Kleur, materiaal en gezicht"
+    },
+    "agentChatsList": {
+        "title": "Threads",
+        "newThread": "Nieuwe thread",
+        "close": "Sluiten",
+        "filters": {
+            "all": "Alles",
+            "chats": "Chats",
+            "automations": "Automatiseringen",
+            "needs": "Actie nodig"
+        },
+        "markAllRead": {
+            "title": "Alles als gelezen markeren?",
+            "description": "{count, plural, one {# thread verdwijnt} other {# threads verdwijnen}} uit deze lijst. Verzoeken die nog op een antwoord wachten worden ook weggehaald, zonder dat ze beantwoord zijn.",
+            "confirm": "Alles als gelezen markeren"
+        },
+        "emptyNeeds": "Er wacht niets op je.",
+        "emptyThreads": "Nog geen thread.",
+        "emptyAutomations": "Nog geen automatische uitvoering.",
+        "running": "Wordt uitgevoerd",
+        "startedBy": "Gestart door {name}",
+        "moreFor": "Meer opties voor {title}",
+        "loadOlderFailed": "Oudere threads laden mislukt. Opnieuw proberen"
+    },
+    "agentComputerThumbnail": {
+        "working": "Aan het werk op zijn computer",
+        "live": "Zijn computer",
+        "computer": "Computer",
+        "wentAway": "Het scherm is verdwenen"
+    },
+    "agentView": {
+        "closePanel": "Paneel sluiten",
+        "views": {
+            "apps": "Apps",
+            "skills": "Skills",
+            "knowledge": "Kennis",
+            "files": "Bestanden",
+            "data": "Database",
+            "routines": "Routines",
+            "activity": "Activiteit",
+            "settings": "Instellingen"
+        },
+        "tabs": {
+            "services": "Apps",
+            "mcp": "MCP",
+            "skills": "Skills",
+            "memories": "Kennis",
+            "files": "Bestanden",
+            "published": "Gepubliceerd",
+            "data": "Database",
+            "scheduled": "Gepland",
+            "triggers": "Triggers",
+            "monitoring": "Monitoring",
+            "logs": "Logboeken",
+            "settings": "Algemeen",
+            "tools": "Mogelijkheden",
+            "setup": "Installeren"
+        }
+    },
+    "openChatsTabs": {
+        "closeTab": "{title} sluiten",
+        "closeTabMenu": "Tabblad sluiten",
+        "newThread": "Nieuwe thread",
+        "general": "Algemeen"
+    },
+    "resumeChat": {
+        "continue": "<verb>Doorgaan</verb> <name>{title}</name>",
+        "dismiss": "Sluiten",
+        "untitled": "Nieuw gesprek"
+    },
+    "sessionRename": {
+        "rename": "Hernoemen",
+        "label": "Naam van het gesprek",
+        "failed": "Hernoemen mislukt. Opnieuw proberen."
+    },
+    "threadBranch": {
+        "needs": "Actie nodig",
+        "error": "Fout",
+        "opener": {
+            "schedule": "Geplande uitvoering · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Gevraagd door {name}",
+            "askedByUnknown": "Gevraagd door een andere coworker",
+            "started": "Een thread gestart"
+        }
+    },
+    "floating": {
+        "backToChat": "Terug naar de chat"
+    },
+    "agentPanelServices": {
+        "uninstallFailed": "App deïnstalleren mislukt",
+        "removeServerFailed": "Server verwijderen mislukt",
+        "loadServerFailed": "Kon deze server niet laden vanuit de engine.",
+        "alternativeLoadFailed": "Kon {name} niet laden.",
+        "signInHint": "Log in op {host} zodat de coworker de tools kan gebruiken.",
+        "searchPlaceholder": "Apps zoeken…",
+        "installed": "Geïnstalleerd",
+        "library": "Bibliotheek",
+        "libraryHint": "Koppel een nieuwe app.",
+        "vault": "Vault",
+        "noMatch": "Geen app gevonden voor \"{query}\"",
+        "needsAuthHint": "Je moet eerst inloggen bij deze app voordat de coworker hem kan gebruiken. Klik op Koppelen.",
+        "needsConfigHint": "Deze app heeft inloggegevens nodig voordat de coworker hem kan gebruiken. Klik op Configureren om hem in te stellen.",
+        "errorHint": "Deze app werkt niet meer. Open de app om hem opnieuw in te stellen.",
+        "configure": "Configureren",
+        "connect": "Koppelen",
+        "account": "Account",
+        "reconnect": "Opnieuw koppelen",
+        "edit": "Bewerken",
+        "accounts": "{count, plural, one {# account} other {# accounts}}",
+        "uninstallConfirm": "{name} deïnstalleren?",
+        "uninstallLabeledConfirm": "{name} ({label}) deïnstalleren?",
+        "uninstallDescription": "De coworker verliest deze service en zijn tools. De verbinding wordt ingetrokken, dus als je opnieuw installeert, moet je opnieuw koppelen.",
+        "uninstallAction": "Deïnstalleren",
+        "requestHint": "Nog niet gevonden? We voegen de app toe die je nodig hebt.",
+        "requestApp": "App aanvragen",
+        "vaultAdd": "Toevoegen",
+        "vaultShared": "Elke coworker krijgt dit uit de Vault. Wijzig het daar.",
+        "vaultReady": "Beschikbaar voor deze coworker",
+        "vaultRemoveConfirm": "{name} van deze coworker verwijderen?",
+        "vaultRemoveDescription": "Het blijft in de Vault, voor de andere coworkers en voor later.",
+        "vaultRemoveAction": "Verwijderen",
+        "vaultAttachFailed": "Kon {name} niet toevoegen"
+    },
+    "agentPanelMcp": {
+        "unreachableTitle": "Engine onbereikbaar",
+        "unreachableDescription": "Kon de engine voor deze coworker niet bereiken.",
+        "new": "Nieuw",
+        "emptyTitle": "Nog geen MCP-servers",
+        "emptyDescription": "MCP-servers geven je coworker extra tools naast ingebouwde apps. Voeg er een toe om zijn mogelijkheden uit te breiden.",
+        "appBadge": "App",
+        "count": "{count, plural, one {# MCP-server} other {# MCP-servers}}"
+    },
+    "mcpOAuthAuthorize": {
+        "discoveryFailed": "OAuth-provider niet gevonden",
+        "authorizationFailed": "Autorisatie mislukt",
+        "startFailed": "OAuth starten mislukt",
+        "discovering": "OAuth-provider wordt opgezocht…",
+        "connected": "Verbonden",
+        "retry": "Opnieuw proberen",
+        "waiting": "Wachten op autorisatie…",
+        "connect": "Koppelen",
+        "askCoworker": "De coworker vragen",
+        "askNamed": "{name} vragen",
+        "useBrowserPrompt": "{app} laat {brand} niet verbinden met zijn MCP-server. Open {app} daarom in je browser en vraag het me als je wilt dat ik inlog."
+    },
+    "mcpServerEditor": {
+        "invalidName": "De naam moet 1-64 tekens zijn: letters, cijfers, underscores of koppeltekens.",
+        "storeCredentialsFailed": "Inloggegevens opslaan mislukt",
+        "saveFailed": "Opslaan mislukt",
+        "deleteFailed": "Verwijderen mislukt",
+        "secretWarning": "Hier staat een geheim. Bij opslaan gaat het naar de engine en wordt het een {token}.",
+        "titleReadOnly": "MCP-server",
+        "titleEdit": "MCP-server bewerken",
+        "titleNew": "Nieuwe MCP-server",
+        "providedByApp": "Deze MCP-server komt van een app en wordt automatisch beheerd.",
+        "name": "Naam",
+        "nameHelper": "Tools worden samengevoegd als \"{prefix}_{tool}\".",
+        "namePrefixFallback": "naam",
+        "transport": "Transport",
+        "command": "Opdracht",
+        "arguments": "Argumenten",
+        "argumentsHelper": "Eén argument per regel.",
+        "argumentsHelperEditable": "Eén argument per regel. Klik op een gemarkeerde {token} om de waarde erachter te wijzigen.",
+        "url": "URL",
+        "urlHelper": "Klik op een gemarkeerde {token} om de waarde erachter te wijzigen.",
+        "environment": "Omgeving",
+        "environmentHelper": "Eén KEY=waarde per regel. Waarden worden op de engine opgeslagen.",
+        "environmentHelperEditable": "Eén KEY=waarde per regel. Waarden worden op de engine opgeslagen; klik op een gemarkeerde {token} om de waarde erachter te wijzigen.",
+        "headers": "Headers",
+        "headersHelper": "Eén Header=waarde per regel. Gaat mee met elk verzoek (voor authenticatie).",
+        "headersHelperEditable": "Eén Header=waarde per regel. Gaat mee met elk verzoek (voor authenticatie). Klik op een gemarkeerde {token} om de waarde erachter te wijzigen.",
+        "deleteServer": "Server verwijderen",
+        "deleteConfirm": "{name} verwijderen?",
+        "deleteConfirmUnnamed": "Deze server verwijderen?",
+        "deleteDescription": "De coworker verliest elke tool van deze server. De opgeslagen variabelen verdwijnen ook.",
+        "saveChanges": "Wijzigingen opslaan",
+        "createServer": "Server maken",
+        "nameProposed": "{source, select, address {Voorgesteld op basis van het adres, wijzig het gerust} other {Voorgesteld op basis van het pakket, wijzig het gerust}}",
+        "transportGuessed": "Afgeleid uit het adres",
+        "incomplete": "Geef elke server een naam en een opdracht of een adres",
+        "duplicateName": "Twee servers heten \"{name}\"",
+        "addServers": "{count} servers toevoegen"
+    },
+    "mcpVariableToken": {
+        "editVariable": "Variabele {name} bewerken",
+        "statusSaved": "Opgeslagen",
+        "statusEngine": "Ingesteld op engine",
+        "statusUnset": "Niet ingesteld",
+        "placeholderOverride": "Vul een waarde in om te overschrijven",
+        "placeholderNew": "Vul een waarde in",
+        "helperSaved": "Opgeslagen op de engine en nooit meer getoond. Typ een nieuwe waarde om hem te vervangen.",
+        "helperEngine": "Komt uit de omgeving van de engine. Een opgeslagen waarde overschrijft hem voor deze coworker.",
+        "helperUnset": "Opgeslagen op de engine, buiten bereik van de browser en de database.",
+        "remove": "{name} verwijderen",
+        "save": "Opslaan",
+        "removeConfirm": "{name} verwijderen?",
+        "removeDescription": "De waarde wordt van de engine verwijderd. Elke server die deze variabele gebruikt, werkt pas weer als je hem opnieuw instelt.",
+        "removeAction": "Verwijderen"
+    },
+    "agentPanelTools": {
+        "unreachable": "Kon de engine voor deze coworker niet bereiken.",
+        "updateFailed": "Bijwerken mislukt",
+        "lockedByKind": "De Chief of Staff houdt deze altijd.",
+        "unavailableTitle": "Mogelijkheden niet beschikbaar",
+        "intro": "Kies wat deze coworker kan doen. Wijzigingen gelden vanaf de volgende uitvoering.",
+        "about": "Over {capability}",
+        "includes": "Bevat",
+        "selfImprovement": {
+            "allowToolInstall": {
+                "label": "Tools en MCP installeren",
+                "description": "Laat de coworker pakketten installeren met npm en MCP-servers registreren."
+            },
+            "allowSoulEdit": {
+                "label": "Eigen soul bewerken",
+                "description": "Laat de coworker zijn identiteit in SOUL.md herschrijven."
+            },
+            "autoMemory": {
+                "label": "Automatisch geheugen",
+                "description": "Herinneringen na elke beurt automatisch bijhouden."
+            }
+        },
+        "capabilities": {
+            "filesystem": {
+                "label": "Bestanden lezen en schrijven",
+                "blurb": "Werken met bestanden in zijn werkruimte",
+                "help": "De coworker kan bestanden in zijn eigen werkruimte openen, maken en bewerken."
+            },
+            "shell": {
+                "label": "Opdrachten uitvoeren",
+                "blurb": "Opdrachten uitvoeren op zijn machine",
+                "help": "De coworker kan terminalopdrachten uitvoeren om tools te installeren en taken te automatiseren."
+            },
+            "web": {
+                "label": "Op het web zoeken",
+                "blurb": "Webpagina's zoeken en lezen",
+                "help": "De coworker kan op internet zoeken en webpagina's lezen om informatie te vinden."
+            },
+            "memory": {
+                "label": "Dingen onthouden",
+                "blurb": "Informatie opslaan en terugvinden",
+                "help": "De coworker kan feiten over uitvoeringen heen bewaren en later terughalen."
+            },
+            "db": {
+                "label": "Gegevens gebruiken",
+                "blurb": "Zijn database raadplegen",
+                "help": "De coworker kan gestructureerde gegevens in zijn eigen database lezen en schrijven."
+            },
+            "brain": {
+                "label": "Brain van het bedrijf gebruiken",
+                "blurb": "Lezen wat het bedrijf heeft gevalideerd",
+                "help": "De coworker kan de Brain doorzoeken en lezen, de pagina's die je team over het bedrijf heeft gevalideerd, en wijzigingen voorstellen die jij controleert voordat er iets wordt opgeslagen."
+            },
+            "sharedDb": {
+                "label": "Gedeelde gegevens gebruiken",
+                "blurb": "De gedeelde database raadplegen",
+                "help": "De coworker kan de database lezen en schrijven die alle coworkers van de werkruimte delen."
+            },
+            "skills": {
+                "label": "Skills gebruiken",
+                "blurb": "Geïnstalleerde skills uitvoeren",
+                "help": "De coworker kan de skills gebruiken die je voor speciale taken hebt geïnstalleerd."
+            },
+            "self": {
+                "label": "Zichzelf verbeteren",
+                "blurb": "Eigen instellingen aanpassen",
+                "help": "De coworker kan zijn eigen instructies en configuratie na verloop van tijd verfijnen."
+            },
+            "schedule": {
+                "label": "Taken inplannen",
+                "blurb": "Werk voor later inplannen",
+                "help": "De coworker kan taken inplannen die automatisch op een gekozen tijd worden uitgevoerd."
+            },
+            "trigger": {
+                "label": "Reageren op webhooks",
+                "blurb": "Starten als een andere app hem aanroept",
+                "help": "De coworker kan openbare URL's aanbieden die een uitvoering starten als een externe dienst ze aanroept."
+            },
+            "callAgent": {
+                "label": "Samenwerken met andere coworkers",
+                "blurb": "Werk overdragen aan collega's",
+                "help": "De coworker kan werk overdragen aan andere coworkers van de werkruimte."
+            },
+            "team": {
+                "label": "Andere coworkers bekijken",
+                "blurb": "Hun routines en uitvoeringen lezen",
+                "help": "De coworker kan de andere coworkers van de werkruimte bekijken: hun status, geplande taken, triggers en recente uitvoeringen, met de tools die elke uitvoering aanriep als hij een fout moet begrijpen. Hij kan niets wijzigen. Een uitvoering kan gegevens bevatten uit de gekoppelde apps van de andere coworker."
+            },
+            "aiProviders": {
+                "label": "Zijn AI-providers bekijken",
+                "blurb": "Gebruikt model, tegoed en limieten",
+                "help": "De coworker kan zien op welke AI-provider en welk model hij draait, welke andere providers aan de werkruimte gekoppeld zijn en wat er bij elk nog over is: het {brand}-tegoed en de limieten van een Claude-, Codex- of OpenCode-abonnement. Hij kan niets wijzigen."
+            },
+            "askUser": {
+                "label": "Jou vragen stellen",
+                "blurb": "Pauzeren voor een vraag met antwoordopties",
+                "help": "De coworker kan pauzeren en je een vraag met antwoordopties stellen voordat hij verdergaat."
+            },
+            "requestApproval": {
+                "label": "Om goedkeuring vragen",
+                "blurb": "Wachten op jouw akkoord",
+                "help": "De coworker kan pauzeren en je vragen een actie goed of af te keuren voordat die wordt uitgevoerd."
+            },
+            "cards": {
+                "label": "Kaarten tonen in de chat",
+                "blurb": "Een tabel of bestand direct tonen",
+                "help": "De coworker kan een voorbeeldkaart in het gesprek plaatsen: de eerste rijen van een van zijn tabellen, of een bestand uit zijn werkruimte, die je met één klik opent."
+            },
+            "quickReplies": {
+                "label": "Antwoorden voorstellen",
+                "blurb": "Antwoorden met één klik bieden",
+                "help": "De coworker kan een bericht afsluiten met maximaal drie korte antwoorden die je met één klik verstuurt, zoals \"Zoek er nog 100\"."
+            },
+            "computer": {
+                "label": "Zijn computer gebruiken",
+                "blurb": "Zijn eigen scherm zien en bedienen",
+                "help": "De coworker kan naar zijn eigen bureaublad kijken en klikken, typen en scrollen in zijn browser, zijn bestanden en zijn terminal, voor werk dat met de hand in een app of site moet. Je kunt live meekijken, en hij pauzeert zolang jij het scherm bedient."
+            },
+            "remoteComputers": {
+                "label": "Gekoppelde computers gebruiken",
+                "blurb": "Werken op pc's die mensen koppelden",
+                "help": "De coworker kan opdrachten uitvoeren, bestanden lezen en schrijven en lange taken starten op de computers die mensen vanuit de {brand}-desktopapp aan de werkruimte hebben gekoppeld, genoemd met #. Elke opdracht en elke map buiten de toegestane wacht op het ja van de persoon in de chat, tenzij de eigenaar van de computer iets anders heeft bepaald."
+            },
+            "paidData": {
+                "label": "Leads, SEO en socialemediagegevens",
+                "blurb": "Betaald met je {brand}-credits",
+                "help": "De coworker kan prospects vinden, met hun zakelijke e-mailadressen, telefoonnummers en bedrijfsgegevens, zoekvolumes, zoekwoordideeën en backlinks bekijken, Google-resultaten en lokale bedrijven lezen, en openbare profielen en posts lezen op LinkedIn, TikTok, Instagram, X, YouTube, Facebook en Reddit, zonder abonnement op Apollo, Semrush of een scraper. Elke aanroep wordt betaald met je {brand}-credits, en de coworker vraagt je eerst een geschatte prijs goed te keuren."
+            },
+            "requestSecret": {
+                "label": "Om inloggegevens vragen",
+                "blurb": "Pauzeren voor een sleutel, veilig ingevoerd",
+                "help": "De coworker kan pauzeren en je in een afgeschermd formulier om een API-sleutel of token vragen. De waarde wordt opgeslagen als coworkervariabele en komt nooit in het gesprek."
+            }
+        },
+        "paidDataAlwaysAllow": {
+            "label": "Uitgeven zonder te vragen",
+            "description": "Sla de goedkeuring van kosten over, zodat geplande uitvoeringen en overgedragen taken betaalde gegevens gebruiken als je er niet bent."
+        }
+    },
+    "agentPanelTriggers": {
+        "new": "Nieuw",
+        "emptyTitle": "Nog geen triggers",
+        "emptyDescription": "Een trigger geeft je coworker een openbare URL. Zodra een andere dienst die aanroept, start de coworker een uitvoering met de ontvangen payload.",
+        "summary": "{methods} · {count, plural, one {# aanroep} other {# aanroepen}}",
+        "paused": "gepauzeerd",
+        "neverCalled": "Nog nooit aangeroepen",
+        "count": "{count, plural, one {# trigger} other {# triggers}}"
+    },
+    "triggerEditor": {
+        "saveFailed": "Opslaan mislukt",
+        "rotateFailed": "Geheim vernieuwen mislukt",
+        "deleteFailed": "Verwijderen mislukt",
+        "titleEdit": "Trigger bewerken",
+        "titleReadOnly": "Trigger",
+        "titleNew": "Nieuwe trigger",
+        "history": "Geschiedenis",
+        "name": "Naam",
+        "nameLockedHelper": "De naam kan niet wijzigen (hij bepaalt de URL).",
+        "nameHelper": "De URL wordt van deze naam afgeleid.",
+        "namePlaceholder": "GitHub-push",
+        "description": "Beschrijving",
+        "descriptionPlaceholder": "Start als er een commit op main komt",
+        "methods": "Toegestane methoden",
+        "methodsGetHelper": "GET is voor diensten die alleen een gewone URL kunnen aanroepen. Linkvoorbeelden en bezoeken via een browser worden genegeerd.",
+        "methodsHelper": "De meeste diensten sturen POST.",
+        "modelHelper": "Het model waarmee deze trigger draait als hij afgaat. Vereist de API-sleutel van de provider.",
+        "enabled": "Ingeschakeld",
+        "prompt": "Triggerprompt",
+        "promptDialogTitle": "Triggerprompt bewerken",
+        "promptHelper": "Wat de coworker uitvoert als de URL wordt aangeroepen (elke keer een nieuwe sessie). De payload van de aanroeper staat eronder.",
+        "promptPlaceholder": "Er is net een commit binnengekomen. Bekijk de diff in de payload en zet een samenvatting in Slack.",
+        "delete": "Trigger verwijderen",
+        "deleteConfirm": "{name} verwijderen?",
+        "deleteConfirmUnnamed": "Deze trigger verwijderen?",
+        "deleteDescription": "De webhook-URL reageert meteen niet meer. Alles wat hem nog aanroept, gaat mislukken.",
+        "saveChanges": "Wijzigingen opslaan",
+        "create": "Trigger maken"
+    },
+    "triggerUrlField": {
+        "label": "Webhook-URL",
+        "noSecretHelper": "Vernieuwen maakt een nieuw geheim met de bijbehorende URL.",
+        "noSecret": "Deze trigger heeft nog geen geheim, dus ook geen URL.",
+        "getUrl": "URL ophalen",
+        "helper": "Iedereen met deze URL kan een uitvoering starten. Behandel hem als een geheim. Kopiëren, een voorbeeld in een chat of openen in een browser start niets.",
+        "copy": "Webhook-URL kopiëren",
+        "rotateConfirm": "Webhookgeheim vernieuwen?",
+        "rotateDescription": "De huidige URL werkt meteen niet meer. Je moet de nieuwe plakken overal waar deze trigger vandaan wordt aangeroepen.",
+        "rotateAction": "Vernieuwen",
+        "rotate": "Geheim vernieuwen"
+    },
+    "agentPanelScheduled": {
+        "new": "Nieuw",
+        "emptyTitle": "Nog geen geplande taken",
+        "emptyDescription": "Vraag je coworker iets volgens een schema te doen (een dagrapport, een wekelijks overzicht) en de terugkerende taken verschijnen hier.",
+        "paused": "gepauzeerd",
+        "noExecutions": "Nog geen uitvoeringen",
+        "picker": {
+            "when": "Wanneer",
+            "notSet": "Niet ingesteld",
+            "describe": "Beschrijf het schema",
+            "describePlaceholder": "elke werkdag om 8:00",
+            "update": "Schema bijwerken"
+        },
+        "editor": {
+            "saveFailed": "Opslaan mislukt",
+            "runFailed": "Taak uitvoeren mislukt",
+            "deleteFailed": "Verwijderen mislukt",
+            "titleEdit": "Taak bewerken",
+            "titleReadOnly": "Taak",
+            "titleNew": "Nieuwe taak",
+            "history": "Geschiedenis",
+            "name": "Naam",
+            "nameLockedHelper": "De naam kan niet wijzigen (hij bepaalt de slug).",
+            "namePlaceholder": "Dagelijks overzicht",
+            "description": "Beschrijving",
+            "descriptionPlaceholder": "Ochtendsamenvatting",
+            "timezone": "Tijdzone",
+            "modelHelper": "Het model waarmee deze taak draait als hij start. Vereist de API-sleutel van de provider.",
+            "enabled": "Ingeschakeld",
+            "prompt": "Taakprompt",
+            "promptDialogTitle": "Taakprompt bewerken",
+            "promptHelper": "De prompt die de coworker uitvoert als de taak start (elke keer een nieuwe sessie).",
+            "promptPlaceholder": "Vat de notities van gisteren samen en mail me een overzicht.",
+            "setupPendingContinue": "Testuitvoering kan zodra de installatie klaar is. <link>Ga verder met instellen</link>",
+            "setupPendingStart": "Testuitvoering kan zodra de installatie klaar is. Start die eerst vanuit de chat.",
+            "delete": "Taak verwijderen",
+            "deleteConfirm": "{name} verwijderen?",
+            "deleteConfirmUnnamed": "Deze taak verwijderen?",
+            "deleteDescription": "De taak start niet meer en het schema wordt verwijderd. Uitvoeringen die hij al deed, blijven bewaard.",
+            "testRun": "Testuitvoering",
+            "saveChanges": "Wijzigingen opslaan",
+            "create": "Taak maken"
+        },
+        "count": "{count, plural, one {# geplande taak} other {# geplande taken}}",
+        "script": {
+            "runInstead": "Voer liever een opdracht uit, zonder model",
+            "instructionInstead": "Schrijf liever een instructie",
+            "runsOn": "Draait op",
+            "workspaceMachine": "Werkruimtemachine",
+            "linkedComputer": "{name} (gekoppelde computer)",
+            "unlinkedComputer": "Een niet meer gekoppelde computer",
+            "onlineOnly": "Draait alleen als deze computer online is.",
+            "command": "Opdracht",
+            "folder": "Map",
+            "stopAfter": "Stoppen na",
+            "timeoutMinutes": "{minutes} min",
+            "timeoutHours": "{hours, plural, one {# uur} other {# uur}}",
+            "notifyFailures": "Alleen melden als het mislukt",
+            "notifyHelper": "Elke uitvoering bewaart zijn uitvoer en exitcode.",
+            "runNow": "Nu uitvoeren",
+            "neverRan": "Nooit uitgevoerd",
+            "rowSucceeded": "Exit 0 in {duration} · {time}",
+            "rowFailed": "Mislukt, exit {code} · {time}",
+            "rowFailedNoCode": "Mislukt · {time}",
+            "cardSucceeded": "Geslaagd",
+            "cardFailed": "Mislukt, exitcode {code}",
+            "cardFailedNoCode": "Mislukt",
+            "running": "Wordt uitgevoerd",
+            "exitCode": "exit {code}",
+            "noExitCode": "geen exitcode",
+            "noOutput": "Er kwam geen uitvoer."
+        }
+    },
+    "taskNotifyField": {
+        "label": "Meld het me",
+        "muted": "Deze coworker staat op stil"
+    },
+    "taskOutcomeFooter": {
+        "lastRun": "uitgevoerd {time} geleden",
+        "neverRan": "Nooit uitgevoerd",
+        "failed": "Mislukt",
+        "done": "Klaar"
+    },
+    "modelsShared": {
+        "boxManageReason": "Alleen een beheerder of manager van deze Box kan dit wijzigen",
+        "creditPaused": "{brand}-credits zijn gepauzeerd",
+        "creditNotIncluded": "Je abonnement bevat geen {brand}-tegoed"
+    },
+    "modelSelector": {
+        "setUp": "Model instellen",
+        "defaultLabel": "Standaard · {model}",
+        "select": "Model kiezen",
+        "loading": "Laden",
+        "empty": "Geen modellen beschikbaar",
+        "workspaceDefault": "Standaard van werkruimte",
+        "coworkerDefault": "Standaard van coworker",
+        "setCoworkerDefault": "Als coworkerstandaard instellen",
+        "makeDefault": "{model} standaard maken voor deze coworker",
+        "refused": "{model} · {reason}. Kies hieronder een ander model.",
+        "pillWithEffort": "{model} · {effort}",
+        "reasoning": "Redeneren",
+        "reasoningOf": "Redeneren van {model}",
+        "effortDefault": "Standaard",
+        "effortLow": "Laag",
+        "effortMedium": "Gemiddeld",
+        "effortHigh": "Hoog",
+        "effortDefaultHint": "Keuze van provider",
+        "effortLowHint": "Snelle antwoorden",
+        "effortMediumHint": "Gebalanceerd",
+        "effortHighHint": "Denkt langer na"
+    },
+    "modelPickerProviders": {
+        "pitch": {
+            "claude": {
+                "plan": "Claude Pro of Max",
+                "hint": "Log in met je Claude-account",
+                "nudge": "Heb je Claude Pro of Max?"
+            },
+            "codex": {
+                "plan": "ChatGPT Plus of Pro",
+                "hint": "Log in met je ChatGPT-account",
+                "nudge": "Heb je ChatGPT Plus of Pro?"
+            },
+            "grok": {
+                "plan": "SuperGrok",
+                "hint": "Log in met je xAI-account",
+                "nudge": "Heb je SuperGrok?"
+            }
+        },
+        "hints": {
+            "claude": "Pro of Max",
+            "codex": "Plus of Pro",
+            "anthropic": "Claude-modellen",
+            "openai": "GPT-modellen",
+            "google": "Gemini-modellen",
+            "openrouter": "Elk model",
+            "grok": "SuperGrok"
+        },
+        "pitchHeading": "Gebruik het abonnement dat je al betaalt",
+        "connect": "Koppelen",
+        "addProvider": "Provider toevoegen",
+        "sections": {
+            "subscription": "Abonnement",
+            "api": "API-sleutel"
+        },
+        "connected": "Verbonden",
+        "manage": "Koppelingen beheren"
+    },
+    "runModelField": {
+        "label": "Model",
+        "placeholder": "Kies een model",
+        "coworkerDefault": "Standaard van coworker",
+        "coworkerDefaultWithModel": "Coworkerstandaard · {model}",
+        "current": "Huidig"
+    },
+    "planLimitHint": {
+        "windows": {
+            "session": "Sessie",
+            "fiveHour": "5 uur",
+            "weekly": "Wekelijks",
+            "monthly": "Maandelijks",
+            "modelWeekly": "{label} per week",
+            "modelWeeklyUnnamed": "Model per week"
+        },
+        "windowUsed": "{name}: {percent} gebruikt",
+        "windowResets": "{name}: {percent} gebruikt, reset {when}",
+        "paused": "Gepauzeerd",
+        "notIncluded": "Niet inbegrepen",
+        "credit": {
+            "usedUpOn": "Maandcredits op, weer beschikbaar op {date}",
+            "usedUpNextMonth": "Maandcredits op, volgende maand weer beschikbaar",
+            "usageOn": "Maandcredits: {percent}% gebruikt, reset op {date}",
+            "usageNextMonth": "Maandcredits: {percent}% gebruikt, reset volgende maand"
+        }
+    },
+    "skillEditor": {
+        "titleView": "Skill",
+        "titleEdit": "Skill bewerken",
+        "titleNew": "Nieuwe skill",
+        "download": "Skill downloaden",
+        "connectorManaged": "Deze skill komt van een app en wordt automatisch beheerd.",
+        "name": "Naam",
+        "nameLocked": "De naam kan niet wijzigen (hij bepaalt de slug).",
+        "namePlaceholder": "Webonderzoek",
+        "description": "Beschrijving",
+        "descriptionPlaceholder": "Hoe je een onderwerp onderzoekt",
+        "procedure": "Werkwijze",
+        "procedureDialogTitle": "Werkwijze bewerken",
+        "procedurePlaceholder": "1. Bronnen bepalen\n2. Ophalen\n3. Samenvatten",
+        "delete": "Skill verwijderen",
+        "deleteTitle": "{name} verwijderen?",
+        "deleteTitleUnnamed": "Deze skill verwijderen?",
+        "deleteDescription": "De skill en alle bijbehorende bestanden worden van de coworker verwijderd. Dit kan niet ongedaan worden.",
+        "saveChanges": "Wijzigingen opslaan",
+        "create": "Skill maken",
+        "saveFailed": "Opslaan mislukt",
+        "downloadFailed": "Skill downloaden mislukt",
+        "deleteFailed": "Verwijderen mislukt"
+    },
+    "skillFileEditor": {
+        "readFailed": "Kon dit bestand niet lezen",
+        "saveFailed": "Opslaan mislukt",
+        "deleteFailed": "Verwijderen mislukt",
+        "truncated": "Dit bestand is te groot om hier te bewerken; alleen de eerste 100 000 tekens worden getoond.",
+        "delete": "Bestand verwijderen",
+        "deleteTitle": "{path} verwijderen?",
+        "deleteDescription": "Het bestand wordt uit de skill verwijderd. Dit kan niet ongedaan worden.",
+        "saveChanges": "Wijzigingen opslaan"
+    },
+    "skillFilesSection": {
+        "label": "Bijgevoegde bestanden",
+        "helper": "Lange checklists, verzamelingen en corpora staan hier. De coworker leest er een alleen als de werkwijze ernaar verwijst.",
+        "empty": "Geen bijgevoegde bestanden.",
+        "pathRequired": "Vul een bestandspad in, bijvoorbeeld references/checklist.md",
+        "createFailed": "Bestand maken mislukt",
+        "deleteFailed": "Bestand verwijderen mislukt",
+        "deleteLabel": "{path} verwijderen",
+        "deleteTitle": "{path} verwijderen?",
+        "deleteDescription": "Het bestand wordt uit de skill verwijderd. Dit kan niet ongedaan worden.",
+        "add": "Toevoegen",
+        "cancel": "Annuleren",
+        "addFile": "Bestand toevoegen"
+    },
+    "agentPanelSkills": {
+        "notFound": "Skill niet gevonden",
+        "fileTooLarge": "Bestand is te groot (max. 10 MB)",
+        "importFailed": "Skill importeren mislukt",
+        "folderImportFailed": "importeren mislukt",
+        "folderFailure": "{name}: {error}",
+        "readFolderFailed": "Map lezen mislukt",
+        "imported": "{count, plural, one {# skill} other {# skills}} geïmporteerd",
+        "importedSkipped": "{count, plural, one {# skill} other {# skills}} geïmporteerd, {skipped, plural, one {# niet-tekstbestand} other {# niet-tekstbestanden}} overgeslagen",
+        "upload": "Uploaden",
+        "markdownFile": "Markdownbestand",
+        "skillFolder": "Skillmap",
+        "newSkill": "Nieuw",
+        "emptyTitle": "Nog geen skills",
+        "emptyDescription": "Skills zijn herbruikbare stapsgewijze instructies die je coworker leert, zodat hij terugkerende taken elke keer op dezelfde manier doet.",
+        "appBadge": "App",
+        "count": "{count, plural, one {# skill} other {# skills}}",
+        "ownGroup": "Alleen {name}",
+        "brainGroup": "Uit de Brain",
+        "toBrain": "Naar de Brain",
+        "toBrainHint": "Verplaats hem naar de Brain, waar elke coworker hem kan gebruiken",
+        "sharedToBrain": "{name} staat in de Brain"
+    },
+    "shareAgentDialog": {
+        "titleLink": "Je deellink",
+        "titleShare": "{name} delen",
+        "descriptionLink": "Stuur hem naar wie een kopie moet krijgen. Een account is nog niet nodig.",
+        "descriptionShare": "Kies wat met de kopie meegaat. Alles wat er een coworker van maakt, gaat al mee.",
+        "done": "Klaar",
+        "cancel": "Annuleren",
+        "packing": "Coworker inpakken…",
+        "createLink": "Link maken",
+        "carried": {
+            "memories": "{count, plural, one {# herinnering} other {# herinneringen}}",
+            "database": "zijn database ({size}, niet gescand op geheimen)",
+            "files": "{count, plural, one {# werkruimtebestand} other {# werkruimtebestanden}}"
+        },
+        "confirmTitle": "{name} met zijn gegevens versturen?",
+        "confirmDescription": "De kopie bevat {items}. Iedereen met de link kan alles lezen tot je hem intrekt."
+    },
+    "shareAgentLink": {
+        "label": "Deellink",
+        "reused": "Er bestond al een link met dezelfde antwoorden voor deze coworker, dus je krijgt die in plaats van een tweede kopie.",
+        "fresh": "Iedereen met deze link kan een kopie van deze coworker aan zijn eigen board toevoegen. Trek hem in wanneer je wilt.",
+        "copy": "Deellink kopiëren"
+    },
+    "shareAgentOptions": {
+        "memories": "Herinneringen",
+        "memoriesCount": "{count, plural, one {# herinnering} other {# herinneringen}} · {size}",
+        "memoriesEmpty": "Nog niets onthouden",
+        "database": "Coworkerdatabase",
+        "databaseSize": "{size} · niet gescand op geheimen",
+        "databaseEmpty": "Nog geen tabellen",
+        "files": "Werkruimtebestanden",
+        "filesCount": "{count, plural, one {# bestand} other {# bestanden}} · {size}",
+        "filesEmpty": "Nog geen bestanden"
+    },
+    "shareAgentSafety": {
+        "title": "Gevoelige gegevens gaan er niet mee",
+        "description": "API-sleutels, gekoppelde accounts en chatgeschiedenis verlaten nooit je werkruimte, wat je hierboven ook kiest. Bestanden die inloggegevens lijken te bevatten, vallen weg, en apps komen ontkoppeld aan, zodat wie de link opent zelf toegang geeft."
+    },
+    "sharedLinksSection": {
+        "revokeFailed": "Kon deze link niet intrekken",
+        "revoked": "Link ingetrokken",
+        "revokedDescription": "De kopie die erbij hoorde, is verwijderd. Wie hem nu opent, krijgt niets.",
+        "label": "Deellinks",
+        "helper": "Iedereen met zo'n link kan een kopie van deze coworker aan zijn eigen board toevoegen.",
+        "carried": {
+            "memories": "Herinneringen",
+            "database": "Database",
+            "files": "Bestanden"
+        },
+        "notUsed": "Nog niet gebruikt",
+        "added": "{count, plural, one {# keer} other {# keer}} toegevoegd",
+        "agentOnly": "Alleen de coworker, geen gegevens",
+        "copy": "Deellink kopiëren",
+        "revokeTitle": "Deze deellink intrekken?",
+        "revokeDescription": "De kopie die erbij hoort, wordt meteen verwijderd. Wie de coworker al toevoegde, houdt die van hem.",
+        "revoke": "Intrekken",
+        "revokeLabel": "Deze link intrekken"
+    },
+    "sharedAgentContents": {
+        "memories": "{count, plural, one {# herinnering} other {# herinneringen}}",
+        "memoriesSubtitle": "Alles wat hij tot nu toe heeft geleerd",
+        "database": "Zijn database",
+        "databaseSubtitle": "Zijn eigen tabellen, met rijen",
+        "files": "{count, plural, one {# werkruimtebestand} other {# werkruimtebestanden}}",
+        "keys": "{count, plural, one {# API-sleutel} other {# API-sleutels}}",
+        "keysSubtitle": "Zelf in te vullen",
+        "mcpAuth": "{count, plural, one {# dienst om opnieuw bij in te loggen} other {# diensten om opnieuw bij in te loggen}}",
+        "mcpAuthSubtitle": "Met je eigen accounts",
+        "agentOnly": "Alleen de coworker",
+        "agentOnlySubtitle": "Er gaan geen gegevens mee",
+        "connectorsNote": "Je koppelt deze met je eigen accounts.",
+        "triggersNote": "Elk krijgt een eigen nieuwe URL."
+    },
+    "useShareAgentFlow": {
+        "failedRequest": "Het verzoek is niet gelukt. Controleer je verbinding en probeer het opnieuw."
+    },
+    "agentTabs": {
+        "chat": {
+            "label": "Chat",
+            "description": "Praat met deze coworker"
+        },
+        "actions": {
+            "label": "Af te handelen",
+            "description": "Zaken die je aandacht nodig hebben"
+        },
+        "services": {
+            "label": "Apps",
+            "description": "Kant-en-klare integraties die deze coworker kan gebruiken"
+        },
+        "mcp": {
+            "label": "MCP",
+            "description": "Model Context Protocol-servers"
+        },
+        "skills": {
+            "label": "Skills",
+            "description": "Herbruikbare skills voor de coworker"
+        },
+        "data": {
+            "label": "Database",
+            "description": "Gegevens van deze coworker"
+        },
+        "memories": {
+            "label": "Kennis",
+            "description": "Wat deze coworker onthoudt"
+        },
+        "files": {
+            "label": "Bestanden",
+            "description": "Bestanden van deze coworker"
+        },
+        "published": {
+            "label": "Gepubliceerd",
+            "description": "Wat deze coworker publiceerde, en wie het kan openen"
+        },
+        "scheduled": {
+            "label": "Routines",
+            "description": "Terugkerende en geplande taken"
+        },
+        "triggers": {
+            "label": "Triggers",
+            "description": "Openbare URL's die een uitvoering starten"
+        },
+        "tools": {
+            "label": "Mogelijkheden",
+            "description": "Tools die deze coworker kan gebruiken"
+        },
+        "monitoring": {
+            "label": "Monitoring",
+            "description": "Gebruik, kosten en activiteit van deze coworker"
+        },
+        "logs": {
+            "label": "Logs",
+            "description": "Activiteit en uitvoeringslogs"
+        },
+        "setup": {
+            "label": "Installatie",
+            "description": "Wat deze coworker doet als iemand hem voor het eerst installeert"
+        },
+        "settings": {
+            "label": "Instellingen",
+            "description": "Deze coworker configureren"
+        }
+    },
+    "accessSummary": {
+        "youManage": "Je beheert deze coworker",
+        "youCanUse": "Je kunt deze coworker gebruiken",
+        "youManageViaBox": "Je beheert deze coworker via Box {box}",
+        "youCanUseViaBox": "Je kunt deze coworker gebruiken via Box {box}",
+        "viaBox": "via Box {box}",
+        "everyone": "Iedereen in de werkruimte",
+        "adminsOnly": "Alleen beheerders",
+        "peopleViaBox": "{count, plural, one {# persoon} other {# personen}}, via Box {box}"
+    },
+    "agentLockedOverlay": {
+        "saved": "Zijn gesprekken, geheugen, skills, schema's en bestanden zijn bewaard.",
+        "savedUntil": "Zijn gesprekken, geheugen, skills, schema's en bestanden blijven bewaard tot {date}.",
+        "paused": {
+            "title": "{name} is gepauzeerd met je werkruimte",
+            "subscribeToResume": "Neem een abonnement en {name} gaat precies verder waar hij stopte.",
+            "updatePaymentToResume": "Werk je betaling bij en {name} gaat precies verder waar hij stopte.",
+            "updatePayment": "Betaling bijwerken",
+            "subscribe": "Abonneren om te herstellen"
+        },
+        "sandboxArchived": {
+            "title": "{name} is gearchiveerd met je sandbox",
+            "requestReactivation": "Vraag vanaf het board een heractivering aan en {name} gaat precies verder waar hij stopte."
+        },
+        "restoring": {
+            "title": "{name} komt eraan",
+            "description": "Je werkruimte wordt hersteld. {name} wordt over een minuut of twee mee wakker."
+        },
+        "slot": {
+            "activateFailed": "Kon deze coworker niet activeren",
+            "backOnline": "{name} is weer online",
+            "inactive": "{name} is inactief",
+            "templateEnded": "Het sjabloonabonnement waar deze coworker vandaan kwam, is beëindigd. Koop het sjabloon opnieuw om hem terug te halen.",
+            "nothingLost": "Er is niets verloren: zijn herinneringen, bestanden en skills zijn er allemaal nog. Hij heeft alleen een vrije coworkerplaats nodig om weer te werken.",
+            "fixedLimit": "Deze werkruimte heeft een vast maximum aan coworkers. Vraag de ondersteuning om een hoger maximum.",
+            "upgradeToActivate": "Upgraden om te activeren",
+            "activeCount": "{active} van {max} coworkers actief",
+            "activating": "Activeren…",
+            "activate": "Activeren"
+        }
+    },
+    "panelsShared": {
+        "yourCoworker": "je coworker",
+        "closePanel": "Paneel sluiten"
+    },
+    "agentPanel": {
+        "threads": "Threads",
+        "coworkerCard": "Coworkerkaart"
+    },
+    "agentAccessRow": {
+        "label": "Toegang",
+        "manage": "Toegang beheren"
+    },
+    "agentCombobox": {
+        "unassigned": "Niet toegewezen",
+        "selectMany": "Coworkers kiezen",
+        "selectOne": "Kies een coworker",
+        "search": "Coworkers zoeken…",
+        "empty": "Geen coworkers gevonden"
+    },
+    "timezoneCombobox": {
+        "placeholder": "Kies een tijdzone",
+        "search": "Tijdzone zoeken…",
+        "empty": "Geen tijdzone gevonden"
+    },
+    "agentFileNavigation": {
+        "notFound": "Bestand niet gevonden"
+    },
+    "agentSetupFields": {
+        "yes": "Ja",
+        "no": "Nee",
+        "resetToDefault": "Terug naar het standaardsjabloon",
+        "useDefault": "Standaardsjabloon gebruiken",
+        "needsSetup": {
+            "label": "Moet deze coworker na installatie worden ingesteld?",
+            "helper": "Beantwoord dit één keer. Wie deze coworker installeert, ziet het resultaat, dus zonder antwoord kan hij niet worden gepubliceerd."
+        },
+        "instructions": {
+            "label": "Installatie-instructies",
+            "helper": "Geschreven voor de coworker, niet voor de gebruiker: hij leest dit en loodst de gebruiker er in de chat doorheen.",
+            "dialogTitle": "Installatie-instructies bewerken"
+        },
+        "resetConfirm": {
+            "title": "Terug naar het standaardsjabloon?",
+            "description": "Wat hier staat, wordt vervangen door de standaardinstructies. Dit kan niet ongedaan worden.",
+            "confirm": "Herstellen"
+        }
+    },
+    "agentPanelData": {
+        "unreachable": "Kon de engine voor deze coworker niet bereiken.",
+        "emptyTitle": "Nog geen tabellen",
+        "emptyDescription": "Je coworker heeft een eigen privédatabase. Als hij gestructureerde gegevens moet opslaan (contacten, resultaten, lijsten om bij te houden), maakt hij hier tabellen die je altijd kunt bekijken.",
+        "dialogTitle": "Coworkerdatabase",
+        "dialogDescription": "De privédatabase van deze coworker, op volledige grootte."
+    },
+    "agentSheetChat": {
+        "anotherCoworker": "een andere coworker",
+        "replyPlaceholder": "Antwoord in {title}...",
+        "startedBy": "Deze sessie is gestart door <b>{name}</b>"
+    },
+    "agentPanelChat": {
+        "notSetUp": "Deze coworker is nog niet ingesteld",
+        "setUp": "Nu instellen"
+    },
+    "agentPanelSetup": {
+        "unreachable": "Kon de engine voor deze coworker niet bereiken.",
+        "saveFailed": "Opslaan mislukt",
+        "intro": "Een kopie van deze agent komt aan in het account van iemand anders, zonder inloggegevens en zonder koppelingen. Deze instructies voert hij zelf uit de eerste keer dat die persoon hem opent.",
+        "saved": "Opgeslagen",
+        "saving": "Opslaan...",
+        "save": "Opslaan"
+    },
+    "agentPanelSettings": {
+        "unreachable": "Kon de engine voor deze coworker niet bereiken.",
+        "saveFailed": "Opslaan mislukt",
+        "name": "Naam",
+        "inactive": "Deze coworker is inactief, dus zijn configuratie kan niet worden geladen of gewijzigd.",
+        "soul": {
+            "label": "Soul (systeemprompt)",
+            "dialogTitle": "Systeemprompt bewerken",
+            "placeholder": "Je bent..."
+        },
+        "verbosity": {
+            "label": "Uitvoerigheid",
+            "helper": "Hoe lang zijn antwoorden zijn, niet hoeveel werk hij doet.",
+            "minimal": "Minimaal",
+            "concise": "Beknopt",
+            "normal": "Normaal",
+            "detailed": "Uitgebreid"
+        },
+        "notifications": {
+            "label": "Meldingen",
+            "choose": "Kies wat je bereikt"
+        },
+        "delete": "Coworker verwijderen",
+        "saved": "Opgeslagen",
+        "save": "Wijzigingen opslaan",
+        "appearance": "Uiterlijk"
+    },
+    "coworkerLook": {
+        "color": "Kleur",
+        "material": "Materiaal",
+        "eyes": "Ogen",
+        "mouth": "Mond",
+        "face": "Gezicht",
+        "sticker": "Sticker",
+        "shuffle": "Willekeurig",
+        "reset": "Standaard",
+        "customColor": "Eigen kleur",
+        "materialOptions": {
+            "classic": "Klassiek",
+            "fluffy": "Pluizig",
+            "plush": "Pluche",
+            "felt": "Vilt",
+            "knit": "Gebreid",
+            "clay": "Klei",
+            "rubber": "Rubber",
+            "glass": "Glas",
+            "chrome": "Chroom"
+        },
+        "colors": {
+            "sky": "Hemelsblauw",
+            "blue": "Blauw",
+            "indigo": "Indigo",
+            "violet": "Violet",
+            "purple": "Paars",
+            "pink": "Roze",
+            "rose": "Rozerood",
+            "orange": "Oranje",
+            "brown": "Bruin",
+            "lime": "Limoengroen",
+            "green": "Groen",
+            "teal": "Blauwgroen",
+            "graphite": "Grafiet"
+        },
+        "eyesOptions": {
+            "pill": "Pilvormige ogen",
+            "round": "Ronde ogen",
+            "happy": "Blije ogen",
+            "googly": "Wiebelogen",
+            "visor": "Vizier",
+            "sleepy": "Slaperige ogen",
+            "wink": "Knipoog",
+            "pixel": "Pixelogen",
+            "star": "Sterogen",
+            "heart": "Hartjesogen",
+            "dot": "Stipogen",
+            "brows": "Ogen met wenkbrauwen",
+            "cyclops": "Eén oog",
+            "shades": "Zonnebril",
+            "glasses": "Bril",
+            "sparkle": "Sprankelende ogen",
+            "line": "Gesloten ogen"
+        },
+        "mouthOptions": {
+            "none": "Geen mond",
+            "smile": "Glimlach",
+            "open": "Open mond",
+            "cat": "Kattenmond",
+            "flat": "Rechte mond"
+        },
+        "tooClose": {
+            "working": "Lijkt op de kleur van een werkende coworker. Die blijft wel bewegen en glanzen tijdens het werk.",
+            "error": "Lijkt op de kleur van een coworker met een fout: je ziet dan minder snel wanneer er iets misgaat.",
+            "waiting": "Lijkt op de kleur van een coworker die op je wacht: je ziet dan minder snel wanneer die wacht."
+        },
+        "stickerPicker": {
+            "search": "Stickers zoeken",
+            "searchIcons": "{count, number} pictogrammen zoeken",
+            "searchEmoji": "{count, number} emoji zoeken",
+            "picturePlaceholder": "Je eigen afbeelding",
+            "sources": {
+                "icons": "Pictogrammen",
+                "emoji": "Emoji",
+                "picture": "Afbeelding"
+            },
+            "popularIcons": "Populaire pictogrammen",
+            "allIcons": "Alle pictogrammen · {count, number}",
+            "icons": "Pictogrammen",
+            "emoji": "Emoji",
+            "typedEmoji": "Je emoji",
+            "categories": {
+                "people": "Smileys en mensen",
+                "nature": "Dieren en natuur",
+                "food": "Eten en drinken",
+                "activities": "Activiteiten",
+                "travel": "Reizen en plaatsen",
+                "objects": "Voorwerpen en werk",
+                "symbols": "Symbolen",
+                "flags": "Vlaggen"
+            },
+            "yourPicture": "Je afbeelding",
+            "nothing": "Niets gevonden voor \"{query}\"",
+            "dropTitle": "Sleep een afbeelding of blader",
+            "replaceTitle": "Afbeelding vervangen",
+            "dropHint": "Een PNG met transparante achtergrond werkt het beste. Verkleind naar {size}×{size}.",
+            "dropOverlay": "Sleep de afbeelding hierheen",
+            "counts": "{icons, number} pictogrammen · {emoji, number} emoji",
+            "remove": "Verwijderen",
+            "errors": {
+                "unreadable": "Dit bestand kan niet als afbeelding worden gelezen.",
+                "tooLarge": "Te veel details om af te drukken. Probeer een eenvoudigere afbeelding."
+            }
+        }
+    },
+    "agentPanelLogs": {
+        "empty": {
+            "title": "Nog geen uitvoeringen",
+            "description": "Elke uitvoering van je coworker wordt hier vastgelegd. Zo kun je stap voor stap zien wat die deed en waarom."
+        },
+        "tokens": "{total} tokens",
+        "tokensShort": "{total} tok",
+        "stepCount": "{count, plural, one {# stap} other {# stappen}}",
+        "step": "Stap {number}",
+        "noSteps": "Geen stappen bewaard bij deze uitvoering.",
+        "input": "Invoer",
+        "output": "Uitvoer"
+    },
+    "agentRunHistory": {
+        "tokens": "{total} tokens",
+        "stepCount": "{count, plural, one {# stap} other {# stappen}}"
+    },
+    "agentPanelMemories": {
+        "dormant": "slapend",
+        "delete": {
+            "label": "Herinnering verwijderen",
+            "confirmTitle": "Deze herinnering verwijderen?",
+            "confirmDescription": "De coworker vergeet dit voorgoed. Dit kan niet ongedaan worden gemaakt."
+        },
+        "recallPlaceholder": "Herinneringen ophalen...",
+        "new": "Nieuw",
+        "clearAll": "Alle herinneringen wissen",
+        "searching": "Zoeken…",
+        "recalled": "{count, plural, other {# opgehaald voor \"{query}\"}}",
+        "form": {
+            "contentPlaceholder": "De gebruiker houdt van korte antwoorden.",
+            "kindPlaceholder": "soort (bijv. voorkeur)",
+            "tagsPlaceholder": "tags, gescheiden door komma",
+            "save": "Herinnering opslaan"
+        },
+        "empty": {
+            "noMatches": "Geen resultaten",
+            "title": "Nog geen herinneringen",
+            "description": "Je coworker bewaart hier blijvende feiten over jou en het werk, zodat die de context tussen gesprekken onthoudt.",
+            "add": "Herinnering toevoegen"
+        }
+    },
+    "agentPanelMonitoring": {
+        "charts": {
+            "kpiRuns": "Uitvoeringen",
+            "kpiCost": "Totale kosten",
+            "kpiTokens": "Totaal tokens",
+            "kpiErrorRate": "Foutpercentage",
+            "runsOverTime": "Uitvoeringen over tijd",
+            "costOverTime": "Kosten over tijd",
+            "avgDuration": "Gem. uitvoeringsduur",
+            "runsByModel": "Uitvoeringen per model",
+            "topTools": "Meest gebruikte tools",
+            "toolErrors": "Toolfouten"
+        },
+        "tokenUsage": {
+            "title": "Tokengebruik",
+            "subtitle": "Tokens per dag"
+        },
+        "ranges": {
+            "24h": {
+                "short": "24 uur",
+                "label": "Afgelopen 24 uur"
+            },
+            "7d": {
+                "short": "7d",
+                "label": "Afgelopen 7 dagen"
+            },
+            "30d": {
+                "short": "30d",
+                "label": "Afgelopen 30 dagen"
+            },
+            "90d": {
+                "short": "90d",
+                "label": "Afgelopen 90 dagen"
+            }
+        },
+        "empty": {
+            "title": "Nog geen activiteit",
+            "description": "Gebruik, kosten en uitvoeringsgegevens van deze coworker verschijnen hier zodra die begint te werken."
+        },
+        "expand": "{title} uitvouwen"
+    },
+    "agentPanelFiles": {
+        "publishFailed": "Kon {name} niet publiceren",
+        "dropToUpload": "Sleep bestanden of mappen om te uploaden",
+        "hideHidden": "Verborgen bestanden verbergen",
+        "showHidden": "Verborgen bestanden weergeven",
+        "emptyDescription": "Dit is de werkruimte van je coworker. Bestanden die je coworker tijdens uitvoeringen downloadt, maakt of bewerkt, worden hier opgeslagen."
+    },
+    "shareCta": {
+        "placeLabel": "De coworker plaatsen",
+        "placeCaption": "Plaats die op je board, klaar om uit te voeren.",
+        "trialAdd": "Gratis proefperiode + toevoegen",
+        "planAdd": "Abonneren voor {price}/mnd & toevoegen",
+        "add": "Toevoegen aan mijn board"
+    },
+    "schedule": {
+        "once": "eenmalig · {date}",
+        "onceOn": "Eenmalig, {date}",
+        "everyMinutes": "{count, plural, one {Elke minuut} other {Elke # minuten}}",
+        "everyDay": "Elke dag om {time}",
+        "weekdays": "Op werkdagen om {time}",
+        "everyWeekday": "Elke {day} om {time}",
+        "monthly": "Elke maand op dag {day} om {time}"
+    },
+    "mcpJsonPaste": {
+        "link": "Een JSON-configuratie plakken",
+        "linkVault": "of een JSON-configuratie plakken",
+        "linkAgain": "Andere JSON plakken",
+        "boxLabel": "JSON-configuratie MCP-server",
+        "placeholder": "Plak de JSON uit de README van de server\n{example}",
+        "close": "Sluiten",
+        "unnamed": "naamloos",
+        "keysStored": "{count, plural, one {# waarde wordt als sleutel opgeslagen, niet in de configuratie} other {# waarden worden als sleutels opgeslagen, niet in de configuratie}}",
+        "errors": {
+            "invalidJson": "Ongeldige JSON: {detail}",
+            "notAnObject": "Plak een JSON-object: {example}",
+            "containerNotObject": "\"mcpServers\" moet een object met servers zijn",
+            "noServer": "Geen server gevonden: verwacht \"mcpServers\", een server met naam of een server met een \"command\" of \"url\"",
+            "emptyContainer": "\"mcpServers\" is leeg",
+            "serverNotObject": "{scope, select, named {\"{server}\" moet een object zijn} other {Een server moet een object zijn}}",
+            "invalidName": "\"{server}\": een naam mag alleen letters, cijfers, - en _ bevatten",
+            "unknownField": "{scope, select, named {\"{server}\": onbekend veld {fields}} other {Onbekend veld {fields}}}",
+            "notText": "{scope, select, named {\"{server}\": {field} moet tekst zijn} other {{field} moet tekst zijn}}",
+            "commandAndUrl": "{scope, select, named {\"{server}\" heeft zowel een opdracht als een url} other {De server heeft zowel een opdracht als een url}}",
+            "argsNotList": "{scope, select, named {\"{server}\": args moet een lijst met tekst zijn} other {args moet een lijst met tekst zijn}}",
+            "unknownTransport": "{scope, select, named {\"{server}\": onbekend transport \"{transport}\"} other {Onbekend transport \"{transport}\"}}",
+            "needsCommand": "{scope, select, named {\"{server}\": een stdio-server heeft een opdracht nodig} other {Een stdio-server heeft een opdracht nodig}}",
+            "needsUrl": "{scope, select, named {\"{server}\": een {transport}-server heeft een url nodig} other {Een {transport}-server heeft een url nodig}}",
+            "notMap": "{scope, select, named {\"{server}\": {field} moet een object met tekstwaarden zijn} other {{field} moet een object met tekstwaarden zijn}}",
+            "unresolvedRef": "{scope, select, named {\"{server}\": {field} gebruikt {ref}, zet de echte waarde op die plek} other {{field} gebruikt {ref}, zet de echte waarde op die plek}}",
+            "multiline": "{scope, select, named {\"{server}\": {field} moet op één regel passen} other {{field} moet op één regel passen}}"
+        }
+    },
+    "memberInstructions": {
+        "label": "Je instructies",
+        "helper": "Hoe de Chief of Staff je moet aanspreken en met je moet werken. Alleen jij ziet deze instructies en ze gelden in al je gesprekken. Maximaal {max, number} tekens.",
+        "dialogTitle": "Je instructies aan de Chief of Staff",
+        "placeholder": "Noem me nooit bij mijn voornaam. Houd antwoorden kort."
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "linkOff": {
+        "title": "Deze link werkt niet meer",
+        "subtitle": "De deler heeft de link uitgezet."
+    },
+    "unsubscribe": {
+        "title": "E-mailvoorkeuren",
+        "subtitle": "Pas aan welke e-mails {brand} je stuurt. Je hoeft niet in te loggen.",
+        "subtitleRuns": "Kies of je coworkers je mogen mailen. Je hoeft niet in te loggen.",
+        "invalid": "Deze afmeldlink is ongeldig of verlopen.",
+        "logIn": "Log in om je voorkeuren te beheren"
+    },
+    "publishedView": {
+        "protectedTitle": "Beveiligde pagina",
+        "protectedDescription": "Gedeeld door {workspace}. Log in of bevestig je e-mailadres om de pagina te openen.",
+        "publishedBy": "Gepubliceerd door {agent} bij {workspace}",
+        "publishedByUnknown": "Gepubliceerd door een coworker bij {workspace}",
+        "untitled": "Gepubliceerde pagina"
+    },
+    "publishedAuth": {
+        "metaTitle": "Open een pagina",
+        "noAccess": "Je hebt geen toegang",
+        "signedInAs": "Ingelogd als {email}. Deze pagina is voor leden van {workspace}.",
+        "signedInAsOther": "Ingelogd met een ander account. Deze pagina is voor leden van {workspace}."
+    },
+    "gate": {
+        "open": "Openen",
+        "errors": {
+            "limited": "Te veel pogingen. Wacht een paar minuten.",
+            "password": "Verkeerd wachtwoord",
+            "code": "Verkeerde of verlopen code",
+            "email": "Voer een geldig e-mailadres in"
+        },
+        "password": {
+            "subtitle": "{workspace} heeft deze pagina met een wachtwoord beveiligd",
+            "placeholder": "Wachtwoord"
+        },
+        "code": {
+            "title": "Controleer je inbox",
+            "subtitle": "Als {email} deze pagina kan openen, is er een code onderweg",
+            "otherEmail": "Gebruik een ander e-mailadres"
+        },
+        "email": {
+            "subtitle": "Bevestig je e-mailadres om te openen",
+            "submit": "Code versturen"
+        },
+        "members": {
+            "subtitle": "Voor leden van {workspace}",
+            "continue": "Doorgaan met {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Niet gevonden"
+    }
+}

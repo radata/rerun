@@ -1,5 +1,5 @@
 import { loadMessages } from '@rerun/i18n/messages'
-import { languageName, localeDirection, localeNativeName, matchLocale, parseAcceptLanguage, resolveLocale } from '@rerun/i18n'
+import { languageName, localeDirection, localeNativeName, matchLocale, parseAcceptLanguage, resolveLocale, stableLocales } from '@rerun/i18n'
 import { formatBytes, formatDuration, formatNumber, longDate, messageDayLabel, shortDate, shortRelativeTime, shortUntil, timeAgo } from '@rerun/i18n/format'
 import { pseudoLocalize } from '@rerun/i18n/pseudo'
 import { mergeMessages } from '@rerun/i18n'
@@ -36,6 +36,14 @@ describe('resolveLocale', () => {
         expect(matchLocale('ro-MD')).toBe('ro')
         expect(matchLocale('uk-UA')).toBe('uk')
         expect(parseAcceptLanguage('*, fr;q=0')).toBeNull()
+    })
+
+    it('offers Dutch as a stable language: picker, account, cookie and browser language', () => {
+        expect(matchLocale('nl-NL')).toBe('nl')
+        expect(resolveLocale({ userLocale: 'nl' })).toBe('nl')
+        expect(resolveLocale({ cookie: 'nl' })).toBe('nl')
+        expect(resolveLocale({ acceptLanguage: 'nl-NL,en;q=0.8' })).toBe('nl')
+        expect(stableLocales()).toContain('nl')
     })
 
     it('tells the two Chinese packs apart by their script', () => {
@@ -140,5 +148,14 @@ describe('messages', () => {
         expect(fr.account.title).toBe('Compte')
         expect('_context' in fr.account).toBe(false)
         expect((await loadMessages('en-XA')).common.save).toBe('[Šáṽé ~~]')
+    })
+
+    it('loads Dutch translations and falls back to English for missing keys', async () => {
+        const [english, dutch] = await Promise.all([loadMessages('en'), loadMessages('nl')])
+        expect(dutch.account.tabs.profile.label).toBe('Profiel')
+        expect(dutch.workspace.settings.title).toBe('Instellingen werkruimte')
+        expect(dutch.billing.plan.billed.monthly).toBe(english.billing.plan.billed.monthly)
+        expect(dutch.emails.common.footer.unsubscribe).toBe('Afmelden')
+        expect(dutch.emails.signInCode.headingSignIn).toBe(english.emails.signInCode.headingSignIn)
     })
 })

@@ -1,0 +1,141 @@
+{
+    "access": {
+        "short": {
+            "public": "Openbaar",
+            "workspace": "Werkruimte",
+            "password": "Wachtwoord",
+            "invited": "Uitgenodigd"
+        },
+        "hint": {
+            "public": "Inloggen niet nodig",
+            "workspace": "Alleen ingelogde leden",
+            "password": "Bezoekers voeren het eenmaal in",
+            "invited": "Bezoekers bevestigen hun e-mailadres"
+        },
+        "label": {
+            "public": "Iedereen met de link",
+            "workspace": "Leden van {workspace}",
+            "password": "Iedereen met het wachtwoord",
+            "invited": "Alleen wie je uitnodigt"
+        },
+        "anyoneAt": "Iedereen bij {domain}",
+        "workspaceFallback": "Werkruimte"
+    },
+    "gate": {
+        "madeWith": "Gemaakt met {brand}",
+        "locked": "Pagina van {workspace}, vergrendeld",
+        "code": "Code",
+        "switchAccount": "Account wisselen"
+    },
+    "viewer": {
+        "download": "Downloaden",
+        "report": "Melden",
+        "updated": "Bijgewerkt {when}",
+        "slides": "{count, plural, one {# dia} other {# dia's}}",
+        "page": "Pagina {page}",
+        "previousSlide": "Vorige dia",
+        "nextSlide": "Volgende dia"
+    },
+    "csv": {
+        "meta": "{rows, plural, one {# rij} other {# rijen}}{truncated, select, true {+} other {}} · {columns, plural, one {# kolom} other {# kolommen}}",
+        "truncated": "{rows, plural, one {De eerste # rij wordt getoond.} other {De eerste # rijen worden getoond.}} Download het bestand voor de rest."
+    },
+    "row": {
+        "more": "Meer",
+        "open": "Openen",
+        "copyLink": "Link kopiëren",
+        "shareSettings": "Deelinstellingen",
+        "unpublish": "Publicatie stoppen",
+        "unpublishFailed": "Kon publicatie niet stoppen"
+    },
+    "unpublishConfirm": {
+        "title": "Publicatie {title} stoppen?",
+        "description": "De link werkt meteen niet meer, voor iedereen die hem heeft.",
+        "confirm": "Publicatie stoppen"
+    },
+    "panel": {
+        "emptyTitle": "Nog niets gepubliceerd",
+        "emptyDescription": "Pagina's, rapporten en bestanden die {agent} deelt verschijnen hier.",
+        "updated": "Bijgewerkt {when}",
+        "copyLink": "Link kopiëren"
+    },
+    "list": {
+        "filterAll": "Alles {count}",
+        "emptyTitle": "Nog niets gepubliceerd",
+        "emptyDescription": "Pagina's, rapporten en bestanden die je coworkers delen verschijnen hier.",
+        "fallbackCoworker": "Coworker"
+    },
+    "chat": {
+        "unpublished": "Publicatie gestopt",
+        "updateFailed": "Kon de link niet bijwerken",
+        "copy": "Kopiëren",
+        "open": "Openen",
+        "fallbackCoworker": "Je coworker",
+        "asksPublic": "{coworker} wil dat iedereen met de link deze kan openen",
+        "keepPrivate": "Privé houden",
+        "makePublic": "Openbaar maken",
+        "madePublicByYou": "Door jou openbaar gemaakt",
+        "madePublic": "Openbaar gemaakt",
+        "keptFor": "Behouden voor leden van {workspace}"
+    },
+    "share": {
+        "title": "Delen",
+        "description": "Wie deze pagina kan openen en wat de pagina met je gegevens kan doen.",
+        "updateFailed": "Kon de link niet bijwerken",
+        "unpublishFailed": "Kon publicatie niet stoppen",
+        "unpublish": "Publicatie stoppen",
+        "publicOff": "Uitgeschakeld voor {workspace}",
+        "noEmail": "Deze server verstuurt geen e-mail",
+        "passwordSet": "Wachtwoord ingesteld",
+        "setPassword": "Stel een wachtwoord in",
+        "password": "Wachtwoord",
+        "invitePlaceholder": "E-mails of @company.com",
+        "invite": "Nodig e-mailadressen of domeinen uit",
+        "removeInvite": "{entry} verwijderen",
+        "copyLink": "Link kopiëren",
+        "copied": "Gekopieerd",
+        "data": {
+            "title": "Live gegevens",
+            "empty": "Deze pagina toont de inhoud zoals die bij publicatie was.",
+            "addTable": "Tabel toevoegen",
+            "rows": "{count, plural, one {# rij} other {# rijen}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Werkruimte",
+            "grant": {
+                "read": {
+                    "label": "Kan bekijken",
+                    "hint": "Bezoekers zien de rijen live"
+                },
+                "write": {
+                    "label": "Kan bekijken en toevoegen",
+                    "hint": "Bezoekers kunnen ook rijen toevoegen en bewerken"
+                },
+                "off": {
+                    "label": "Geen toegang",
+                    "hint": "De pagina kan deze tabel niet zien"
+                }
+            },
+            "publicWrite": "Iedereen met de link kan rijen aan de tabellen van deze pagina toevoegen.",
+            "updateFailed": "Kon niet wijzigen wat deze pagina met je gegevens kan doen",
+            "loadFailed": "Kon de tabellen van deze werkruimte niet lezen"
+        }
+    },
+    "policy": {
+        "label": "Openbare links",
+        "people": {
+            "title": "Alleen mensen kunnen een link openbaar maken",
+            "hint": "Coworkers publiceren voor {workspace} en vragen voordat ze iets openbaar maken"
+        },
+        "anyone": {
+            "title": "Coworkers kunnen een link openbaar maken",
+            "hint": "Ze kiezen zelf de toegang"
+        },
+        "never": {
+            "title": "Niets wordt openbaar",
+            "hint": "Alleen werkruimte-, wachtwoord- en uitnodigingslinks"
+        },
+        "turnOffTitle": "Openbare links uitschakelen?",
+        "turnOffDescription": "{count, plural, one {# openbare link wordt na opslaan alleen toegankelijk voor leden van {workspace}.} other {# openbare links worden na opslaan alleen toegankelijk voor leden van {workspace}.}}",
+        "turnOff": "Uitschakelen"
+    }
+}

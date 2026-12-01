@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Sub-coworker {index}",
+    "untitledAgent": "Coworker",
+    "trouble": {
+        "stalled": "{count} vastgelopen",
+        "failing": "{count} mislukt"
+    },
+    "progress": {
+        "step": "Stap {steps}",
+        "calls": "{count, plural, =0 {# aanroepen} one {# aanroep} other {# aanroepen}}"
+    },
+    "headline": {
+        "messageSent": "Bericht verzonden naar {name}",
+        "calling": "{name} aanroepen",
+        "callFailed": "{name} mislukt",
+        "callStopped": "{name} gestopt",
+        "callAnswered": "{name} heeft geantwoord",
+        "building": "{name} bouwen",
+        "buildFailed": "Kon {name} niet bouwen",
+        "built": "{name} gebouwd",
+        "buildingTeam": "Je team bouwen · {count, plural, =0 {# coworkers} one {# coworker} other {# coworkers}}",
+        "delegating": "Delegeren · {count, plural, =0 {# taken} one {# taak} other {# taken}}",
+        "doneOfTotal": "{done}/{total} klaar",
+        "coworkersBuilt": "{count, plural, =0 {# coworkers} one {# coworker} other {# coworkers}} gebouwd",
+        "openFromBoard": "Open er een vanaf het board",
+        "tasksDone": "{count, plural, =0 {# taken} one {# taak} other {# taken}} klaar",
+        "doneAndFailed": "{done} klaar · {failed} mislukt",
+        "doneAndStopped": "{done} klaar · {stopped} gestopt"
+    }
+}

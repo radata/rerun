@@ -1,0 +1,95 @@
+{
+    "title": "Computers",
+    "description": "Je eigen computers, waar coworkers opdrachten en lange taken uitvoeren",
+    "thisComputer": {
+        "heading": "Deze computer",
+        "offer": "Laat coworkers hier opdrachten en lange taken uitvoeren",
+        "offerLong": "Coworkers kunnen hier opdrachten en lange taken uitvoeren, elk nieuw programma met jouw goedkeuring",
+        "link": "Koppelen",
+        "inWorkspace": "in {workspace}",
+        "pause": "Pauzeren",
+        "pauseHint": "Niets wordt hier uitgevoerd tot je hervat",
+        "folder": "Werkmap",
+        "changeFolder": "Wijzigen",
+        "unlink": "Deze computer ontkoppelen",
+        "unlinkTitle": "Deze computer ontkoppelen?",
+        "unlinkBody": "Coworkers van {workspace} voeren hier niets meer uit. Je kunt later opnieuw koppelen.",
+        "unlinkConfirm": "Ontkoppelen",
+        "noKeychain": "Dit systeem heeft geen sleutelbeheer: de koppeling staat in een bestand dat alleen je account kan lezen."
+    },
+    "linked": "Gekoppeld",
+    "linkFromApp": "Koppel een computer vanuit de desktopapp.",
+    "getTheApp": "App downloaden",
+    "lastSeen": "Laatst gezien {when}",
+    "neverConnected": "Nog niet verbonden",
+    "engineNeedsUpdate": "Computers komen met de volgende update van de machine van deze werkruimte. Tot die tijd staan ze offline.",
+    "engineUnreachable": "De machine van de werkruimte antwoordt niet: computers staan voorlopig offline.",
+    "managersOnly": "Alleen een beheerder of degene die de computer koppelde kan dit wijzigen",
+    "settingsNeedEngine": "Beschikbaar zodra de machine van de werkruimte antwoordt",
+    "empty": {
+        "title": "Geen computer gekoppeld",
+        "body": "Coworkers voeren zwaar werk uit op je eigen machine: video, lokale modellen, je GPU.",
+        "getApp": "Desktopapp downloaden"
+    },
+    "status": {
+        "online": "Online",
+        "busy": "{count, plural, one {Taak wordt uitgevoerd} other {# taken worden uitgevoerd}}",
+        "paused": "Gepauzeerd",
+        "offline": "Offline"
+    },
+    "modes": {
+        "ask": {
+            "label": "Altijd vragen",
+            "description": "Elke opdracht wacht op toestemming"
+        },
+        "remember": {
+            "label": "Vragen en onthouden",
+            "description": "Sta een programma altijd toe zodra je het vertrouwt"
+        },
+        "full": {
+            "label": "Volledige toegang",
+            "description": "Uitvoeren zonder vragen, behalve in gevoelige mappen"
+        }
+    },
+    "detail": {
+        "linkedBy": "Gekoppeld door {name}",
+        "offlineSince": "Offline sinds {when}. Coworkers melden dit in plaats van iets uit te voeren.",
+        "neverConnected": "Nog niet verbonden. Staat online zodra de {brand}-app erop draait.",
+        "paused": "Gepauzeerd vanaf de computer zelf. Niets wordt uitgevoerd tot je daar hervat.",
+        "approvals": "Goedkeuringen",
+        "commands": "Opdrachten",
+        "modeLabel": "Goedkeuringsmodus",
+        "unattended": "Zonder iemand in de chat",
+        "unattendedHint": "Schema's, triggers, andere coworkers en het einde van een taak kunnen dit gebruiken",
+        "alwaysAllowed": "Altijd toegestaan",
+        "nothingAllowed": "Nog niets. Kies \"Altijd toestaan\" bij een goedkeuring in de chat.",
+        "interpreterWarning": "Een interpreter toestaan laat alle code toe die deze uitvoert",
+        "stopAllowing": "{label} niet meer toestaan",
+        "screen": "Scherm",
+        "screenOn": "Aan. Coworkers kunnen het scherm zien en gebruiken, één gesprek tegelijk.",
+        "screenOff": "Uit. Inschakelen kan alleen vanuit de {brand}-app op deze computer.",
+        "machine": "Machine",
+        "system": "Systeem",
+        "processor": "Processor",
+        "graphics": "Grafische kaart",
+        "memory": "Geheugen",
+        "folder": "Map",
+        "remove": "Computer verwijderen",
+        "removeTitle": "{name} verwijderen?",
+        "removeBody": "Coworkers voeren er niets meer op uit. De regels worden vergeten en de computer kan opnieuw worden gekoppeld via de desktopapp.",
+        "removeConfirm": "Verwijderen",
+        "jobs": "Taken"
+    },
+    "linkDialog": {
+        "title": "Deze computer koppelen",
+        "description": "Coworkers van deze werkruimte kunnen hier opdrachten uitvoeren",
+        "name": "Naam",
+        "handle": "In de chat: <handle></handle>",
+        "everyone": "Iedereen in deze werkruimte kan hem via zijn coworkers gebruiken",
+        "approval": "Elk nieuw programma vraagt eerst om je goedkeuring",
+        "pauseAnyTime": "Pauzeer of ontkoppel altijd hier of via het systeemvak",
+        "cancel": "Annuleren",
+        "link": "Koppelen",
+        "linked": "Gekoppeld. Coworkers bereiken hem als #{handle}"
+    }
+}
