@@ -40,7 +40,7 @@ import { untrustedSourceOf } from '../security/tool-sources.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog, mcpToolsAreDeferred, type McpCatalogEntry } from './mcp-search.js'
 import { mcpCallTool } from './mcp-wire.js'
 import { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup } from './tool-search.js'
-import { onDemandFamilyNote, type CapabilityKey } from './catalog.js'
+import { familyNote, onDemandFamilyNote, type CapabilityKey } from './catalog.js'
 import { productText } from '../brand/brand.js'
 import { CLI_PROVIDERS } from '../agents/providers.js'
 import { closeAgentDb } from '../db/agentDb.js'
@@ -118,6 +118,25 @@ function checkinTools(ctx: RunContext): ToolSet {
     return tools
 }
 
+// Without these a run cannot reach the person, ask before acting, or remember: they stay in the list.
+const NEVER_HELD_BACK = new Set<CapabilityKey>(['askUser', 'requestApproval', 'requestSecret', 'notify', 'memory', 'cards'])
+
+// The families marked on demand and the groups of a brief are a fixed choice: an agent with enough
+// switched on (linked computers, a Chief of Staff with the full brief) still passes what a chat
+// completions provider takes, which refuses the whole request. Its largest families then go on demand
+// too, whole, until the list fits. `reserved` keeps room for the MCP search and call tools.
+function holdBackOverflow(tools: ToolSet, onDemand: Map<string, { description: string; names: string[] }>, families: Map<CapabilityKey, string[]>, reserved: number): void {
+    const sentCount = (): number => {
+        const held = new Set([...onDemand.values()].flatMap(group => group.names).filter(name => tools[name]))
+        return Object.keys(tools).length - held.size + (held.size > 0 ? 2 : 0) + reserved
+    }
+    const candidates = [...families].filter(([family]) => !onDemand.has(family) && !NEVER_HELD_BACK.has(family)).sort(([, a], [, b]) => b.length - a.length)
+    for (const [family, names] of candidates) {
+        if (sentCount() <= MAX_SENT_TOOLS) return
+        onDemand.set(family, { description: familyNote(family), names })
+    }
+}
+
 // `heldBackMcp` lists the MCP tools the model is not sent, when the agent's set is too heavy to be,
 // and `heldBackTools` its own tools of the families that are reached on demand.
 export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
@@ -127,8 +146,10 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const tools: ToolSet = {}
     const bridged = CLI_PROVIDERS.has(ctx.provider)
     const onDemand = new Map<string, { description: string; names: string[] }>()
+    const families = new Map<CapabilityKey, string[]>()
     const add = (family: CapabilityKey, built: ToolSet): void => {
         Object.assign(tools, built)
+        families.set(family, [...(families.get(family) ?? []), ...Object.keys(built)])
         const description = onDemandFamilyNote(family)
         if (description) onDemand.set(family, { description, names: [...(onDemand.get(family)?.names ?? []), ...Object.keys(built)] })
     }
@@ -188,6 +209,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // db_query): one sharing a name would be replaced here without a word.
     for (const name of Object.keys(accountTools)) if (tools[name] !== accountTools[name]) ctx.logger.warn({ tool: name }, 'an engine tool replaced a foreman account tool of the same name')
 
+    if (!bridged) holdBackOverflow(tools, onDemand, families, agentMcpServers(ctx.agent).length > 0 ? 2 : 0)
     const heldBackTools = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!]))))
     const heldOwn = heldToolsOf(heldBackTools).length
     // A card is left as it is: with arguments it does not take it must fail, never show.

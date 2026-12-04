@@ -97,6 +97,11 @@ export function onDemandFamilyNote(family: CapabilityKey): string | null {
     return def?.onDemand ? productText(def.description) : null
 }
 
+export function familyNote(family: CapabilityKey): string {
+    const def = FAMILIES.find(candidate => candidate.family === family)
+    return def ? productText(def.description) : family
+}
+
 export function toolCatalog(): FamilyInfo[] {
     return shownFamilies().map(def => ({ family: def.family, description: productText(def.description), tools: toolsOf(def) }))
 }

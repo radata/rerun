@@ -424,8 +424,38 @@ describe('buildTools', () => {
             it('sends every hub tool of a brief that names no group, as a hub that predates them does', async () => {
                 const { tools, heldBackTools, close } = await buildTools(chiefOfStaff(null))
                 await close()
-                expect(heldBackTools?.map(group => group.name)).toEqual(['self', 'schedule', 'trigger', 'hub'])
-                expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toEqual(expect.arrayContaining(['list_vault', 'upsert_trigger']))
+                expect(heldBackTools?.map(group => group.name).slice(0, 4)).toEqual(['self', 'schedule', 'trigger', 'hub'])
+                const sent = sentToolNames(tools, heldToolsOf(heldBackTools!))
+                expect(sent).toEqual(expect.arrayContaining(['list_vault', 'upsert_trigger']))
+                expect(sent.length).toBeLessThanOrEqual(MAX_SENT_TOOLS)
+            })
+
+            it('holds back its largest own families too when the brief groups leave it over what a provider takes', async () => {
+                const extraHubTools = Array.from({ length: 40 }, (_, i) => spec(`extra_hub_tool_${i}`, 'hub'))
+                const ctx = chiefOfStaff()
+                ctx.agent.brief.tools.push(...extraHubTools)
+                const { tools, heldBackTools, close } = await buildTools(ctx)
+                await close()
+                const sent = sentToolNames(tools, heldToolsOf(heldBackTools!))
+                expect(sent.length).toBeLessThanOrEqual(MAX_SENT_TOOLS)
+                const overflow = heldBackTools!.slice(9)
+                expect(overflow.length).toBeGreaterThan(0)
+                for (const group of overflow) {
+                    expect(group.tools.length, group.name).toBeGreaterThan(0)
+                    expect(group.description, group.name).toBe(toolCatalog().find(family => family.family === group.name)?.description)
+                }
+                expect(sent).toEqual(expect.arrayContaining(['ask_user', 'request_approval', 'memory_recall', 'extra_hub_tool_0', ...BOARD_GESTURES]))
+                // Held back, not taken away.
+                expect(Object.keys(tools)).toEqual(expect.arrayContaining(heldToolsOf(overflow).map(held => held.name)))
+            })
+
+            it('holds back nothing more on a CLI, which takes any number of tools', async () => {
+                const extraHubTools = Array.from({ length: 40 }, (_, i) => spec(`extra_hub_tool_${i}`, 'hub'))
+                const ctx = chiefOfStaff(GROUPS, { provider: 'claude' })
+                ctx.agent.brief.tools.push(...extraHubTools)
+                const { heldBackTools, close } = await buildTools(ctx)
+                await close()
+                expect(heldBackTools?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'vault', 'self', 'schedule', 'trigger', 'hub'])
             })
         })
 
