@@ -255,6 +255,7 @@ An engine started by hand, on a [server](/self-host/servers), reads these. The i
 | `RERUN_DESKTOP` | on | `off` turns off the desktop screen and the computer tools. |
 | `RERUN_REMOTE_COMPUTERS` | on | `off` refuses the [computers](/computers) people link from the desktop app. |
 | `RERUN_FOREMAN_CHECKINS` | on | `off` stops the [check-ins](/chief-of-staff#check-ins) of the Chief of Staff on this server, whatever its own setting says. |
+| `RERUN_DEFER_BUILTIN_TOOLS` | off | `on` sends a coworker only the tools it always needs (asking, approvals, secrets, notifications, memory, cards) and lets it look up the rest when it needs them. Each request is then much shorter, which helps with a provider that limits tokens per minute, such as an Azure deployment. Coworkers on Claude Code or Codex are not affected. |
 | `RERUN_CODEX_PATH` | `/usr/local/bin/codex` in the image | The Codex command-line tool that runs coworkers on a ChatGPT plan. |
 | `RERUN_LOG_LEVEL` | `info` | How much the engine logs. |
 

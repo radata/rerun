@@ -17,6 +17,12 @@ const state = vi.hoisted(() => ({
     desktop: true,
     capture: true,
     hubAnswer: undefined as string | undefined,
+    deferTools: false,
+}))
+
+vi.mock('../config/env.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../config/env.js')>()),
+    deferBuiltinToolsEnabled: () => state.deferTools,
 }))
 
 // The fake pool hands back one server, `state.mcpServer`, holding the tools of `state.mcpTools`
@@ -340,6 +346,27 @@ describe('buildTools', () => {
             }
         })
 
+        it('holds back every family but the core with RERUN_DEFER_BUILTIN_TOOLS=on, outside a CLI', async () => {
+            state.deferTools = true
+            try {
+                const { tools, heldBackTools, close } = await buildTools(ctxWith())
+                await close()
+                const held = heldBackTools!.map(group => group.name)
+                expect(held).toEqual(expect.arrayContaining(['self', 'schedule', 'trigger', 'hub', 'filesystem', 'sharedDb']))
+                for (const core of ['askUser', 'requestApproval', 'memory']) expect(held).not.toContain(core)
+                const sent = sentToolNames(tools, heldToolsOf(heldBackTools!))
+                expect(sent).toEqual(expect.arrayContaining(['ask_user', 'memory_recall', TOOL_SEARCH_TOOL, TOOL_CALL_TOOL]))
+                expect(sent).not.toContain('fs_read')
+                expect(Object.keys(tools)).toContain('fs_read')
+
+                const cli = await buildTools(ctxWith({}, { provider: 'claude' }))
+                await cli.close()
+                expect(cli.heldBackTools?.map(group => group.name)).toEqual(['self', 'schedule', 'trigger', 'hub'])
+            } finally {
+                state.deferTools = false
+            }
+        })
+
         it('leaves the list of a check-in as it is', async () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith({ kind: 'foreman' }, { readOnly: true }))
             await close()
@@ -419,6 +446,26 @@ describe('buildTools', () => {
                 expect(heldBackTools!.find(group => group.name === 'board')).toBeUndefined()
                 expect(heldBackTools!.find(group => group.name === 'vault')?.tools.map(held => held.name)).toEqual(['list_vault'])
                 expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toEqual(expect.arrayContaining(['focus_agent', 'open_vault']))
+            })
+
+            it('with RERUN_DEFER_BUILTIN_TOOLS=on reaches its hub tools on demand, and keeps its gestures and core', async () => {
+                state.deferTools = true
+                try {
+                    const { tools, heldBackTools, close } = await buildTools(chiefOfStaff())
+                    await close()
+                    const team = heldBackTools!.find(group => group.name === 'team')
+                    expect(team?.tools.map(held => held.name)).toEqual(expect.arrayContaining(['create_agent', 'send_message', 'list_runs', 'coworker_db_query']))
+                    const sent = sentToolNames(tools, heldToolsOf(heldBackTools!))
+                    expect(sent).toEqual(expect.arrayContaining(['ask_user', 'memory_recall', TOOL_RESULT_READ_TOOL, TOOL_SEARCH_TOOL, TOOL_CALL_TOOL, ...BOARD_GESTURES]))
+                    for (const name of ['create_agent', 'send_message', 'fs_read', 'list_vault']) expect(sent, name).not.toContain(name)
+                    expect(sent.length).toBeLessThan(40)
+                    // Held back, not taken away.
+                    expect(Object.keys(tools)).toEqual(expect.arrayContaining(['create_agent', 'send_message']))
+                    const found = await (tools[TOOL_SEARCH_TOOL] as any).execute({ query: 'create_agent' }, { toolCallId: 'c', messages: [] })
+                    expect(found.tools.map((tool: { name: string }) => tool.name)).toContain('create_agent')
+                } finally {
+                    state.deferTools = false
+                }
             })
 
             it('sends every hub tool of a brief that names no group, as a hub that predates them does', async () => {

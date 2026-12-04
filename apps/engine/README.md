@@ -402,6 +402,7 @@ with room (the inotify watches, a full `/tmp`) is left as it was said.
 | `RERUN_DESKTOP` | _unset_ | `off` keeps the screen and the computer tools shut on this engine |
 | `RERUN_REMOTE_COMPUTERS` | _unset_ | `off` refuses linked computers on this engine: no `/remote/*`, no `remote_*` tools |
 | `RERUN_FOREMAN_CHECKINS` | _unset_ | `off` stops every check-in of the Chief of Staff on this engine, whatever its own switch says |
+| `RERUN_DEFER_BUILTIN_TOOLS` | _unset_ | `on` sends a run outside `claude` and `codex` only its core tools; the rest are reached through `tool_search` and `tool_call` |
 | `RERUN_PAIR_TOKEN` | _unset_ | One-time token from the Servers page: the engine pairs itself with the app at `RERUN_HUB_URL` |
 | `RERUN_HUB_URL` | _unset_ | Address of the app to pair with, together with `RERUN_PAIR_TOKEN` |
 | `RERUN_PUBLIC_URL` | _unset_ | Address the app should reach this engine at, sent when pairing |

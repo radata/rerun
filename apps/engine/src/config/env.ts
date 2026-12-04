@@ -18,6 +18,8 @@ const schema = z.object({
     RERUN_REMOTE_COMPUTERS: z.string().optional(),
     // `off` stops every check-in of the Chief of Staff on this box, whatever its own switch says.
     RERUN_FOREMAN_CHECKINS: z.string().optional(),
+    // `on` sends a run outside a CLI only its core tools and puts the rest on demand.
+    RERUN_DEFER_BUILTIN_TOOLS: z.string().optional(),
 })
 
 export type Env = z.infer<typeof schema>
@@ -55,4 +57,9 @@ export function remoteComputersEnabled(): boolean {
 // The emergency stop of the Chief of Staff's check-ins, above the switch each workspace has.
 export function checkinsEnabled(): boolean {
     return env().RERUN_FOREMAN_CHECKINS !== 'off'
+}
+
+// `RERUN_DEFER_BUILTIN_TOOLS=on` keeps every request short, for a provider with a low per-minute token quota.
+export function deferBuiltinToolsEnabled(): boolean {
+    return env().RERUN_DEFER_BUILTIN_TOOLS === 'on'
 }

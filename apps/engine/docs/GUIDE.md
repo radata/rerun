@@ -369,6 +369,8 @@ On the `claude` and `codex` providers the same families and groups are held back
 
 A request never carries more than 128 tools when the engine can help it (`MAX_SENT_TOOLS`): Azure OpenAI and OpenAI's own `/chat/completions`, which a custom endpoint speaks by default, refuse more. When the list of the engine's own tools would still pass 128 after the families and groups above (an agent with linked computers, a Chief of Staff with every switch on), its largest remaining families are held back too, whole and largest first, until it fits; `ask_user`, the approval, secret and notify tools, the memory and the cards always stay in the list. Room is kept for `mcp_search` and `mcp_call` when the agent has MCP servers. When the list would pass 128, the MCP tools are held back whatever they weigh. A list still above it is logged (`more tools sent than a chat completions provider takes`). On `claude` and `codex` nothing more is held back: a CLI takes any number of tools.
 
+`RERUN_DEFER_BUILTIN_TOOLS=on` goes further, for a provider with a low per-minute token quota: outside a CLI, every family but those that always stay is held back, and so are the tools outside a family, in two groups: the Chief of Staff's hub tools (`team`) and the rest (`workspace`). `tool_result_read` and the board gestures of a brief stay. A Chief of Staff then sends about 30 tools instead of 120, and its tool descriptions shrink from about 119,000 characters to about 37,000; a step that needs a held-back tool costs one more `tool_search`.
+
 Each run logs what it sent with its usage (`toolsSent`, `toolChars` in `run usage`).
 
 ### MCP
