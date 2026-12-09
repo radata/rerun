@@ -203,6 +203,11 @@
         "helper": "Send requests to your own OpenRouter-compatible router",
         "inputLabel": "OpenRouter base URL"
     },
+    "openaiBaseUrl": {
+        "label": "Regional endpoint",
+        "helper": "For a project with data residency, such as Europe's eu.api.openai.com",
+        "inputLabel": "OpenAI base URL"
+    },
     "planLimits": {
         "title": "Plan usage",
         "empty": "Usage shows up here after the next run on this plan.",

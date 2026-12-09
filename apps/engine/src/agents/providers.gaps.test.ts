@@ -179,6 +179,26 @@ describe('resolveModel over the OpenAI chat format', () => {
     })
 })
 
+describe("resolveModel on OpenAI's own API", () => {
+    it('sends the request to the regional host the connection names, trailing slash dropped', async () => {
+        respondWith(RESPONSES_ANSWER)
+        const agent = agentOn('openai', 'gpt-6.1-terra', { OPENAI_API_KEY: 'sk-proj-eu' }, { baseUrl: 'https://eu.api.openai.com/v1/' })
+
+        await generateText({ model: resolveModel(agent).model, prompt: 'hello' })
+
+        expect(sent().url).toBe('https://eu.api.openai.com/v1/responses')
+        expect(sent().headers.get('authorization')).toBe('Bearer sk-proj-eu')
+    })
+
+    it('stays on api.openai.com when the connection names no host', async () => {
+        respondWith(RESPONSES_ANSWER)
+
+        await generateText({ model: resolveModel(agentOn('openai', 'gpt-6.1-terra', { OPENAI_API_KEY: 'sk-proj' })).model, prompt: 'hello' })
+
+        expect(sent().url).toBe('https://api.openai.com/v1/responses')
+    })
+})
+
 describe('resolveModel on a custom endpoint', () => {
     it("sends the request to the endpoint's own address, in plain OpenAI chat with none of OpenRouter's fields", async () => {
         respondWith(CHAT_COMPLETION)

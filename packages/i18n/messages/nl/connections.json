@@ -126,6 +126,11 @@
         "helper": "Stuur verzoeken naar je eigen OpenRouter-compatibele router",
         "inputLabel": "OpenRouter-basis-URL"
     },
+    "openaiBaseUrl": {
+        "label": "Regionaal endpoint",
+        "helper": "Voor een project met dataresidentie, zoals Europa via eu.api.openai.com",
+        "inputLabel": "Basis-URL van OpenAI"
+    },
     "planLimits": {
         "title": "Gebruik van abonnement",
         "empty": "Het gebruik verschijnt hier na de volgende run op dit abonnement.",

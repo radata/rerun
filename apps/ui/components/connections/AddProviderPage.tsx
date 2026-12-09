@@ -1,6 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
+import { BaseUrlField } from '@/components/connections/BaseUrlField'
 import { NoPlanNotice } from '@/components/connections/NoPlanNotice'
 import { nameStep } from '@/components/connections/plan-connect/NameStep'
 import { PlanConnect } from '@/components/connections/plan-connect/PlanConnect'
@@ -38,6 +39,8 @@ export function AddProviderPage({ provider, onCreate, onOpen, onRename, onSigned
     const [suggestedName] = useState(() => suggestName(provider, takenNames))
     const [name, setName] = useState(suggestedName)
     const [apiKey, setApiKey] = useState('')
+    // OpenAI only: a regional host, set before the key is checked, since that check asks the host the key is for.
+    const [baseUrl, setBaseUrl] = useState('')
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [needsPlan, setNeedsPlan] = useState(false)
@@ -52,7 +55,7 @@ export function AddProviderPage({ provider, onCreate, onOpen, onRename, onSigned
         if (!trimmed) return { success: false, error: t('errors.nameRequired') }
         setBusy(true)
         try {
-            const result = await onCreate({ name: trimmed, provider, models: DEFAULT_CONNECTION_MODELS[provider], extraModels: [], keys })
+            const result = await onCreate({ name: trimmed, provider, models: DEFAULT_CONNECTION_MODELS[provider], extraModels: [], keys, ...(baseUrl ? { baseUrl } : {}) })
             setNeedsPlan(!result.success && result.reason === 'no_plan')
             setError(result.success ? null : errorText(result, t('errors.createFailed')))
             if (result.success && isPlan) setCreated(result.connection)
@@ -98,6 +101,7 @@ export function AddProviderPage({ provider, onCreate, onOpen, onRename, onSigned
                     <>
                         <Input label={t('name.label')} value={name} onChange={e => setName(e.target.value)} helperText={t('name.helper')} className="h-8" />
                         <Input hideRequired label={t('key.label')} type="password" value={apiKey} onChange={e => setApiKey(e.target.value)} placeholder={t('key.placeholder')} className="h-8 font-mono text-xs" />
+                        {provider === 'openai' && <BaseUrlField provider="openai" baseUrl={baseUrl} onCommit={setBaseUrl} />}
                         <CredentialGuide label={providerPitch(provider, t).title} title={providerGuide(provider as GuidedProvider, t).title} guide={providerGuide(provider as GuidedProvider, t).steps} />
                     </>
                 )}

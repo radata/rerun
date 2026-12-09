@@ -56,6 +56,32 @@ describe('providerKeyProblem', () => {
         expect(await providerKeyProblem('openai', { OPENAI_API_KEY: 'sk-revoked' })).toEqual({ code: 'providerKeyRejected', params: { provider: 'OpenAI' } })
     })
 
+    it('asks the OpenAI host the connection names, such as the European one', async () => {
+        answer(200)
+        expect(await providerKeyProblem('openai', { OPENAI_API_KEY: 'sk-proj-eu' }, 'https://eu.api.openai.com/v1/')).toBeNull()
+        expect(fetchMock.mock.calls.map(call => call[0])).toEqual(['https://eu.api.openai.com/v1/models', 'https://eu.api.openai.com/v1/files?limit=1'])
+    })
+
+    it('stays on api.openai.com, with no region to check, when the connection names no host', async () => {
+        answer(401)
+        expect(await providerKeyProblem('openai', { OPENAI_API_KEY: 'sk-proj' }, '')).toEqual({ code: 'providerKeyRejected', params: { provider: 'OpenAI' } })
+        answer(200)
+        expect(await providerKeyProblem('openai', { OPENAI_API_KEY: 'sk-proj' }, 'https://api.openai.com/v1')).toBeNull()
+        expect(fetchMock.mock.calls.map(call => call[0])).toEqual(['https://api.openai.com/v1/models', 'https://api.openai.com/v1/models'])
+    })
+
+    it('refuses a key whose project has no data residency for the regional host', async () => {
+        const geography = JSON.stringify({ error: { message: 'This endpoint is only accessible by projects with geography restrictions enabled.', type: null, code: null }, status: 401 })
+        fetchMock.mockResolvedValueOnce(new Response('{"object":"list","data":[]}', { status: 200 })).mockResolvedValueOnce(new Response(geography, { status: 401 }))
+        expect(await providerKeyProblem('openai', { OPENAI_API_KEY: 'sk-proj-global' }, 'https://eu.api.openai.com/v1')).toEqual({ code: 'openaiKeyNotRegional', params: { host: 'eu.api.openai.com' } })
+    })
+
+    it('lets through a regional key that may only lack the scope to list files', async () => {
+        const noScope = JSON.stringify({ error: { code: 'missing_scope', message: 'Missing scopes: api.files.read' } })
+        fetchMock.mockResolvedValueOnce(new Response('{}', { status: 200 })).mockResolvedValueOnce(new Response(noScope, { status: 401 }))
+        expect(await providerKeyProblem('openai', { OPENAI_API_KEY: 'sk-proj-eu-restricted' }, 'https://eu.api.openai.com/v1')).toBeNull()
+    })
+
     it('lets through an OpenAI key that is only short of the scope to list models', async () => {
         answer(401, JSON.stringify({ error: { code: 'missing_scope', message: 'You have insufficient permissions for this operation. Missing scopes: api.model.read' } }))
         expect(await providerKeyProblem('openai', { OPENAI_API_KEY: 'sk-proj-restricted' })).toBeNull()

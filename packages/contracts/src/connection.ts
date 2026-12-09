@@ -17,9 +17,10 @@ export const connectionConfigSchema = z.object({
     // The model ids this connection offers. Curation lives here rather than in the browser, so it
     // is shared by everyone on the box and survives a new device.
     models: z.array(z.string()).default([]),
-    // Where the requests go: an OpenRouter-compatible router of the user's own, or the endpoint of a
-    // `custom` connection, which has nowhere else to go. Empty falls back to openrouter.ai, and it has
-    // to be a valid member of the type since a PATCH cannot clear a field by sending `undefined`.
+    // Where the requests go: an OpenRouter-compatible router of the user's own, a regional OpenAI
+    // endpoint (`OPENAI_EU_BASE_URL`), or the endpoint of a `custom` connection, which has nowhere else
+    // to go. Empty falls back to the provider's own host, and it has to be a valid member of the type
+    // since a PATCH cannot clear a field by sending `undefined`.
     baseUrl: z.url().or(z.literal('')).optional(),
     // Model ids beyond the UI's curated catalog, typed by hand on an OpenRouter or custom connection.
     extraModels: z.array(z.string()).default([]),
@@ -208,6 +209,11 @@ export type ConnectionUsage = z.infer<typeof connectionUsageSchema>
 // A delete never refuses over usage: it releases everything that named the connection first and
 // reports it here, so the UI can say what moved instead of asking the user to repoint it by hand.
 export const deleteConnectionResultSchema = z.object({ deleted: z.string(), released: connectionUsageSchema })
+
+// OpenAI's default host, and the one a project with European data residency is served from: such a
+// project's key is meant for the regional host, which keeps the request inside the region.
+export const OPENAI_DEFAULT_BASE_URL = 'https://api.openai.com/v1'
+export const OPENAI_EU_BASE_URL = 'https://eu.api.openai.com/v1'
 
 // The env var name each provider's credential is stored under, and the satellites written
 // alongside it by the OAuth flows. `rerun` has none: it is keyless.

@@ -322,6 +322,7 @@
     "opencodeNeedsUpdate": "OpenCode arrives with the next update of this machine. Try again in a little while.",
     "claudePlanTokenAsApiKey": "This is a Claude plan token. Add it under Claude Pro or Max instead.",
     "providerKeyRejected": "{provider} turned this key down. Check it was copied in full and is still active.",
+    "openaiKeyNotRegional": "This key's OpenAI project has no data residency for {host}. Create a project in that region and use a key from it, or switch the regional endpoint off.",
     "signInOtherProvider": "This sign-in belongs to another provider.",
     "adminOnlyAiProviders": "Only an admin can manage AI providers",
     "trialToConnectModel": "Start your free trial to connect your own model.",

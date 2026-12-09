@@ -3,15 +3,28 @@
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
+import { OPENAI_EU_BASE_URL } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
-// Points an OpenRouter connection at a router of the user's own: same wire format, different host.
-// An empty value is the way back to openrouter.ai, so it is a legitimate value rather than a clear.
-export function BaseUrlField({ baseUrl, onCommit }: { baseUrl: string; onCommit: (value: string) => void }) {
+// The providers whose connection may point elsewhere than the provider's own default host.
+// OpenRouter: a router of the user's own, same wire format. OpenAI: a regional endpoint, such as the
+// one a project with European data residency is served from; switching on fills it in, since that is
+// the address nearly everyone flipping the switch is after.
+const SETUP = {
+    openrouter: { namespace: 'connections.baseUrl', placeholder: 'https://router.example.com/v1', suggested: null },
+    openai: { namespace: 'connections.openaiBaseUrl', placeholder: OPENAI_EU_BASE_URL, suggested: OPENAI_EU_BASE_URL },
+} as const
+
+export type BaseUrlProvider = keyof typeof SETUP
+
+// An empty value is the way back to the provider's own host, so it is a legitimate value rather than a clear.
+export function BaseUrlField({ baseUrl, onCommit, provider = 'openrouter' }: { baseUrl: string; onCommit: (value: string) => void; provider?: BaseUrlProvider }) {
+    const setup = SETUP[provider]
+    const t = useTranslations(setup.namespace)
+    const id = `${provider}-custom-base-url`
     // Its own state rather than `Boolean(baseUrl)`, which would snap the switch back off the moment
     // the revealed field is emptied to be retyped.
-    const t = useTranslations('connections.baseUrl')
     const [custom, setCustom] = useState(Boolean(baseUrl))
     const [value, setValue] = useState(baseUrl)
 
@@ -25,22 +38,25 @@ export function BaseUrlField({ baseUrl, onCommit }: { baseUrl: string; onCommit:
 
     return (
         <div className="space-y-1.5">
-            <Field orientation="row" label={t('label')} helperText={t('helper')} htmlFor="openrouter-custom-base-url">
+            <Field orientation="row" label={t('label')} helperText={t('helper')} htmlFor={id}>
                 <Switch
-                    id="openrouter-custom-base-url"
+                    id={id}
                     checked={custom}
                     onCheckedChange={checked => {
                         setCustom(checked)
                         if (!checked) {
                             setValue('')
                             if (baseUrl) onCommit('')
+                        } else if (setup.suggested && !value) {
+                            setValue(setup.suggested)
+                            onCommit(setup.suggested)
                         }
                     }}
                     className="shrink-0"
                 />
             </Field>
             {custom && (
-                <Input hideRequired autoFocus aria-label={t('inputLabel')} value={value} onChange={e => setValue(e.target.value)} onBlur={commit} placeholder="https://router.example.com/v1" className="h-8 font-mono text-xs" />
+                <Input hideRequired autoFocus={!setup.suggested} aria-label={t('inputLabel')} value={value} onChange={e => setValue(e.target.value)} onBlur={commit} placeholder={setup.placeholder} className="h-8 font-mono text-xs" />
             )}
         </div>
     )

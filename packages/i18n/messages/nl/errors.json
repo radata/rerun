@@ -230,6 +230,7 @@
     "opencodeNeedsUpdate": "OpenCode komt met de volgende update van deze machine. Probeer het straks opnieuw.",
     "claudePlanTokenAsApiKey": "Dit is een token van een Claude-abonnement. Voeg hem toe onder Claude Pro of Max.",
     "providerKeyRejected": "{provider} heeft deze sleutel geweigerd. Controleer of hij volledig is gekopieerd en nog actief is.",
+    "openaiKeyNotRegional": "Het OpenAI-project van deze sleutel heeft geen dataresidentie voor {host}. Maak een project in die regio en gebruik daar een sleutel van, of zet het regionale endpoint uit.",
     "signInOtherProvider": "Deze login hoort bij een andere provider.",
     "adminOnlyAiProviders": "Alleen een admin kan AI-providers beheren",
     "trialToConnectModel": "Start je gratis proefperiode om je eigen model te koppelen.",
