@@ -142,5 +142,66 @@
         "reload": "Yeniden yükle",
         "fullScreen": "Tam ekran",
         "openInTab": "Yeni sekmede aç"
+    },
+    "domain": {
+        "hostname": "Alan adı",
+        "hint": "Sahibi olduğunuz bir alan adının alt alan adı. HTTPS sizin için kurulur.",
+        "continue": "Devam",
+        "check": "Şimdi kontrol et",
+        "checkedAt": "Son kontrol: {time}",
+        "setup": {
+            "domain": {
+                "title": "Alan adı",
+                "description": "Adres ve açtığı sayfa."
+            },
+            "records": {
+                "title": "DNS kayıtlarını ekleyin",
+                "description": "Alan adını satın aldığınız yerde, burada göründüğü gibi."
+            },
+            "verify": {
+                "title": "Doğrulama",
+                "description": "Her saat veya siz istediğinizde kontrol ederiz."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} sertifikayı ilk ziyarette kurar."
+            }
+        },
+        "status": {
+            "pending": "DNS bekleniyor",
+            "active": "Yayında",
+            "lost": "Artık buraya işaret etmiyor"
+        },
+        "problems": {
+            "noRecord": "Henüz buraya işaret eden bir kayıt yok.",
+            "elsewhere": "Bu alan adı başka bir yere işaret ediyor.",
+            "noToken": "TXT kaydı eksik.",
+            "lookupFailed": "Bu alan adının DNS'i yanıt vermedi. Yeniden deneyeceğiz.",
+            "taken": "Başka bir çalışma alanı bu alan adını zaten sunuyor."
+        },
+        "disconnect": "Bağlantıyı kes",
+        "disconnectConfirm": {
+            "title": "{hostname} bağlantısı kesilsin mi?",
+            "description": "Sayfa, {fallback} adresine geri döner. {hostname} adresine giden bağlantılar çalışmaz olur.",
+            "confirm": "Bağlantıyı kes",
+            "descriptionNoPage": "{hostname} adresine giden bağlantılar çalışmaz olur."
+        },
+        "workspace": {
+            "title": "Alan adları",
+            "description": "Her biri yayınlanmış bir sayfayı açar.",
+            "add": "Alan adı ekle",
+            "empty": "Yayınlanmış bir sayfayı kendi adresinizde açın.",
+            "opens": "{title} sayfasını açar",
+            "page": "Sayfa",
+            "pagePlaceholder": "Bir sayfa seçin",
+            "addDescription": "Sahibi olduğunuz bir alan adının, bir sayfaya yönlendirilmiş alt alan adı.",
+            "noPage": "Hiçbir sayfa açmıyor",
+            "noPages": "Önce bir sayfa yayınlayın.",
+            "allPagesTaken": "Her sayfanın zaten bir alan adı var."
+        },
+        "blocked": {
+            "adminOnly": "Alan adlarını yalnızca bir yönetici yönetebilir.",
+            "needsPlan": "Kendi alan adınız için etkin bir abonelik gerekir."
+        }
     }
 }

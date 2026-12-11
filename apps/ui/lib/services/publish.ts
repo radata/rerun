@@ -16,8 +16,9 @@ import {
     type PublishedAccess,
     type PublishPolicy,
 } from '@/lib/published/access'
-import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, publishedRawFileUrl, publishedSiteOrigin, rendersAsPage, splitPagesHost, suffixedSlug } from '@/lib/published/host'
-import { publishBaseOf } from '@/lib/published/origin'
+import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, rendersAsPage, splitPagesHost, suffixedSlug } from '@/lib/published/host'
+import { pageOriginIn, publishHostsOf, type PublishHosts } from '@/lib/published/origin'
+import { pageOfDomainHost } from '@rerun/cloud/page-domains.server'
 import { SHARED_DATABASE, parseDataGrants } from '@/lib/published/data-grants'
 import { grantsForPage, publishedTables, type PageTableRequest } from '@/lib/published/page-tables'
 import { normalizeInvites } from '@/lib/published/invites'
@@ -101,15 +102,17 @@ export function thumbnailKeyFor(workspaceId: number, slug: string, version: numb
     return `${workspaceId}/${slug}/thumb-${version}.png`
 }
 
-// `base`: the host the workspace publishes under (publishBaseOf).
-export function shareUrlFor(slug: string, base: string | null): string {
-    return (base && publishedSiteOrigin(slug, base)) ?? `${hubBaseUrl()}/p/${slug}`
+// `hosts`: where the workspace's pages open (publishHostsOf).
+function shareUrlFor(slug: string, hosts: PublishHosts): string {
+    return pageOriginIn(hosts, slug) ?? `${hubBaseUrl()}/p/${slug}`
 }
 
-// What a service that downloads the file itself fetches (Instagram taking an image by URL). Without a
-// publish host, /p/<slug> already leads to the bytes.
-function fileUrlFor(slug: string, kind: string, contentType: string, base: string | null): string | null {
-    return rendersAsPage(kind, contentType) ? null : ((base && publishedRawFileUrl(slug, base)) ?? shareUrlFor(slug, base))
+// What a service that downloads the file itself fetches (Instagram taking an image by URL): its bytes
+// are at `/__rerun/raw` of its host. Without a publish host, /p/<slug> already leads to them.
+function fileUrlFor(slug: string, kind: string, contentType: string, hosts: PublishHosts): string | null {
+    if (rendersAsPage(kind, contentType)) return null
+    const origin = pageOriginIn(hosts, slug)
+    return origin ? `${origin}/__rerun/raw` : shareUrlFor(slug, hosts)
 }
 
 function storageKeysOf(row: PublishedObjects): string[] {
@@ -286,8 +289,8 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
 
     // The slug a coworker passes only names a first publish: the name it invents changes from one run to the next.
     const slug = existing ? existing.slug : await generateFreeSlug(supabase, customSlug)
-    const pagesHost = await publishBaseOf(workspaceId)
-    const url = shareUrlFor(slug, pagesHost)
+    const hosts = await publishHostsOf(workspaceId)
+    const url = shareUrlFor(slug, hosts)
 
     // The bytes go engine → Storage server-to-server, never through the LLM context.
     await ensureBucket(supabase)
@@ -340,7 +343,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     return {
         status: 'published',
         url,
-        fileUrl: fileUrlFor(slug, uploaded.kind, uploaded.contentType, pagesHost),
+        fileUrl: fileUrlFor(slug, uploaded.kind, uploaded.contentType, hosts),
         slug,
         path: cleanPath,
         kind: uploaded.kind,
@@ -469,10 +472,12 @@ const LISTED_COLUMNS = [
 
 type ListedRow = Pick<PublishedRow, (typeof LISTED_COLUMNS)[number]>
 
-async function publishBases(rows: readonly ListedRow[]): Promise<Map<number, string | null>> {
+async function publishHostsOfRows(rows: readonly ListedRow[]): Promise<Map<number, PublishHosts>> {
     const workspaceIds = [...new Set(rows.map(row => row.workspace_id))]
-    return new Map(await Promise.all(workspaceIds.map(async id => [id, await publishBaseOf(id)] as const)))
+    return new Map(await Promise.all(workspaceIds.map(async id => [id, await publishHostsOf(id)] as const)))
 }
+
+const NO_HOSTS: PublishHosts = { base: null, own: new Map() }
 
 async function thumbnailUrls(supabase: ServiceClient, rows: readonly ListedRow[]): Promise<Map<string, string>> {
     const keys = rows.map(row => row.thumbnail_key).filter((key): key is string => !!key)
@@ -481,15 +486,16 @@ async function thumbnailUrls(supabase: ServiceClient, rows: readonly ListedRow[]
     return new Map((data ?? []).flatMap(entry => (entry.path && entry.signedUrl ? [[entry.path, entry.signedUrl] as const] : [])))
 }
 
-// The address is read now, not off the row: a page moves with its workspace's pages domain.
+// The address is read now, not off the row: a page moves with its workspace's pages domain, and to
+// a domain of its own.
 async function toPublishedFiles(supabase: ServiceClient, rows: readonly ListedRow[]): Promise<PublishedFile[]> {
-    const [thumbnails, bases] = await Promise.all([thumbnailUrls(supabase, rows), publishBases(rows)])
+    const [thumbnails, hosts] = await Promise.all([thumbnailUrls(supabase, rows), publishHostsOfRows(rows)])
     return rows.map(r => ({
         slug: r.slug,
         agentId: r.agent_id,
         path: r.source_path,
-        url: shareUrlFor(r.slug, bases.get(r.workspace_id) ?? null),
-        fileUrl: fileUrlFor(r.slug, r.kind, r.content_type, bases.get(r.workspace_id) ?? null),
+        url: shareUrlFor(r.slug, hosts.get(r.workspace_id) ?? NO_HOSTS),
+        fileUrl: fileUrlFor(r.slug, r.kind, r.content_type, hosts.get(r.workspace_id) ?? NO_HOSTS),
         kind: r.kind === 'site' ? 'site' : 'file',
         contentType: r.content_type,
         size: r.size,
@@ -530,18 +536,15 @@ export type ShownPage = Pick<PublishedFile, 'slug' | 'url' | 'path' | 'title' | 
 
 const LISTED_IN_A_MISS = 20
 
-// The slug, or the address a person pasted, with or without its `https://` (a slug never holds a dot):
-// a coworker shows any page of its workspace, not only the ones it published itself.
-function publishedSlugOf(slugOrUrl: string): string {
+// The slug, or the address a person pasted, with or without its `https://` (a slug never holds a dot),
+// on a domain of the page's own too: a coworker shows any page of its workspace, not only the ones it
+// published itself.
+async function publishedSlugOf(slugOrUrl: string): Promise<string> {
     const input = slugOrUrl.trim()
     const address = input.includes('://') ? input : /[./]/.test(input) ? `https://${input}` : null
-    if (!address) return input.toLowerCase()
-    try {
-        const url = new URL(address)
-        return extractPublishedSlug(url.host) ?? splitPagesHost(url.host)?.slug ?? url.pathname.match(/^\/p\/([^/]+)/)?.[1] ?? input
-    } catch {
-        return input
-    }
+    if (!address || !URL.canParse(address)) return address ? input : input.toLowerCase()
+    const url = new URL(address)
+    return extractPublishedSlug(url.host) ?? splitPagesHost(url.host)?.slug ?? url.pathname.match(/^\/p\/([^/]+)/)?.[1] ?? (await pageOfDomainHost(url.hostname))?.slug ?? input
 }
 
 // The coworker reads this: it names the pages it may show, since its own list holds only the pages it
@@ -555,7 +558,7 @@ async function noSuchPage(actor: Actor, slugOrUrl: string): Promise<Error> {
 
 // `actor`: whom the call speaks for. A member reaches only the pages of the Boxes they reach.
 export async function showPublished(actor: Actor, slugOrUrl: string): Promise<ShownPage> {
-    const slug = publishedSlugOf(slugOrUrl)
+    const slug = await publishedSlugOf(slugOrUrl)
     await assertPublishedLinkInReach(actor, slug)
     const file = await getPublishedInWorkspace(actor.workspaceId, slug)
     if (!file) throw await noSuchPage(actor, slugOrUrl)

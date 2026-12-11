@@ -142,5 +142,66 @@
         "reload": "Recharger",
         "fullScreen": "Plein écran",
         "openInTab": "Ouvrir dans un nouvel onglet"
+    },
+    "domain": {
+        "hostname": "Domaine",
+        "hint": "Un sous-domaine d’un domaine que vous possédez. Le HTTPS est configuré pour vous.",
+        "continue": "Continuer",
+        "check": "Vérifier maintenant",
+        "checkedAt": "Dernière vérification : {time}",
+        "setup": {
+            "domain": {
+                "title": "Domaine",
+                "description": "L'adresse et la page qu'elle ouvre."
+            },
+            "records": {
+                "title": "Ajoutez les enregistrements DNS",
+                "description": "Chez qui vous a vendu le domaine, tels qu'ils sont ici."
+            },
+            "verify": {
+                "title": "Vérification",
+                "description": "Nous vérifions chaque heure, ou quand vous le demandez."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} met en place le certificat à la première visite."
+            }
+        },
+        "status": {
+            "pending": "En attente du DNS",
+            "active": "En ligne",
+            "lost": "Ne pointe plus ici"
+        },
+        "problems": {
+            "noRecord": "Aucun enregistrement ne pointe encore ici.",
+            "elsewhere": "Ce domaine pointe ailleurs.",
+            "noToken": "L’enregistrement TXT est manquant.",
+            "lookupFailed": "Le DNS de ce domaine n’a pas répondu. Nous réessaierons.",
+            "taken": "Un autre workspace utilise déjà ce domaine."
+        },
+        "disconnect": "Déconnecter",
+        "disconnectConfirm": {
+            "title": "Déconnecter {hostname} ?",
+            "description": "La page revient à son adresse {fallback}. Les liens vers {hostname} cessent de fonctionner.",
+            "confirm": "Déconnecter",
+            "descriptionNoPage": "Les liens vers {hostname} cessent de fonctionner."
+        },
+        "workspace": {
+            "title": "Domaines",
+            "description": "Chacun ouvre une page publiée.",
+            "add": "Ajouter un domaine",
+            "empty": "Ouvrez une page publiée sur votre propre adresse.",
+            "opens": "Ouvre {title}",
+            "page": "Page",
+            "pagePlaceholder": "Choisir une page",
+            "addDescription": "Un sous-domaine d’un domaine que vous possédez, relié à une page.",
+            "noPage": "N'ouvre aucune page",
+            "noPages": "Publiez d’abord une page.",
+            "allPagesTaken": "Chaque page a déjà un domaine."
+        },
+        "blocked": {
+            "adminOnly": "Seul un admin peut gérer les domaines.",
+            "needsPlan": "Un domaine à vous demande un abonnement actif."
+        }
     }
 }

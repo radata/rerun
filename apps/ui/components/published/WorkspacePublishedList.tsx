@@ -2,9 +2,10 @@
 
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 
 import { listWorkspacePublishedAction } from '@/app/api/_actions/publish.actions'
+import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PANEL_CARD, PANEL_CARD_INTERACTIVE } from '@/components/ui/panel-row'
@@ -17,6 +18,8 @@ import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
 import { ACCESS_ORDER, AccessBadge, useAccessCopy } from './access'
+import { usePageDomains } from './domain/usePageDomains'
+import { PageDomainsDialog } from './domain/PageDomainsDialog'
 import { PublishedRowMenu } from './PublishedRowMenu'
 import { PublishedThumb } from './PublishedThumb'
 import { ShareDialog } from './ShareDialog'
@@ -25,13 +28,18 @@ type Filter = 'all' | PublishedAccess
 
 const SKELETON_CARDS = 6
 
-// Every link the coworkers of the workspace shared, filtered by who can open it. Shown in the Brain.
+// Every link the coworkers of the workspace shared, filtered by who can open it, with the domains its
+// pages open on one click away. Shown in the Brain.
 export function WorkspacePublishedList() {
     const t = useTranslations('published.list')
+    const tDomains = useTranslations('published.domain.workspace')
+    const tBlocked = useTranslations('published.domain.blocked')
+    const domains = usePageDomains()
     const accessCopy = useAccessCopy()
     const [files, setFiles] = useState<PublishedFile[] | null>(null)
     const [filter, setFilter] = useState<Filter>('all')
     const [sharing, setSharing] = useState<PublishedFile | null>(null)
+    const [managingDomains, setManagingDomains] = useState(false)
 
     useEffect(() => {
         let cancelled = false
@@ -44,21 +52,38 @@ export function WorkspacePublishedList() {
     }, [])
 
     const replace = useCallback((file: PublishedFile) => setFiles(list => list?.map(other => (other.slug === file.slug ? file : other)) ?? null), [])
-    const remove = useCallback((slug: string) => setFiles(list => list?.filter(other => other.slug !== slug) ?? null), [])
+    const reloadDomains = domains.reload
+    const remove = useCallback(
+        (slug: string) => {
+            setFiles(list => list?.filter(other => other.slug !== slug) ?? null)
+            void reloadDomains()
+        },
+        [reloadDomains]
+    )
+    const pages = useMemo(() => (files ?? []).map(file => ({ slug: file.slug, title: file.title })), [files])
 
     const shown = files && filter !== 'all' ? files.filter(file => file.access === filter) : files
 
     return (
         <>
-            <div className="flex shrink-0 gap-1.5 overflow-x-auto border-b px-4 py-2.5">
-                <Chip selected={filter === 'all'} onClick={() => setFilter('all')}>
-                    {t('filterAll', { count: files?.length ?? '' })}
-                </Chip>
-                {ACCESS_ORDER.map(access => (
-                    <Chip key={access} selected={filter === access} onClick={() => setFilter(access)}>
-                        {accessCopy.short(access)}
+            <div className="flex shrink-0 items-center gap-2 border-b px-4 py-2.5">
+                <div className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto">
+                    <Chip selected={filter === 'all'} onClick={() => setFilter('all')}>
+                        {t('filterAll', { count: files?.length ?? '' })}
                     </Chip>
-                ))}
+                    {ACCESS_ORDER.map(access => (
+                        <Chip key={access} selected={filter === access} onClick={() => setFilter(access)}>
+                            {accessCopy.short(access)}
+                        </Chip>
+                    ))}
+                </div>
+                {domains.available && (
+                    <Button variant="outline" size="sm" onClick={() => setManagingDomains(true)} className="shrink-0">
+                        <GlobeIcon />
+                        {tDomains('title')}
+                        {domains.domains.length > 0 && <span className="text-muted-foreground tabular-nums">{domains.domains.length}</span>}
+                    </Button>
+                )}
             </div>
             {files?.length === 0 ? (
                 <EmptyState icon={GlobeIcon} title={t('emptyTitle')} description={t('emptyDescription')} />
@@ -70,6 +95,20 @@ export function WorkspacePublishedList() {
                 </div>
             )}
             <ShareDialog open={sharing !== null} onOpenChange={next => !next && setSharing(null)} slug={sharing?.slug ?? null} initial={sharing} onChanged={replace} onUnpublished={remove} />
+            {domains.available && (
+                <PageDomainsDialog
+                    open={managingDomains}
+                    onOpenChange={setManagingDomains}
+                    domains={domains.domains}
+                    pages={pages}
+                    checkingId={domains.checkingId}
+                    blockReason={domains.blocked ? tBlocked(domains.blocked) : undefined}
+                    onAdd={domains.add}
+                    onCheck={id => void domains.check(id)}
+                    onRemove={domains.remove}
+                    onChangePage={domains.changePage}
+                />
+            )}
         </>
     )
 }

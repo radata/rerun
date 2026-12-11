@@ -1,15 +1,15 @@
 // No 'server-only': the hourly check is a Trigger.dev task.
-import { errorMessage } from '@rerun/contracts'
 import { randomBytes } from 'node:crypto'
 import { getDomain } from 'tldts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
 import { publicDns, readDomain, verificationName, type DnsResolver, type DomainChallenge } from '@/ee/lib/organizations/domain-dns'
-import { nextDomainState, toDomainProblem, toDomainStatus, type DomainProblem, type DomainStatus } from '@/ee/lib/organizations/domain-state'
+import { nextDomainState, sweepDomains, toDomainProblem, toDomainStatus, type DomainProblem, type DomainStatus, type DomainSweep } from '@/ee/lib/organizations/domain-state'
 import { isPagesHostname, isReservedHostname, normalizeHostname } from '@/ee/lib/organizations/hostname'
 import { forgetOrganizationBrands, organizationOfHost } from '@/ee/services/organization-brand.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
+import { pageDomainUnder, pageOfDomainHost, servedPageDomainHostnames } from '@/ee/services/page-domains.service'
 import { readOrganizationEmailSending, type OrganizationEmailSending } from '@/ee/services/organization-email-domain.service'
 import { canonicalHostname, classifyHost, edgeHostname, edgeHostnames, organizationDefaultHostname } from '@/lib/brand/host'
 import { legacyRootDomains, organizationRootDomain } from '@/lib/brand/root-domain'
@@ -107,12 +107,15 @@ export async function addOrganizationDomain({ supabase, organization }: Organiza
     const { data: served, error: servedError } = await selectMaybeSingle(supabase, 'organization_domains', ['organization_id'] as const, { hostname, status: 'active' })
     if (servedError) throw new Error(servedError.message)
     if (served && served.organization_id !== organization.id) throw new AppError('domainTaken')
+    if (await pageOfDomainHost(hostname)) throw new AppError('domainTaken')
 
     // A page may set cookies on its parent domain: never on the one the app of the organization runs on.
     const registered = getDomain(hostname)
     const { data: others, error: othersError } = await selectMany(supabase, 'organization_domains', ['hostname'] as const, { organization_id: organization.id, kind: kind === 'pages' ? 'app' : 'pages' })
     if (othersError) throw new Error(othersError.message)
     if (registered && others?.some(other => getDomain(other.hostname) === registered)) throw new AppError('pagesDomainSharesApp', { domain: registered })
+    // Nor on the one a workspace's page is served on: whoever owns it put a page there first.
+    if (kind === 'app' && registered && (await pageDomainUnder(supabase, registered))) throw new AppError('pagesDomainSharesApp', { domain: registered })
 
     const max = kind === 'pages' ? 1 : MAX_DOMAINS
     const { data: count, error: countError } = await selectCount(supabase, 'organization_domains', { organization_id: organization.id, kind })
@@ -160,18 +163,20 @@ async function checkDomain(supabase: Client, row: DomainRow, dns: DnsResolver): 
     const activated = next.status === 'active' && status !== 'active'
 
     const write = (update: DomainUpdate) => supabase.from('organization_domains').update<DomainUpdate>({ ...update, last_checked_at: now.toISOString() }).eq('id', row.id).eq('status', row.status)
-    const { error } = await write({ ...next, ...(activated ? { verified_at: now.toISOString() } : {}) })
-    if (error?.code === UNIQUE_VIOLATION) {
-        const { error: takenError } = await write({ problem: 'taken' })
-        if (takenError) throw new Error(takenError.message)
+    const taken = async (): Promise<DomainStatus> => {
+        const { error } = await write({ problem: 'taken' })
+        if (error) throw new Error(error.message)
         return status
     }
+    // An app proven while a workspace was proving a page under the same domain: the first one live keeps it.
+    const registered = getDomain(row.hostname)
+    if (activated && kindOf(row) === 'app' && registered && (await pageDomainUnder(supabase, registered))) return taken()
+    const { error } = await write({ ...next, ...(activated ? { verified_at: now.toISOString() } : {}) })
+    if (error?.code === UNIQUE_VIOLATION) return taken()
     if (error) throw new Error(error.message)
     if (next.status !== status) forgetOrganizationBrands()
     return next.status
 }
-
-export type DomainSweep = { checked: number; activated: string[]; lost: string[]; failed: string[] }
 
 // Every domain being served, and the recent ones still waiting for their records.
 export async function checkOrganizationDomains(supabase: Client, dns: DnsResolver = publicDns()): Promise<DomainSweep> {
@@ -181,41 +186,34 @@ export async function checkOrganizationDomains(supabase: Client, dns: DnsResolve
     ])
     const error = served.error ?? waiting.error
     if (error) throw new Error(error.message)
-
-    const sweep: DomainSweep = { checked: 0, activated: [], lost: [], failed: [] }
-    for (const row of [...(served.data ?? []), ...(waiting.data ?? [])]) {
-        try {
-            const status = await checkDomain(supabase, row, dns)
-            sweep.checked++
-            if (status === 'active' && row.status !== 'active') sweep.activated.push(row.hostname)
-            if (status === 'error' && row.status === 'active') sweep.lost.push(row.hostname)
-        } catch (err) {
-            sweep.failed.push(`${row.hostname}: ${errorMessage(err)}`)
-        }
-    }
-    return sweep
+    return sweepDomains([...(served.data ?? []), ...(waiting.data ?? [])], row => checkDomain(supabase, row, dns))
 }
 
 // The domains Traefik hands to the edge, the same ones `isServedHostname` says yes to. A pages domain
 // is handed as `*.<domain> <challenge target>`: the edge gets its wildcard certificate through the
 // challenge the domain delegated, and every page has a name of its own under it.
 export async function servedDomainHostnames(supabase: Client): Promise<string[]> {
-    const { data, error } = await selectAll(supabase, 'organization_domains', ['hostname', 'kind', 'verification_token'] as const, { status: 'active' }, { column: 'hostname', ascending: true })
+    const [{ data, error }, pages] = await Promise.all([
+        selectAll(supabase, 'organization_domains', ['hostname', 'kind', 'verification_token'] as const, { status: 'active' }, { column: 'hostname', ascending: true }),
+        servedPageDomainHostnames(supabase),
+    ])
     if (error) throw new Error(error.message)
-    return data.flatMap(row => {
+    const organizations = data.flatMap(row => {
         if (kindOf(row) !== 'pages') return [row.hostname]
         const challenge = challengeOf(row)
         return challenge ? [`*.${row.hostname} ${challenge.target}`] : []
     })
+    return [...organizations, ...pages]
 }
 
 // The names the edge may get a certificate for on demand: the default address of every organization,
-// and the app domains they proved. A page under a pages domain is covered by its wildcard, never asked
+// the app domains they proved, and the domains of a workspace's pages. A page under a pages domain is covered by its wildcard, never asked
 // here. A suspended organization keeps its certificate, for the page that says so.
 export async function isServedHostname(hostname: string): Promise<boolean> {
     if (normalizeHostname(hostname) !== hostname) return false
     const address = classifyHost(hostname)
     if (address.kind === 'legacy') return (await organizationOfHost({ kind: 'organization', slug: address.slug })) !== null
     if (address.kind !== 'organization' && address.kind !== 'domain') return false
+    if (address.kind === 'domain' && (await pageOfDomainHost(address.hostname))) return true
     return (await organizationOfHost(address)) !== null
 }

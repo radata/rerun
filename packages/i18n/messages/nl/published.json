@@ -142,5 +142,66 @@
         "reload": "Opnieuw laden",
         "fullScreen": "Volledig scherm",
         "openInTab": "Openen in een nieuw tabblad"
+    },
+    "domain": {
+        "hostname": "Domein",
+        "hint": "Een subdomein van een domein dat je bezit. HTTPS wordt voor je ingesteld.",
+        "continue": "Doorgaan",
+        "check": "Nu controleren",
+        "checkedAt": "Laatste controle: {time}",
+        "setup": {
+            "domain": {
+                "title": "Domein",
+                "description": "Het adres en de pagina die het opent."
+            },
+            "records": {
+                "title": "Voeg de DNS-records toe",
+                "description": "Waar je het domein hebt gekocht, precies zoals hier."
+            },
+            "verify": {
+                "title": "Controle",
+                "description": "We controleren elk uur, of wanneer je erom vraagt."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} regelt het certificaat bij het eerste bezoek."
+            }
+        },
+        "status": {
+            "pending": "Wachten op DNS",
+            "active": "Live",
+            "lost": "Wijst niet meer hierheen"
+        },
+        "problems": {
+            "noRecord": "Er wijst nog geen record hierheen.",
+            "elsewhere": "Dit domein wijst ergens anders heen.",
+            "noToken": "Het TXT-record ontbreekt.",
+            "lookupFailed": "De DNS van dit domein gaf geen antwoord. We proberen het opnieuw.",
+            "taken": "Een andere workspace gebruikt dit domein al."
+        },
+        "disconnect": "Loskoppelen",
+        "disconnectConfirm": {
+            "title": "{hostname} loskoppelen?",
+            "description": "De pagina gaat terug naar het adres {fallback}. Links naar {hostname} werken dan niet meer.",
+            "confirm": "Loskoppelen",
+            "descriptionNoPage": "Links naar {hostname} werken dan niet meer."
+        },
+        "workspace": {
+            "title": "Domeinen",
+            "description": "Elk domein opent een gepubliceerde pagina.",
+            "add": "Domein toevoegen",
+            "empty": "Open een gepubliceerde pagina op een eigen adres.",
+            "opens": "Opent {title}",
+            "page": "Pagina",
+            "pagePlaceholder": "Kies een pagina",
+            "addDescription": "Een subdomein van een domein dat je bezit, gericht op één pagina.",
+            "noPage": "Opent geen pagina",
+            "noPages": "Publiceer eerst een pagina.",
+            "allPagesTaken": "Elke pagina heeft al een domein."
+        },
+        "blocked": {
+            "adminOnly": "Alleen een beheerder kan de domeinen beheren.",
+            "needsPlan": "Een eigen domein vereist een actief abonnement."
+        }
     }
 }

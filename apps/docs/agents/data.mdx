@@ -107,7 +107,7 @@ Limits worth knowing:
 
 Past these limits, download the file or the folder from the **Files** tab instead: a coworker that cannot publish it tells you so.
 
-On Rerun Cloud, a published page is served from its own address under `rerun.site`, never from the app's.
+On Rerun Cloud, a published page is served from its own address under `rerun.site`, never from the app's, or on a domain of your own (see [A domain of your own](#a-domain-of-your-own)).
 
 ### In the chat
 
@@ -129,6 +129,32 @@ Every link has an access, set in **Share settings** (**Share**: **Who can open t
 A coworker publishes for your workspace's members unless the workspace policy lets it go further. A link that only invites people needs an install that sends email: a self-hosted server without email shows **This server sends no email**.
 
 Every link a coworker published is on the **Published** tab of its **Files** screen, and every link of the workspace in **Brain** > **Pages** > **Published**, with the coworker that shared it and a filter by access. From there, **Copy link**, **Share settings** or **Unpublish**.
+
+### A domain of your own
+
+On Rerun Cloud, a page or a site can open on a domain you own, like `portal.acme.com`, instead of its `rerun.site` address. Rerun gets and renews its HTTPS certificate, and the address bar keeps showing your domain, pages that only members open included: a member signs in on the app once, then the page and its live data open on your domain.
+
+The domains open from the **Domains** button of **Brain** > **Pages** > **Published**.
+
+<Steps>
+  <Step title="Add a domain">
+    Click **Add a domain**, enter a subdomain of a domain you own (`portal.acme.com`, not `acme.com`), and pick the page it opens.
+  </Step>
+  <Step title="Publish the records">
+    The domain then shows two DNS records to add where you bought the domain: a CNAME on the subdomain, which points it to Rerun, and a TXT record on `_verify.` followed by the subdomain, which proves the domain is yours.
+  </Step>
+  <Step title="Check">
+    Click **Check now**. Once both records are read, the domain is **Live**: the page opens on it, and its `rerun.site` address sends visitors on to it, the links already shared included. Rerun also checks every domain once an hour.
+  </Step>
+</Steps>
+
+Limits worth knowing:
+
+- Only an admin of a workspace with an active subscription adds, changes or disconnects a domain. Others see the domains with the buttons greyed out.
+- A workspace has at most 10 domains, and a page at most one.
+- A domain under the one an organization serves its app on is refused: a page there could set cookies the app reads.
+
+Click a domain to see its records and its page: **Page** points it at another one, and **Disconnect** sends the page back to its `rerun.site` address: links to your domain stop working. A page that is unpublished leaves its domain set up, opening no page until you pick another one. If the records stop pointing to Rerun, the page goes back to its `rerun.site` address at once, and the domain stops answering after a day.
 
 ### The workspace policy
 

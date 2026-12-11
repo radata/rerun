@@ -142,5 +142,66 @@
         "reload": "Neu laden",
         "fullScreen": "Vollbild",
         "openInTab": "In neuem Tab öffnen"
+    },
+    "domain": {
+        "hostname": "Domain",
+        "hint": "Eine Subdomain einer Domain, die dir gehört. HTTPS wird für dich eingerichtet.",
+        "continue": "Weiter",
+        "check": "Jetzt prüfen",
+        "checkedAt": "Zuletzt geprüft: {time}",
+        "setup": {
+            "domain": {
+                "title": "Domain",
+                "description": "Die Adresse und die Seite, die sie öffnet."
+            },
+            "records": {
+                "title": "DNS-Einträge hinzufügen",
+                "description": "Dort, wo Sie die Domain gekauft haben, genau wie hier."
+            },
+            "verify": {
+                "title": "Prüfung",
+                "description": "Wir prüfen stündlich oder wenn Sie es anfordern."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} richtet das Zertifikat beim ersten Aufruf ein."
+            }
+        },
+        "status": {
+            "pending": "Wartet auf DNS",
+            "active": "Live",
+            "lost": "Zeigt nicht mehr hierher"
+        },
+        "problems": {
+            "noRecord": "Noch kein Eintrag zeigt hierher.",
+            "elsewhere": "Diese Domain zeigt woandershin.",
+            "noToken": "Der TXT-Eintrag fehlt.",
+            "lookupFailed": "Das DNS dieser Domain hat nicht geantwortet. Wir versuchen es erneut.",
+            "taken": "Ein anderer Workspace nutzt diese Domain bereits."
+        },
+        "disconnect": "Trennen",
+        "disconnectConfirm": {
+            "title": "{hostname} trennen?",
+            "description": "Die Seite kehrt zu ihrer Adresse {fallback} zurück. Links zu {hostname} funktionieren dann nicht mehr.",
+            "confirm": "Trennen",
+            "descriptionNoPage": "Links zu {hostname} funktionieren dann nicht mehr."
+        },
+        "workspace": {
+            "title": "Domains",
+            "description": "Jede öffnet eine veröffentlichte Seite.",
+            "add": "Domain hinzufügen",
+            "empty": "Öffne eine veröffentlichte Seite unter deiner eigenen Adresse.",
+            "opens": "Öffnet {title}",
+            "page": "Seite",
+            "pagePlaceholder": "Seite auswählen",
+            "addDescription": "Eine Subdomain einer Domain, die dir gehört, verbunden mit einer Seite.",
+            "noPage": "Öffnet keine Seite",
+            "noPages": "Veröffentliche zuerst eine Seite.",
+            "allPagesTaken": "Jede Seite hat bereits eine Domain."
+        },
+        "blocked": {
+            "adminOnly": "Nur ein Admin kann die Domains verwalten.",
+            "needsPlan": "Eine eigene Domain braucht ein aktives Abonnement."
+        }
     }
 }

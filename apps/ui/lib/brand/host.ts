@@ -54,6 +54,11 @@ function originOf(hostname: string): string {
     return `${protocol}//${hostname}${port ? `:${port}` : ''}`
 }
 
+// A published page on a domain of its own, on the app's scheme and port: a dev server answers it too.
+export function pageDomainOrigin(hostname: string): string {
+    return originOf(hostname)
+}
+
 export function organizationDefaultHostname(slug: string): string | null {
     const root = organizationRootDomain()
     return root && `${slug}.${root}`

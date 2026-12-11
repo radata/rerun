@@ -2,7 +2,8 @@ import { RERUN_BRAND } from '@rerun/contracts'
 import { NextRequest, NextResponse } from 'next/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ updateSession: vi.fn(), organizationOfHost: vi.fn(), organizationOfPagesHost: vi.fn(), pagesHostOfWorkspace: vi.fn(), loadPublished: vi.fn(), whiteLabelWorkspaces: new Set<number>() }))
+const mocks = vi.hoisted(() => ({ updateSession: vi.fn(), organizationOfHost: vi.fn(), organizationOfPagesHost: vi.fn(), pagesHostOfWorkspace: vi.fn(), loadPublished: vi.fn(), pageOfDomainHost: vi.fn(), pageHostsOfWorkspace: vi.fn(), whiteLabelWorkspaces: new Set<number>() }))
+vi.mock('@rerun/cloud/page-domains.server', () => ({ pageOfDomainHost: mocks.pageOfDomainHost, pageHostsOfWorkspace: mocks.pageHostsOfWorkspace }))
 vi.mock('@/supabase/middleware', () => ({ updateSession: mocks.updateSession }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ organizationOfHost: mocks.organizationOfHost, organizationOfPagesHost: mocks.organizationOfPagesHost, pagesHostOfWorkspace: mocks.pagesHostOfWorkspace }))
@@ -24,6 +25,8 @@ beforeEach(() => {
     mocks.updateSession.mockImplementation(async () => NextResponse.next())
     mocks.organizationOfPagesHost.mockResolvedValue(null)
     mocks.pagesHostOfWorkspace.mockResolvedValue(null)
+    mocks.pageOfDomainHost.mockResolvedValue(null)
+    mocks.pageHostsOfWorkspace.mockResolvedValue(new Map())
     mocks.loadPublished.mockResolvedValue(null)
     mocks.whiteLabelWorkspaces.clear()
     mocks.organizationOfHost.mockImplementation(async (address: { slug?: string; hostname?: string }) => (address.slug === 'nordlys' || address.hostname === 'app.nordlys.no' ? NORDLYS : address.slug === 'havre' ? HAVRE : null))
@@ -156,5 +159,71 @@ describe('a published page asked off its own host', () => {
         const response = await proxy(request(`${SLUG}.rerun.site`, '/'))
         expect(response.status).toBe(200)
         expect(response.headers.get('x-middleware-rewrite')).toContain(`/published-site/${SLUG}`)
+    })
+})
+
+describe('a published page on a domain of its own', () => {
+    const SLUG = 'portal-k3m9xqw7pt'
+    const HOST = 'portal.acme.com'
+    const entry = { slug: SLUG, workspace_id: 7, access: 'public', kind: 'site', content_type: 'text/html', files: [], access_version: 1 }
+
+    beforeEach(() => {
+        mocks.loadPublished.mockResolvedValue(entry)
+        mocks.pageOfDomainHost.mockImplementation(async (hostname: string) => (hostname === HOST ? { slug: SLUG, workspaceId: 7 } : null))
+        mocks.pageHostsOfWorkspace.mockResolvedValue(new Map([[SLUG, HOST]]))
+    })
+
+    it('opens there, without a session, images included', async () => {
+        for (const path of ['/', '/logo.png']) {
+            const response = await proxy(request(HOST, path, { headers: { 'x-rerun-edge': '1' } }))
+            expect(response.status).toBe(200)
+            expect(response.headers.get('x-middleware-rewrite')).toBe(`https://${HOST}/published-site/${SLUG}${path === '/' ? '' : path}`)
+        }
+        expect(mocks.updateSession).not.toHaveBeenCalled()
+    })
+
+    it('moves there from its shared address, for now: a browser keeps a 308 for good', async () => {
+        const response = await proxy(request(`${SLUG}.rerun.site`, '/deck?x=1'))
+        expect(response.status).toBe(307)
+        expect(response.headers.get('location')).toBe(`https://${HOST}/deck?x=1`)
+    })
+
+    it('moves there from its agency’s pages domain too', async () => {
+        mocks.pagesHostOfWorkspace.mockResolvedValue('pages.nordlys.no')
+        mocks.organizationOfPagesHost.mockResolvedValue({ organizationId: 'org-n', slug: SLUG })
+        expect((await proxy(request(`${SLUG}.pages.nordlys.no`, '/'))).headers.get('location')).toBe(`https://${HOST}/`)
+    })
+
+    it('goes back to its shared address once the domain stops pointing here', async () => {
+        mocks.pageHostsOfWorkspace.mockResolvedValue(new Map())
+        const response = await proxy(request(`${SLUG}.rerun.site`, '/'))
+        expect(response.status).toBe(200)
+        const back = await proxy(request(HOST, '/'))
+        expect(back.status).toBe(307)
+        expect(back.headers.get('location')).toBe(`https://${SLUG}.rerun.site/`)
+    })
+
+    it('is nobody’s once disconnected', async () => {
+        mocks.pageOfDomainHost.mockResolvedValue(null)
+        expect((await proxy(request(HOST, '/'))).status).toBe(404)
+    })
+})
+
+describe('a request the edge marks, on an organization’s address', () => {
+    const edge = { headers: { 'x-rerun-edge': '1' } }
+
+    it.each(['/p/report-x1y2z3w4v5', '/rewind/abc', '/desktop-view', '/logo.png', '/_next/static/chunk.js'])('goes on to %s untouched, as without the mark', async path => {
+        const response = await proxy(request('nordlys.rerun.work', path, edge))
+        expect(response.headers.get('x-middleware-next')).toBe('1')
+        expect(mocks.updateSession).not.toHaveBeenCalled()
+    })
+
+    it('reads the session of the app’s own pages, and keeps the labs closed', async () => {
+        await proxy(request('nordlys.rerun.work', '/', edge))
+        expect(mocks.updateSession).toHaveBeenCalledTimes(1)
+        expect((await proxy(request('nordlys.rerun.work', '/render/lab/x', edge))).status).toBe(404)
+        vi.stubEnv('NODE_ENV', 'production')
+        vi.stubEnv('BRAND_GATE_TOKEN', 'secret')
+        expect((await proxy(request('app.rerun.build', '/render/lab/x', edge))).status).toBe(404)
     })
 })

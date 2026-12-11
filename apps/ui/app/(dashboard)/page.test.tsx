@@ -1,4 +1,4 @@
-import { isValidElement } from 'react'
+import { Children, isValidElement, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const TEAM_MEMBER = 'u-team'
@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
 }))
 
 vi.mock('@/components/layout/HomeContent', () => ({ HomeContent: () => null }))
+vi.mock('@/components/layout/home/ConsoleUnlessTabPinned', () => ({ ConsoleUnlessTabPinned: () => null }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: async () => null }))
 vi.mock('@/lib/onboarding/welcome.server', () => ({ readWelcomeState: async () => ({ needed: false }) }))
 vi.mock('@/lib/brand/host-scope', () => ({ requestHostScope: async () => mocks.scope }))
@@ -36,6 +37,7 @@ vi.mock('next/navigation', () => ({
 }))
 
 const { default: Home } = await import('./page')
+const { ConsoleUnlessTabPinned } = await import('@/components/layout/home/ConsoleUnlessTabPinned')
 
 const staff = { role: 'admin', box_scope: 'all', organization_staff: true }
 const ordinary = { ...staff, organization_staff: false }
@@ -44,6 +46,11 @@ async function open(search: Record<string, string> = {}) {
     const page = await Home({ searchParams: Promise.resolve(search) })
     if (!isValidElement(page)) throw new Error('no page')
     return page
+}
+
+function leavesTheChoiceToTheTab(node: ReactNode): boolean {
+    if (!isValidElement<{ children?: ReactNode }>(node)) return false
+    return node.type === ConsoleUnlessTabPinned || Children.toArray(node.props.children).some(leavesTheChoiceToTheTab)
 }
 
 beforeEach(() => {
@@ -61,19 +68,23 @@ describe("the home page on an organization's address", () => {
     })
 
     it('opens the workspace a link or the console names', async () => {
-        await expect(open({ workspace: String(CLIENT_WORKSPACE) })).resolves.toBeTruthy()
+        mocks.cookies.set('rerun-last-workspace', String(CLIENT_WORKSPACE))
+        expect(leavesTheChoiceToTheTab(await open({ workspace: String(CLIENT_WORKSPACE) }))).toBe(false)
         mocks.requested = CLIENT_WORKSPACE
-        await expect(open()).resolves.toBeTruthy()
+        expect(leavesTheChoiceToTheTab(await open())).toBe(false)
     })
 
-    it('stays in the workspace last opened here, on a reload or a switch', async () => {
+    // A reload and a new tab, `/auth` or a sign-in link with the session still open reach the server alike:
+    // only the tab knows whether it was already in that client.
+    it('leaves it to the tab once a client was opened here, without sending a reload away', async () => {
         mocks.cookies.set('rerun-last-workspace', String(CLIENT_WORKSPACE))
-        await expect(open()).resolves.toBeTruthy()
+        expect(leavesTheChoiceToTheTab(await open())).toBe(true)
     })
 
     it('opens a workspace the person is an ordinary member of', async () => {
+        mocks.cookies.set('rerun-last-workspace', String(CLIENT_WORKSPACE))
         mocks.membership = ordinary
-        await expect(open()).resolves.toBeTruthy()
+        expect(leavesTheChoiceToTheTab(await open())).toBe(false)
     })
 
     it('opens a staff row left behind for someone no longer in the team', async () => {

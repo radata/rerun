@@ -142,5 +142,66 @@
         "reload": "새로고침",
         "fullScreen": "전체 화면",
         "openInTab": "새 탭에서 열기"
+    },
+    "domain": {
+        "hostname": "도메인",
+        "hint": "내가 소유한 도메인의 하위 도메인이에요. HTTPS는 자동으로 설정돼요.",
+        "continue": "계속",
+        "check": "지금 확인",
+        "checkedAt": "마지막 확인: {time}",
+        "setup": {
+            "domain": {
+                "title": "도메인",
+                "description": "주소와 그 주소가 여는 페이지입니다."
+            },
+            "records": {
+                "title": "DNS 레코드 추가",
+                "description": "도메인을 구입한 곳에서, 여기 표시된 그대로 추가하세요."
+            },
+            "verify": {
+                "title": "확인",
+                "description": "매시간 또는 요청하실 때 확인합니다."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand}이 첫 방문 시 인증서를 설정합니다."
+            }
+        },
+        "status": {
+            "pending": "DNS 대기 중",
+            "active": "운영 중",
+            "lost": "더 이상 여기를 가리키지 않음"
+        },
+        "problems": {
+            "noRecord": "아직 여기를 가리키는 레코드가 없어요.",
+            "elsewhere": "이 도메인은 다른 곳을 가리키고 있어요.",
+            "noToken": "TXT 레코드가 없어요.",
+            "lookupFailed": "이 도메인의 DNS가 응답하지 않았어요. 다시 시도할게요.",
+            "taken": "다른 워크스페이스가 이미 이 도메인을 사용하고 있어요."
+        },
+        "disconnect": "연결 해제",
+        "disconnectConfirm": {
+            "title": "{hostname} 연결을 해제할까요?",
+            "description": "페이지가 다시 {fallback} 주소로 돌아가요. {hostname} 링크는 더 이상 작동하지 않아요.",
+            "confirm": "연결 해제",
+            "descriptionNoPage": "{hostname} 링크는 더 이상 작동하지 않아요."
+        },
+        "workspace": {
+            "title": "도메인",
+            "description": "각 도메인은 게시된 페이지 하나를 엽니다.",
+            "add": "도메인 추가",
+            "empty": "게시된 페이지를 내 주소로 열어 보세요.",
+            "opens": "{title} 열기",
+            "page": "페이지",
+            "pagePlaceholder": "페이지 선택",
+            "addDescription": "내가 소유한 도메인의 하위 도메인을 페이지 하나에 연결해요.",
+            "noPage": "여는 페이지 없음",
+            "noPages": "먼저 페이지를 게시하세요.",
+            "allPagesTaken": "모든 페이지에 이미 도메인이 있어요."
+        },
+        "blocked": {
+            "adminOnly": "관리자만 도메인을 관리할 수 있어요.",
+            "needsPlan": "내 도메인을 사용하려면 활성 구독이 필요해요."
+        }
     }
 }

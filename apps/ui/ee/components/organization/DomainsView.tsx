@@ -6,8 +6,10 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState, type FormEvent, type ReactNode } from 'react'
 
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
+import { DnsRecordFields } from '@/components/domains/DnsRecordFields'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
+import { CopyIconButton } from '@/components/ui/copy-icon-button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Field } from '@/components/ui/field'
@@ -21,8 +23,8 @@ import { cn } from '@/lib/utils'
 
 import { BrandScreenPreview } from './BrandScreenPreview'
 import { readHostname, type HostnameReading } from './input'
-import { CopyButton, Dot, Page, Section } from './parts'
-import type { ConsoleDomain, ConsoleEmailDomain, ConsoleEmailSending, ConsoleResult, DnsRecord, WriteBlock } from './types'
+import { Dot, Page, Section } from './parts'
+import type { ConsoleDomain, ConsoleEmailDomain, ConsoleEmailSending, ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 import { useHeldDialog, type Hold } from './useHeldDialog'
 
@@ -116,7 +118,7 @@ function AddressLine({ hostname, children }: { hostname: string; children?: Reac
                 <Dot tone="green" />
                 {t('status.active')}
             </span>
-            <CopyButton value={`https://${hostname}`} label={t('copyAddress')} />
+            <CopyIconButton value={`https://${hostname}`} label={t('copyAddress')} />
             {children}
         </div>
     )
@@ -319,31 +321,6 @@ function EmailDomainSetup({ domain, checking, blockReason, onCheck, onRemove }: 
             </ol>
             {lastCheckedAt && <p className="pt-2 text-xs text-muted-foreground">{t('checkedAt', { time: fullDateTime(lastCheckedAt, locale) })}</p>}
         </Section>
-    )
-}
-
-function DnsRecordFields({ record }: { record: DnsRecord }) {
-    const t = useTranslations('organization.domains.record')
-    const cells = [
-        { label: t('type'), value: record.type, note: record.priority == null ? null : t('priority', { priority: record.priority }), copy: null },
-        { label: t('name'), value: record.name, note: null, copy: t('copyName') },
-        { label: t('value'), value: record.value, note: null, copy: t('copyValue') },
-    ]
-    return (
-        <dl className="grid grid-cols-[minmax(0,1fr)] rounded-lg bg-muted/60 max-sm:divide-y max-sm:divide-border sm:grid-cols-[5.5rem_minmax(0,0.8fr)_minmax(0,1fr)]">
-            {cells.map(({ label, value, note, copy }) => (
-                <div key={label} className="flex min-w-0 items-center gap-1 px-3 py-2.5">
-                    <div className="min-w-0 flex-1">
-                        <dt className="text-xs text-muted-foreground">{label}</dt>
-                        <dd className="truncate font-mono text-sm" title={value}>
-                            {value}
-                        </dd>
-                        {note && <dd className="truncate text-xs text-muted-foreground">{note}</dd>}
-                    </div>
-                    {copy && <CopyButton value={value} label={copy} />}
-                </div>
-            ))}
-        </dl>
     )
 }
 

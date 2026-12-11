@@ -142,5 +142,66 @@
         "reload": "重新加载",
         "fullScreen": "全屏",
         "openInTab": "在新标签页中打开"
+    },
+    "domain": {
+        "hostname": "域名",
+        "hint": "您所拥有域名的子域名。HTTPS 会为您自动设置。",
+        "continue": "继续",
+        "check": "立即检查",
+        "checkedAt": "上次检查：{time}",
+        "setup": {
+            "domain": {
+                "title": "域名",
+                "description": "地址及其打开的页面。"
+            },
+            "records": {
+                "title": "添加 DNS 记录",
+                "description": "在你购买域名的地方，按此处所示添加。"
+            },
+            "verify": {
+                "title": "验证",
+                "description": "我们每小时检查一次，或在你请求时检查。"
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} 会在首次访问时配置证书。"
+            }
+        },
+        "status": {
+            "pending": "等待 DNS",
+            "active": "已上线",
+            "lost": "已不再指向这里"
+        },
+        "problems": {
+            "noRecord": "还没有记录指向这里。",
+            "elsewhere": "此域名指向了别处。",
+            "noToken": "缺少 TXT 记录。",
+            "lookupFailed": "此域名的 DNS 没有响应。我们会再试一次。",
+            "taken": "另一个工作区已在使用此域名。"
+        },
+        "disconnect": "断开连接",
+        "disconnectConfirm": {
+            "title": "要断开 {hostname} 吗？",
+            "description": "页面将回到其 {fallback} 地址。指向 {hostname} 的链接将失效。",
+            "confirm": "断开连接",
+            "descriptionNoPage": "指向 {hostname} 的链接将失效。"
+        },
+        "workspace": {
+            "title": "域名",
+            "description": "每个域名打开一个已发布的页面。",
+            "add": "添加域名",
+            "empty": "用您自己的地址打开已发布的页面。",
+            "opens": "打开 {title}",
+            "page": "页面",
+            "pagePlaceholder": "选择页面",
+            "addDescription": "您所拥有域名的子域名，指向一个页面。",
+            "noPage": "未打开任何页面",
+            "noPages": "请先发布一个页面。",
+            "allPagesTaken": "每个页面都已有域名。"
+        },
+        "blocked": {
+            "adminOnly": "只有管理员可以管理域名。",
+            "needsPlan": "使用自己的域名需要有效订阅。"
+        }
     }
 }

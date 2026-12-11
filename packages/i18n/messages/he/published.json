@@ -142,5 +142,66 @@
         "reload": "טעינה מחדש",
         "fullScreen": "מסך מלא",
         "openInTab": "פתיחה בכרטיסייה חדשה"
+    },
+    "domain": {
+        "hostname": "דומיין",
+        "hint": "תת-דומיין של דומיין שבבעלותך. HTTPS מוגדר בשבילך.",
+        "continue": "להמשיך",
+        "check": "לבדוק עכשיו",
+        "checkedAt": "בדיקה אחרונה: {time}",
+        "setup": {
+            "domain": {
+                "title": "דומיין",
+                "description": "הכתובת והדף שהיא פותחת."
+            },
+            "records": {
+                "title": "הוסיפו את רשומות ה-DNS",
+                "description": "אצל מי שממנו קניתם את הדומיין, כפי שהן מופיעות כאן."
+            },
+            "verify": {
+                "title": "אימות",
+                "description": "אנחנו בודקים כל שעה, או כשאתם מבקשים."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} מגדיר את האישור בביקור הראשון."
+            }
+        },
+        "status": {
+            "pending": "ממתין ל-DNS",
+            "active": "פעיל",
+            "lost": "הפסיק להצביע לכאן"
+        },
+        "problems": {
+            "noRecord": "עדיין אין רשומה שמצביעה לכאן.",
+            "elsewhere": "הדומיין הזה מצביע למקום אחר.",
+            "noToken": "רשומת ה-TXT חסרה.",
+            "lookupFailed": "ה-DNS של הדומיין הזה לא ענה. ננסה שוב.",
+            "taken": "סביבת עבודה אחרת כבר משרתת את הדומיין הזה."
+        },
+        "disconnect": "לנתק",
+        "disconnectConfirm": {
+            "title": "לנתק את {hostname}?",
+            "description": "הדף חוזר לכתובת {fallback} שלו. קישורים אל {hostname} יפסיקו לעבוד.",
+            "confirm": "לנתק",
+            "descriptionNoPage": "קישורים אל {hostname} יפסיקו לעבוד."
+        },
+        "workspace": {
+            "title": "דומיינים",
+            "description": "כל דומיין פותח דף שפורסם.",
+            "add": "להוסיף דומיין",
+            "empty": "לפתוח דף שפורסם בכתובת משלך.",
+            "opens": "פותח את {title}",
+            "page": "דף",
+            "pagePlaceholder": "לבחור דף",
+            "addDescription": "תת-דומיין של דומיין שבבעלותך, שמצביע לדף אחד.",
+            "noPage": "לא פותח אף דף",
+            "noPages": "יש לפרסם דף קודם.",
+            "allPagesTaken": "לכל דף כבר יש דומיין."
+        },
+        "blocked": {
+            "adminOnly": "רק מנהל יכול לנהל את הדומיינים.",
+            "needsPlan": "דומיין משלך דורש מנוי פעיל."
+        }
     }
 }

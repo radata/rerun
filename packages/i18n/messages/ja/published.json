@@ -142,5 +142,66 @@
         "reload": "再読み込み",
         "fullScreen": "全画面表示",
         "openInTab": "新しいタブで開く"
+    },
+    "domain": {
+        "hostname": "ドメイン",
+        "hint": "所有しているドメインのサブドメイン。HTTPSは自動で設定されます。",
+        "continue": "続ける",
+        "check": "今すぐ確認",
+        "checkedAt": "最終確認：{time}",
+        "setup": {
+            "domain": {
+                "title": "ドメイン",
+                "description": "アドレスと、それが開くページ。"
+            },
+            "records": {
+                "title": "DNSレコードを追加",
+                "description": "ドメインを購入したサービスで、ここに表示されているとおりに追加します。"
+            },
+            "verify": {
+                "title": "確認",
+                "description": "1時間ごと、またはリクエスト時に確認します。"
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand}が初回アクセス時に証明書を設定します。"
+            }
+        },
+        "status": {
+            "pending": "DNS待ち",
+            "active": "稼働中",
+            "lost": "こちらを指さなくなりました"
+        },
+        "problems": {
+            "noRecord": "まだこちらを指しているレコードはありません。",
+            "elsewhere": "このドメインは別の場所を指しています。",
+            "noToken": "TXTレコードがありません。",
+            "lookupFailed": "このドメインのDNSが応答しませんでした。再度確認します。",
+            "taken": "このドメインはすでに別のワークスペースで使われています。"
+        },
+        "disconnect": "接続解除",
+        "disconnectConfirm": {
+            "title": "{hostname}の接続を解除しますか？",
+            "description": "ページは{fallback}のアドレスに戻ります。{hostname}へのリンクは使えなくなります。",
+            "confirm": "接続解除",
+            "descriptionNoPage": "{hostname}へのリンクは使えなくなります。"
+        },
+        "workspace": {
+            "title": "ドメイン",
+            "description": "それぞれが公開ページを1つ開きます。",
+            "add": "ドメインを追加",
+            "empty": "公開したページを独自のアドレスで開きましょう。",
+            "opens": "{title}を開く",
+            "page": "ページ",
+            "pagePlaceholder": "ページを選択",
+            "addDescription": "所有しているドメインのサブドメインを、1つのページに向けます。",
+            "noPage": "開くページなし",
+            "noPages": "先にページを公開してください。",
+            "allPagesTaken": "すべてのページにドメインがあります。"
+        },
+        "blocked": {
+            "adminOnly": "ドメインを管理できるのは管理者のみです。",
+            "needsPlan": "独自ドメインには有効なサブスクリプションが必要です。"
+        }
     }
 }

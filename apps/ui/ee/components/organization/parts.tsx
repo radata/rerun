@@ -2,14 +2,12 @@
 
 import { CardAvatar } from '@rerun/ui/chat'
 import { TemplateBoardPreview, type BoardAgent } from '@rerun/ui/iso-grid'
-import { GlassStatus, ScrollFade } from '@rerun/ui/primitives'
+import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { CopyIcon, SearchIcon } from '@/lib/icons'
-import { useCopy } from '@/lib/use-copy'
+import { SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { INITIALS } from './SquareLogo'
@@ -67,15 +65,6 @@ export function Search({ label, value, onChange, className }: { label: string; v
             <SearchIcon className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input type="search" aria-label={label} placeholder={label} value={value} onChange={event => onChange(event.target.value)} className="h-8 ps-8 [&::-webkit-search-cancel-button]:hidden" />
         </div>
-    )
-}
-
-export function CopyButton({ value, label }: { value: string; label: string }) {
-    const { copied, copy } = useCopy()
-    return (
-        <Button variant="ghost" size="icon-sm" aria-label={label} className="shrink-0 text-muted-foreground" onClick={() => copy(value)}>
-            {copied ? <GlassStatus size="xs" animated /> : <CopyIcon />}
-        </Button>
     )
 }
 

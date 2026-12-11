@@ -1,4 +1,5 @@
 import { HomeContent } from '@/components/layout/HomeContent'
+import { ConsoleUnlessTabPinned } from '@/components/layout/home/ConsoleUnlessTabPinned'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { requestDesktopShell } from '@/lib/desktop-shell/server'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -47,12 +48,10 @@ const namedWorkspace = (search: HomeSearch): number | null => {
     return readWorkspaceId(Array.isArray(value) ? value[0] : value)
 }
 
-// An organization's team signing in at its address lands in its console, not in the last client they
-// opened from it. Not while they move around in the app: the console and links name the workspace, and
-// the cookie of the last one opened here stays until they sign out.
+// An organization's team arriving at its address lands in its console, not in the last client they opened
+// from it. Not while they move around in the app: the console and links name the workspace.
 async function arrivesForConsole(organizationId: string, userId: string, search: HomeSearch): Promise<boolean> {
     if (namedWorkspace(search) !== null || (await getRequestWorkspaceId()) !== null) return false
-    if ((await cookies()).has(LAST_WORKSPACE_COOKIE)) return false
     const { membership } = await getSessionWorkspace()
     return !!membership?.organization_staff && (await isInOrganizationTeam(organizationId, userId))
 }
@@ -60,6 +59,7 @@ async function arrivesForConsole(organizationId: string, userId: string, search:
 export default async function Home({ searchParams }: { searchParams: Promise<HomeSearch> }) {
     let initialSpaces: SpacePublic[] = []
     let initialWorkspaceId: number | null = null
+    let consoleUnlessTabPinned = false
 
     // The token is checked locally. The middleware asks the auth server on every page load; a
     // navigation inside the app relies on the token, valid for under an hour.
@@ -73,7 +73,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
             const search = await searchParams
             await leaveForOrganization(supabase, user.id, namedWorkspace(search) ?? opened, search)
         }
-        if (scope?.organizationId && opened !== null && (await arrivesForConsole(scope.organizationId, user.id, await searchParams))) redirect('/organization')
+        // Once a client was opened here, a reload and a new arrival look the same to the server: the tab tells them apart.
+        if (scope?.organizationId && opened !== null && (await arrivesForConsole(scope.organizationId, user.id, await searchParams))) {
+            if (!(await cookies()).has(LAST_WORKSPACE_COOKIE)) redirect('/organization')
+            consoleUnlessTabPinned = true
+        }
         if (storedRow && opened !== null) {
             const workspaceId = opened
             initialWorkspaceId = workspaceId
@@ -95,8 +99,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
     }
 
     return (
-        <Suspense fallback={null}>
-            <HomeContent initialSpaces={initialSpaces} initialWorkspaceId={initialWorkspaceId} />
-        </Suspense>
+        <>
+            {consoleUnlessTabPinned && <ConsoleUnlessTabPinned />}
+            <Suspense fallback={null}>
+                <HomeContent initialSpaces={initialSpaces} initialWorkspaceId={initialWorkspaceId} />
+            </Suspense>
+        </>
     )
 }

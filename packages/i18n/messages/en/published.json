@@ -176,5 +176,66 @@
         "reload": "Reload",
         "fullScreen": "Full screen",
         "openInTab": "Open in a new tab"
+    },
+    "domain": {
+        "hostname": "Domain",
+        "hint": "A subdomain of a domain you own. HTTPS is set up for you.",
+        "continue": "Continue",
+        "check": "Check now",
+        "checkedAt": "Last check: {time}",
+        "setup": {
+            "domain": {
+                "title": "Domain",
+                "description": "The address and the page it opens."
+            },
+            "records": {
+                "title": "Add the DNS records",
+                "description": "Where you bought the domain, as they are here."
+            },
+            "verify": {
+                "title": "Verify",
+                "description": "We check every hour, or when you ask."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} sets up the certificate on the first visit."
+            }
+        },
+        "status": {
+            "pending": "Waiting for DNS",
+            "active": "Live",
+            "lost": "Stopped pointing here"
+        },
+        "problems": {
+            "noRecord": "No record points here yet.",
+            "elsewhere": "This domain points somewhere else.",
+            "noToken": "The TXT record is missing.",
+            "lookupFailed": "The DNS of this domain did not answer. We will try again.",
+            "taken": "Another workspace already serves this domain."
+        },
+        "disconnect": "Disconnect",
+        "disconnectConfirm": {
+            "title": "Disconnect {hostname}?",
+            "description": "The page goes back to its {fallback} address. Links to {hostname} stop working.",
+            "confirm": "Disconnect",
+            "descriptionNoPage": "Links to {hostname} stop working."
+        },
+        "workspace": {
+            "title": "Domains",
+            "description": "Each one opens a published page.",
+            "add": "Add a domain",
+            "empty": "Open a published page at an address of your own.",
+            "opens": "Opens {title}",
+            "page": "Page",
+            "pagePlaceholder": "Pick a page",
+            "addDescription": "A subdomain of a domain you own, pointed at one page.",
+            "noPage": "Opens no page",
+            "noPages": "Publish a page first.",
+            "allPagesTaken": "Every page already has a domain."
+        },
+        "blocked": {
+            "adminOnly": "Only an admin can manage the domains.",
+            "needsPlan": "A domain of your own needs an active subscription."
+        }
     }
 }

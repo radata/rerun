@@ -14,8 +14,8 @@ import {
 import { HOST_UNAVAILABLE_ROUTE, isRerunOnlyPath } from '@/lib/brand/host-paths'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { hostSite } from '@/lib/brand/site'
-import { PUBLISHED_SITE_ROUTE } from '@/lib/published/host'
-import { publishedOriginOf } from '@/lib/published/origin'
+import { PUBLISHED_SITE_ROUTE, publishedSiteOrigin } from '@/lib/published/host'
+import { pageOriginIn, publishHostsOf } from '@/lib/published/origin'
 import { requestHost, requestProtocol } from '@/lib/request-host'
 import { PAGE_HEADER } from '@/lib/workspace/workspace-header'
 import { STAGING_GATE_CHALLENGE, stagingGateVerdict } from '@/lib/staging-gate'
@@ -78,17 +78,22 @@ function rewriteTo(request: NextRequest, pathname: string, params: Record<string
 // file, or the gate when the visitor may not open it yet. The reserved `/__rerun/` paths (the gate's
 // forms, the raw file, the preview image) always reach the route, which checks for itself, and the
 // app's own `/_next/` assets serve the gate and the viewer unless the site has a file of that name.
-// A page answers on its own host only: the one its workspace publishes under (publishBaseOf). Asked on
-// another shared host, a white label page asked on Rerun's or the reverse, it moves for good; asked on
-// another organization's pages domain, it does not exist there.
-async function publishedHost(request: NextRequest, site: { slug: string; organizationId?: string }, host: string): Promise<NextResponse> {
+// A page answers on its own host only: the domain it has of its own, else the one its workspace
+// publishes under (publishBaseOf). Asked on another shared host, a white label page asked on Rerun's or
+// the reverse, it moves for good; asked on another organization's pages domain, it does not exist
+// there. Between its usual address and a domain of its own it moves for now (307): the domain comes
+// and goes with its DNS, and a browser keeps a 308 for good, looping once the page moves back.
+async function publishedHost(request: NextRequest, site: { slug: string; organizationId?: string; ownDomain?: true }, host: string): Promise<NextResponse> {
     const { slug } = site
     const { pathname, search } = request.nextUrl
     const entry = await loadPublished(slug)
-    const canonical = entry && (await publishedOriginOf(entry))
+    const hosts = entry && (await publishHostsOf(entry.workspace_id))
+    const canonical = hosts && pageOriginIn(hosts, slug)
     if (canonical && new URL(canonical).host !== host.toLowerCase()) {
-        if (site.organizationId) return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: 'gone' }, 404)
-        return NextResponse.redirect(`${canonical}${pathname}${search}`, 308)
+        const shared = hosts.base && publishedSiteOrigin(slug, hosts.base)
+        const onItsBase = !!shared && new URL(shared).host === host.toLowerCase()
+        if (site.organizationId && !onItsBase) return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: 'gone' }, 404)
+        return NextResponse.redirect(`${canonical}${pathname}${search}`, site.ownDomain || hosts.own.has(slug) ? 307 : 308)
     }
     if (pathname.startsWith(RESERVED_PREFIX)) return rewriteTo(request, `${PUBLISHED_SITE_ROUTE}/${slug}${pathname}`)
 
@@ -118,6 +123,7 @@ export async function proxy(request: NextRequest) {
     if (site.kind === 'published') return publishedHost(request, site, host)
     if (site.kind === 'organization' && site.movedTo) return NextResponse.redirect(`${site.movedTo}${request.nextUrl.pathname}${request.nextUrl.search}`, 308)
     if (site.kind === 'unknown') return notFoundResponse()
+    if (!takenByApp(request.nextUrl.pathname)) return NextResponse.next()
     if (site.kind === 'organization') {
         if (isRerunOnlyPath(request.nextUrl.pathname)) return notFoundResponse()
         if (site.suspended) return unavailableHost(request)
@@ -141,6 +147,15 @@ export async function proxy(request: NextRequest) {
     // Nobody frames an organization's app but itself: its address is the only sign of whose it is.
     if (site.kind === 'organization' && !request.nextUrl.pathname.startsWith('/api/')) response.headers.set('Content-Security-Policy', "frame-ancestors 'self'")
     return response
+}
+
+// What the app's own lines of the matcher take: the first one and the labs' gate. Read off `config`,
+// which Next only reads at build time, so the list is written once. A request let in for nothing else
+// (the edge's mark) goes on as if the proxy were not there.
+let appPaths: RegExp | null = null
+function takenByApp(pathname: string): boolean {
+    appPaths ??= new RegExp(`^${config.matcher[0] as string}$`)
+    return appPaths.test(pathname) || isGatedPath(pathname, APP_GATED_PATHS)
 }
 
 // The organization exists, its name is said and nothing else opens.
@@ -225,5 +240,10 @@ export const config = {
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.sharedpage\\.space' }] },
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.pages\\..+' }] },
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.localhost' }] },
+        // A page on a domain of its own, which no pattern can name: the edge marks every request it
+        // hands over (cloud/infra/edge/Caddyfile), an organization's included. The mark only lets the
+        // request in: a path the first line leaves out goes on untouched unless hostSite says it is a
+        // page's. The uploads and the model proxy stay out, for the 10MB truncation of the body.
+        { source: '/((?!api/files|api/llm/).*)', has: [{ type: 'header', key: 'x-rerun-edge' }] },
     ],
 }

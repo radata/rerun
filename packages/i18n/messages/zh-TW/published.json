@@ -142,5 +142,66 @@
         "reload": "重新載入",
         "fullScreen": "全螢幕",
         "openInTab": "在新分頁中開啟"
+    },
+    "domain": {
+        "hostname": "網域",
+        "hint": "您所擁有網域的子網域。HTTPS 會為您自動設定。",
+        "continue": "繼續",
+        "check": "立即檢查",
+        "checkedAt": "上次檢查：{time}",
+        "setup": {
+            "domain": {
+                "title": "網域",
+                "description": "網址及其開啟的頁面。"
+            },
+            "records": {
+                "title": "新增 DNS 記錄",
+                "description": "在你購買網域的地方，依此處所示新增。"
+            },
+            "verify": {
+                "title": "驗證",
+                "description": "我們每小時檢查一次，或在你要求時檢查。"
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} 會在首次造訪時設定憑證。"
+            }
+        },
+        "status": {
+            "pending": "等待 DNS",
+            "active": "運作中",
+            "lost": "已不再指向這裡"
+        },
+        "problems": {
+            "noRecord": "目前還沒有記錄指向這裡。",
+            "elsewhere": "這個網域指向其他地方。",
+            "noToken": "缺少 TXT 記錄。",
+            "lookupFailed": "這個網域的 DNS 沒有回應。我們會再試一次。",
+            "taken": "另一個工作區已在使用這個網域。"
+        },
+        "disconnect": "中斷連結",
+        "disconnectConfirm": {
+            "title": "要中斷 {hostname} 的連結嗎？",
+            "description": "頁面將改回使用 {fallback} 網址。指向 {hostname} 的連結將失效。",
+            "confirm": "中斷連結",
+            "descriptionNoPage": "指向 {hostname} 的連結將失效。"
+        },
+        "workspace": {
+            "title": "網域",
+            "description": "每個網域開啟一個已發布的頁面。",
+            "add": "新增網域",
+            "empty": "用您自己的網址開啟已發布的頁面。",
+            "opens": "開啟 {title}",
+            "page": "頁面",
+            "pagePlaceholder": "選擇頁面",
+            "addDescription": "您所擁有網域的子網域，指向一個頁面。",
+            "noPage": "未開啟任何頁面",
+            "noPages": "請先發布一個頁面。",
+            "allPagesTaken": "每個頁面都已有網域。"
+        },
+        "blocked": {
+            "adminOnly": "只有管理員可以管理網域。",
+            "needsPlan": "使用自己的網域需要有效的訂閱。"
+        }
     }
 }

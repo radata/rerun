@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 
-const mocks = vi.hoisted(() => ({ host: null as string | null, forwarded: null as string | null, organizationOfHost: vi.fn(), loadPublished: vi.fn(), workspaceBrand: vi.fn() }))
+const mocks = vi.hoisted(() => ({ host: null as string | null, forwarded: null as string | null, organizationOfHost: vi.fn(), loadPublished: vi.fn(), workspaceBrand: vi.fn(), pageOfDomainHost: vi.fn() }))
+vi.mock('@rerun/cloud/page-domains.server', () => ({ pageOfDomainHost: mocks.pageOfDomainHost, pageHostsOfWorkspace: async () => new Map() }))
 vi.mock('react', async importOriginal => ({ ...(await importOriginal<object>()), cache: (read: unknown) => read }))
 vi.mock('next/headers', () => ({
     headers: async () => new Headers({ ...(mocks.host ? { host: mocks.host } : {}), ...(mocks.forwarded ? { 'x-forwarded-host': mocks.forwarded } : {}) }),
@@ -34,6 +35,7 @@ beforeEach(() => {
     mocks.organizationOfHost.mockReset().mockImplementation(async (address: { slug?: string; hostname?: string }) => (address.slug === 'nordlys' || address.hostname === 'app.nordlys.no' ? NORDLYS : address.slug === 'havre' ? HAVRE : null))
     mocks.loadPublished.mockReset().mockResolvedValue({ workspace_id: 7 })
     mocks.workspaceBrand.mockReset().mockResolvedValue(NORDLYS.brand)
+    mocks.pageOfDomainHost.mockReset().mockImplementation(async (hostname: string) => (hostname === 'portal.acme.com' ? { slug: 'portal-k3m9', workspaceId: 7 } : null))
     return () => vi.unstubAllEnvs()
 })
 
@@ -115,6 +117,7 @@ describe('an address to go back to', () => {
         'https://nordlys.rerun.work@evil.com',
         'https://nordlys.rerun.work/path',
         'https://page.rerun.site',
+        'https://portal.acme.com',
         'javascript:alert(1)',
         'nordlys.rerun.work',
         '',
@@ -125,4 +128,9 @@ describe('an address to go back to', () => {
 
 it('classifies a suspended organization as suspended, not as nobody', async () => {
     expect(await hostSite('havre.rerun.work')).toMatchObject({ kind: 'organization', suspended: true })
+})
+
+it('classifies a domain a workspace pointed at one of its pages as that page, and as nothing else', async () => {
+    expect(await hostSite('portal.acme.com')).toEqual({ kind: 'published', slug: 'portal-k3m9', ownDomain: true })
+    expect(await hostSite('www.acme.com')).toEqual({ kind: 'unknown' })
 })

@@ -142,5 +142,66 @@
         "reload": "إعادة التحميل",
         "fullScreen": "ملء الشاشة",
         "openInTab": "فتح في علامة تبويب جديدة"
+    },
+    "domain": {
+        "hostname": "النطاق",
+        "hint": "نطاق فرعي من نطاق تملكه. يُعدّ HTTPS لك تلقائيًا.",
+        "continue": "متابعة",
+        "check": "فحص الآن",
+        "checkedAt": "آخر فحص: {time}",
+        "setup": {
+            "domain": {
+                "title": "النطاق",
+                "description": "العنوان والصفحة التي يفتحها."
+            },
+            "records": {
+                "title": "أضف سجلات DNS",
+                "description": "لدى الجهة التي اشتريت منها النطاق، كما تظهر هنا."
+            },
+            "verify": {
+                "title": "التحقق",
+                "description": "نتحقق كل ساعة، أو عندما تطلب ذلك."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "يُعدّ {brand} الشهادة عند الزيارة الأولى."
+            }
+        },
+        "status": {
+            "pending": "في انتظار DNS",
+            "active": "نشط",
+            "lost": "لم يعد يشير إلى هنا"
+        },
+        "problems": {
+            "noRecord": "لا يوجد سجل يشير إلى هنا بعد.",
+            "elsewhere": "هذا النطاق يشير إلى مكان آخر.",
+            "noToken": "سجل TXT مفقود.",
+            "lookupFailed": "لم يستجب DNS لهذا النطاق. سنحاول مرة أخرى.",
+            "taken": "مساحة عمل أخرى تخدم هذا النطاق بالفعل."
+        },
+        "disconnect": "فصل",
+        "disconnectConfirm": {
+            "title": "فصل {hostname}؟",
+            "description": "تعود الصفحة إلى عنوانها {fallback}. وتتوقف الروابط إلى {hostname} عن العمل.",
+            "confirm": "فصل",
+            "descriptionNoPage": "تتوقف الروابط إلى {hostname} عن العمل."
+        },
+        "workspace": {
+            "title": "النطاقات",
+            "description": "كل نطاق يفتح صفحة منشورة.",
+            "add": "إضافة نطاق",
+            "empty": "افتح صفحة منشورة على عنوان خاص بك.",
+            "opens": "يفتح {title}",
+            "page": "الصفحة",
+            "pagePlaceholder": "اختر صفحة",
+            "addDescription": "نطاق فرعي من نطاق تملكه، يشير إلى صفحة واحدة.",
+            "noPage": "لا يفتح أي صفحة",
+            "noPages": "انشر صفحة أولًا.",
+            "allPagesTaken": "لكل صفحة نطاق بالفعل."
+        },
+        "blocked": {
+            "adminOnly": "يمكن للمشرف فقط إدارة النطاقات.",
+            "needsPlan": "النطاق الخاص بك يتطلب اشتراكًا نشطًا."
+        }
     }
 }

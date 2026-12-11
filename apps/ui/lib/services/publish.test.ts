@@ -8,6 +8,11 @@ import { withServiceRole } from '@/test/service-role'
 import { publishFile, showPublished } from './publish'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
+const pageDomains = vi.hoisted(() => ({ hosts: new Map<string, string>() }))
+vi.mock('@rerun/cloud/page-domains.server', () => ({
+    pageHostsOfWorkspace: async () => pageDomains.hosts,
+    pageOfDomainHost: async (hostname: string) => (hostname === 'portal.acme.com' ? { slug: 'command-center-k3m9xqw7pt', workspaceId: 7 } : null),
+}))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine.test', apiKey: 'key' })) }))
 vi.mock('@/lib/engine/client', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/engine/client')>()),
@@ -64,6 +69,12 @@ describe('showPublished', () => {
         for (const asked of [SLUG, `https://${SLUG}.rerun.site/tasks`, `${SLUG}.rerun.site`, `https://${SLUG}.pages.acme-sites.com/`]) {
             await expect(showPublished(workspaceActor(7), asked)).resolves.toMatchObject({ status: 'shown', slug: SLUG, title: 'Command center' })
         }
+    })
+
+    it('finds a page by its address on a domain of its own, and gives that address back', async () => {
+        pageDomains.hosts = new Map([[SLUG, 'portal.acme.com']])
+        await expect(showPublished(workspaceActor(7), 'https://portal.acme.com/tasks')).resolves.toMatchObject({ slug: SLUG, url: 'https://portal.acme.com' })
+        pageDomains.hosts = new Map()
     })
 
     it('names the pages of the workspace when the slug is unknown, never another file', async () => {

@@ -72,11 +72,12 @@ describe('proxy brand gate', () => {
         expect(response.status).toBe(200)
     })
 
-    it('hands every other path to the session refresh', async () => {
-        await proxy(new NextRequest('https://app.rerun.build/render/labels'))
+    // `/render/labels` is outside the matcher, as in production: it goes on, neither gated nor refreshed.
+    it('gates the labs only, and hands the app’s pages to the session refresh', async () => {
+        expect((await proxy(new NextRequest('https://app.rerun.build/render/labels'))).status).toBe(200)
         await proxy(new NextRequest('https://app.rerun.build/board'))
 
-        expect(mocks.updateSession).toHaveBeenCalledTimes(2)
+        expect(mocks.updateSession).toHaveBeenCalledTimes(1)
     })
 })
 

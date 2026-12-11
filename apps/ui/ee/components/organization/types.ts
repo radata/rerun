@@ -3,6 +3,7 @@ import type { OrganizationTemplateReach, OrganizationTemplateReachKind } from '@
 import type { OrganizationMachineState, OrganizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
 import type { OrganizationCoworker } from '@/ee/services/organization-workspaces.service'
 import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services/organization-credit.service'
+import type { DnsRecord } from '@/components/domains/DnsRecordFields'
 import type { Refusal } from '@/hooks/useErrorText'
 
 export type ConsoleSection = 'workspaces' | 'templates' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing'
@@ -57,8 +58,6 @@ type MachineState = OrganizationMachineState | 'stopped'
 export type ConsoleMachine = { state: MachineState; disk: { usedMb: number; totalMb: number } | null }
 
 export type BrandFields = { name: string; color: string; supportEmail: string; docsUrl: string; termsUrl: string; privacyUrl: string; billingUrl: string }
-
-export type DnsRecord = { type: 'CNAME' | 'TXT' | 'MX'; name: string; value: string; priority?: number | null }
 
 export type DomainStatus = 'pending' | 'active' | 'error'
 

@@ -37,6 +37,20 @@ describe('tab workspace pin', () => {
         expect(readTabWorkspace()).toBeNull()
     })
 
+    it('remembers the workspace the tab was in when the page loaded, whatever is pinned after', async () => {
+        sessionStorage.setItem('rerun:tab-workspace', '9')
+        vi.resetModules()
+        const reloaded = await import('./tab-workspace')
+        reloaded.pinTabWorkspace(3)
+        expect(reloaded.tabWorkspaceAtLoad()).toBe(9)
+
+        clearTabWorkspace()
+        vi.resetModules()
+        const newTab = await import('./tab-workspace')
+        newTab.pinTabWorkspace(3)
+        expect(newTab.tabWorkspaceAtLoad()).toBeNull()
+    })
+
     it('reads the workspace a page load names in its URL, and nothing otherwise', () => {
         expect(readUrlWorkspace()).toBeNull()
         window.location.href = 'https://app.rerun.test/?workspace=7'

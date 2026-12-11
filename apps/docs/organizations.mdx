@@ -32,7 +32,7 @@ Back from Stripe, your organization opens in a few seconds and you land in its c
 
 ## The console
 
-Your team runs everything from the console. Signing in at your organization's address, your team lands in it. From a workspace, click the workspace pill in the top left corner, then **Organization**. Only the people of your team see that entry.
+Your team runs everything from the console. Whenever your team opens your organization's address (signing in, a new tab, a sign-in link), it lands in the console, even after working in a client's workspace. A reload inside that workspace stays there. From a workspace, click the workspace pill in the top left corner, then **Organization**. Only the people of your team see that entry.
 
 The console has ten sections: **Workspaces**, **Templates**, **Access**, **Models**, **Credit**, **Brand**, **Domains**, **Team**, **API** and, for owners, **Billing**. The credit you can still give shows at the top, with **+** to create a workspace. To work in a workspace, open its page and click **Open**. In the page of a workspace, the name at the top changes it for another.
 
@@ -296,6 +296,8 @@ The pages and files your clients' coworkers publish each get an address of their
 The pages domain is never on the same domain as your app: with your app at `app.acme.com`, `pages.acme.com` is refused, since a page published there could set cookies on `acme.com`, which your app reads. Use another domain you own, like `acme-sites.com`.
 
 **Remove** is in the **...** menu of the domain, and sends the pages back to the shared domain. Their links under your domain stop working.
+
+A single page can also open on a domain of its own, like `portal.acme.com`, set from the **Brain** of its workspace: see [A domain of your own](/agents/data#a-domain-of-your-own). It then opens there instead of under the pages domain.
 
 ### Addresses on rerun.work
 

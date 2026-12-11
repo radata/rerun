@@ -142,5 +142,66 @@
         "reload": "Tải lại",
         "fullScreen": "Toàn màn hình",
         "openInTab": "Mở trong thẻ mới"
+    },
+    "domain": {
+        "hostname": "Tên miền",
+        "hint": "Một tên miền phụ của tên miền bạn sở hữu. HTTPS được thiết lập cho bạn.",
+        "continue": "Tiếp tục",
+        "check": "Kiểm tra ngay",
+        "checkedAt": "Lần kiểm tra gần nhất: {time}",
+        "setup": {
+            "domain": {
+                "title": "Tên miền",
+                "description": "Địa chỉ và trang mà nó mở."
+            },
+            "records": {
+                "title": "Thêm bản ghi DNS",
+                "description": "Tại nơi bạn mua tên miền, đúng như hiển thị ở đây."
+            },
+            "verify": {
+                "title": "Xác minh",
+                "description": "Chúng tôi kiểm tra mỗi giờ, hoặc khi bạn yêu cầu."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} thiết lập chứng chỉ ở lần truy cập đầu tiên."
+            }
+        },
+        "status": {
+            "pending": "Đang chờ DNS",
+            "active": "Đang hoạt động",
+            "lost": "Không còn trỏ về đây"
+        },
+        "problems": {
+            "noRecord": "Chưa có bản ghi nào trỏ về đây.",
+            "elsewhere": "Tên miền này đang trỏ đến nơi khác.",
+            "noToken": "Thiếu bản ghi TXT.",
+            "lookupFailed": "DNS của tên miền này không phản hồi. Chúng tôi sẽ thử lại.",
+            "taken": "Một workspace khác đã dùng tên miền này."
+        },
+        "disconnect": "Ngắt kết nối",
+        "disconnectConfirm": {
+            "title": "Ngắt kết nối {hostname}?",
+            "description": "Trang sẽ quay về địa chỉ {fallback}. Các liên kết đến {hostname} sẽ ngừng hoạt động.",
+            "confirm": "Ngắt kết nối",
+            "descriptionNoPage": "Các liên kết đến {hostname} sẽ ngừng hoạt động."
+        },
+        "workspace": {
+            "title": "Tên miền",
+            "description": "Mỗi tên miền mở một trang đã xuất bản.",
+            "add": "Thêm tên miền",
+            "empty": "Mở một trang đã xuất bản tại địa chỉ riêng của bạn.",
+            "opens": "Mở {title}",
+            "page": "Trang",
+            "pagePlaceholder": "Chọn một trang",
+            "addDescription": "Một tên miền phụ của tên miền bạn sở hữu, trỏ về một trang.",
+            "noPage": "Không mở trang nào",
+            "noPages": "Hãy xuất bản một trang trước.",
+            "allPagesTaken": "Mọi trang đều đã có tên miền."
+        },
+        "blocked": {
+            "adminOnly": "Chỉ quản trị viên mới quản lý được tên miền.",
+            "needsPlan": "Tên miền riêng cần có gói đăng ký đang hoạt động."
+        }
     }
 }

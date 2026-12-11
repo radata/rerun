@@ -11,6 +11,7 @@ vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 
 const { addOrganizationDomain, checkOrganizationDomain, checkOrganizationDomains, isServedHostname, listOrganizationDomains, MAX_DOMAINS, removeOrganizationDomain, servedDomainHostnames } = await import('./organization-domains.service')
 const { forgetOrganizationBrands, organizationOfHost } = await import('./organization-brand.service')
+const { forgetPageDomains } = await import('./page-domains.service')
 
 const EDGE = 'edge.rerun.work'
 const HOST = 'app.acme.com'
@@ -51,6 +52,7 @@ beforeEach(() => {
     world = organizationWorld({ organization_domains: [], published_files: [] }, activeIsUnique)
     withServiceRole(world)
     forgetOrganizationBrands()
+    forgetPageDomains()
     return () => vi.unstubAllEnvs()
 })
 
@@ -116,6 +118,14 @@ describe('serving a domain', () => {
         await check()
         expect(row()).toMatchObject({ status: 'active', problem: null, verified_at: expect.any(String) })
         await expect(organizationOfHost({ kind: 'domain', hostname: HOST })).resolves.toMatchObject({ organizationId: NORDLYS })
+    })
+
+    it('does not start under a domain a workspace proved a page on meanwhile', async () => {
+        world.rows('published_domains').push({ id: 'pd', workspace_id: 42, published_file_id: 'file-portal', hostname: 'portal.acme.com', status: 'active', failing_since: null })
+        point()
+        publish(row().verification_token)
+        await check()
+        expect(row()).toMatchObject({ status: 'pending', problem: 'taken' })
     })
 
     it('shows at once where a minute ago it was nobody’s', async () => {
@@ -270,6 +280,28 @@ describe('the domains Traefik hands to the edge', () => {
         const served = await servedDomainHostnames(world.client)
         expect(served).toEqual([HOST, 'portal.havre.io'])
         for (const name of served) expect(await isServedHostname(name), name).toBe(true)
+    })
+
+    it('hands the edge the domain a workspace pointed at one of its pages, while it opens one', async () => {
+        world = organizationWorld({
+            organization_domains: [],
+            published_files: [{ id: 'file-portal', slug: 'portal-k3m9xqw7pt', workspace_id: CLIENT, title: 'Portal', source_path: 'portal' }],
+            published_domains: [
+                { id: 'pd', workspace_id: CLIENT, published_file_id: 'file-portal', hostname: 'portal.client.io', status: 'active', failing_since: null },
+                { id: 'po', workspace_id: CLIENT, published_file_id: null, hostname: 'orphan.client.io', status: 'active', failing_since: null },
+            ],
+        })
+        withServiceRole(world)
+        expect(await servedDomainHostnames(world.client)).toEqual(['portal.client.io'])
+        expect(await isServedHostname('portal.client.io')).toBe(true)
+        expect(await isServedHostname('orphan.client.io')).toBe(false)
+    })
+
+    it('refuses as an app domain a name a page is served on, and one under its registered domain', async () => {
+        world.rows('published_domains').push({ id: 'pd', workspace_id: CLIENT, published_file_id: 'file-portal', hostname: 'portal.acme.com', status: 'active', failing_since: null })
+        world.rows('published_files').push({ id: 'file-portal', slug: 'portal-k3m9xqw7pt', workspace_id: CLIENT, title: 'Portal', source_path: 'portal' })
+        await expect(addOrganizationDomain(ours(), 'portal.acme.com')).rejects.toMatchObject({ code: 'domainTaken' })
+        await expect(addOrganizationDomain(ours(), 'app.acme.com')).rejects.toMatchObject({ code: 'pagesDomainSharesApp' })
     })
 })
 

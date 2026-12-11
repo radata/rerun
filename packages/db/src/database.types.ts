@@ -2750,6 +2750,63 @@ export type Database = {
           },
         ]
       }
+      published_domains: {
+        Row: {
+          created_at: string
+          failing_since: string | null
+          hostname: string
+          id: string
+          last_checked_at: string | null
+          problem: string | null
+          published_file_id: string | null
+          status: string
+          verification_token: string
+          verified_at: string | null
+          workspace_id: number
+        }
+        Insert: {
+          created_at?: string
+          failing_since?: string | null
+          hostname: string
+          id?: string
+          last_checked_at?: string | null
+          problem?: string | null
+          published_file_id?: string | null
+          status?: string
+          verification_token: string
+          verified_at?: string | null
+          workspace_id: number
+        }
+        Update: {
+          created_at?: string
+          failing_since?: string | null
+          hostname?: string
+          id?: string
+          last_checked_at?: string | null
+          problem?: string | null
+          published_file_id?: string | null
+          status?: string
+          verification_token?: string
+          verified_at?: string | null
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "published_domains_published_file_id_fkey"
+            columns: ["published_file_id"]
+            isOneToOne: false
+            referencedRelation: "published_files"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "published_domains_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       published_files: {
         Row: {
           access: string

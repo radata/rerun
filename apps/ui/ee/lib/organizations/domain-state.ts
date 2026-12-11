@@ -1,3 +1,5 @@
+import { errorMessage } from '@rerun/contracts'
+
 import type { DomainReading } from './domain-dns'
 
 export type DomainStatus = 'pending' | 'active' | 'error'
@@ -39,4 +41,22 @@ export function nextDomainState(domain: { status: DomainStatus; failing_since: s
     const failingSince = domain.failing_since ?? now.toISOString()
     const lost = now.getTime() - Date.parse(failingSince) >= FAILING_FOR_MS
     return { status: lost ? 'error' : 'active', problem: problemOf(reading), failing_since: lost ? null : failingSince }
+}
+
+export type DomainSweep = { checked: number; activated: string[]; lost: string[]; failed: string[] }
+
+// One domain that cannot be read does not stop the others: it is named among the failed ones.
+export async function sweepDomains<Row extends { hostname: string; status: string }>(rows: readonly Row[], check: (row: Row) => Promise<DomainStatus>): Promise<DomainSweep> {
+    const sweep: DomainSweep = { checked: 0, activated: [], lost: [], failed: [] }
+    for (const row of rows) {
+        try {
+            const status = await check(row)
+            sweep.checked++
+            if (status === 'active' && row.status !== 'active') sweep.activated.push(row.hostname)
+            if (status === 'error' && row.status === 'active') sweep.lost.push(row.hostname)
+        } catch (err) {
+            sweep.failed.push(`${row.hostname}: ${errorMessage(err)}`)
+        }
+    }
+    return sweep
 }

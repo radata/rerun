@@ -142,5 +142,66 @@
         "reload": "Recargar",
         "fullScreen": "Pantalla completa",
         "openInTab": "Abrir en una pestaña nueva"
+    },
+    "domain": {
+        "hostname": "Dominio",
+        "hint": "Un subdominio de un dominio tuyo. El HTTPS se configura por ti.",
+        "continue": "Continuar",
+        "check": "Comprobar ahora",
+        "checkedAt": "Última comprobación: {time}",
+        "setup": {
+            "domain": {
+                "title": "Dominio",
+                "description": "La dirección y la página que abre."
+            },
+            "records": {
+                "title": "Añade los registros DNS",
+                "description": "Donde compraste el dominio, tal como aparecen aquí."
+            },
+            "verify": {
+                "title": "Verificación",
+                "description": "Lo comprobamos cada hora, o cuando lo pidas."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} configura el certificado en la primera visita."
+            }
+        },
+        "status": {
+            "pending": "Esperando al DNS",
+            "active": "En línea",
+            "lost": "Ya no apunta aquí"
+        },
+        "problems": {
+            "noRecord": "Ningún registro apunta aquí todavía.",
+            "elsewhere": "Este dominio apunta a otro sitio.",
+            "noToken": "Falta el registro TXT.",
+            "lookupFailed": "El DNS de este dominio no respondió. Lo intentaremos de nuevo.",
+            "taken": "Otro workspace ya usa este dominio."
+        },
+        "disconnect": "Desconectar",
+        "disconnectConfirm": {
+            "title": "¿Desconectar {hostname}?",
+            "description": "La página vuelve a su dirección {fallback}. Los enlaces a {hostname} dejan de funcionar.",
+            "confirm": "Desconectar",
+            "descriptionNoPage": "Los enlaces a {hostname} dejan de funcionar."
+        },
+        "workspace": {
+            "title": "Dominios",
+            "description": "Cada uno abre una página publicada.",
+            "add": "Añadir un dominio",
+            "empty": "Abre una página publicada en una dirección propia.",
+            "opens": "Abre {title}",
+            "page": "Página",
+            "pagePlaceholder": "Elige una página",
+            "addDescription": "Un subdominio de un dominio tuyo, apuntado a una página.",
+            "noPage": "No abre ninguna página",
+            "noPages": "Publica una página primero.",
+            "allPagesTaken": "Todas las páginas ya tienen un dominio."
+        },
+        "blocked": {
+            "adminOnly": "Solo un admin puede gestionar los dominios.",
+            "needsPlan": "Un dominio propio requiere una suscripción activa."
+        }
     }
 }

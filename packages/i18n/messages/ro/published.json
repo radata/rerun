@@ -142,5 +142,66 @@
         "reload": "Reîncarcă",
         "fullScreen": "Ecran complet",
         "openInTab": "Deschide într-o filă nouă"
+    },
+    "domain": {
+        "hostname": "Domeniu",
+        "hint": "Un subdomeniu al unui domeniu pe care îl dețineți. HTTPS se configurează pentru dumneavoastră.",
+        "continue": "Continuați",
+        "check": "Verificați acum",
+        "checkedAt": "Ultima verificare: {time}",
+        "setup": {
+            "domain": {
+                "title": "Domeniu",
+                "description": "Adresa și pagina pe care o deschide."
+            },
+            "records": {
+                "title": "Adaugă înregistrările DNS",
+                "description": "Acolo unde ai cumpărat domeniul, exact ca aici."
+            },
+            "verify": {
+                "title": "Verificare",
+                "description": "Verificăm în fiecare oră sau când ceri."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} configurează certificatul la prima vizită."
+            }
+        },
+        "status": {
+            "pending": "Se așteaptă DNS-ul",
+            "active": "Activ",
+            "lost": "Nu mai indică aici"
+        },
+        "problems": {
+            "noRecord": "Nicio înregistrare nu indică încă aici.",
+            "elsewhere": "Acest domeniu indică în altă parte.",
+            "noToken": "Lipsește înregistrarea TXT.",
+            "lookupFailed": "DNS-ul acestui domeniu nu a răspuns. Vom încerca din nou.",
+            "taken": "Un alt spațiu de lucru servește deja acest domeniu."
+        },
+        "disconnect": "Deconectați",
+        "disconnectConfirm": {
+            "title": "Deconectați {hostname}?",
+            "description": "Pagina revine la adresa {fallback}. Linkurile către {hostname} nu vor mai funcționa.",
+            "confirm": "Deconectați",
+            "descriptionNoPage": "Linkurile către {hostname} nu vor mai funcționa."
+        },
+        "workspace": {
+            "title": "Domenii",
+            "description": "Fiecare deschide o pagină publicată.",
+            "add": "Adăugați un domeniu",
+            "empty": "Deschideți o pagină publicată la o adresă proprie.",
+            "opens": "Deschide {title}",
+            "page": "Pagină",
+            "pagePlaceholder": "Alegeți o pagină",
+            "addDescription": "Un subdomeniu al unui domeniu pe care îl dețineți, îndreptat spre o pagină.",
+            "noPage": "Nu deschide nicio pagină",
+            "noPages": "Publicați mai întâi o pagină.",
+            "allPagesTaken": "Fiecare pagină are deja un domeniu."
+        },
+        "blocked": {
+            "adminOnly": "Doar un administrator poate gestiona domeniile.",
+            "needsPlan": "Un domeniu propriu necesită un abonament activ."
+        }
     }
 }
