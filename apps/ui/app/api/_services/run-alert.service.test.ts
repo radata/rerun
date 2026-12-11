@@ -15,7 +15,7 @@ vi.mock('@rerun/cloud/email', () => ({
 vi.mock('@rerun/analytics/server', () => ({ captureServer: async () => {}, deterministicUuid: () => 'uuid' }))
 vi.mock('@/lib/ai/generate-run-title', () => ({ generateRunTitle: async () => null }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
-vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: WORKSPACE, isSandbox: false }) }))
+vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: WORKSPACE }) }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: async () => null, resolveWorkspaceOwner: async () => null }))
 vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {} }))
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))
@@ -45,7 +45,7 @@ function world(alerts: RunAlert[], emails: Record<string, string> = {}) {
                 { id: 'agent-1', name: 'SEO Writer', workspace_id: WORKSPACE, space_id: null, kind: 'coworker', engine_agent_id: 'writer', disabled_at: null },
                 { id: 'agent-2', name: 'Invoice Chaser', workspace_id: WORKSPACE, space_id: null, kind: 'coworker', engine_agent_id: 'chaser', disabled_at: null },
             ],
-            workspaces: [{ id: WORKSPACE, name: 'Acme', is_sandbox: false }],
+            workspaces: [{ id: WORKSPACE, name: 'Acme' }],
             sessions: [],
             session_participants: [],
             notifications: [],

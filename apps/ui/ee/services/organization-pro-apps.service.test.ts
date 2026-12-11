@@ -7,7 +7,8 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOr
 
 const { stripe } = await import('@/ee/lib/billing/stripe')
 const { loadOrganizationBilling } = await import('./organization-billing.service')
-const { loadWorkspaceProApps, resyncOrganizationAppItems, saveWorkspaceProApps } = await import('./organization-pro-apps.service')
+const { loadWorkspaceProApps, saveWorkspaceProApps } = await import('./organization-pro-apps.service')
+const { resyncOrganizationItems } = await import('./organization-items.service')
 
 const OTHER = 21
 const REQUEST = '00000000-0000-4000-8000-0000000f0001'
@@ -43,16 +44,16 @@ beforeEach(() => {
 })
 
 describe('the accounts an organization gives a workspace', () => {
-    it('reads what it gave, what is connected, and the price of one account', async () => {
+    it('reads what it gave, what is connected, and the price of one place of each app', async () => {
         given(CLIENT, 'whatsapp', 3)
         connected(CLIENT, 'whatsapp', 2)
 
         expect(await loadWorkspaceProApps(ctx(), CLIENT)).toEqual({
             apps: [
-                { slug: 'whatsapp', slots: 3, accounts: 2 },
-                { slug: 'linkedin', slots: 0, accounts: 0 },
+                { slug: 'whatsapp', slots: 3, accounts: 2, slotCents: 900 },
+                { slug: 'linkedin', slots: 0, accounts: 0, slotCents: 900 },
+                { slug: 'slack', slots: 0, accounts: 0, slotCents: 300 },
             ],
-            slotCents: 900,
             manual: true,
         })
     })
@@ -62,7 +63,7 @@ describe('the accounts an organization gives a workspace', () => {
         given(OTHER, 'whatsapp', 2)
         given(OTHER, 'linkedin', 1)
 
-        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 3, linkedin: 0 }, REQUEST)
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 3, linkedin: 0, slack: 0 }, REQUEST)
 
         expect(stripe.subscriptions.update).toHaveBeenCalledExactlyOnceWith(
             'sub_org',
@@ -76,7 +77,30 @@ describe('the accounts an organization gives a workspace', () => {
             },
             { idempotencyKey: `pro-apps-${REQUEST}-raise` },
         )
-        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 3, linkedin: 0 })
+        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 3, linkedin: 0, slack: 0 })
+    })
+
+    it('bills the Slack places it gives on a Slack Pro item of their own', async () => {
+        onStripe()
+        given(OTHER, 'slack', 2)
+
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 0, linkedin: 0, slack: 1 }, REQUEST)
+
+        expect(vi.mocked(stripe.subscriptions.update).mock.calls[0][1]).toEqual({
+            items: [{ price: 'price_slack_slot', quantity: 3, metadata: { kind: 'organization_pro_app' } }],
+            proration_behavior: 'always_invoice',
+            payment_behavior: 'error_if_incomplete',
+        })
+        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 0, linkedin: 0, slack: 1 })
+    })
+
+    it('never gives fewer Slack places than the coworkers already in the client Slack, waiting to be allowed included', async () => {
+        given(CLIENT, 'slack', 2)
+        connected(CLIENT, 'slack', 1)
+        world.rows('app_connections').push({ id: 'slack-waiting', workspace_id: CLIENT, app_slug: 'slack', status: 'connecting' })
+
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 0, linkedin: 0, slack: 1 }, REQUEST)).rejects.toMatchObject({ code: 'proAppsBelowAccounts' })
+        expect(slotsOf(CLIENT)).toEqual({ slack: 2 })
     })
 
     it('charges the raise and credits nothing for the cut made with it', async () => {
@@ -87,13 +111,13 @@ describe('the accounts an organization gives a workspace', () => {
             subscription([SEATS, { id: 'si_wa', price: 'price_whatsapp_slot', quantity: 1 }, { id: 'si_li', price: 'price_linkedin_slot', quantity: 3 }]) as never,
         )
 
-        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 2, linkedin: 0 }, REQUEST)
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 2, linkedin: 0, slack: 0 }, REQUEST)
 
         expect(vi.mocked(stripe.subscriptions.update).mock.calls.map(call => [call[1], call[2]])).toEqual([
             [{ items: [{ id: 'si_wa', quantity: 2 }], proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, { idempotencyKey: `pro-apps-${REQUEST}-raise` }],
             [{ items: [{ id: 'si_li', deleted: true }], proration_behavior: 'none' }, { idempotencyKey: `pro-apps-${REQUEST}-cut` }],
         ])
-        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 2, linkedin: 0 })
+        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 2, linkedin: 0, slack: 0 })
     })
 
     it('takes accounts off the next invoice, never charging for a cut', async () => {
@@ -101,17 +125,17 @@ describe('the accounts an organization gives a workspace', () => {
         given(CLIENT, 'whatsapp', 3)
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription([SEATS, { id: 'si_wa', price: 'price_whatsapp_slot', quantity: 3 }]) as never)
 
-        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 0, linkedin: 0 }, REQUEST)
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 0, linkedin: 0, slack: 0 }, REQUEST)
 
         expect(vi.mocked(stripe.subscriptions.update).mock.calls[0][1]).toEqual({ items: [{ id: 'si_wa', deleted: true }], proration_behavior: 'none' })
-        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 0, linkedin: 0 })
+        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 0, linkedin: 0, slack: 0 })
     })
 
     it('never gives fewer than the accounts already connected', async () => {
         given(CLIENT, 'whatsapp', 2)
         connected(CLIENT, 'whatsapp', 2)
 
-        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0 }, REQUEST)).rejects.toMatchObject({ code: 'proAppsBelowAccounts' })
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0, slack: 0 }, REQUEST)).rejects.toMatchObject({ code: 'proAppsBelowAccounts' })
         expect(slotsOf(CLIENT)).toEqual({ whatsapp: 2 })
     })
 
@@ -119,23 +143,23 @@ describe('the accounts an organization gives a workspace', () => {
         onStripe()
         vi.mocked(stripe.subscriptions.update).mockRejectedValueOnce(Object.assign(new Error('Your card was declined.'), { type: 'StripeCardError' }))
 
-        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0 }, REQUEST)).rejects.toMatchObject({ code: 'chargeRefused' })
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0, slack: 0 }, REQUEST)).rejects.toMatchObject({ code: 'chargeRefused' })
         expect(slotsOf(CLIENT)).toEqual({})
     })
 
     it('waits for a payment to settle before another change', async () => {
         onStripe({ status: 'past_due' })
 
-        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0 }, REQUEST)).rejects.toMatchObject({ code: 'organizationSubscriptionNotActive' })
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0, slack: 0 }, REQUEST)).rejects.toMatchObject({ code: 'organizationSubscriptionNotActive' })
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
     })
 
     it('writes nothing to Stripe for an organization billed by hand', async () => {
-        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 2, linkedin: 1 }, REQUEST)
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 2, linkedin: 1, slack: 0 }, REQUEST)
 
         expect(stripe.subscriptions.retrieve).not.toHaveBeenCalled()
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
-        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 2, linkedin: 1 })
+        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 2, linkedin: 1, slack: 0 })
     })
 
     it('stops billing the accounts of an archived workspace, from the next invoice', async () => {
@@ -145,7 +169,7 @@ describe('the accounts an organization gives a workspace', () => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription([SEATS, { id: 'si_wa', price: 'price_whatsapp_slot', quantity: 3 }]) as never)
         world.rows('workspaces').find(row => row.id === CLIENT)!.organization_archived_at = '2026-12-09T10:00:00.000Z'
 
-        await resyncOrganizationAppItems(world.client, NORDLYS)
+        await resyncOrganizationItems(world.client, NORDLYS)
 
         expect(vi.mocked(stripe.subscriptions.update).mock.calls[0][1]).toEqual({ items: [{ id: 'si_wa', quantity: 1 }], proration_behavior: 'none' })
     })
@@ -154,8 +178,9 @@ describe('the accounts an organization gives a workspace', () => {
         onStripe()
         given(CLIENT, 'whatsapp', 2)
         given(OTHER, 'linkedin', 1)
+        given(OTHER, 'slack', 2)
         world.rows('organizations')[0].max_workspaces = 3
 
-        expect(await loadOrganizationBilling(ctx())).toMatchObject({ mode: 'stripe', monthlyCents: whiteLabelMonthlyCents(3) + 3 * 900, proAppsCents: 3 * 900 })
+        expect(await loadOrganizationBilling(ctx())).toMatchObject({ mode: 'stripe', monthlyCents: whiteLabelMonthlyCents(3) + 3 * 900 + 2 * 300, proAppsCents: 3 * 900 + 2 * 300 })
     })
 })

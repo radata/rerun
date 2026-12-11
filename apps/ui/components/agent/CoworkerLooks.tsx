@@ -38,23 +38,24 @@ function portraitsOf(agents: IsoAgent[]) {
 }
 
 // Every buddy under it wears the look its coworker was given. In a white label workspace every
-// coworker and the Chief of Staff wear their picture or their initials instead.
+// coworker wears its picture or its initials instead, and what still names a Chief of Staff (a
+// message from before it went) its initials rather than Rerun's orb.
 export function CoworkerLooks({ children }: { children: ReactNode }) {
     const signature = useBoardStore(s => looksSignature(s.agents))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the signature is what tells a look changed
     const looks = useMemo(() => looksOf(useBoardStore.getState().agents), [signature])
     const brand = useBrand()
     const looksProvided = <BuddyLooksProvider looks={looks}>{children}</BuddyLooksProvider>
-    return isWhiteLabel(brand) ? <WhiteLabelPortraits chiefOfStaffImageUrl={brand.chiefOfStaffImageUrl}>{looksProvided}</WhiteLabelPortraits> : looksProvided
+    return isWhiteLabel(brand) ? <WhiteLabelPortraits>{looksProvided}</WhiteLabelPortraits> : looksProvided
 }
 
-function WhiteLabelPortraits({ chiefOfStaffImageUrl, children }: { chiefOfStaffImageUrl: string | null; children: ReactNode }) {
+function WhiteLabelPortraits({ children }: { children: ReactNode }) {
     const t = useTranslations('workspaceView')
     const chiefOfStaffName = t('foreman.name', useForemanName())
     const signature = useBoardStore(s => portraitsSignature(s.agents))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the signature is what tells a name or a picture changed
     const coworkers = useMemo(() => portraitsOf(useBoardStore.getState().agents), [signature])
-    const chiefOfStaff = useMemo(() => ({ name: chiefOfStaffName, imageUrl: chiefOfStaffImageUrl }), [chiefOfStaffName, chiefOfStaffImageUrl])
+    const chiefOfStaff = useMemo(() => ({ name: chiefOfStaffName, imageUrl: null }), [chiefOfStaffName])
     return (
         <CoworkerPortraitsProvider coworkers={coworkers} chiefOfStaff={chiefOfStaff}>
             {children}

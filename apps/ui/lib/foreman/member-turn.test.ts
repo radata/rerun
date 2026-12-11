@@ -25,6 +25,7 @@ vi.mock('./conversation', () => ({ copyToShippedForemanRow: vi.fn(), engineSessi
 vi.mock('./engine-turn', () => ({ foremanTurnParams: mocks.foremanTurnParams }))
 vi.mock('./state', () => ({ loadForemanState: mocks.loadForemanState }))
 vi.mock('./surface.server', () => ({ resolveForemanSurface: mocks.resolveForemanSurface }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const { sendForemanTurnAsMember } = await import('./member-turn')
 
@@ -47,6 +48,15 @@ beforeEach(() => {
 })
 
 describe('sendForemanTurnAsMember', () => {
+    it("refuses a white label workspace, which has no Chief of Staff, before anything else", async () => {
+        const { workspaceBrand } = await import('@/lib/brand/workspace')
+        const { RERUN_BRAND } = await import('@rerun/contracts')
+        vi.mocked(workspaceBrand).mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
+        await expect(sendForemanTurnAsMember(ADA, 'Plan my week')).rejects.toThrow('has no Chief of Staff')
+        expect(mocks.memberContext).not.toHaveBeenCalled()
+        expect(mocks.sendTurn).not.toHaveBeenCalled()
+    })
+
     it('opens a new thread of the member and hands back the run to wait for', async () => {
         mocks.engineSessionOf.mockResolvedValue(null)
         const turn = await sendForemanTurnAsMember(ADA, 'Plan my week')

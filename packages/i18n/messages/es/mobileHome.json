@@ -175,5 +175,57 @@
         "title": "Máquina saturada durante {duration}",
         "details": "en las últimas 24 h{count, plural, =0 {} one { · # tarea falló} other { · # tareas fallaron}}",
         "dismiss": "Cerrar"
+    },
+    "rewind": {
+        "title": "Tu Rewind {year} está listo",
+        "body": "La historia del año de tu equipo, en un minuto aproximadamente.",
+        "dismiss": "Ocultar",
+        "failed": "No pudimos abrir tu Rewind.",
+        "publicTitle": "¿Hacer público tu Rewind?",
+        "publicBody": "Cualquiera con el enlace verá la historia de tu año: horas, ejecuciones, coworkers y apps. La memoria del año sigue siendo privada. Puedes desactivar el enlace cuando quieras.",
+        "publicConfirm": "Hacer público",
+        "cancel": "Cancelar",
+        "shareFailed": "No se pudo actualizar el enlace. Inténtalo de nuevo.",
+        "downloadFailed": "No se pudo crear la tarjeta. Inténtalo de nuevo."
+    },
+    "split": {
+        "pick": "Elige un coworker a la izquierda."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Copia de seguridad nocturna en curso",
+            "description": "Tus coworkers duermen mientras se guardan sus datos."
+        },
+        "updating": {
+            "title": "Actualizando tu máquina",
+            "description": "Tus coworkers reciben el último motor."
+        },
+        "restarting": {
+            "title": "Reiniciando tu máquina",
+            "description": "Tus coworkers despiertan en un momento."
+        },
+        "archived": {
+            "title": "Tu máquina está archivada",
+            "description": "Tus coworkers y sus datos están a salvo."
+        },
+        "restoring": {
+            "title": "Reactivando tu máquina",
+            "description": "Tus datos vuelven y luego tus coworkers despiertan."
+        },
+        "back": {
+            "title": "Tu máquina ha vuelto",
+            "description": "Tus coworkers están despiertos de nuevo."
+        },
+        "eta": "Volverá en unos {minutes, plural, one {# minuto} other {# minutos}}",
+        "etaSoon": "Volverá en un momento",
+        "etaUnknown": "Volverá en unos minutos",
+        "tile": {
+            "backup": "Dormido durante la copia de seguridad",
+            "updating": "Dormido durante la actualización",
+            "restarting": "Despertando tras el reinicio",
+            "archived": "Archivado con la máquina",
+            "restoring": "Despertando"
+        },
+        "composer": "Podrás enviar tu mensaje cuando la máquina vuelva."
     }
 }

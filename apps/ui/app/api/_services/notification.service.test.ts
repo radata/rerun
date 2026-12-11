@@ -16,6 +16,7 @@ vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: mocks.ensureF
 vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: vi.fn(), openForemanRoutineThread: mocks.openForemanRoutineThread }))
 vi.mock('@/lib/foreman/checkin-thread', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/foreman/checkin-thread')>()), openCheckinThread: mocks.openCheckinThread }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: vi.fn(), resolveWorkspaceOwner: vi.fn() }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const { recordNotification } = await import('./notification.service')
 const { membersReachingBox } = await import('@/app/api/_auth/box-reach')
@@ -71,9 +72,19 @@ describe('recordNotification for the Chief of Staff', () => {
         mocks.selectMaybeSingle.mockReset()
         mocks.openForemanRoutineThread.mockReset()
         mocks.openCheckinThread.mockReset()
-        mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7, isSandbox: false })
+        mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7 })
         mocks.selectMaybeSingle.mockResolvedValue({ data: foremanRow, error: null })
         mocks.ensureForemanAgentRow.mockReset().mockResolvedValue('agent-cos')
+    })
+
+    it("drops what it says in a white label workspace, which has no Chief of Staff", async () => {
+        const { workspaceBrand } = await import('@/lib/brand/workspace')
+        const { RERUN_BRAND } = await import('@rerun/contracts')
+        vi.mocked(workspaceBrand).mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
+        expect(await recordNotification('token', { event: 'agent.session.created', agentId: 'foreman', sessionId: 'engine-2', title: 'check-in', source: 'checkin', timestamp: '2026-11-18T09:00:00.000Z' } as never)).toEqual({ ok: true })
+        expect(mocks.ensureForemanAgentRow).not.toHaveBeenCalled()
+        expect(mocks.openForemanRoutineThread).not.toHaveBeenCalled()
+        expect(mocks.openCheckinThread).not.toHaveBeenCalled()
     })
 
     // A routine of its own: the engine opened the session, nobody typed in it.
@@ -89,10 +100,10 @@ describe('recordNotification for the Chief of Staff', () => {
         expect(mocks.openForemanRoutineThread).toHaveBeenCalledWith(7, 'engine-3', 'from scout: the figures', { userId: 'ana', status: 'working' }, 'agent')
     })
 
-    it('opens a check-in that decided to speak as a thread waiting to be read, pushed outside a sandbox', async () => {
+    it('opens a check-in that decided to speak as a thread waiting to be read', async () => {
         const announced = { event: 'agent.session.created', kind: 'info', agentId: 'foreman', sessionId: 'engine-5', message: 'Your invoices coworker failed three nights in a row.', title: 'Invoices keep failing', source: 'schedule', metadata: { checkin: { reason: 'pulse' }, memberId: 'ana', aboutAgentIds: [] }, timestamp: '2026-11-19T09:00:00.000Z' }
         expect(await recordNotification('token', announced as never)).toEqual({ ok: true })
-        expect(mocks.openCheckinThread).toHaveBeenCalledWith(7, announced, { push: true })
+        expect(mocks.openCheckinThread).toHaveBeenCalledWith(7, announced)
         expect(mocks.openForemanRoutineThread).not.toHaveBeenCalled()
     })
 

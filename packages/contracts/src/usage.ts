@@ -13,7 +13,8 @@ export type RunStarter = { kind: RunStarterKind; id: string | null }
 // One run of any coworker of the machine, as the usage dashboard reads it. `costMicros` is null when
 // the provider reported no price (a subscription, a direct API key, a custom endpoint): its tokens
 // count, its cost is unknown, never 0. `starterKind` is null for a run from before the engine
-// recorded who started it.
+// recorded who started it. `cachedInputTokens` is the part of `inputTokens` the provider read from its
+// prompt cache, `cacheWriteTokens` what it wrote there; both absent on an engine from before them.
 export const usageRunSchema = z.object({
     id: z.string(),
     agentId: z.string(),
@@ -24,6 +25,8 @@ export const usageRunSchema = z.object({
     model: z.string().nullable(),
     inputTokens: z.number(),
     outputTokens: z.number(),
+    cachedInputTokens: z.number().optional(),
+    cacheWriteTokens: z.number().optional(),
     costMicros: z.number().nullable(),
     starterKind: runStarterKindSchema.nullable(),
     starterId: z.string().nullable(),

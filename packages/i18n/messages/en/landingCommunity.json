@@ -26,7 +26,7 @@
         },
         "program": {
             "title": "Become a Rerun Expert",
-            "description": "Join the Rerun Expert Program: get listed in the directory, build client agents in a free sandbox, keep 95% of template sales and earn 20% recurring."
+            "description": "Join the Rerun Expert Program: get listed in the directory, get matched with clients and earn 20% recurring on every client plan you bring in."
         }
     },
     "jsonLd": {
@@ -150,8 +150,6 @@
             "title": "Join the <mark></mark>Rerun Expert Program",
             "promises": {
                 "listed": "Get listed in the Expert directory and get matched with clients",
-                "workspace": "Get a free workspace to build everything you want",
-                "templates": "Build or import Coworkers and sell them as templates, and keep 95% of every sale",
                 "revenue": "Earn 20% recurring on every client plan you bring in"
             },
             "findExpert": "Find an expert",
@@ -167,7 +165,7 @@
         "cta": {
             "label": "Expert program",
             "title": "Become a Rerun expert",
-            "subtitle": "Apply once. We review every application by hand and reply by email with the next step."
+            "subtitle": "Apply once. We review every application by hand, and a profile that fits goes live in the Expert directory."
         },
         "valueProps": {
             "badge": "Why Rerun",
@@ -195,7 +193,7 @@
                     "desc": "Coworkers run 24/7 on the client's own machine, on a schedule or on a trigger. No babysitting, no emergency call at 2am."
                 },
                 "improving": {
-                    "title": "The Coworker you sold keeps improving",
+                    "title": "The Coworker you delivered keeps improving",
                     "desc": "It writes down what it learns about the client, so the work you delivered gets sharper on its own instead of aging badly."
                 }
             }
@@ -203,19 +201,11 @@
         "benefits": {
             "badge": "What you get",
             "title": "Grow faster as a Rerun Expert.",
-            "subtitle": "One application, four ways to get paid for the work you already do.",
+            "subtitle": "One application, two ways to get paid for the work you already do.",
             "items": {
                 "listed": {
                     "title": "Get listed in the Expert directory",
                     "desc": "A public profile clients browse, filter by skill and budget, and contact in one click. Every brief that comes in lands straight in your inbox."
-                },
-                "sandbox": {
-                    "title": "Build for free in your sandbox",
-                    "desc": "Expert accounts get a sandbox with no Coworker limit and no bill. Prototype, demo, then hand the finished Coworker over to the client."
-                },
-                "templates": {
-                    "title": "Keep 95% of your template sales",
-                    "desc": "Package a Coworker as a template, publish it on the marketplace, and get paid every time someone installs it. You set the price, you keep 95% of every sale, and we handle the payout."
                 },
                 "revenue": {
                     "title": "Earn 20% on every client you bring",
@@ -246,16 +236,6 @@
                     "regular": "You chase your own leads",
                     "expert": "Inbound briefs routed to you by skill and budget"
                 },
-                "sandbox": {
-                    "label": "Sandbox",
-                    "regular": "Coworker limits and a bill on every workspace",
-                    "expert": "Unlimited and free, to build and demo client Coworkers"
-                },
-                "marketplace": {
-                    "label": "Template marketplace",
-                    "regular": "Browse and install templates",
-                    "expert": "Publish your Coworkers and keep 95% of every sale"
-                },
                 "revenue": {
                     "label": "Revenue share",
                     "regular": "None",
@@ -282,11 +262,11 @@
             "button": "Apply as an expert",
             "sent": {
                 "title": "Application received",
-                "description": "We review every application by hand. If it is a fit, you get an email with a link to claim your creator account and your sandbox.",
+                "description": "We review every application by hand. If it is a fit, your profile goes live in the Expert directory.",
                 "close": "Close"
             },
             "title": "Apply to the Expert Program",
-            "description": "Tell us who you are. We reply by email with the next step.",
+            "description": "Tell us who you are. We review every application by hand.",
             "fields": {
                 "name": "Name or studio",
                 "namePlaceholder": "Ada Lovelace",

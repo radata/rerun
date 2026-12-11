@@ -42,7 +42,7 @@ describe('POST /api/mcp/managed/[provider]', () => {
         vi.spyOn(console, 'warn').mockImplementation(() => {})
         vi.spyOn(console, 'error').mockImplementation(() => {})
         vi.mocked(getManagedProvider).mockImplementation(id => (id === provider.id ? provider : undefined))
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: 7, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: 7 } : null))
         listForms.mockResolvedValue({ items: [] })
     })
 

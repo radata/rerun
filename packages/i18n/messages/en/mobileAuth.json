@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "Your coworkers run on AI",
-        "body": "To do your tasks, Rerun sends your messages, photos, voice messages, files and website to AI providers: OpenAI, Anthropic and Google through OpenRouter, and any provider you connect yourself.",
-        "noTraining": "Rerun's providers don't train on your data.",
+        "body": "To do your tasks, {brand} sends your messages, photos, voice messages, files and website to AI providers: OpenAI, Anthropic and Google through OpenRouter, and any provider you connect yourself.",
+        "noTraining": "{brand}'s providers don't train on your data.",
         "privacy": "Privacy Policy",
         "notNow": "Not now",
         "agree": "Agree and continue"

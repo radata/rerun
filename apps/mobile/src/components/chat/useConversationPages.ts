@@ -46,9 +46,17 @@ export function useConversationPages(list: LiveConversations, { agentId, session
     const { generalId, general, conversationId } = pageOf(conversations, { sessionId, knownGeneralId, openedAsGeneral, bornId })
     const conversation = conversationId ? conversations.find(item => item.id === conversationId) : undefined
     const { resume, select: pickChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
-    const generalThreads = useGeneralThreads(caller, agentId, conversations)
+    const generalThreads = useGeneralThreads(caller, agentId, conversations, list.complete)
     const { openThread, backToGeneral } = useThreadNavigation(agentId, generalId)
-    const threadArchive = useConversationArchive({ onGone: backToGeneral, reload })
+    const { forget } = generalThreads
+    const threadGone = useCallback(
+        (id: string) => {
+            forget(id)
+            backToGeneral()
+        },
+        [forget, backToGeneral]
+    )
+    const threadArchive = useConversationArchive({ onGone: threadGone, reload })
 
     // A refreshed token is not a new conversation on screen: it is not read again for it.
     const latestToken = useRef(accessToken)

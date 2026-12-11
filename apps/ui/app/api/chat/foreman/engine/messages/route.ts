@@ -1,6 +1,7 @@
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { tailTurnsOf } from '@/lib/chat/transcript-page'
 import { readForemanPage, readForemanTail } from '@/lib/foreman/conversation'
+import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +17,7 @@ export async function GET(req: Request): Promise<Response> {
         return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
     if (ctx.authUser.is_anonymous) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!(await workspaceHasChiefOfStaff(ctx.workspace.id))) return chiefOfStaffRefusal()
 
     const params = new URL(req.url).searchParams
     const sessionId = params.get('sessionId')

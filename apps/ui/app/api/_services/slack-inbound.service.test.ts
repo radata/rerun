@@ -9,6 +9,7 @@ import { memberActor } from '@/app/api/_auth/access'
 import { replyAs } from '@/app/api/_services/reply.service'
 import { ApiError } from '@/lib/api-error'
 import { encodeCardAction } from '@/lib/apps/slack/cards'
+import { workspaceBrand } from '@/lib/brand/workspace'
 import { handleSlackEvent, handleSlackInteraction, type SlackConnection } from './slack-inbound.service'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: vi.fn(async () => 'row-new') }))
@@ -17,7 +18,7 @@ vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceCon
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: vi.fn(async () => true), connectionScope: (id: string) => `connection:${id}`, markNeedsReconnect: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), slackApi: vi.fn() }))
-vi.mock('@/app/api/_services/conversation.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } } }))
+vi.mock('@/app/api/_services/session-history.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } } }))
 vi.mock('@/lib/chat/start-chat', () => ({
     QUEUED_RETRY_DELAYS_MS: [],
     startChat: vi.fn(),
@@ -155,6 +156,13 @@ describe('handleSlackEvent', () => {
         expect(claimQuota).not.toHaveBeenCalled()
         expect(calls('reactions.add')).toEqual([])
         expect(calls('chat.postMessage')[0]).toMatchObject({ channel: 'C1', thread_ts: '1765000000.000001', text: expect.stringContaining('archived in Rerun') })
+    })
+
+    it('names the app an agency runs for its client, never Rerun', async () => {
+        vi.mocked(workspaceBrand).mockResolvedValueOnce({ name: 'Nordlys', appUrl: 'https://nordlys.teamhq.test' } as never)
+        tables.sessions.push({ id: 'row-1', agent_id: 'agent-1', engine_session_id: 'eng-session-0', channel: 'slack:T1:C1:1765000000.000001', archived_at: '2026-12-01T10:00:00Z' })
+        await handleSlackEvent(database(), connection(), { ...mention, event: { ...mention.event, thread_ts: '1765000000.000001', ts: '1765000200.000001' } })
+        expect(calls('chat.postMessage')[0].text).toBe('This conversation was archived in Nordlys. Restore it there, or mention me in a new thread.')
     })
 
     it('stays quiet in an archived thread it only follows', async () => {
@@ -296,6 +304,14 @@ describe('handleSlackInteraction', () => {
         await handleSlackInteraction(database(), clicking(), click('spend', 'approve'))
         expect(replyAs).not.toHaveBeenCalled()
         expect(calls('chat.postEphemeral')[0]).toMatchObject({ channel: 'C1', user: 'U_PAUL', text: expect.stringContaining('member') })
+    })
+
+    it('keeps a spend to the members of the workspace of an agency, by its name', async () => {
+        withSession()
+        vi.mocked(workspaceBrand).mockResolvedValueOnce({ name: 'Nordlys', appUrl: 'https://nordlys.teamhq.test' } as never)
+        vi.mocked(slackApi).mockImplementation(async method => (method === 'users.info' ? { user: { real_name: 'Karim', profile: { email: 'karim@client.test' } } } : {}) as never)
+        await handleSlackInteraction(database(), clicking(), click('spend', 'approve'))
+        expect(calls('chat.postEphemeral')[0].text).toBe('Only a member of the Nordlys workspace can approve a spend. Ask one of them, or answer in Nordlys.')
     })
 
     it('says a card answered elsewhere was already answered', async () => {

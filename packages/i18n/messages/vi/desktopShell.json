@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} đã sẵn sàng",
+        "ready": "{brand} {version} đã sẵn sàng",
         "description": "Hãy khởi động lại app để dùng phiên bản mới.",
         "restart": "Khởi động lại"
     },
@@ -34,18 +34,18 @@
             "expired": "Mã này đã hết hạn. Hãy bắt đầu lại.",
             "invalid": "Mã này không hợp lệ. Hãy bắt đầu lại.",
             "state-mismatch": "Lần đăng nhập này được bắt đầu từ một cửa sổ khác. Hãy bắt đầu lại.",
-            "network": "Không thể kết nối Rerun. Hãy kiểm tra kết nối của bạn.",
+            "network": "Không thể kết nối {brand}. Hãy kiểm tra kết nối của bạn.",
             "cancelled": "Đã hủy đăng nhập."
         }
     },
     "settings": {
         "openAtLogin": "Mở khi đăng nhập",
-        "openAtLoginMac": "Rerun khởi động cùng Mac của bạn, trên thanh menu.",
-        "openAtLoginOther": "Rerun khởi động cùng máy tính của bạn, trong khu vực thông báo.",
+        "openAtLoginMac": "{app} khởi động cùng Mac của bạn, trên thanh menu.",
+        "openAtLoginOther": "{app} khởi động cùng máy tính của bạn, trong khu vực thông báo.",
         "closeToTray": "Tiếp tục chạy khi đóng",
-        "closeToTrayHint": "Đóng cửa sổ sẽ để Rerun lại trong khu vực thông báo, nên thông báo vẫn đến.",
+        "closeToTrayHint": "Đóng cửa sổ sẽ để {app} lại trong khu vực thông báo, nên thông báo vẫn đến.",
         "updates": "Cập nhật",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Đang kiểm tra cập nhật…",
         "downloading": "Đang tải bản cập nhật… {percent}%",
         "updateFailed": "Không thể kiểm tra cập nhật.",
@@ -65,7 +65,7 @@
             "needsModifier": "Hãy thêm một phím bổ trợ, như {key}",
             "reserved": "{keys} đang được dùng bởi {owner, select, spotlight {Spotlight} finder {tìm kiếm của Finder} inputSources {nguồn nhập} appSwitcher {trình chuyển app} screenshot {chụp màn hình} windowMenu {menu cửa sổ} system {hệ thống} other {mọi app}}",
             "taken": "{keys} đang được dùng bởi app khác",
-            "permission": "Hãy cho phép Rerun trong Cài đặt hệ thống, Quyền riêng tư & Bảo mật, Trợ năng, rồi nhấn {key} hai lần lần nữa"
+            "permission": "Hãy cho phép {app} trong Cài đặt hệ thống, Quyền riêng tư & Bảo mật, Trợ năng, rồi nhấn {key} hai lần lần nữa"
         },
         "quickAskVoice": "Hỏi nhanh bằng giọng nói",
         "quickAskVoiceOn": "Trò chuyện với Chief of Staff của bạn từ bất kỳ app nào.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "Các coworker của bạn ở cạnh màn hình, nằm trên mọi app.",
         "links": "Mở liên kết",
         "linksHint": "Nơi mở liên kết trong chat. Đăng nhập vào một app luôn dùng trình duyệt của bạn.",
-        "linksInApp": "Trong Rerun",
+        "linksInApp": "Trong {brand}",
         "linksInBrowser": "Trong trình duyệt của bạn"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Đã gửi cho Chief of Staff của bạn",
         "nothingHeard": "Không nghe thấy gì. Hãy giữ Space và nói.",
         "transcriptionFailed": "Không thể chuyển thành văn bản. Hãy thử lại, hoặc gõ chữ.",
-        "micDeniedTitle": "Rerun không nghe được bạn",
-        "micDeniedBody": "Hãy cho phép Rerun dùng micro trong cài đặt hệ thống.",
+        "micDeniedTitle": "{app} không nghe được bạn",
+        "micDeniedBody": "Hãy cho phép {app} dùng micro trong cài đặt hệ thống.",
         "openSettings": "Mở cài đặt",
         "typeInstead": "Gõ chữ thay thế",
         "toggleHint": "Enter để gửi, Esc để hủy",
-        "cancel": "Hủy"
+        "cancel": "Hủy",
+        "unavailable": "Hỏi nhanh không khả dụng trong workspace này."
     },
     "server": {
         "otherServer": "Dùng máy chủ Rerun khác"
@@ -117,7 +118,7 @@
         "allNotifications": "Tất cả thông báo",
         "allCoworkers": "Tất cả coworker",
         "nothingWaiting": "Không có gì đang chờ bạn.",
-        "openInRerun": "Mở trong Rerun",
+        "openInRerun": "Mở trong {brand}",
         "replyTo": "Trả lời {name}",
         "send": "Gửi",
         "markRead": "Đánh dấu đã đọc",

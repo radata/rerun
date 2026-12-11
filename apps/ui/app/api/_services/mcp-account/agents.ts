@@ -2,6 +2,7 @@ import { agentKindPolicy, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER
 import { z } from 'zod'
 
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
+import { isServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { assertAgentInWorkspace, keepVisible, manageableSpaceIds, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
@@ -19,6 +20,7 @@ import { installServiceSlugs } from '../agent-setup.service'
 import { resolveAgentTarget } from '../chat.service'
 import { listInstalledServices } from '../services.service'
 import { readTeamStatus } from '../team-status.service'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { agentIdArgs, connectorView, listWorkspaceAgents, type AccountToolHandler } from './context'
 import { checkedModelPin, coworkerBackupsView, coworkerEffortTarget, namesModelPin, newAgentEffort, newAgentModelPin, projectRunsOn, readConfigPatch, readCoworkerBackups } from './model-pin'
 
@@ -40,10 +42,10 @@ async function resolveSpaceId(actor: Actor, requested?: string): Promise<string>
 
 // installServiceSlugs silently skips a slug the catalog doesn't know, which would otherwise
 // read as "connector installed" to the caller. Fail on it instead, before touching the agent.
-async function assertCatalogService(slug: string): Promise<void> {
+async function assertCatalogService(slug: string, workspaceId: number): Promise<void> {
     const supabase = createServiceRoleClient()
     const { data } = await selectMaybeSingle(supabase, 'services', ['enabled'] as const, { slug })
-    if (!data?.enabled) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
+    if (!data?.enabled || !(await isServedInWorkspace(slug, workspaceId))) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
 }
 
 // The guided-setup answer, written exactly the way the app writes it (lib/templates/capture.ts and
@@ -104,6 +106,7 @@ const createAgentArgs = z.object({
     description: mcpArg.string(),
     soul: mcpArg.string(),
     setup: mcpArg.read(readSetup),
+    imageId: mcpArg.string(),
 })
 
 const updateAgentArgs = z.object({
@@ -120,9 +123,9 @@ const updateAgentArgs = z.object({
 export const agentTools: Record<string, AccountToolHandler> = {
     list_agents: async ({ actor, workspaceId, args }) => {
         const { spaceId } = parseArgs(listAgentsArgs, args)
-        const [agents, visible] = await Promise.all([listWorkspaceAgents(workspaceId, spaceId), visibleSpaceIds(actor)])
+        const [agents, visible, chiefOfStaffHere] = await Promise.all([listWorkspaceAgents(workspaceId, spaceId), visibleSpaceIds(actor), workspaceHasChiefOfStaff(workspaceId)])
         // Listed apart: it belongs to no Box, and its conversations are each member's own.
-        const chiefOfStaff = actor.kind === 'user' ? { chiefOfStaff: { agentId: FOREMAN_AGENT_ID, name: FOREMAN_DISPLAY_NAME, note: `Talk to it with send_message and agentId "${FOREMAN_AGENT_ID}": the conversation is yours alone.` } } : {}
+        const chiefOfStaff = actor.kind === 'user' && chiefOfStaffHere ? { chiefOfStaff: { agentId: FOREMAN_AGENT_ID, name: FOREMAN_DISPLAY_NAME, note: `Talk to it with send_message and agentId "${FOREMAN_AGENT_ID}": the conversation is yours alone.` } } : {}
         return { agents: keepVisible(agents, visible, agent => agent.space_id), ...chiefOfStaff }
     },
 
@@ -186,13 +189,13 @@ export const agentTools: Record<string, AccountToolHandler> = {
     },
 
     create_agent: async ({ actor, workspaceId, args, listConnections }) => {
-        const { name, spaceId: requestedSpaceId, connectors: slugs, description, soul, setup } = parseArgs(createAgentArgs, args)
+        const { name, spaceId: requestedSpaceId, connectors: slugs, description, soul, setup, imageId } = parseArgs(createAgentArgs, args)
         const spaceId = await resolveSpaceId(actor, requestedSpaceId)
-        await Promise.all(slugs.map(assertCatalogService))
+        await Promise.all(slugs.map(slug => assertCatalogService(slug, workspaceId)))
 
         const named = await newAgentModelPin(workspaceId, args, listConnections)
         const effort = newAgentEffort(args, named)
-        const image = typeof args.imageId === 'string' ? await libraryImageOf(workspaceId, args.imageId) : null
+        const image = imageId ? await libraryImageOf(workspaceId, imageId) : null
         const agent = await createAgent({
             name,
             description,

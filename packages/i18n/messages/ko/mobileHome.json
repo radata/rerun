@@ -175,5 +175,57 @@
         "title": "머신 포화 누적 {duration}",
         "details": "최근 24시간 기준{count, plural, =0 {} other { · 작업 #개 실패}}",
         "dismiss": "닫기"
+    },
+    "rewind": {
+        "title": "{year} Rewind가 준비됐어요",
+        "body": "팀의 한 해 이야기를 1분 안에 만나 보세요.",
+        "dismiss": "숨기기",
+        "failed": "Rewind를 열지 못했어요.",
+        "publicTitle": "Rewind를 공개할까요?",
+        "publicBody": "링크가 있는 사람은 누구나 올해의 이야기를 볼 수 있어요. 일한 시간, 실행, 동료, 앱이 포함돼요. 올해의 메모리는 비공개로 유지돼요. 링크는 언제든 끌 수 있어요.",
+        "publicConfirm": "공개",
+        "cancel": "취소",
+        "shareFailed": "링크를 업데이트하지 못했어요. 다시 시도하세요.",
+        "downloadFailed": "카드를 만들지 못했어요. 다시 시도하세요."
+    },
+    "split": {
+        "pick": "왼쪽에서 동료를 고르세요."
+    },
+    "machineState": {
+        "backup": {
+            "title": "야간 백업 진행 중",
+            "description": "데이터를 저장하는 동안 동료들은 잠들어 있어요."
+        },
+        "updating": {
+            "title": "머신을 업데이트하는 중",
+            "description": "동료들이 최신 엔진을 받고 있어요."
+        },
+        "restarting": {
+            "title": "머신을 다시 시작하는 중",
+            "description": "동료들이 곧 깨어나요."
+        },
+        "archived": {
+            "title": "머신이 보관되었어요",
+            "description": "동료들과 데이터는 안전하게 보관돼요."
+        },
+        "restoring": {
+            "title": "머신을 다시 활성화하는 중",
+            "description": "데이터가 돌아오면 동료들이 깨어나요."
+        },
+        "back": {
+            "title": "머신이 돌아왔어요",
+            "description": "동료들이 다시 깨어났어요."
+        },
+        "eta": "약 {minutes, plural, other {#분}} 후 복귀해요",
+        "etaSoon": "곧 복귀해요",
+        "etaUnknown": "몇 분 안에 복귀해요",
+        "tile": {
+            "backup": "백업 중 잠들어 있어요",
+            "updating": "업데이트 중 잠들어 있어요",
+            "restarting": "다시 시작한 뒤 깨어나는 중",
+            "archived": "머신과 함께 보관됨",
+            "restoring": "깨어나는 중"
+        },
+        "composer": "머신이 돌아오면 메시지를 보낼 수 있어요."
     }
 }

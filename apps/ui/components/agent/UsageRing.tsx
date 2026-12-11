@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
-import { planLimitTone, type PillUsage, type PlanLimitTone } from '@/lib/engine/ai-sources'
+import { planLimitTone, type PlanLimitTone } from '@rerun/contracts'
+import type { PillUsage } from '@/lib/engine/ai-sources'
 import { cn } from '@/lib/utils'
 
 const TONE_STROKE: Record<PlanLimitTone, string> = { brand: 'var(--color-brand)', warning: 'var(--warning)', destructive: 'var(--destructive)' }

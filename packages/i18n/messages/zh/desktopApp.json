@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "无法连接 Rerun",
+        "title": "无法连接 {brand}",
         "body": "请检查您的网络连接。应用会自动重新连接到 {host}。",
         "unavailable": "{host} 暂时没有响应。应用会自动重试。",
         "retry": "重试"
     },
     "incompatible": {
-        "title": "请更新 Rerun 以继续",
+        "title": "请更新 {brand} 以继续",
         "body": "此版本的应用对 {host} 来说太旧了。",
         "download": "下载最新版本",
         "downloading": "正在下载更新… {percent}%",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "已是最新版本",
-        "upToDateDetail": "Rerun {version} 是最新版本。",
+        "upToDateDetail": "{brand} {version} 是最新版本。",
         "failed": "无法检查更新",
-        "readyToInstall": "Rerun {version} 已可安装",
+        "readyToInstall": "{brand} {version} 已可安装",
         "readyDetail": "应用将重启以完成更新。",
         "restartNow": "立即重启",
         "later": "稍后"
@@ -122,7 +122,7 @@
         "pause": "暂停同事使用这台电脑",
         "resume": "恢复同事使用这台电脑",
         "quitWithJobs": "{count, plural, other {这台电脑上有 # 个同事任务正在运行}}",
-        "quitWithJobsDetail": "退出 Rerun 会停止它。若要继续运行，请改为关闭窗口。",
+        "quitWithJobsDetail": "退出 {brand} 会停止它。若要继续运行，请改为关闭窗口。",
         "quitAnyway": "仍然退出",
         "keepRunning": "继续运行"
     },

@@ -3,7 +3,7 @@
 // `@rerun/cloud/billing` with these, and runs the same in both builds:
 //
 //   vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...CLOUD_ENTITLEMENTS }))
-type WorkspacePlan = { subscription_status: string | null; is_sandbox: boolean }
+type WorkspacePlan = { subscription_status: string | null }
 
 const ENTITLED_STATUSES = new Set(['active', 'trialing', 'past_due'])
 
@@ -15,7 +15,7 @@ export const CLOUD_ENTITLEMENTS = {
     isSubscriptionEntitled,
     isMachineEntitled: (status: string | null | undefined) => status === 'active' || status === 'trialing',
     isPaidSubscription,
-    isWorkspaceApiEntitled: (workspace: WorkspacePlan) => workspace.is_sandbox || isSubscriptionEntitled(workspace.subscription_status),
+    isWorkspaceApiEntitled: (workspace: WorkspacePlan) => isSubscriptionEntitled(workspace.subscription_status),
     activeAgentLimitFor: (maxAgents: number | null, status: string | null | undefined) => (isSubscriptionEntitled(status) ? maxAgents : 0),
 }
 
@@ -27,4 +27,3 @@ export const CLOUD_PHONE = {
     phoneStatusOf: (row: PhoneRow) => (!row ? 'none' : row.verified_at ? 'verified' : row.unverifiable_at ? 'unverifiable' : row.skipped_at ? 'skipped' : 'pending'),
 }
 
-export const CLOUD_MARKETPLACE = { MARKETPLACE_ENABLED: true }

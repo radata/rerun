@@ -1,15 +1,17 @@
 'use client'
 
+import { loadWorkspaceBrandAction } from '@/app/api/_actions/workspace-brand.actions'
 import { VoiceRecorderBar } from '@/components/chat/VoiceRecorderBar'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { usePushToTalk } from '@/hooks/usePushToTalk'
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder'
-import { desktopShell } from '@/lib/desktop-shell/client'
+import { desktopAppName, desktopShell } from '@/lib/desktop-shell/client'
 import { handOverQuickAsk, QUICK_ASK_MAX_LENGTH } from '@/lib/desktop-shell/quick-ask'
 import { isTalkKey } from '@/lib/foreman/push-to-talk'
 import { CheckIcon, MicIcon, XIcon } from '@/lib/icons'
 import { transcribeVoiceRecording } from '@/lib/voice/client'
+import { bestEffort, hasChiefOfStaff } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
@@ -42,6 +44,29 @@ export function QuickAskComposer() {
     useEffect(() => {
         textRef.current = text
     })
+
+    // The window outlives a change of workspace in the main one, so whether there is a Chief of Staff
+    // to ask is read again each time it comes back. An organization's workspace has none: what was
+    // typed stays in the field rather than being handed to nobody.
+    const [chiefOfStaff, setChiefOfStaff] = useState<boolean | null>(null)
+    useEffect(() => {
+        let current = true
+        // Unread, the window behaves as it always did.
+        const read = () =>
+            bestEffort(
+                loadWorkspaceBrandAction().then(brand => {
+                    if (current) setChiefOfStaff(hasChiefOfStaff(brand))
+                }),
+                'quick ask: read the workspace brand'
+            )
+        read()
+        window.addEventListener('focus', read)
+        return () => {
+            current = false
+            window.removeEventListener('focus', read)
+        }
+    }, [])
+    const unavailable = chiefOfStaff === false
 
     useEffect(() => {
         if (step !== 'text') return
@@ -120,7 +145,7 @@ export function QuickAskComposer() {
     }, [cancel])
 
     usePushToTalk({
-        enabled: step === 'text' || (step === 'listening' && mode === 'hold'),
+        enabled: !unavailable && (step === 'text' || (step === 'listening' && mode === 'hold')),
         accepts: event => !textRef.current && isTalkKey(event),
         onStart: () => listen('hold'),
         onRelease: () => void finish(),
@@ -130,6 +155,7 @@ export function QuickAskComposer() {
     const voiceShortcut = useRef<() => void>(() => {})
     useEffect(() => {
         voiceShortcut.current = () => {
+            if (unavailable) return
             if (step === 'text' || step === 'micDenied') listen('toggle')
             else if (step === 'listening' && mode === 'toggle') void finish()
         }
@@ -183,7 +209,7 @@ export function QuickAskComposer() {
 
     const send = () => {
         const message = text.trim()
-        if (!message || !desktopShell('quickAsk')) return
+        if (!message || unavailable || !desktopShell('quickAsk')) return
         handOver(message)
         // Only what was typed leaves the field: a draft outlives a question asked out loud.
         setText('')
@@ -217,14 +243,14 @@ export function QuickAskComposer() {
                             }}
                             onKeyDown={onKeyDown}
                             maxLength={QUICK_ASK_MAX_LENGTH}
-                            placeholder={t('placeholder')}
-                            aria-label={t('placeholder')}
+                            placeholder={unavailable ? '' : t('placeholder')}
+                            aria-label={unavailable ? t('unavailable') : t('placeholder')}
                             className="min-h-0 flex-1 resize-none bg-transparent text-base outline-none placeholder:text-muted-foreground"
                         />
                         <div className="flex items-center justify-between gap-2">
-                            {notice ? (
+                            {unavailable || notice ? (
                                 <span role="status" className="truncate text-xs text-muted-foreground">
-                                    {notice}
+                                    {unavailable ? t('unavailable') : notice}
                                 </span>
                             ) : (
                                 <span className="flex min-w-0 items-center gap-2 truncate text-xs text-muted-foreground">
@@ -243,7 +269,7 @@ export function QuickAskComposer() {
                                     )}
                                 </span>
                             )}
-                            <Button size="sm" onClick={send} disabled={!text.trim()}>
+                            <Button size="sm" onClick={send} disabled={unavailable || !text.trim()}>
                                 {t('send')}
                             </Button>
                         </div>
@@ -282,8 +308,8 @@ export function QuickAskComposer() {
                 {step === 'micDenied' && (
                     <>
                         <div className="flex min-h-0 flex-1 flex-col justify-center gap-1">
-                            <span className="text-sm font-medium">{t('micDeniedTitle')}</span>
-                            <span className="text-sm text-muted-foreground">{t('micDeniedBody')}</span>
+                            <span className="text-sm font-medium">{t('micDeniedTitle', { app: desktopAppName() })}</span>
+                            <span className="text-sm text-muted-foreground">{t('micDeniedBody', { app: desktopAppName() })}</span>
                         </div>
                         <div className="flex flex-wrap items-center justify-end gap-2">
                             <Button

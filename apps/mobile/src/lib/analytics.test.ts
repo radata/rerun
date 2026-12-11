@@ -13,8 +13,9 @@ describe('analytics', () => {
         expect(client.options).toMatchObject({ disabled: true, host: 'https://eu.i.posthog.com' })
     })
 
-    it('records sessions with every text, input and image masked, and no console logs', () => {
-        expect(client.options).toMatchObject({ enableSessionReplay: true, sessionReplayConfig: { maskAllTextInputs: true, maskAllImages: true, captureLog: false } })
+    it('never records sessions: a screenshot a second froze the main thread (RER-982)', () => {
+        expect(client.options.enableSessionReplay).toBe(false)
+        expect(client.options).not.toHaveProperty('sessionReplayConfig')
     })
 
     it('captures the events of the web map with their properties', () => {

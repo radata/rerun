@@ -81,13 +81,13 @@
         }
     },
     "offline": {
-        "title": "Can’t reach Rerun",
+        "title": "Can’t reach {brand}",
         "body": "Check your connection. The app reconnects to {host} on its own.",
         "unavailable": "{host} is not answering right now. The app tries again on its own.",
         "retry": "Try again"
     },
     "incompatible": {
-        "title": "Update Rerun to continue",
+        "title": "Update {brand} to continue",
         "body": "This version of the app is too old for {host}.",
         "download": "Download the latest version",
         "downloading": "Downloading the update… {percent}%",
@@ -122,9 +122,9 @@
     },
     "updates": {
         "upToDate": "You’re up to date",
-        "upToDateDetail": "Rerun {version} is the latest version.",
+        "upToDateDetail": "{brand} {version} is the latest version.",
         "failed": "Couldn’t check for updates",
-        "readyToInstall": "Rerun {version} is ready to install",
+        "readyToInstall": "{brand} {version} is ready to install",
         "readyDetail": "The app restarts to finish the update.",
         "restartNow": "Restart Now",
         "later": "Later"
@@ -155,7 +155,7 @@
         "pause": "Pause Coworkers on This Computer",
         "resume": "Resume Coworkers on This Computer",
         "quitWithJobs": "{count, plural, one {A coworker job is running on this computer} other {# coworker jobs are running on this computer}}",
-        "quitWithJobsDetail": "Quitting Rerun stops it. Close the window instead to keep it running.",
+        "quitWithJobsDetail": "Quitting {brand} stops it. Close the window instead to keep it running.",
         "quitAnyway": "Quit Anyway",
         "keepRunning": "Keep Running"
     },

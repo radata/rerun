@@ -7,7 +7,6 @@ import { TemplateLibraryDialog } from '@/components/templates/TemplateLibraryDia
 import { IsoBoard } from '@/components/builder/IsoBoard'
 import { BuilderToolbar } from '@/components/builder/BuilderToolbar'
 import { BoardCornerActions } from '@/components/layout/BoardCornerActions'
-import { Stripes } from '@rerun/ui/primitives'
 import { getSharedTemplateAction } from '@/app/api/_actions/template.actions'
 import { useLibraryViewerSignals } from '@/lib/templates/useLibraryViewerSignals'
 import { useOnboardingStore } from '@/stores/onboarding.store'
@@ -76,7 +75,6 @@ export function BuilderView({ initialSpaces = [] }: { initialSpaces?: SpacePubli
             <div style={{ position: 'absolute', inset: 0, transform: 'translateZ(0)' }}>
                 <IsoBoard onRequestRecruitAgent={startRecruiting} onRequestBoxAgent={recruitInBox} initialSpaces={initialSpaces} />
             </div>
-            {workspace?.is_sandbox && <Stripes fade="edges" edgeWidth={104} color="rgb(245 158 11 / 0.16)" />}
             <BuilderToolbar />
             <BoardCornerActions />
             <AgentPanel />

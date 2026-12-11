@@ -99,9 +99,9 @@ describe('useForemanChat, the conversation of the Chief of Staff', () => {
         expect(chat.current!.restoreDone).toBe(true)
         expect(ids(chat)).toEqual(['engine-u1', 'engine-a1'])
         expect(chat.current!.runError).toBe('Provider returned error')
-        expect(chat.current!.older.olderLeft).toBe(true)
+        expect(chat.current!.messageFeed.olderLeft).toBe(true)
 
-        await act(async () => chat.current!.older.onLoad())
+        await act(async () => chat.current!.messageFeed.loadOlder())
         await settle()
 
         expect(fetchMock).toHaveBeenCalledWith('/api/chat/foreman/engine/messages?sessionId=thread-1&before=engine-u1')

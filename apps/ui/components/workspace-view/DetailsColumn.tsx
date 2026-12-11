@@ -15,7 +15,8 @@ import { cn } from '@/lib/utils'
 type DetailsColumnProps = {
     label: string
     open: boolean
-    // Mounted by a click rather than with the page: it slides in instead of being there already.
+    // Opened or closed by its toggle: it slides. Mounted with the page, or swapped with whoever takes the
+    // middle, it is simply there or gone.
     slideIn: boolean
     onClose: () => void
     children: ReactNode
@@ -66,7 +67,7 @@ export function DetailsColumn({ label, open, slideIn, onClose, children }: Detai
             ref={columnRef}
             initial={slideIn ? { x: offScreen } : false}
             animate={{ x: open ? 0 : offScreen }}
-            transition={reducedMotion ? { duration: 0 } : SLIDE}
+            transition={reducedMotion || !slideIn ? { duration: 0 } : SLIDE}
             onAnimationComplete={() => !open && setInFlow(false)}
             style={{ '--details-width': `${DETAILS_COLUMN_WIDTH.defaultWidth}px` } as CSSProperties}
             className={cn('relative flex w-(--details-width) max-w-[45vw] shrink-0 flex-col border-s border-border bg-background will-change-transform', !inFlow && 'hidden')}

@@ -761,5 +761,11 @@
         },
         "captureGone": "キャプチャはもう保存されていません",
         "captureAlt": "コワーカーが見たウィンドウ"
+    },
+    "audio": {
+        "play": "{name}を再生",
+        "pause": "{name}を一時停止",
+        "seek": "{name}の再生位置を移動",
+        "download": "{name}をダウンロード"
     }
 }

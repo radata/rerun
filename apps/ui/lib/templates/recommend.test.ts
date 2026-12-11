@@ -14,7 +14,6 @@ function candidate(overrides: Partial<TemplateCandidate> & { slug: string }): Te
         connectorSlugs: [],
         connectorNames: [],
         setupMinutes: 10,
-        free: true,
         cardStamp: 'card.webp',
         ...overrides,
     }

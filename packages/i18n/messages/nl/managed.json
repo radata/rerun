@@ -3,7 +3,6 @@
     "contactShort": "Contact",
     "pay": "Betalen",
     "removeAsk": "Vraag {manager} om iemand te verwijderen",
-    "templateUnavailable": "Niet beschikbaar in deze workspace",
     "paused": {
         "title": "Deze workspace is gepauzeerd.",
         "body": "Vraag {manager} om hem weer aan te zetten.",

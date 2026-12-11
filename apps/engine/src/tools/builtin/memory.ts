@@ -1,3 +1,4 @@
+import { clipMemoryContent, MAX_MEMORY_CHARS } from '@rerun/contracts'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { recallMemory, updateMemory, deleteMemory } from '../../memory/store.js'
@@ -10,7 +11,7 @@ export function memoryTools(ctx: RunContext): ToolSet {
         memory_write: tool({
             description: 'Persist a durable fact or learning as a memory file. Use for things worth remembering across conversations. If what you learned is how to do something, it belongs in a skill, not here. A fact about the company itself (its offering, prices, customers, team, voice) belongs in the company brain, not here: brain_write when the user told you, brain_propose when you found it. Near-duplicate memories are reconciled automatically (an updated fact overwrites the one it supersedes). To target a specific memory, pass its id as updateId.',
             inputSchema: z.object({
-                content: z.string().describe('The fact to remember, written so it is useful later'),
+                content: z.string().max(MAX_MEMORY_CHARS).describe('The fact to remember, written so it is useful later'),
                 kind: z.string().default('note').describe('Category, e.g. note, preference, fact, task'),
                 tags: z.array(z.string()).default([]),
                 updateId: z.string().optional().describe('Id of an existing memory to overwrite in place instead of creating a new one'),
@@ -34,7 +35,7 @@ export function memoryTools(ctx: RunContext): ToolSet {
             execute: async ({ query, limit, includeDormant }) => {
                 const hits = await recallMemory(ctx.agent, query, limit, { includeDormant, reinforce: 'full' })
                 if (hits.length === 0) return 'No relevant memories.'
-                return hits.map(h => `- [${h.id}] (${h.kind}) ${h.content}`).join('\n')
+                return hits.map(h => `- [${h.id}] (${h.kind}) ${clipMemoryContent(h.content)}`).join('\n')
             },
         }),
         memory_delete: tool({

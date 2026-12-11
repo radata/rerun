@@ -26,7 +26,7 @@ function unlistedObjects(schema: unknown, at: string, nested = false): string[] 
 
 const advertisedNames: string[] = ACCOUNT_TOOL_NAMES
 
-const handledBySwitch = ['mcp-account.service.ts', 'mcp-knowledge.service.ts', 'mcp-brain-skills.service.ts', 'mcp-conversations.service.ts', 'mcp-publish.service.ts', 'mcp-library.service.ts', 'mcp-vault.service.ts', 'mcp-shares.service.ts', 'mcp-templates.service.ts'].flatMap(file =>
+const handledBySwitch = ['mcp-account.service.ts', 'mcp-knowledge.service.ts', 'mcp-brain-skills.service.ts', 'mcp-conversations.service.ts', 'mcp-publish.service.ts', 'mcp-library.service.ts', 'mcp-vault.service.ts', 'mcp-shares.service.ts'].flatMap(file =>
     [...readFileSync(path.resolve(import.meta.dirname, '../../app/api/_services', file), 'utf8').matchAll(/case '([a-z_]+)':/g)].map(match => match[1]),
 )
 
@@ -64,8 +64,6 @@ describe('account tool defs', () => {
             'delete_schedule',
             'delete_trigger',
             'detach_connector',
-            'delete_template',
-            'remove_template_agent',
             'create_agent_share',
             'revoke_agent_share',
             'delete_vault_entry',

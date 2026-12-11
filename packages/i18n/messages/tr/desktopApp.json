@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "Rerun'a ulaşılamıyor",
+        "title": "{brand}'a ulaşılamıyor",
         "body": "Bağlantınızı kontrol edin. Uygulama şu sunucuya kendiliğinden yeniden bağlanır: {host}",
         "unavailable": "{host} şu anda yanıt vermiyor. Uygulama kendiliğinden tekrar dener.",
         "retry": "Tekrar dene"
     },
     "incompatible": {
-        "title": "Devam etmek için Rerun'ı güncelleyin",
+        "title": "Devam etmek için {brand}'ı güncelleyin",
         "body": "Uygulamanın bu sürümü şu sunucu için çok eski: {host}",
         "download": "En son sürümü indir",
         "downloading": "Güncelleme indiriliyor… %{percent}",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "Güncelsiniz",
-        "upToDateDetail": "Rerun {version} en son sürüm.",
+        "upToDateDetail": "{brand} {version} en son sürüm.",
         "failed": "Güncellemeler denetlenemedi",
-        "readyToInstall": "Rerun {version} yüklenmeye hazır",
+        "readyToInstall": "{brand} {version} yüklenmeye hazır",
         "readyDetail": "Güncellemeyi tamamlamak için uygulama yeniden başlar.",
         "restartNow": "Şimdi Yeniden Başlat",
         "later": "Daha Sonra"
@@ -122,7 +122,7 @@
         "pause": "Bu Bilgisayarda Coworker'ları Duraklat",
         "resume": "Bu Bilgisayarda Coworker'ları Sürdür",
         "quitWithJobs": "{count, plural, one {Bu bilgisayarda bir coworker işi çalışıyor} other {Bu bilgisayarda # coworker işi çalışıyor}}",
-        "quitWithJobsDetail": "Rerun'dan çıkmak işi durdurur. Çalışmaya devam etmesi için bunun yerine pencereyi kapatın.",
+        "quitWithJobsDetail": "{brand}'dan çıkmak işi durdurur. Çalışmaya devam etmesi için bunun yerine pencereyi kapatın.",
         "quitAnyway": "Yine de Çık",
         "keepRunning": "Çalışmaya Devam Et"
     },

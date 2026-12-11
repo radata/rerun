@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Dein Rewind {year}",
+        "close": "Schließen",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "soundOn": "Musik abspielen",
+        "soundOff": "Musik stummschalten"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Ein Jahr {workspace}",
+        "firstDays": "Deine ersten {days, plural, one {# Tag} other {# Tage}} mit {maker}",
+        "team": "{count, plural, one {# Coworker} other {# Coworker}} im Team"
+    },
+    "hours": {
+        "kicker": "Gearbeitete Zeit",
+        "unit": "Stunden",
+        "weeks": "Das sind {weeks, plural, one {# Woche} other {# Wochen}} Vollzeitarbeit.",
+        "people": "Das sind {people} Personen in Vollzeit, das ganze Jahr über.",
+        "runs": "Verteilt auf {runs} Ausführungen.",
+        "legend": "Eine Figur ist eine Person, die ein Jahr lang in Vollzeit arbeitet"
+    },
+    "night": {
+        "kicker": "Während du geschlafen hast",
+        "unit": "Ausführungen zwischen 23 und 7 Uhr",
+        "share": "{percent} % von allem, was dein Team getan hat.",
+        "midnight": "0 Uhr",
+        "noon": "12 Uhr"
+    },
+    "mvp": {
+        "kicker": "Coworker des Jahres",
+        "runs": "{runs} Ausführungen · {hours} Stunden",
+        "busiest": "Betriebsamster Tag: {date}, {runs} Ausführungen",
+        "rest": "Der Rest des Teams"
+    },
+    "marathon": {
+        "kicker": "Der Marathon",
+        "lead": "{coworker} hat",
+        "on": "an einer einzigen Aufgabe gearbeitet"
+    },
+    "apps": {
+        "kicker": "Dein Stack",
+        "title": "{app} wurde {calls} Mal genutzt",
+        "calls": "{calls} Aufrufe"
+    },
+    "reading": {
+        "kicker": "Lesen und Schreiben",
+        "pages": "Webseiten gelesen",
+        "words": "Wörter geschrieben",
+        "books": "So lang wie {books, plural, one {# Exemplar} other {# Exemplare}} von Krieg und Frieden.",
+        "files": "{files} Dateien geliefert"
+    },
+    "memory": {
+        "kicker": "Woran sie sich am meisten erinnern",
+        "recalls": "{recalls} Mal von {coworker} abgerufen"
+    },
+    "persona": {
+        "kicker": "Dein Team ist",
+        "top": "Top {percent} % der {maker}-Workspaces",
+        "night-shift": {
+            "title": "Die Nachtschicht",
+            "line": "Die meiste Arbeit passiert, wenn das Licht aus ist."
+        },
+        "lead-machine": {
+            "title": "Die Lead-Maschine",
+            "line": "Interessenten rein, Pipeline raus, jeden Tag."
+        },
+        "conductor": {
+            "title": "Der Dirigent",
+            "line": "Coworker, die sich die Arbeit zuspielen wie ein Orchester."
+        },
+        "researcher": {
+            "title": "Der Rechercheur",
+            "line": "Alles lesen, dann alles aufschreiben."
+        }
+    },
+    "share": {
+        "kicker": "Teile dein Rewind",
+        "download": "Herunterladen",
+        "copyLink": "Link kopieren",
+        "share": "Teilen",
+        "hours": "Stunden gearbeitet",
+        "runs": "Ausführungen",
+        "mvp": "Coworker des Jahres",
+        "apps": "Top-Apps",
+        "made": "Erstellt mit {maker}",
+        "shareTitle": "Unser Rewind {year}",
+        "copied": "Link kopiert",
+        "copyFailed": "Der Link konnte nicht kopiert werden.",
+        "shareFailed": "Der Link konnte nicht aktualisiert werden. Versuche es erneut.",
+        "downloadFailed": "Die Karte konnte nicht erstellt werden. Versuche es erneut.",
+        "stopSharing": "Teilen beenden",
+        "stopped": "Der öffentliche Link ist deaktiviert",
+        "publicTitle": "Rewind öffentlich machen?",
+        "publicDescription": "Alle mit dem Link sehen die Geschichte deines Jahres: Stunden, Ausführungen, Coworker und Apps. Das Gedächtnis des Jahres bleibt privat. Du kannst den Link jederzeit deaktivieren.",
+        "publicConfirm": "Öffentlich machen"
+    },
+    "corner": {
+        "title": "Dein Rewind {year} ist fertig",
+        "dismiss": "Ausblenden",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year} von {workspace}",
+        "description": "{hours, plural, one {# Stunde} other {# Stunden}} gearbeitet und {runs, plural, one {# Ausführung} other {# Ausführungen}}, als Geschichte erzählt."
+    }
+}

@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "Connect ChatGPT",
         "connectClaude": "Connect Claude",
-        "creditsBody": "You've used up your Rerun credits for this period. Already paying for Claude or ChatGPT? Run your coworkers on that plan, at no extra cost here.",
-        "creditsTitle": "Rerun credits",
+        "creditsBody": "You've used up your {brand} credits for this period. Already paying for Claude or ChatGPT? Run your coworkers on that plan, at no extra cost here.",
+        "creditsTitle": "{brand} credits",
         "fallbackTitle": "Something went wrong",
         "reconnect": "Reconnect",
         "switchModel": "Switch model",
@@ -345,7 +345,7 @@
         "openInBrowser": "Open in browser",
         "copyLink": "Copy link",
         "backToChat": "Back to the conversation",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "Reply to this passage…",
@@ -427,7 +427,7 @@
         "threadBranch.opener.trigger": "Stands in for the first message of a thread a webhook started. {name} is the trigger's name.",
         "browser.pageActions": "Accessibility label of the menu button of the app's in-app web browser. {host} is the web address of the page shown, like notion.so.",
         "browser.openInBrowser": "Menu item: opens the page in the phone's own web browser (Safari, Chrome), where the person is signed in.",
-        "browser.brand": "Name of the app, shown under a web page opened in the app, beside the coworker who wrote the link. Rerun is the product name, keep it.",
+        "browser.brand": "Name of the app, shown under a web page opened in the app, beside the coworker who wrote the link. Keep {brand}: it becomes the product name.",
         "empty.team.greeting": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "empty.team.greetingNamed": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "messageActions.engineOutdated": "The machine is the server that runs the workspace's coworkers.",

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { draftMessage, isPreviewReady, PREVIEW_READY, readDraftMessage } from './preview-message'
 
-const DRAFT = { name: 'Nordlys', iconUrl: null, color: '#1668e3', supportEmail: null, chiefOfStaffImageUrl: null, coworkerImageUrls: ['/coworker-images/contrast/teal.webp'] }
+const DRAFT = { name: 'Nordlys', iconUrl: null, color: '#1668e3', supportEmail: null, coworkerImageUrls: ['/coworker-images/contrast/teal.webp'] }
 
 describe('what a preview is told', () => {
     it('reads the draft it was sent', () => {

@@ -84,7 +84,7 @@ export function SidePanel({
             >
                 <span className="h-1 w-8 rounded-full bg-muted-foreground/25" />
             </button>
-            {/* clip-path, not overflow alone: the top veil's backdrop-filter bleeds square past rounded corners. */}
+            {/* clip-path, not overflow alone: the scrim's backdrop-filter bleeds square past rounded corners. */}
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-[inherit] md:flex-row md:[clip-path:inset(0_round_13px)]">
                 <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col bg-background">
                     <div onPointerDown={onPointerDown} className="max-md:touch-none">

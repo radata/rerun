@@ -18,7 +18,7 @@ let workspaceRow: unknown
 
 beforeEach(() => {
     keyRow = { id: 'k1', name: 'Zapier', workspace_id: 5, revoked_at: null, created_by_user_id: 'u1', expires_at: null, scope: 'account', bound_agent_id: null }
-    workspaceRow = { subscription_status: 'active', is_sandbox: false }
+    workspaceRow = { subscription_status: 'active' }
     db = fakeSupabase((table, calls) => {
         if (writeMethodOf(calls)) return undefined
         if (table === 'api_keys') return { data: keyRow }
@@ -75,18 +75,7 @@ describe('authenticateApiKey', () => {
         expect(db.writes('api_keys')).toHaveLength(1)
     })
 
-    it('stamps the activity of a sandbox, at most once an hour', async () => {
-        workspaceRow = { subscription_status: 'active', is_sandbox: true }
-        await authenticateApiKey(generateApiKey())
-        await authenticateApiKey(generateApiKey())
-        await Promise.resolve()
-        const writes = db.writes('workspaces')
-        expect(writes).toHaveLength(1)
-        expect(writes[0].payload).toEqual({ last_active_at: expect.any(String) })
-        expect(writes[0].filters.map(call => call.args)).toEqual([['id', 5], ['is_sandbox', true], [expect.stringMatching(/^last_active_at\.is\.null,last_active_at\.lt\./)]])
-    })
-
-    it('stamps no activity for a workspace that is not a sandbox', async () => {
+    it('writes nothing on the workspace of the key', async () => {
         await authenticateApiKey(generateApiKey())
         await Promise.resolve()
         expect(db.writes('workspaces')).toEqual([])
@@ -105,7 +94,7 @@ describe('authenticateApiKey', () => {
     })
 
     it('refuses a key once the workspace plan is cancelled', async () => {
-        workspaceRow = { subscription_status: 'canceled', is_sandbox: false }
+        workspaceRow = { subscription_status: 'canceled' }
         await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()
         const lookup = db.chainsOn('workspaces')[0]
         expect(lookup.filter(call => call.method === 'eq').map(call => call.args)).toEqual([['id', 5]])
@@ -113,18 +102,13 @@ describe('authenticateApiKey', () => {
     })
 
     it('accepts a key on a workspace still in its trial', async () => {
-        workspaceRow = { subscription_status: 'trialing', is_sandbox: false }
+        workspaceRow = { subscription_status: 'trialing' }
         await expect(authenticateApiKey(generateApiKey())).resolves.toEqual(LIVE)
     })
 
     it('refuses a key whose workspace is gone', async () => {
         workspaceRow = null
         await expect(authenticateApiKey(generateApiKey())).resolves.toBeNull()
-    })
-
-    it('keeps accepting the key of a sandbox, whatever its plan says', async () => {
-        workspaceRow = { subscription_status: 'canceled', is_sandbox: true }
-        await expect(authenticateApiKey(generateApiKey())).resolves.toEqual(LIVE)
     })
 
 

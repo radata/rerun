@@ -1,4 +1,4 @@
-import { listGeneralThreads } from '@/app/api/_services/conversation.service'
+import { listGeneralThreads } from '@/app/api/_services/general-threads.service'
 import { apiRoute } from '@/app/api/v1/_lib/api-route'
 import { historyCursorSchema } from '@/lib/chat/history-filter'
 import { mobileApi } from '@rerun/contracts'

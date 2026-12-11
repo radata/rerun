@@ -2,6 +2,8 @@ import { loadManifest, markComposioAuthorized } from '@/app/api/_services/servic
 import { assertVaultComposioAccount, connectVaultComposio, discardVaultComposioAccount, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { vaultContext } from '@/app/api/_services/vault.service'
 import { assertConnectedAccount, connectedAccountEmail } from '@/lib/composio/connected-account'
+import { authConfigIdFor } from '@/lib/composio/client'
+import { findConnectedAccount, forgetConnectionProject } from '@/lib/composio/project'
 import { composioUserForKey } from '@/lib/vault/composio'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, decodeComposioContext } from '@/lib/composio/oauth'
@@ -97,8 +99,13 @@ export async function GET(req: Request) {
         const userId = await composioUserForKey(conn, workspaceId, engineAgentId, ctx.agentId, ctx.key)
         const method = (await loadManifest(ctx.key))?.authMethods.find(m => m.kind === 'composio' && m.composio)
         if (!method?.composio) return finish({ ok: false, ...refusal('noProviderConnectionToSetUp', { key: ctx.key, provider: 'Composio' }) })
-        const account = await assertConnectedAccount(ctx.connectedAccountId, { userId, authConfigId: method.composio.authConfigId })
-        const accountLabel = await connectedAccountEmail(account)
+        // Asked in the project the sign-in made the account in, whatever the workspace became since.
+        const { project } = await findConnectedAccount(workspaceId, ctx.connectedAccountId)
+        const authConfigId = authConfigIdFor(method.composio, project)
+        if (!authConfigId) return finish({ ok: false, ...refusal('connectionMismatch') })
+        const account = await assertConnectedAccount(project, ctx.connectedAccountId, { userId, authConfigId })
+        forgetConnectionProject(userId, method.composio.toolkit)
+        const accountLabel = await connectedAccountEmail(project, account)
 
         if (grant) {
             await parkSignIn(grant, { kind: 'composio', key: ctx.key, connectedAccountId: ctx.connectedAccountId, ...(accountLabel ? { accountLabel } : {}) })

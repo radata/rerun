@@ -1,12 +1,12 @@
 import type { Me } from '@rerun/contracts'
 import * as WebBrowser from 'expo-web-browser'
-import { Alert, TurboModuleRegistry } from 'react-native'
+import { Alert, Linking, TurboModuleRegistry } from 'react-native'
 
 import { deleteAccount, fetchDeletionBlockers } from '@/api/account'
 import { ApiError } from '@/api/client'
 import { translatorFor } from '@/i18n/translator'
 import { switchServer } from '@/config/custom-server'
-import { webHost } from '@/config/environment'
+import { onCustomServer, webHost } from '@/config/environment'
 
 // The same Crisp website as the web, so the app and the web share the account's conversation.
 const CRISP_WEBSITE_ID = 'fa9be3a1-b3f1-4813-840f-d6e235a05179'
@@ -52,6 +52,15 @@ export async function contactSupport(user: Me['user'] | undefined) {
     const emailParameter = email ? `&user_email=${encodeURIComponent(email)}` : ''
     const token = user?.supportChatToken ? `&token_id=${encodeURIComponent(user.supportChatToken)}` : ''
     await WebBrowser.openBrowserAsync(`https://go.crisp.chat/chat/embed/?website_id=${CRISP_WEBSITE_ID}${emailParameter}${token}`)
+}
+
+// Where the people of the open workspace ask for help: under an organization's brand, its own address
+// (nowhere when it set none); elsewhere Rerun's chat, which a server of one's own does not have.
+export function supportAction(me: Me | null | undefined): (() => void) | null {
+    const brand = me?.workspace.brand
+    if (brand) return brand.supportEmail ? () => void Linking.openURL(`mailto:${brand.supportEmail}`) : null
+    if (onCustomServer) return null
+    return () => void contactSupport(me?.user)
 }
 
 // At a sign-out, or a session lost on its own: the conversation stays on Crisp's side and comes back

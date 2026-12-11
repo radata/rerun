@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DAY, HOUR, NOT_RECORDED, readableModelId, autoGranularity, bucketStarts, bucketize, granularitiesFor, groupRows, loadWindow, matches, presetPeriod, previousPeriod, rangePeriod, reachesNow, spendOf, splitModelKey, toUsageRow, totalsOf, usageCsv, EMPTY_FILTER_VALUES, type UsageRow } from './usage-model'
+import { DAY, HOUR, NOT_RECORDED, readableModelId, autoGranularity, bucketStarts, bucketize, granularitiesFor, groupRows, loadWindow, matches, presetPeriod, previousPeriod, rangePeriod, reachesNow, sortRows, spendOf, splitModelKey, splitTokens, toUsageRow, totalsOf, usageCsv, EMPTY_FILTER_VALUES, type UsageRow } from './usage-model'
 import type { WorkspaceUsageRun } from '@/app/api/_services/usage.service'
 
 const NOW = new Date(2026, 10, 26, 14, 20).getTime()
@@ -27,6 +27,13 @@ describe('totals', () => {
     it('counts the tokens of a run it cannot price and leaves its cost out', () => {
         const totals = totalsOf([row(), row({ costMicros: null }), row({ costMicros: null, status: 'running' }), row({ starterKind: null, starterId: null })])
         expect(totals).toMatchObject({ runs: 4, input: 4000, output: 400, cost: 40_000, unpriced: 1, unattributed: 1, running: 1 })
+    })
+
+    it('counts the input tokens served from the prompt cache, zero for an engine that does not say', () => {
+        const totals = totalsOf([row({ cachedInputTokens: 800 }), row({ cachedInputTokens: 150 }), row()])
+        expect(totals).toMatchObject({ input: 3000, cached: 950 })
+        expect(row().cachedInputTokens).toBe(0)
+        expect(sortRows([row({ id: 'a', cachedInputTokens: 10 }), row({ id: 'b', cachedInputTokens: 900 })], 'cached', true).map(r => r.id)).toEqual(['b', 'a'])
     })
 
     it('never prices a group with only running runs', () => {
@@ -141,9 +148,14 @@ describe('csv', () => {
     it('leaves the cost of an unpriced run empty and quotes what needs it', () => {
         const csv = usageCsv([row({ costMicros: null })], { coworker: () => 'Nova, sales', starter: () => 'Noa', model: () => 'Claude' })
         const [header, line] = csv.split('\n')
-        expect(header).toBe('started_at,status,coworker,started_by,model,provider,input_tokens,output_tokens,cost_usd')
-        expect(line.endsWith(',1000,100,')).toBe(true)
+        expect(header).toBe('started_at,status,coworker,started_by,model,provider,input_tokens,output_tokens,cost_usd,cached_input_tokens,cache_write_tokens')
+        expect(line.endsWith(',1000,100,,0,0')).toBe(true)
         expect(line).toContain('"Nova, sales"')
+    })
+
+    it('ends each line with what the provider read from and wrote into its prompt cache', () => {
+        const line = usageCsv([row({ costMicros: null, inputTokens: 138_000, cachedInputTokens: 118_000, cacheWriteTokens: 4_200 })], { coworker: () => 'Nova', starter: () => 'Noa', model: () => 'gpt' }).split('\n')[1]
+        expect(line.endsWith(',138000,100,,118000,4200')).toBe(true)
     })
 
     it('reads a name a spreadsheet would run as a formula as text', () => {
@@ -161,5 +173,21 @@ describe('readableModelId', () => {
         expect(readableModelId('openai/gpt-5.1-mini')).toBe('GPT-5.1 Mini')
         expect(readableModelId('llama-3.3-70b')).toBe('Llama 3.3 70B')
         expect(readableModelId('z-ai/glm-4.6')).toBe('GLM-4.6')
+    })
+})
+
+describe('splitTokens', () => {
+    const format = (n: number) => `${n}`
+
+    it('shows the cached tokens as part of the input', () => {
+        expect(splitTokens({ inputTokens: 111_600, cachedInputTokens: 16_800, outputTokens: 3_200 }, format)).toEqual({ input: '111600', cached: '16800', output: '3200' })
+    })
+
+    it('leaves the cache out when nothing came from it', () => {
+        expect(splitTokens({ inputTokens: 900, cachedInputTokens: 0, outputTokens: 40 }, format)).toEqual({ input: '900', cached: null, output: '40' })
+    })
+
+    it('gives nothing when the run recorded neither input nor output', () => {
+        expect(splitTokens({ cachedInputTokens: 5 }, format)).toBeNull()
     })
 })

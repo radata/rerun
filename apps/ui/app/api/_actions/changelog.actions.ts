@@ -1,5 +1,7 @@
 'use server'
 
+import { getLocale } from 'next-intl/server'
+
 import type { Database } from '@/app/api/database.types'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { changelogCursorOf, emptyFeed, isChangelogFeedSide, readChangelogFeed, type ChangelogFeed, type ChangelogFeedSide } from '@/lib/changelog/feed.server'
@@ -13,7 +15,7 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 export async function listChangelogAction(): Promise<ChangelogFeed> {
     const { supabase, userId, workspace } = await requireWorkspaceContext()
     if (isManagedWorkspace(workspace) || !workspace.onboarded_at) return emptyFeed('app')
-    return readChangelogFeed(supabase, userId, 'app')
+    return readChangelogFeed(supabase, userId, 'app', await getLocale())
 }
 
 // The cursor never moves back: two tabs, or an action that comes back late, must not reopen what

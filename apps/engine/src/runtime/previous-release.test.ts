@@ -12,6 +12,21 @@ vi.mock('./build-info.js', async importOriginal => ({
     isBuildCommit: (commit: string) => BUILD.startsWith(commit) || commit.startsWith(BUILD),
 }))
 
+// The engine drops the release folders through its own CLI as root (RER-979): here that CLI is
+// called in-process, on the box the test built.
+const rootCli = vi.hoisted(() => ({ calls: [] as string[], root: null as string | null }))
+
+vi.mock('../cli/commands/release.js', async importOriginal => {
+    const real = await importOriginal<typeof import('../cli/commands/release.js')>()
+    return {
+        ...real,
+        runCliAsRoot: (args: string[]) => {
+            rootCli.calls.push(args.join(' '))
+            if (args.join(' ') === 'release drop-previous' && rootCli.root) real.dropPreviousRelease(rootCli.root)
+        },
+    }
+})
+
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { dropPreviousReleaseOnceSettled } = await import('./previous-release.js')
 const { writeLastUpdate } = await import('./last-update.js')
@@ -30,12 +45,15 @@ function updatedBox(): { root: string; layout: { kind: 'release'; root: string; 
     }
     switchCurrent(root, resolve(root, 'releases', 'aaaaaaa'))
     switchCurrent(root, resolve(root, 'releases', BUILD))
+    rootCli.root = root
     return { root, layout: { kind: 'release', root, packageDir: resolve(root, 'releases', BUILD) } }
 }
 
 const releases = (root: string): string[] => readdirSync(resolve(root, 'releases')).sort()
 
 beforeEach(() => {
+    rootCli.calls = []
+    rootCli.root = null
     vi.useFakeTimers()
     rmSync(lastUpdatePath(), { force: true })
 })
@@ -57,6 +75,7 @@ describe('dropPreviousReleaseOnceSettled', () => {
         expect(releases(root)).toEqual(['aaaaaaa', BUILD])
 
         vi.advanceTimersByTime(1)
+        expect(rootCli.calls).toEqual(['release drop-previous'])
         expect(existsSync(previousLink(root))).toBe(false)
         expect(existsSync(currentLink(root))).toBe(true)
         expect(releases(root)).toEqual([BUILD])

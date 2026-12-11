@@ -92,7 +92,6 @@ export const CONTRACT_WORKSPACE = {
     rerun_topup_micros: 0,
     rerun_period_anchor: null,
     rerun_credit_paused_at: null,
-    is_sandbox: false,
     boxes_disabled_at: null,
     boxes_archived_at: null,
     onboarded_at: '2026-11-02T09:00:00.000Z',
@@ -105,7 +104,7 @@ type SessionUser = NonNullable<Awaited<ReturnType<typeof getSessionWorkspace>>['
 
 // The caller's `users` row as a session holds it, for the tests that stand in for the session.
 export function contractSessionUser(id: string, workspaceId: number): SessionUser {
-    return { id, created_at: '2026-11-02T09:00:00.000Z', workspace_id: workspaceId, email_notification_prefs: null, account_role: 'member', expert_profile_id: null, signed_up_at: '2026-11-02T09:00:00.000Z', locale: null }
+    return { id, created_at: '2026-11-02T09:00:00.000Z', workspace_id: workspaceId, email_notification_prefs: null, signed_up_at: '2026-11-02T09:00:00.000Z', locale: null }
 }
 
 // The caller the routes run for: an admin of workspace 7 unless told otherwise, reading through the

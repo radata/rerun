@@ -23,7 +23,7 @@ import { ArrowRightIcon, CheckIcon, LogOutIcon, PlusIcon, UsersIcon } from '@/li
 import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
 import { AppRerunLink } from './AppRerunLink'
-import { blockedReason, freeSlotHint, offer, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
+import { blockedReason, freeSlotHint, managedAskMore, offer, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
 
 // The screens every paid app shares in its dialog: what it does before the first account, the
 // accounts and slots, the drilled-in page header, the success. Each app adds its own sign-in.
@@ -291,7 +291,7 @@ function AddSlotRow({ overview, blocked, pending, onAddSlot }: { overview: AppsO
     const manager = useManagerName()
     const title = overview.slug === 'slack' ? t('accounts.addAnotherCoworker') : t('accounts.addAnother')
     // A client workspace asks its organization: the place shows how, with nothing to click.
-    if (overview.managed) return <OpenSlotButton title={title} description={t('managed.askMore', { organization: manager })} disabled />
+    if (overview.managed) return <OpenSlotButton title={title} description={managedAskMore(t, overview, manager)} disabled />
     const description = t(overview.lifetime ? 'accounts.addAnotherHintLifetime' : 'accounts.addAnotherHint', { price: slotPriceLabel(t, overview) })
     if (blocked) {
         return (
@@ -467,7 +467,7 @@ function AccountRow({
                             <Tooltip>
                                 <ConfirmDialog
                                     title={t('accounts.disconnectTitle', { name })}
-                                    description={t(managed ? 'managed.disconnectDescription' : lifetime ? 'accounts.disconnectDescriptionLifetime' : 'accounts.disconnectDescription', { provider: providerLabel })}
+                                    description={t(managed ? (slug === 'slack' ? 'managed.disconnectDescriptionCoworker' : 'managed.disconnectDescription') : lifetime ? 'accounts.disconnectDescriptionLifetime' : 'accounts.disconnectDescription', { provider: providerLabel })}
                                     confirmLabel={t('accounts.disconnect')}
                                     pending={busy}
                                     onConfirm={() => onDisconnect(connection)}

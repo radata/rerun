@@ -1,6 +1,6 @@
 'use client'
 
-import { engineMessageIdOf, turnsToCover } from '@rerun/contracts'
+import { engineMessageIdOf, MESSAGE_SEEK_PAGES, turnsToCover } from '@rerun/contracts'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 import type { TranscriptPage, TranscriptTail } from '@/lib/chat/session-snapshot'
@@ -23,9 +23,6 @@ type ConversationWindowOptions<M extends Identified> = {
     // A message a link opened the conversation on: older turns are read until it is there.
     seekId?: string
 }
-
-// How far back a link to a message reads before giving up: 20 pages of 30 turns.
-const SEEK_PAGE_LIMIT = 20
 
 /**
  * A conversation holds its last turns, and older ones as the person scrolls up: a long one never
@@ -96,7 +93,7 @@ export function useConversationWindow<M extends Identified>({ conversationId, me
         if (!seekId || !engineMessageIdOf(seekId) || !olderLeft || loadingOlder || olderFailed) return
         if (messages.some(message => message.id === seekId)) return
         if (seeking.current.id !== seekId) seeking.current = { id: seekId, pages: 0 }
-        if (seeking.current.pages >= SEEK_PAGE_LIMIT) return
+        if (seeking.current.pages >= MESSAGE_SEEK_PAGES) return
         seeking.current.pages++
         void loadOlder()
     }, [seekId, olderLeft, loadingOlder, olderFailed, messages, loadOlder])

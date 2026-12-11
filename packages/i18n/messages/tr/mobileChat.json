@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "ChatGPT'yi bağla",
         "connectClaude": "Claude'u bağla",
-        "creditsBody": "Bu dönem için Rerun kredilerinizi tükettiniz. Zaten Claude veya ChatGPT için ödeme yapıyor musunuz? Coworker'larınızı burada ek ücret ödemeden o planla çalıştırın.",
-        "creditsTitle": "Rerun kredileri",
+        "creditsBody": "Bu dönem için {brand} kredilerinizi tükettiniz. Zaten Claude veya ChatGPT için ödeme yapıyor musunuz? Coworker'larınızı burada ek ücret ödemeden o planla çalıştırın.",
+        "creditsTitle": "{brand} kredileri",
         "fallbackTitle": "Bir sorun oluştu",
         "reconnect": "Yeniden bağlan",
         "switchModel": "Modeli değiştir",
@@ -345,7 +345,7 @@
         "openInBrowser": "Tarayıcıda aç",
         "copyLink": "Bağlantıyı kopyala",
         "backToChat": "Sohbete dön",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "Bu bölümü yanıtlayın…",

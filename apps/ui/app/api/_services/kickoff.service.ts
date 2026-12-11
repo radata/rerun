@@ -10,6 +10,7 @@ import { chat, supportsCoworkerIntro } from '@/lib/engine/client'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { bestEffort, COWORKER_INTRO_MARKER, type MessageAuthor } from '@rerun/contracts'
+import { discardBody } from '@/lib/net/discard-body'
 
 export type KickoffResult = { ok: true; sessionId: string; runId: string | null } | { ok: false; error: string; agentGone: boolean }
 
@@ -51,7 +52,7 @@ export async function startKickoff(agentId: string, input: KickoffInput, author:
 
         const engineSessionId = engineRes.headers.get('x-session-id')
         const runId = engineRes.headers.get('x-run-id')
-        engineRes.body?.cancel().catch(() => {})
+        discardBody(engineRes)
         if (!engineSessionId) return { ok: false, error: 'Engine did not return a session id', agentGone: false }
 
         const sessionId = await createSessionRow(agentId, engineSessionId, intro ? intro.name : message, null, undefined, 'thread', intro ? null : message)

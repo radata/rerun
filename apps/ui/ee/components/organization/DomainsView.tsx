@@ -16,7 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
-import { EllipsisIcon, GlobeIcon, MailIcon, PlusIcon, Trash2Icon, type LucideIcon } from '@/lib/icons'
+import { EllipsisIcon, FileTextIcon, GlobeIcon, MailIcon, PlusIcon, Trash2Icon, type LucideIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { BrandScreenPreview } from './BrandScreenPreview'
@@ -30,12 +30,16 @@ type DomainsViewProps = {
     brand: Brand
     defaultHostname: string
     domains: ConsoleDomain[]
+    pages: ConsoleDomain | null
+    // The shared domain the pages go under until the organization has its own. Null: pages have no host.
+    pagesDefaultHostname: string | null
     email: ConsoleEmailSending
     checkingId: string | null
     block: WriteBlock | null
     onAdd: (hostname: string) => Promise<ConsoleResult>
     onCheck: (domain: ConsoleDomain) => void
     onRemove: (domain: ConsoleDomain) => void
+    onAddPages: (hostname: string) => Promise<ConsoleResult>
     onSetEmail: (domain: string) => Promise<ConsoleResult>
     onCheckEmail: () => void
     onRemoveEmail: () => void
@@ -48,7 +52,7 @@ export const EMAIL_DOMAIN_CHECK = 'email'
 // what to publish again.
 const isSettled = ({ status, error }: ConsoleDomain) => status === 'active' && !error
 
-export function DomainsView({ brand, defaultHostname, domains, email, checkingId, block, onAdd, onCheck, onRemove, onSetEmail, onCheckEmail, onRemoveEmail }: DomainsViewProps) {
+export function DomainsView({ brand, defaultHostname, domains, pages, pagesDefaultHostname, email, checkingId, block, onAdd, onCheck, onRemove, onAddPages, onSetEmail, onCheckEmail, onRemoveEmail }: DomainsViewProps) {
     const t = useTranslations('organization.domains')
     const tDialog = useTranslations('organization.domains.dialog')
     const blockReason = useBlockReason(block)
@@ -86,6 +90,9 @@ export function DomainsView({ brand, defaultHostname, domains, email, checkingId
                         ))}
                         <AddressLine hostname={defaultHostname} />
                     </Section>
+                    {pagesDefaultHostname && (
+                        <PagesDomain pages={pages} defaultHostname={pagesDefaultHostname} checking={!!pages && pages.id === checkingId} blockReason={blockReason} onAdd={onAddPages} onCheck={() => pages && onCheck(pages)} onRemove={() => pages && onRemove(pages)} />
+                    )}
                     <EmailSending email={email} checking={checkingId === EMAIL_DOMAIN_CHECK} blockReason={blockReason} onAdd={onSetEmail} onCheck={onCheckEmail} onRemove={onRemoveEmail} />
                 </div>
                 <BrandScreenPreview surface="auth" brand={brand} address={address} width={860} className="max-lg:hidden lg:sticky lg:top-10" frameClassName="aspect-[1.15]" />
@@ -140,7 +147,7 @@ function DomainMenu({ hostname, reason, onRemove, description }: { hostname: str
     )
 }
 
-function DomainSetup({ domain, checking, blockReason, onCheck, onRemove }: { domain: ConsoleDomain; checking: boolean; blockReason?: string; onCheck: () => void; onRemove: () => void }) {
+function DomainSetup({ domain, checking, blockReason, onCheck, onRemove, removeDescription }: { domain: ConsoleDomain; checking: boolean; blockReason?: string; onCheck: () => void; onRemove: () => void; removeDescription?: string }) {
     const t = useTranslations('organization.domains')
     const locale = useLocale()
     const { hostname, status, error, records, lastCheckedAt } = domain
@@ -155,7 +162,7 @@ function DomainSetup({ domain, checking, blockReason, onCheck, onRemove }: { dom
                             {t('check')}
                         </Button>
                     </TooltipDisabledReason>
-                    <DomainMenu hostname={domain.hostname} reason={blockReason} onRemove={onRemove} />
+                    <DomainMenu hostname={domain.hostname} reason={blockReason} onRemove={onRemove} description={removeDescription} />
                 </>
             }
         >
@@ -178,6 +185,53 @@ function DomainSetup({ domain, checking, blockReason, onCheck, onRemove }: { dom
             </ol>
             {lastCheckedAt && <p className="pt-2 text-xs text-muted-foreground">{t('checkedAt', { time: fullDateTime(lastCheckedAt, locale) })}</p>}
         </Section>
+    )
+}
+
+// Where the pages coworkers publish open: the shared domain, then the organization's own, every page
+// one label under it.
+function PagesDomain({ pages, defaultHostname, checking, blockReason, onAdd, onCheck, onRemove }: { pages: ConsoleDomain | null; defaultHostname: string; checking: boolean; blockReason?: string; onAdd: DomainsViewProps['onAddPages']; onCheck: () => void; onRemove: () => void }) {
+    const t = useTranslations('organization.domains.pages')
+    const [adding, setAdding] = useState(false)
+    const own = pages && isSettled(pages) ? pages : null
+    return (
+        <>
+            <Section
+                title={t('title')}
+                actions={
+                    !pages && (
+                        <TooltipDisabledReason reason={blockReason}>
+                            <Button variant="outline" size="sm" disabled={!!blockReason} onClick={() => setAdding(true)}>
+                                <FileTextIcon />
+                                {t('add')}
+                            </Button>
+                        </TooltipDisabledReason>
+                    )
+                }
+            >
+                <div className="flex items-center gap-3 py-2.5">
+                    <span className="min-w-0 flex-1 truncate text-sm">{t('address', { hostname: own?.hostname ?? defaultHostname })}</span>
+                    <span className="shrink-0 text-sm text-muted-foreground">{t(own ? 'own' : 'shared')}</span>
+                    {own && <DomainMenu hostname={own.hostname} reason={blockReason} onRemove={onRemove} description={t('removeDescription')} />}
+                </div>
+            </Section>
+            {pages && !own && <DomainSetup domain={pages} checking={checking} blockReason={blockReason} onCheck={onCheck} onRemove={onRemove} removeDescription={t('removeDescription')} />}
+            <AddDomainDialog
+                open={adding}
+                onOpenChange={setAdding}
+                onAdd={onAdd}
+                texts={{
+                    icon: FileTextIcon,
+                    title: t('dialog.title'),
+                    description: t('dialog.description'),
+                    label: t('dialog.domain'),
+                    placeholder: 'pages.acme-sites.com',
+                    submit: t('dialog.submit'),
+                    accepts: hostname => hostname.startsWith('pages.'),
+                    problem: (problem, hostname) => t(`dialog.${problem}`, { hostname }),
+                }}
+            />
+        </>
     )
 }
 
@@ -293,7 +347,8 @@ function DnsRecordFields({ record }: { record: DnsRecord }) {
     )
 }
 
-type DomainDialogTexts = { icon: LucideIcon; title: string; description: string; label: string; placeholder: string; submit: string; problem: (problem: NonNullable<HostnameReading['problem']>, hostname: string) => string }
+// `accepts`: a further rule of the name, read as `invalid` when it fails.
+type DomainDialogTexts = { icon: LucideIcon; title: string; description: string; label: string; placeholder: string; submit: string; accepts?: (hostname: string) => boolean; problem: (problem: NonNullable<HostnameReading['problem']>, hostname: string) => string }
 
 function AddDomainDialog({ open, onOpenChange, onAdd, texts }: { open: boolean; onOpenChange: (open: boolean) => void; onAdd: DomainsViewProps['onAdd']; texts: DomainDialogTexts }) {
     const dialog = useHeldDialog(onOpenChange)
@@ -311,7 +366,9 @@ function AddDomainForm({ onAdd, texts, hold, onClose }: { onAdd: DomainsViewProp
     const [left, setLeft] = useState(false)
     const [sending, setSending] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const { hostname, problem } = readHostname(typed)
+    const reading = readHostname(typed)
+    const { hostname } = reading
+    const problem = reading.problem ?? (texts.accepts && !texts.accepts(hostname) ? 'invalid' : null)
     const problemText = problem && left && typed ? texts.problem(problem, hostname) : undefined
 
     const submit = async (event: FormEvent) => {

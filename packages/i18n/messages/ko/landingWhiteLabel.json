@@ -5,8 +5,8 @@
         "lead": "에이전시를 위한 화이트 라벨 <keep>AI <chip>에이전트</chip></keep>",
         "tail": "플랫폼.",
         "first": "내 브랜드와 도메인을 입힌 앱에서, 모든 고객에게 각자의 AI 에이전트를 제공하세요.",
-        "sound": "소리 켜고 보기",
-        "mute": "음소거",
+        "video": "내 브랜드로 제공하는 화이트 라벨 AI 에이전트, Rerun Academy #3",
+        "play": "동영상 재생",
         "productHuntAlt": "Rerun White Label - Sell AI coworkers to your clients, under your own brand | Product Hunt",
         "sources": {
             "lead": "이미 쓰고 있는 AI 구독, 또는 고객의 구독과 함께 작동해요",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "내 도메인은 어떻게 작동하나요?",
-                "answer": "조직에는 rerun.work로 끝나는 주소가 기본으로 있어요. 콘솔이 알려 주는 DNS 레코드 2개로, app.youragency.com 같은 서브도메인을 최대 10개까지 추가할 수 있어요. HTTPS는 Rerun이 처리해요."
+                "answer": "조직에는 teamhq.cloud로 끝나는 주소가 기본으로 있어요. Rerun 이름이 드러나지 않는 중립 도메인이에요. 콘솔이 알려 주는 DNS 레코드 2개로, app.youragency.com 같은 서브도메인을 최대 10개까지 추가할 수 있어요. HTTPS는 Rerun이 처리해요."
             },
             "visible": {
                 "question": "Rerun이라는 이름이 어딘가에 보이나요?",
-                "answer": "내 이름, 아이콘, 색상, 링크(지원, 도움말 센터, 약관, 개인정보, 결제), 에이전트 사진과 에이전트 컴퓨터의 배경은 모두 내 것이에요. Rerun은 세 곳에서만 보여요. 모바일 앱, 처음 쓰는 rerun.work 주소, 내 발신 도메인을 설정하기 전에 발송된 이메일이에요."
+                "answer": "내 이름, 아이콘, 색상, 링크(지원, 도움말 센터, 약관, 개인정보, 결제), 에이전트 사진과 에이전트 컴퓨터의 배경은 모두 내 것이에요. Rerun은 모바일 앱 한 곳에서만 보여요. 처음 쓰는 주소, 고객이 게시하는 페이지, 내 발신 도메인을 설정하기 전에 발송된 이메일은 모두 중립 도메인을 쓰고, 앱 연결 화면에도 Rerun 이름이 나오지 않아요."
             },
             "theme": {
                 "question": "디자인을 어디까지 맞춤 설정할 수 있나요?",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "고객에게 가는 이메일은 어떤 주소에서 발송되나요?",
-                "answer": "DNS 레코드 3개로 발신 서브도메인을 인증하면, 로그인 코드와 초대 메일이 내 이름으로 그 도메인의 hey@에서 발송돼요. 설정 전에는 공용 rerun.work 주소에서 발송돼요."
+                "answer": "DNS 레코드 3개로 발신 서브도메인을 인증하면, 로그인 코드와 초대 메일이 내 이름으로 그 도메인의 hey@에서 발송돼요. 설정 전에는 공용 teamhq.cloud 주소에서 발송돼요."
             },
             "mobile": {
                 "question": "고객도 모바일 앱을 쓸 수 있나요?",

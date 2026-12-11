@@ -1,11 +1,11 @@
 'use client'
 
 import { Progress } from '@/components/ui/progress'
-import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isRerunNotIncluded, isRerunPaused, planLimitTone, type RerunCredit } from '@/lib/engine/ai-sources'
+import { connectMethod, providerPitch, sourceKind, isCreditExhausted, isRerunNotIncluded, isRerunPaused, type RerunCredit } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { BoxConnection } from '@/lib/engine/types'
 import { cn } from '@/lib/utils'
-import { RERUN_CONNECTION_ID, addableProviderSchema } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, addableProviderSchema, planLimitTone } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'

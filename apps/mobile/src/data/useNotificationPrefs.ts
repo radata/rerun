@@ -3,12 +3,12 @@ import { useFocusEffect } from 'expo-router'
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 import { Alert } from 'react-native'
 
+import type { Caller } from '@/api/client'
 import { fetchNotificationPrefs, patchNotificationPrefs } from '@/api/notifications'
 import { useAuth } from '@/auth/AuthProvider'
 import { cachedNotificationPrefs } from '@/data/local-cache'
 import { translatorFor } from '@/i18n/translator'
 
-type Caller = { accessToken: string; workspaceId: number }
 // The settings are the account's in one workspace: `owner` names both, so a switch never shows the
 // settings of the workspace left behind.
 type Owner = { userId: string; workspaceId: number; key: string }

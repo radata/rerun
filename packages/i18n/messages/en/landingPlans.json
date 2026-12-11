@@ -133,7 +133,7 @@
         },
         "7": {
             "question": "Are templates included?",
-            "answer": "The templates of the library are included, except those whose creator set a price: those are billed apart from your plan, and their page says so."
+            "answer": "Yes. Every template of the library is included in your plan."
         },
         "8": {
             "question": "Do you charge per task or per run?",

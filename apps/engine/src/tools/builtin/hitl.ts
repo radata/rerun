@@ -284,31 +284,44 @@ const secretVaultSchema = z
         mcpServer: nullTolerantOptional(
             z.object({
                 url: z.string().url().describe('The https address of the custom MCP server.'),
-                headers: jsonTolerantArray(
-                    z
-                        .array(
-                            z.object({
-                                header: z.string().min(1).describe('The header the server reads, like Authorization.'),
-                                key: SECRET_KEY.describe('The key in secrets its value comes from. Every key of secrets fills one header.'),
-                                prefix: nullTolerantOptional(z.string().min(1).max(20)).describe('A word the header carries before the value typed, like Bearer for "Authorization: Bearer <token>". The user then pastes only the token.'),
-                            }),
-                        )
-                        .min(1)
-                        .max(8),
-                ),
+                headers: nullTolerantOptional(
+                    jsonTolerantArray(
+                        z
+                            .array(
+                                z.object({
+                                    header: z.string().min(1).describe('The header the server reads, like Authorization.'),
+                                    key: SECRET_KEY.describe('The key in secrets its value comes from. Every key of secrets fills one header or one param.'),
+                                    prefix: nullTolerantOptional(z.string().min(1).max(20)).describe('A word the header carries before the value typed, like Bearer for "Authorization: Bearer <token>". The user then pastes only the token.'),
+                                }),
+                            )
+                            .max(8),
+                    ),
+                ).describe('The headers that carry a key. An API key the server reads as a Bearer token is the Authorization header with prefix Bearer.'),
+                params: nullTolerantOptional(
+                    jsonTolerantArray(
+                        z
+                            .array(
+                                z.object({
+                                    param: z.string().min(1).max(60).describe('The parameter of the address the server reads the key from, like api_key.'),
+                                    key: SECRET_KEY.describe('The key in secrets its value comes from.'),
+                                }),
+                            )
+                            .max(8),
+                    ),
+                ).describe('Only for a server that reads its key in its address (https://…/mcp?api_key=<key>): the url stays without the key, the Vault adds it.'),
             }),
-        ).describe('For a new custom MCP server that needs a key in a header: the entry is that server, its headers filled from the form.'),
+        ).describe('For a new custom MCP server that needs a key, in a header or in its address: the entry is that server, its headers or params filled from the form.'),
     })
     .describe("Send the values to the workspace's Vault rather than to your own variables.")
 
-// A value no header reads would be typed for nothing, and a header with no field would reach the
-// server empty.
-function headersMatchSecrets(input: { secrets: { key: string }[]; vault?: unknown }): boolean {
-    const headers = (input.vault as z.infer<typeof secretVaultSchema> | null | undefined)?.mcpServer?.headers
-    if (!headers) return true
+// A value no header or param reads would be typed for nothing, and a header or param with no field
+// would reach the server empty.
+function vaultKeysMatchSecrets(input: { secrets: { key: string }[]; vault?: unknown }): boolean {
+    const server = (input.vault as z.infer<typeof secretVaultSchema> | null | undefined)?.mcpServer
+    if (!server) return true
     const keys = input.secrets.map(secret => secret.key)
-    const headerKeys = headers.map(header => header.key)
-    return new Set(headerKeys).size === headerKeys.length && headerKeys.length === keys.length && keys.every(key => headerKeys.includes(key))
+    const filled = [...(server.headers ?? []), ...(server.params ?? [])].map(place => place.key)
+    return filled.length > 0 && new Set(filled).size === filled.length && filled.length === keys.length && keys.every(key => filled.includes(key))
 }
 
 const FOREMAN_VAULT_SECRET_NOTE =
@@ -321,7 +334,7 @@ export function requestSecretTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?:
         request_secret: hitlTool(
             ctx.turnOrder,
             productText(`Ask the user for one or more credentials (API key, token, password) through a secure masked form, then END YOUR TURN. NEVER ask anyone to paste a secret into the chat: the conversation is stored and sent to the model, this form is not. Each value the user enters is written straight into your coworker variables on the engine and is NEVER shown to you: you only get back the names of the variables that were filled. Reference a filled variable as \${KEY} in an MCP server config (headers, url, env, args) or in a shell command; that placeholder is resolved at run time. Use suggest_service instead when the service exists in the Rerun catalog; use this tool for anything else that needs a key. Group every credential you need for the same setup into a single call.${foreman ? ` ${FOREMAN_VAULT_SECRET_NOTE}` : ''}`),
-            foreman ? secretInput.refine(headersMatchSecrets, 'vault.mcpServer.headers must name every key of secrets, each once, and nothing else.') : secretInput,
+            foreman ? secretInput.refine(vaultKeysMatchSecrets, 'vault.mcpServer.headers and vault.mcpServer.params must name every key of secrets, each once, and nothing else.') : secretInput,
         ),
     }
 }

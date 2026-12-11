@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { SubscribeFooter } from '@/ee/components/dialogs/billing/SubscribeCheckout'
 
-const FRESH = { id: 7, subscription_status: null, trial_ends_at: null, is_sandbox: false, boxes_archived_at: null }
+const FRESH = { id: 7, subscription_status: null, trial_ends_at: null, boxes_archived_at: null }
 
 const mocks = vi.hoisted(() => ({
     workspace: null as unknown,

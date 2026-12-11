@@ -1,7 +1,6 @@
 {
     "loading": "載入中...",
     "signIn": "登入",
-    "purchaseCancelled": "已取消購買",
     "help": {
         "label": "說明",
         "contactSupport": "聯絡客服"
@@ -47,30 +46,14 @@
         "resize": "調整面板大小"
     },
     "paused": {
-        "title": "工作區已暫停。",
         "paymentFailed": "付款失敗，工作區已暫停。",
-        "saved": "您的同事及其資料都已保留。",
         "savedUntil": "您的同事及其資料會保留到 {date}。",
-        "updatePayment": "更新付款方式",
-        "subscribe": "訂閱以恢復"
-    },
-    "sandboxArchived": {
-        "title": "沙盒閒置 30 天後已封存。",
-        "requested": "已申請重新啟用。",
-        "declined": "重新啟用的申請未獲核准。",
-        "declinedHint": "如果您認為這是誤判，請與我們聯絡。",
-        "savedUntil": "您的同事及其資料會保留到 {date}。",
-        "expired": "保留的資料已過期，重新啟用後會是一個空的沙盒。",
-        "requestedReason": "我們正在審核您的申請",
-        "request": "申請重新啟用"
+        "updatePayment": "更新付款方式"
     },
     "restoring": {
-        "title": "正在還原您的工作區…",
-        "waitingApproved": "重新啟用已核准，您排在第一位。",
         "waitingPaid": "已收到付款，您排在第一位。",
         "waitingHint": "幾分鐘內就會自動恢復。",
         "failed": "您的還原需要我們這邊檢查一下。",
-        "failedApproved": "我們已收到通知，正在手動恢復您的沙盒。",
         "failedPaid": "已收到付款。我們已收到通知，正在手動恢復您的工作區。",
         "steps": {
             "machine": "已分配機器",
@@ -83,7 +66,6 @@
         "defaultName": "工作區",
         "rename": "重新命名工作區",
         "summary": {
-            "sandbox": "專家沙盒",
             "seats": "{count, plural, other {# 個席次}}",
             "unlimitedSeats": "不限席次",
             "limits": "{agents} 位同事 · {seats}",
@@ -112,13 +94,6 @@
         "inviteFriends": "邀請朋友",
         "freeMonth": "免費一個月",
         "newWorkspace": "新增工作區",
-        "templates": "範本",
-        "myTemplates": "我的範本",
-        "newTemplate": "新增範本",
-        "expert": "專家",
-        "sandbox": "沙盒",
-        "preparingSandbox": "正在準備沙盒…",
-        "publicProfile": "公開個人檔案",
         "admin": "管理",
         "adminPanel": "管理後台",
         "account": "帳號",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "控制中心",
         "description": "{named, select, yes {前往 AI 代理、設定或對話，或詢問 {name}。} other {前往 AI 代理、設定或對話，或詢問您的 Chief of Staff。}}",
+        "descriptionWithoutAssistant": "前往同事、設定或對話。",
         "back": "返回",
         "askRerun": "{named, select, yes {詢問 {name}} other {詢問您的 Chief of Staff}}",
         "quotedQuery": "「{query}」",
@@ -383,5 +359,44 @@
             "display": "顯示",
             "desktop": "桌面應用程式"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "正在進行夜間備份",
+            "description": "備份資料時，你的同事正在休眠。"
+        },
+        "updating": {
+            "title": "正在更新你的機器",
+            "description": "你的同事將取得最新引擎。"
+        },
+        "restarting": {
+            "title": "正在重新啟動你的機器",
+            "description": "你的同事稍後就會醒來。"
+        },
+        "archived": {
+            "title": "你的機器已封存",
+            "description": "你的同事和他們的資料都安全保存。重新啟用即可喚醒他們。"
+        },
+        "restoring": {
+            "title": "正在重新啟用你的機器",
+            "description": "資料恢復後，你的同事就會醒來。"
+        },
+        "back": {
+            "title": "你的機器已恢復",
+            "description": "你的同事已重新醒來。"
+        },
+        "eta": "約 {minutes, plural, other {# 分鐘}}後恢復",
+        "etaSoon": "稍後恢復",
+        "etaUnknown": "幾分鐘內恢復",
+        "reactivate": "重新啟用",
+        "tile": {
+            "backup": "備份期間休眠",
+            "updating": "更新期間休眠",
+            "restarting": "重新啟動後正在醒來",
+            "archived": "隨機器一起封存",
+            "restoring": "正在醒來"
+        },
+        "modelWaiting": "正在等待機器",
+        "composer": "機器恢復後，你就可以傳送訊息了。"
     }
 }

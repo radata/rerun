@@ -16,6 +16,7 @@ vi.mock('../../memory/reconcile.js', () => ({
 }))
 
 const { memoryTools } = await import('./memory.js')
+const { MAX_MEMORY_CHARS } = await import('@rerun/contracts')
 const { writeMemory } = await import('../../memory/store.js')
 const { readMemoryFile } = await import('../../memory/files.js')
 const { agentDir, soulPath } = await import('../../config/paths.js')
@@ -53,6 +54,13 @@ describe('memory_write', () => {
     it('reports an update when reconciliation merged the fact', async () => {
         reconcile.result = { id: 'older', updated: true }
         expect(await call('memory_write', { content: 'Corrected fact', kind: 'note', tags: [] })).toBe('Updated memory older')
+    })
+
+    // Refused by the tool's input schema, before the reconcile spends an embedding and a model call on it (RER-980).
+    it('refuses a content over the cap and accepts one at the cap', () => {
+        const schema = (tools.memory_write as any).inputSchema
+        expect(schema.safeParse({ content: 'x'.repeat(MAX_MEMORY_CHARS + 1) }).success).toBe(false)
+        expect(schema.safeParse({ content: 'x'.repeat(MAX_MEMORY_CHARS) }).success).toBe(true)
     })
 
     it('refuses an updateId that walks out of the memory folder', async () => {

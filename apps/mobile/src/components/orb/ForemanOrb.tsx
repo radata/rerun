@@ -104,8 +104,7 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     }, [thinking, facing, lifeInput])
     // The ball lives on the buddies' clock: it moves as often as they do, and stops with them when
     // the screen they are on is covered.
-    const buddyClock = useBuddyClock()
-    const ticking = living ? buddyClock : null
+    const ticking = useBuddyClock(living)
     useAnimatedReaction(
         () => (ticking ? ticking.value : null),
         (now, before) => {
@@ -128,7 +127,7 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     const mood = thinking ? 'working' : 'idle'
     const eyeDepth = EYE_Y / FACE_EYE_SHARE
     const eyeLine = (buddyEyeLine({ mouth: 'none', mood, depth: eyeDepth }) - EYE_Y) * faceScale * unit
-    const blink = useBlinkScale(animated && !reducedMotion ? BLINK_OFFSET : null)
+    const blink = useBlinkScale(living ? BLINK_OFFSET : null)
     const face = useAnimatedStyle(() => ({ opacity: pose.value.faceShown ? 1 : 0, transform: layerTransform(pose.value.face, unit) }))
     const eyes = useAnimatedStyle(() => {
         const gaze = pose.value.eyes

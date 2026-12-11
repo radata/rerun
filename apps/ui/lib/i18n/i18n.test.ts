@@ -1,6 +1,6 @@
 import { loadMessages } from '@rerun/i18n/messages'
 import { languageName, localeDirection, localeNativeName, matchLocale, parseAcceptLanguage, resolveLocale } from '@rerun/i18n'
-import { formatBytes, formatClock, formatDuration, formatNumber, longDate, messageDayLabel, shortDate, shortRelativeTime, shortUntil, timeAgo } from '@rerun/i18n/format'
+import { formatBytes, formatClock, formatDuration, formatPlaybackClock, formatNumber, longDate, messageDayLabel, shortDate, shortRelativeTime, shortUntil, timeAgo } from '@rerun/i18n/format'
 import { pseudoLocalize } from '@rerun/i18n/pseudo'
 import { mergeMessages } from '@rerun/i18n'
 import { describe, expect, it } from 'vitest'
@@ -166,5 +166,14 @@ describe('formatClock', () => {
         expect(formatClock(0)).toBe('0:00')
         expect(formatClock(-1)).toBe('0:00')
         expect(formatClock(Number.NaN)).toBe('0:00')
+    })
+})
+
+describe('formatPlaybackClock', () => {
+    it('shows the length at rest, the elapsed time over it once played, and dashes or the elapsed time alone while the length is unknown', () => {
+        expect(formatPlaybackClock({ started: false, elapsedMs: 0, durationMs: 18_000 })).toBe('0:18')
+        expect(formatPlaybackClock({ started: true, elapsedMs: 7_000, durationMs: 18_000 })).toBe('0:07 / 0:18')
+        expect(formatPlaybackClock({ started: false, elapsedMs: 0, durationMs: 0 })).toBe('–:––')
+        expect(formatPlaybackClock({ started: true, elapsedMs: 7_000, durationMs: 0 })).toBe('0:07')
     })
 })

@@ -16,7 +16,8 @@ import {
     type PublishedAccess,
     type PublishPolicy,
 } from '@/lib/published/access'
-import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, publishedRawFileUrl, publishedSiteOrigin, rendersAsPage, suffixedSlug } from '@/lib/published/host'
+import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, publishedRawFileUrl, publishedSiteOrigin, rendersAsPage, splitPagesHost, suffixedSlug } from '@/lib/published/host'
+import { publishBaseOf } from '@/lib/published/origin'
 import { SHARED_DATABASE, parseDataGrants } from '@/lib/published/data-grants'
 import { grantsForPage, publishedTables, type PageTableRequest } from '@/lib/published/page-tables'
 import { normalizeInvites } from '@/lib/published/invites'
@@ -100,14 +101,15 @@ export function thumbnailKeyFor(workspaceId: number, slug: string, version: numb
     return `${workspaceId}/${slug}/thumb-${version}.png`
 }
 
-export function shareUrlFor(slug: string): string {
-    return publishedSiteOrigin(slug) ?? `${hubBaseUrl()}/p/${slug}`
+// `base`: the host the workspace publishes under (publishBaseOf).
+export function shareUrlFor(slug: string, base: string | null): string {
+    return (base && publishedSiteOrigin(slug, base)) ?? `${hubBaseUrl()}/p/${slug}`
 }
 
 // What a service that downloads the file itself fetches (Instagram taking an image by URL). Without a
 // publish host, /p/<slug> already leads to the bytes.
-function fileUrlFor(slug: string, kind: string, contentType: string): string | null {
-    return rendersAsPage(kind, contentType) ? null : (publishedRawFileUrl(slug) ?? shareUrlFor(slug))
+function fileUrlFor(slug: string, kind: string, contentType: string, base: string | null): string | null {
+    return rendersAsPage(kind, contentType) ? null : ((base && publishedRawFileUrl(slug, base)) ?? shareUrlFor(slug, base))
 }
 
 function storageKeysOf(row: PublishedObjects): string[] {
@@ -284,7 +286,8 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
 
     // The slug a coworker passes only names a first publish: the name it invents changes from one run to the next.
     const slug = existing ? existing.slug : await generateFreeSlug(supabase, customSlug)
-    const url = shareUrlFor(slug)
+    const pagesHost = await publishBaseOf(workspaceId)
+    const url = shareUrlFor(slug, pagesHost)
 
     // The bytes go engine → Storage server-to-server, never through the LLM context.
     await ensureBucket(supabase)
@@ -337,7 +340,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     return {
         status: 'published',
         url,
-        fileUrl: fileUrlFor(slug, uploaded.kind, uploaded.contentType),
+        fileUrl: fileUrlFor(slug, uploaded.kind, uploaded.contentType, pagesHost),
         slug,
         path: cleanPath,
         kind: uploaded.kind,
@@ -448,6 +451,7 @@ export async function countPublicLinks(workspaceId: number): Promise<number> {
 
 const LISTED_COLUMNS = [
     'slug',
+    'workspace_id',
     'agent_id',
     'source_path',
     'kind',
@@ -465,6 +469,11 @@ const LISTED_COLUMNS = [
 
 type ListedRow = Pick<PublishedRow, (typeof LISTED_COLUMNS)[number]>
 
+async function publishBases(rows: readonly ListedRow[]): Promise<Map<number, string | null>> {
+    const workspaceIds = [...new Set(rows.map(row => row.workspace_id))]
+    return new Map(await Promise.all(workspaceIds.map(async id => [id, await publishBaseOf(id)] as const)))
+}
+
 async function thumbnailUrls(supabase: ServiceClient, rows: readonly ListedRow[]): Promise<Map<string, string>> {
     const keys = rows.map(row => row.thumbnail_key).filter((key): key is string => !!key)
     if (keys.length === 0) return new Map()
@@ -472,14 +481,15 @@ async function thumbnailUrls(supabase: ServiceClient, rows: readonly ListedRow[]
     return new Map((data ?? []).flatMap(entry => (entry.path && entry.signedUrl ? [[entry.path, entry.signedUrl] as const] : [])))
 }
 
+// The address is read now, not off the row: a page moves with its workspace's pages domain.
 async function toPublishedFiles(supabase: ServiceClient, rows: readonly ListedRow[]): Promise<PublishedFile[]> {
-    const thumbnails = await thumbnailUrls(supabase, rows)
+    const [thumbnails, bases] = await Promise.all([thumbnailUrls(supabase, rows), publishBases(rows)])
     return rows.map(r => ({
         slug: r.slug,
         agentId: r.agent_id,
         path: r.source_path,
-        url: shareUrlFor(r.slug),
-        fileUrl: fileUrlFor(r.slug, r.kind, r.content_type),
+        url: shareUrlFor(r.slug, bases.get(r.workspace_id) ?? null),
+        fileUrl: fileUrlFor(r.slug, r.kind, r.content_type, bases.get(r.workspace_id) ?? null),
         kind: r.kind === 'site' ? 'site' : 'file',
         contentType: r.content_type,
         size: r.size,
@@ -528,7 +538,7 @@ function publishedSlugOf(slugOrUrl: string): string {
     if (!address) return input.toLowerCase()
     try {
         const url = new URL(address)
-        return extractPublishedSlug(url.host) ?? url.pathname.match(/^\/p\/([^/]+)/)?.[1] ?? input
+        return extractPublishedSlug(url.host) ?? splitPagesHost(url.host)?.slug ?? url.pathname.match(/^\/p\/([^/]+)/)?.[1] ?? input
     } catch {
         return input
     }

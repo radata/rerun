@@ -28,7 +28,7 @@ describe('activeAgentLimitFor', () => {
         expect(activeAgentLimitFor(PLAN_AGENTS, 'trial_expired')).toBe(0)
     })
 
-    it('keeps a sandbox unlimited', () => {
+    it('keeps an unlimited workspace unlimited', () => {
         expect(activeAgentLimitFor(null, 'active')).toBeNull()
     })
 

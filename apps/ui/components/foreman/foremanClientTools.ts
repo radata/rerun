@@ -1,10 +1,11 @@
 'use client'
 
-import { FULL_ACCESS, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FULL_ACCESS, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
 
 import { readAgentPicks } from '@/components/foreman/widgets/agent-picks'
 import { openAgentPick } from '@/components/foreman/widgets/AgentPickerCard'
-import { AGENT_TAB_LABELS, resolveTab } from '@/lib/board/types'
+import { AGENT_SHEET_VIEWS, agentSheetViewOf, isAgentViewTab } from '@/lib/board/agent-sheet-views'
+import { AGENT_TAB_LABELS, resolveTab, type AgentFocusTab } from '@/lib/board/types'
 import { isSubscriptionOfferMoment } from '@/lib/foreman/subscription-offer'
 import { isForemanClientTool, type ForemanClientToolName } from '@/lib/foreman/tool-defs'
 import { SETTINGS_PANEL_LABELS, type SettingsPanel } from '@/lib/settings/panels'
@@ -12,6 +13,7 @@ import { agentTabAllowed } from '@/lib/workspace/feature-tools'
 import { useAccountStore } from '@/stores/account.store'
 import { useBillingStore } from '@/stores/billing.store'
 import { useBoardStore } from '@/stores/board.store'
+import { FOREMAN_AGENT_SCREENS, showForemanCardScreen, useForemanStore } from '@/stores/foreman.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useTemplateFlowStore } from '@/stores/template-flow.store'
@@ -28,7 +30,8 @@ type ToolOutput = { ok: true; note?: string } | { ok: false; error: string }
 // `vaultOpen`: the workspace menu opens the Vault only on an active plan or trial.
 // `managed`: an organization runs the workspace and handles its plan.
 // `features`: what that organization leaves its client, all of it when left out.
-export type ForemanClientGates = { apiEntitled: boolean; isSandbox: boolean; isAdmin: boolean; vaultOpen: boolean; managed?: boolean; features?: WorkspaceFeatures }
+// `simpleView`: the chat sits in the middle of the Simple view, so its own card opens beside it.
+export type ForemanClientGates = { apiEntitled: boolean; isAdmin: boolean; vaultOpen: boolean; managed?: boolean; features?: WorkspaceFeatures; simpleView?: boolean }
 
 const PANEL_FEATURES: Partial<Record<SettingsPanel, WorkspaceFeature>> = {
     billing: 'billing',
@@ -42,6 +45,25 @@ const CLOSED_BY_ORGANIZATION = 'is switched off in this workspace by the team th
 function unknownTab(requested: string, labels: Record<string, string>, noun = 'tab'): string {
     const choices = Object.entries(labels).map(([id, label]) => `${id} ("${label}")`)
     return `Unknown ${noun} "${requested}". Pick one of: ${choices.join(', ')}.`
+}
+
+// The Chief of Staff has no tile on the board: its tabs are the screens of its own card (RER-973).
+function focusOwnCard(tab: AgentFocusTab, simpleView: boolean): ToolOutput {
+    const foreman = useForemanStore.getState()
+    if (!isAgentViewTab(tab)) {
+        foreman.setCardScreen(null)
+        foreman.setTab('assistant')
+        return { ok: true, note: 'Your own conversation is in front of the user.' }
+    }
+    if (!foreman.hasCard) return { ok: false, error: 'Your own card has no screens on this engine. Say so in one line, and show what they asked for in the chat instead.' }
+    const screenOpener: AgentFocusTab = AGENT_SHEET_VIEWS[agentSheetViewOf(tab)][0]
+    // The card itself, rather than nothing: the engine already told the model it opened.
+    if (!foreman.hasAgentScreens && (FOREMAN_AGENT_SCREENS as readonly AgentFocusTab[]).includes(screenOpener)) {
+        showForemanCardScreen(null, simpleView)
+        return { ok: false, error: `Your own ${AGENT_TAB_LABELS[tab]} screen does not open on this engine yet. Say so in one line.` }
+    }
+    showForemanCardScreen(tab, simpleView)
+    return { ok: true, note: `Your own card is open on its ${AGENT_TAB_LABELS[tab]} screen in front of the user.` }
 }
 
 function arg(input: unknown, key: string): unknown {
@@ -65,6 +87,7 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             const tab = resolveTab(requested, AGENT_TAB_LABELS)
             if (!tab) return { ok: false, error: unknownTab(requested, AGENT_TAB_LABELS) }
             if (!agentTabAllowed(features, tab)) return { ok: false, error: `The ${AGENT_TAB_LABELS[tab]} tab ${CLOSED_BY_ORGANIZATION}` }
+            if (agentId === FOREMAN_AGENT_ID) return focusOwnCard(tab, gates.simpleView ?? false)
             openAgentPick({ agentId, tab, conversationId: asString(input, 'conversationId'), runId: asString(input, 'runId') })
             return { ok: true }
         }
@@ -96,9 +119,6 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             }
             if (panel === 'api_keys' && !gates.apiEntitled) {
                 return { ok: false, error: 'API keys and the MCP client need an active subscription, and this workspace has none. Say so, and offer to open the billing panel instead.' }
-            }
-            if (gates.isSandbox && (panel === 'workspace' || panel === 'members' || panel === 'billing')) {
-                return { ok: false, error: 'This is the expert sandbox: it has no settings, no members and no billing of its own. Those belong to the real workspace.' }
             }
             switch (panel) {
                 case 'workspace':

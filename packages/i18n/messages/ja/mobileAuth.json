@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "コワーカーはAIで動いています",
-        "body": "タスクを実行するため、Rerunはメッセージ、写真、音声メッセージ、ファイル、Webサイトの情報をAIプロバイダーに送信します：OpenRouter経由のOpenAI、Anthropic、Google、およびお客様が自分で接続したプロバイダーです。",
-        "noTraining": "Rerunのプロバイダーは、お客様のデータを学習に使用しません。",
+        "body": "タスクを実行するため、{brand}はメッセージ、写真、音声メッセージ、ファイル、Webサイトの情報をAIプロバイダーに送信します：OpenRouter経由のOpenAI、Anthropic、Google、およびお客様が自分で接続したプロバイダーです。",
+        "noTraining": "{brand}のプロバイダーは、お客様のデータを学習に使用しません。",
         "privacy": "プライバシーポリシー",
         "notNow": "今はしない",
         "agree": "同意して続ける"

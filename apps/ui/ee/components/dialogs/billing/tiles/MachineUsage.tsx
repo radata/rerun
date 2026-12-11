@@ -5,6 +5,7 @@ import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Progress } from '@/components/ui/progress'
+import { cn } from '@/lib/utils'
 
 type Meter = { key: 'disk' | 'memory' | 'cpu'; label: string; share: number | null; percent: string | null; detail: string }
 
@@ -35,10 +36,10 @@ function useMeters(size: MachineSize, diskGib: number, machine: MachineReading |
 }
 
 // How full the machine is: its disk, and the memory and CPU of the last minute.
-export function MachineUsage({ size, diskGib, machine }: { size: MachineSize; diskGib: number; machine: MachineReading | null }) {
+export function MachineUsage({ size, diskGib, machine, className }: { size: MachineSize; diskGib: number; machine: MachineReading | null; className?: string }) {
     const meters = useMeters(size, diskGib, machine)
     return (
-        <div className="flex flex-col gap-3">
+        <div className={cn('flex flex-col gap-3', className)}>
             {meters.map((meter) => (
                 <div key={meter.key} className="flex flex-col gap-1.5">
                     <div className="flex min-w-0 items-baseline justify-between gap-2 text-xs">

@@ -1,7 +1,7 @@
 // No 'server-only', see lib/email/client.ts: the lifecycle sweeper builds its banners from a
 // Trigger.dev task.
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { FOREMAN_AGENT_ID, isWhiteLabel, RERUN_BRAND, type Brand, type CoworkerLook } from '@rerun/contracts'
+import { isWhiteLabel, RERUN_BRAND, type Brand, type CoworkerLook } from '@rerun/contracts'
 import { localeDirection, type Locale } from '@rerun/i18n'
 import { SCENE_HEIGHT, SCENE_WIDTH } from '@rerun/emails'
 import type { Database } from '@/app/api/database.types'
@@ -58,7 +58,7 @@ export async function alertBanner(board: AlertBoard | null | Promise<AlertBoard 
 export async function emailPortrait(coworker: { agentId: string; name: string; look: CoworkerLook | null }, locale: Locale, timeoutMs: number, brand: Brand = RERUN_BRAND): Promise<string | undefined> {
     const facing = localeDirection(locale) === 'rtl' ? 'left' : 'right'
     const origin = brandAppUrl(brand)
-    const picture = coworker.agentId === FOREMAN_AGENT_ID ? brand.chiefOfStaffImageUrl : (coworker.look?.image?.url ?? null)
+    const picture = coworker.look?.image?.url ?? null
     const url = !isWhiteLabel(brand)
         ? bareCoworkerPortraitUrl(coworker.agentId, coworker.look, facing, origin)
         : picture

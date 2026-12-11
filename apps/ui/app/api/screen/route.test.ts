@@ -29,7 +29,7 @@ describe('POST /api/screen', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         afterTasks.length = 0
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(claimScreening).mockReturnValue(true)
         insert.mockResolvedValue({ error: null })
     })

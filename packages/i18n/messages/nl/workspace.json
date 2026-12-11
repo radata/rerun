@@ -37,9 +37,6 @@
         "paused": "Neem eerst een abonnement om je workspace te herstellen",
         "restoring": "Beschikbaar zodra je workspace is hersteld",
         "paymentFailed": "Werk eerst je betaling bij om je workspace te herstellen",
-        "sandboxArchived": "Beschikbaar zodra je sandbox weer actief is",
-        "sandboxNone": "De sandbox van de expert heeft er zelf geen",
-        "adminsOnly": "Alleen admins",
-        "sandboxSingleBox": "Een sandbox heeft één Box"
+        "adminsOnly": "Alleen admins"
     }
 }

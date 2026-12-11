@@ -302,9 +302,17 @@ describe('a ChatGPT plan that leaves models out', () => {
 })
 
 describe('a Claude subscription', () => {
-    it('keeps the first model as its default whatever Claude Code lists', async () => {
+    // Opus spent a Pro plan's 5-hour limit in minutes for a new customer (RER-988).
+    it('runs Sonnet 5.5 on a new connection, whatever Claude Code lists', async () => {
         const claude = await connect('claude', { CLAUDE_CODE_OAUTH_TOKEN: 't' })
-        recordCliModels(claude.id, ['claude-sonnet-5-5', 'claude-haiku-5-5'], '2.1.317', false)
+        recordCliModels(claude.id, ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'], '2.1.317', false)
+        expect(defaultModelOf(claude)).toBe('claude-sonnet-5-5')
+        forgetCliModels(claude.id)
+    })
+
+    it('keeps Opus on a connection whose list already starts with it', async () => {
+        const claude = await connect('claude', { CLAUDE_CODE_OAUTH_TOKEN: 't' }, ['claude-opus-5-5', 'claude-sonnet-5-5'])
+        recordCliModels(claude.id, ['claude-opus-5-5', 'claude-sonnet-5-5'], '2.1.317', false)
         expect(defaultModelOf(claude)).toBe('claude-opus-5-5')
         forgetCliModels(claude.id)
     })

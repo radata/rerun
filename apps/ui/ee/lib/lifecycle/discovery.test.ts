@@ -67,7 +67,7 @@ function database(tables: Tables) {
 }
 
 function workspace(id: number, overrides: Row = {}): Row {
-    return { id, name: `ws ${id}`, is_sandbox: false, trial_ends_at: null, subscription_status: 'active', subscription_cancel_at: null, first_paid_at: '2026-01-01T00:00:00.000Z', stripe_customer_id: null, onboarded_at: '2026-02-01T00:00:00.000Z', ...overrides }
+    return { id, name: `ws ${id}`, trial_ends_at: null, subscription_status: 'active', subscription_cancel_at: null, first_paid_at: '2026-01-01T00:00:00.000Z', stripe_customer_id: null, onboarded_at: '2026-02-01T00:00:00.000Z', ...overrides }
 }
 
 function user(id: string, workspaceId: number, overrides: Row = {}): Row {
@@ -262,12 +262,12 @@ describe('loadLifecycleContext', () => {
         expect(context.workspaces.get(8)?.onboarding_answers).toEqual(answers)
     })
 
-    it('treats a user whose workspace row is missing as a sandbox', async () => {
+    it('leaves out a user whose workspace row is missing', async () => {
         const db = database({ users: [user('orphan', 404, { signed_up_at: at(-30 * HOUR) })] })
 
         const { snapshots } = await loadLifecycleContext(db.client, NOW)
 
-        expect(snapshots[0]).toMatchObject({ isSandbox: true, trialLapsed: false })
+        expect(snapshots).toEqual([])
     })
 
     it('does not call idle a young agent whose only run lies past the first thousand rows read', async () => {

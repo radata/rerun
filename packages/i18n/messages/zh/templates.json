@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "“{title}”已不再提供",
-        "buyFailed": "无法购买“{title}”",
         "alreadyOnBoard": "“{title}”已在您的看板上",
         "alreadyOnBoardHint": "它的同事会在您上次离开的位置打开。",
         "notImported": "无法导入 {name}。",
@@ -18,17 +17,6 @@
         "settingUp": "正在设置“{title}”",
         "settingUpHint": "您的同事很快会出现在看板上。",
         "setUpFailed": "无法设置“{title}”"
-    },
-    "price": {
-        "free": "免费",
-        "monthly": "{amount}/月",
-        "useForFree": "免费使用",
-        "hire": "{count, plural, other {雇佣这 # 位同事 · {price}}}",
-        "hireCard": "雇佣 · {price}",
-        "purchased": "已购买",
-        "expired": "已过期",
-        "install": "安装",
-        "renew": "续订"
     },
     "connectors": {
         "none": "无需应用",
@@ -50,7 +38,6 @@
         "more": "另有 {count} 项"
     },
     "detail": {
-        "price": "价格",
         "coworkers": "同事",
         "useCases": "使用场景",
         "alsoDoes": "{coworker}还能做",
@@ -62,8 +49,7 @@
         "whatYouNeed": "您需要准备",
         "carousel": "此模板中的同事",
         "securityTitle": "安全",
-        "securityBody": "此模板已移除凭据和私人数据。应用导入时处于未连接状态，导入后由您授权。",
-        "cancelAnytime": "可随时在账单设置中取消。"
+        "securityBody": "此模板已移除凭据和私人数据。应用导入时处于未连接状态，导入后由您授权。"
     },
     "library": {
         "title": "模板库",
@@ -289,206 +275,6 @@
             "done": "完成"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "同事（{count}）",
-            "empty": "尚未捕获任何同事。请从您的沙盒中捕获一位，以便他人安装此配置。",
-            "noRole": "尚无角色",
-            "connectors": "{count, plural, other {# 个连接器}}",
-            "setup": {
-                "guided": "引导式安装",
-                "none": "无需安装",
-                "missing": "缺少安装回答"
-            },
-            "removeTitle": "移除 {name}？",
-            "removeDescription": "从其文件夹捕获的归档也会被删除。若要重新加入该同事，需要再次捕获。",
-            "removeConfirm": "移除",
-            "removeLabel": "移除 {name}",
-            "capture": "从您的沙盒捕获",
-            "removeNote": "移除同事也会删除从其文件夹捕获的归档。若要重新加入，需要再次捕获。"
-        },
-        "list": {
-            "newTemplate": "新模板",
-            "emptyTitle": "暂无模板",
-            "emptyDescription": "只需描述一次同事配置，我们会在其上架市场前进行审核。"
-        },
-        "row": {
-            "agents": "{count, plural, other {# 个智能体}}"
-        },
-        "tabs": {
-            "details": "详情",
-            "pricing": "定价",
-            "media": "媒体",
-            "faq": "常见问题",
-            "agents": "同事"
-        },
-        "dialog": {
-            "title": "我的模板",
-            "description": "从您的沙盒起草模板，然后提交给我们。上线前我们会进行审核。",
-            "pickTitle": "选择模板",
-            "pickDescription": "或新建一个，将沙盒中的同事捕获到其中。"
-        },
-        "toasts": {
-            "saved": "模板已保存。",
-            "submitted": "已提交。我们会尽快回复您。"
-        },
-        "footer": {
-            "requirements": {
-                "title": "标题",
-                "tagline": "标语",
-                "description": "描述",
-                "metaDescription": "{min} 到 {max} 个字符的元描述",
-                "agent": "至少一位已捕获的同事",
-                "installAnswers": "每位同事都有安装回答",
-                "payouts": "一个可以接收付款的 Stripe 账户"
-            },
-            "live": "此模板已在市场上线。如需修改，请联系 Rerun 团队。",
-            "inReview": "我们正在审核此模板。撤回后可继续编辑。",
-            "withdraw": "撤回",
-            "completeChecklist": "请先完成检查清单",
-            "saveFirst": "请先保存您的更改",
-            "sentBack": "此模板已被退回",
-            "deleteTitle": "永久删除此模板？",
-            "deleteDescription": "模板、其媒体以及为其捕获的所有同事都会被删除，且无法撤销。",
-            "deleteTooltip": "永久删除此模板",
-            "deleteLabel": "删除模板",
-            "checklistLabel": "提交检查清单：已完成 {met} / {total}",
-            "ready": "可以提交",
-            "checklistHint": "模板在审核前需要具备的内容。",
-            "setUpPayouts": "设置收款",
-            "save": "保存",
-            "submit": "提交审核"
-        }
-    },
-    "pricing": {
-        "title": "定价",
-        "models": {
-            "free": "免费",
-            "one_time": "一次性购买",
-            "recurring": "按月订阅"
-        },
-        "helpers": {
-            "free": "任何拥有 Rerun 套餐的人都可以安装。",
-            "one_time": "一次性收费，买家永久拥有。",
-            "recurring": "每月收费，买家取消后访问权限终止。"
-        },
-        "modelHelp": "{helper}买家仍需有效的 Rerun 套餐才能安装模板。",
-        "priceLabel": "价格（美元）",
-        "priceHelp": "最低 {min}。之后修改价格仅对新买家生效。",
-        "payoutsTitle": "收款未启用",
-        "payoutsBody": "您现在可以保存此价格，但在启用 Stripe 收款之前，付费模板无法提交审核。",
-        "setUpPayouts": "设置收款",
-        "payout": {
-            "yourPrice": "您的价格{recurring, select, true {（每月）} other {}}",
-            "fee": "Rerun 费用（{fee}）",
-            "earn": "您的收入{recurring, select, true {（每月）} other {}}",
-            "vat": "增值税在结账时加在您的价格之上，由买家支付，绝不会从您这边扣除。无论买家在哪里，您的收入都一样。"
-        }
-    },
-    "payouts": {
-        "expired": "您的设置链接已过期，正在重新打开 Stripe。",
-        "title": "收款",
-        "subtitle": "您的付费模板收入的到账去处。",
-        "yourPrice": "您的价格",
-        "yourPriceValue": "按模板分别设置，不含增值税",
-        "commission": "Rerun 佣金",
-        "schedule": "付款周期",
-        "scheduleValue": "Stripe 标准周期",
-        "planNote": "买家仍需有效的 Rerun 套餐才能安装模板，因此购买只解锁该模板，不含其他内容。",
-        "states": {
-            "not_started": {
-                "headline": "通过您的模板获得收入",
-                "body": "Rerun 从每笔销售中收取 {fee}。款项通过 Stripe 打到您的银行账户。",
-                "cta": "设置收款"
-            },
-            "incomplete": {
-                "headline": "完成您的 Stripe 设置",
-                "body": "Stripe 还需要一些信息才能向您付款。",
-                "cta": "完成设置"
-            },
-            "pending_verification": {
-                "headline": "Stripe 正在验证您的信息",
-                "body": "通常需要几分钟。在此期间您可以继续起草模板。",
-                "cta": "查看状态"
-            },
-            "restricted": {
-                "headline": "收款已暂停",
-                "body": "Stripe 已限制此账户。您已发布的模板仍然在线，但在问题解决之前无人可以购买。",
-                "cta": "前往 Stripe 解决"
-            },
-            "ready": {
-                "headline": "您已完成收款设置",
-                "body": "为模板定价，经我们审核后即可上架销售。Rerun 从每笔销售中收取 {fee}。",
-                "cta": "打开 Stripe 控制台"
-            }
-        },
-        "stripeReported": "Stripe 反馈：{reason}",
-        "terms": "继续即表示您接受<link>市场创作者条款</link>，包括退款和拒付的处理方式。",
-        "sidebar": {
-            "payouts": "收款",
-            "revenue": "收入"
-        },
-        "stateLabels": {
-            "not_started": "未设置",
-            "incomplete": "需要操作",
-            "pending_verification": "审核中",
-            "restricted": "受限",
-            "ready": "就绪"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "企业网站",
-                "mcc": "您的业务类型"
-            },
-            "external_account": "银行账户",
-            "individual": {
-                "verification": {
-                    "document": "身份证件",
-                    "additional_document": "地址证明"
-                },
-                "id_number": "您的身份证号码",
-                "address": {
-                    "line1": "您的地址"
-                },
-                "dob": {
-                    "day": "您的出生日期"
-                }
-            },
-            "tos_acceptance": {
-                "date": "接受 Stripe 条款"
-            }
-        },
-        "saleKinds": {
-            "one_time": "一次性",
-            "recurring": "按月",
-            "refund": "退款"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 天",
-            "12m": "12 个月",
-            "all": "全部时间"
-        },
-        "noAccountTitle": "尚无收款账户",
-        "noAccountDescription": "设置收款，开始出售您的模板。",
-        "setUpPayouts": "设置收款",
-        "title": "收入",
-        "openDashboard": "打开 Stripe 控制台",
-        "youEarned": "您的收入",
-        "noSales": "此期间没有销售。",
-        "recentSales": "最近销售",
-        "date": "日期",
-        "template": "模板",
-        "type": "类型",
-        "sales": "销售额",
-        "gross": "总额",
-        "fee": "Rerun 费用",
-        "pending": "待付款",
-        "available": "当前可用",
-        "subscriptions": "{count, plural, other {# 个有效订阅}}",
-        "perMonth": "{amount}/月"
-    },
     "categories": {
         "agencies": "代理机构",
         "ecommerce": "电商",
@@ -512,26 +298,12 @@
         "place": "{count, plural, other {放置 # 位同事}}",
         "placeCaption": "{count, plural, other {拖到您的看板上，即可运行。}}",
         "trialInstall": "开始免费试用并安装",
-        "trialThenSubscribe": "开始免费试用，然后以 {price}/月订阅",
-        "trialThenPay": "开始免费试用，然后支付 {price}",
         "planInstall": "以 {plan}/月订阅并安装",
-        "planThenSubscribe": "以 {plan}/月订阅，然后以 {price}/月订阅此模板",
-        "planThenPay": "以 {plan}/月订阅，然后支付 {price}",
-        "subscribe": "以 {price}/月订阅",
-        "pay": "支付 {price}",
-        "payCaption": "此模板单独计费。",
         "useTemplate": "使用此模板",
         "nothingCaptured": "此模板中尚未捕获任何同事。",
         "open": "打开 {name}",
         "alreadyOnBoard": "已在您的看板上。",
-        "installAgain": "再次安装",
-        "sandboxCannotBuy": "请切换到工作区以购买模板。",
-        "trialBilledSeparately": "{terms}此模板单独计费。",
-        "trialUsedBilledSeparately": "您的免费试用已用完。今天开始计费；此模板单独计费。",
-        "resubscribe": "以 {price}/月重新订阅",
-        "lapsed": "您的订阅已结束。此模板安装的同事已被停用。",
-        "billedTo": "由 {workspace} 支付。您的 {brand} 套餐已生效。",
-        "yours": "您自己的模板，免费。"
+        "installAgain": "再次安装"
     },
     "boardAlt": "{title} 的同事看板"
 }

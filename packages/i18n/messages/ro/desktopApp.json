@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "Rerun nu poate fi accesat",
+        "title": "{brand} nu poate fi accesat",
         "body": "Verificați conexiunea. Aplicația se reconectează automat la {host}.",
         "unavailable": "{host} nu răspunde momentan. Aplicația reîncearcă automat.",
         "retry": "Încercați din nou"
     },
     "incompatible": {
-        "title": "Actualizați Rerun pentru a continua",
+        "title": "Actualizați {brand} pentru a continua",
         "body": "Această versiune a aplicației este prea veche pentru {host}.",
         "download": "Descărcați cea mai recentă versiune",
         "downloading": "Se descarcă actualizarea… {percent}%",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "Aveți ultima versiune",
-        "upToDateDetail": "Rerun {version} este cea mai recentă versiune.",
+        "upToDateDetail": "{brand} {version} este cea mai recentă versiune.",
         "failed": "Actualizările nu au putut fi verificate",
-        "readyToInstall": "Rerun {version} este gata de instalare",
+        "readyToInstall": "{brand} {version} este gata de instalare",
         "readyDetail": "Aplicația repornește pentru a finaliza actualizarea.",
         "restartNow": "Reporniți acum",
         "later": "Mai târziu"
@@ -122,7 +122,7 @@
         "pause": "Puneți pe pauză coworkerii pe acest computer",
         "resume": "Reluați coworkerii pe acest computer",
         "quitWithJobs": "{count, plural, one {Un proces al unui coworker rulează pe acest computer} few {# procese ale coworkerilor rulează pe acest computer} other {# de procese ale coworkerilor rulează pe acest computer}}",
-        "quitWithJobsDetail": "Ieșirea din Rerun îl oprește. Închideți mai bine fereastra ca să continue.",
+        "quitWithJobsDetail": "Ieșirea din {brand} îl oprește. Închideți mai bine fereastra ca să continue.",
         "quitAnyway": "Ieșiți oricum",
         "keepRunning": "Lăsați să ruleze"
     },

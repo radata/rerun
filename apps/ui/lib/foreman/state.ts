@@ -54,11 +54,9 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
     const trialing = ctx.workspace.subscription_status === 'trialing'
     const onboardingCompletedAt = ctx.workspace.onboarded_at ?? null
     const input = { foreman, onboardingCompletedAt, entitled, trialing, agentCount: agents?.length ?? 0, hubForeman: RERUN_CLOUD || !!foremanHubApiKey() }
-    // A sandbox is an expert's workspace, handed its machine when it is created: it never goes
-    // through the onboarding, and talks to the foreman on that machine from the start. Neither does a
-    // workspace an organization runs, which has no trial to start.
+    // A workspace an organization runs never goes through the onboarding: it has no trial to start.
     const managed = isManagedWorkspace(ctx.workspace)
-    const pastOnboarding = ctx.workspace.is_sandbox || managed || foremanPhase(input) === 'companion'
+    const pastOnboarding = managed || foremanPhase(input) === 'companion'
     // The pool is only asked for an account still in the funnel: a companion has its machine, and
     // an anonymous visitor is never stamped, or bot traffic would fill the list.
     const waitlisted = !pastOnboarding && !ctx.authUser.is_anonymous && (await resolveEngineWaitlist(ctx.workspace.id))
@@ -67,7 +65,7 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
     // A workspace that is already running (paying, or holding agents) is a companion and its funnel
     // will never run, so nothing else would ever stamp it. Left unstamped, every gate that waits on
     // the onboarding (a parked template link, the hero prompt) would wait forever.
-    if (phase === 'companion' && !onboardingCompletedAt && !ctx.workspace.is_sandbox && !ctx.authUser.is_anonymous) await stampWorkspaceOnboarded(ctx).catch(err => console.error('Error stamping workspace onboarded', err))
+    if (phase === 'companion' && !onboardingCompletedAt && !ctx.authUser.is_anonymous) await stampWorkspaceOnboarded(ctx).catch(err => console.error('Error stamping workspace onboarded', err))
 
     // The checklist an admin still sees on the board: hidden or finished, it is no longer theirs to walk.
     const items = phase === 'companion' && !reach ? await readGettingStartedItems(ctx.supabase, ctx.workspace.id).catch(() => null) : null

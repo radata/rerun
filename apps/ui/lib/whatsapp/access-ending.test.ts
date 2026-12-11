@@ -31,7 +31,7 @@ describe('sweepAccessEnding', () => {
         vi.mocked(deliverWhatsApp).mockResolvedValue({ sent: true, id: 'row-1' })
     })
 
-    it('reads the subscriptions ending within a day, sandboxes left out', async () => {
+    it('reads the subscriptions ending within a day', async () => {
         const db = database()
 
         await sweepAccessEnding(db.client, NOW)
@@ -39,7 +39,6 @@ describe('sweepAccessEnding', () => {
         const filters = db.chainsOn('workspaces')[0].map(call => [call.method, ...call.args])
         expect(filters).toContainEqual(['gte', 'subscription_cancel_at', NOW.toISOString()])
         expect(filters).toContainEqual(['lte', 'subscription_cancel_at', '2026-10-10T10:00:00.000Z'])
-        expect(filters).toContainEqual(['eq', 'is_sandbox', false])
     })
 
     it('sends the owner what the team got done, once per end date', async () => {

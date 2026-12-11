@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" is no longer available",
-        "buyFailed": "Could not buy \"{title}\"",
         "alreadyOnBoard": "\"{title}\" is already on your board",
         "alreadyOnBoardHint": "Its coworkers are opening where you left them.",
         "notImported": "{name} could not be imported.",
@@ -20,22 +19,10 @@
         "setUpFailed": "Could not set up \"{title}\""
     },
     "_context": {
-        "price.free": "Price of a template that costs nothing.",
-        "price.monthly": "{amount} is a price in its currency, like \"$29\". /mo = per month.",
-        "price.useForFree": "Button on a free template.",
-        "price.hire": "Button on a paid template's page. {count} is the number of coworkers it installs, {price} its price like \"$29\" or \"$29/mo\".",
-        "price.hireCard": "Short button revealed on a paid template card. {price} is its price like \"$29\" or \"$29/mo\".",
         "status.in_review": "A template its author submitted to the Rerun team, not published yet.",
         "status.unlisted": "A template reachable by its link but shown in no listing.",
         "cta.place": "Button: drop the template's coworkers on the board.",
-        "cta.trialThenSubscribe": "Button. {price} is the template's monthly price like \"$29\".",
         "cta.planInstall": "Button. {plan} is the plan's monthly price like \"$49\".",
-        "cta.planThenSubscribe": "Button. {plan} is the plan's monthly price, {price} the template's.",
-        "cta.planThenPay": "Button. {plan} is the plan's monthly price, {price} the template's one-time price.",
-        "cta.trialBilledSeparately": "{terms} is the trial sentence, like \"Card required, $0 today. $49 charged on 12/11 unless you cancel before.\"",
-        "cta.billedTo": "{workspace} is the name of the workspace paying for the template.",
-        "price.renew": "Call to action on a card of a paid template whose subscription lapsed.",
-        "price.install": "Call to action on a card of a template the workspace already bought.",
         "connectors.label": "Accessible label of the row of app logos on a template card. {names} is the list of app names, separated by commas.",
         "agentCard.comesWith": "Section of a coworker card: what travels with a shared copy (memories, files, keys).",
         "agentCard.more": "Under a list cut short: how many more items it holds.",
@@ -57,37 +44,11 @@
         "capture.stages.done.title": "Name of the last stage of the wizard: archiving the coworkers into the template.",
         "capture.panel.capture": "Button that archives the selected coworkers into the template.",
         "capture.select.boxFallback": "Name shown for a Box that has none.",
-        "expert.agents.title": "Field title followed by how many coworkers the template holds.",
-        "expert.footer.checklistLabel": "Accessible label of the button that opens the submission checklist.",
-        "pricing.priceLabel": "Field title of the price, in US dollars.",
-        "pricing.priceHelp": "{min} is the minimum price, already formatted with its currency sign.",
-        "pricing.payout.yourPrice": "Row of the payout preview. {recurring} is true for a monthly subscription, which adds \" per month\".",
-        "pricing.payout.fee": "{fee} is the marketplace fee, already formatted (\"10%\").",
-        "payouts.terms": "<link> wraps the name of the terms document.",
-        "revenue.subscriptions": "Label of a row whose value is the monthly revenue of those subscriptions.",
-        "revenue.ranges.30d": "Revenue period: the last 30 days.",
-        "pricing.payout.earn": "Same as pricing.payout.yourPrice, for what the creator earns.",
-        "payouts.states.not_started.body": "{fee} is the marketplace fee, already formatted (\"10%\").",
-        "expert.row.agents": "How many coworkers the template holds (\"agent\" is the word this screen uses).",
-        "payouts.stateLabels.not_started": "Badge of a creator's Stripe payout account: payouts not configured yet.",
-        "payouts.requirements": "What Stripe still needs from a template creator before paying them, one item of a list.",
-        "payouts.saleKinds.recurring": "Badge of a sale in the creator's revenue table: a monthly subscription payment.",
         "boardAlt": "Alt text of a template's thumbnail: a picture of the board of coworkers it installs. {title} is the template's name.",
         "library.mode.use-cases": "One of the two lists of the library, next to Coworkers: the tasks a coworker knows how to do.",
         "library.heading.coworkers": "Subtitle of a list of coworkers.",
         "library.heading.useCases": "Subtitle of a list of use cases.",
         "detail.alsoDoes": "Title above the other tasks of a coworker. {coworker} is its job, like \"UX Researcher\"."
-    },
-    "price": {
-        "free": "Free",
-        "monthly": "{amount}/mo",
-        "useForFree": "Use for free",
-        "hire": "{count, plural, one {Hire this coworker · {price}} other {Hire these # coworkers · {price}}}",
-        "hireCard": "Hire · {price}",
-        "purchased": "Purchased",
-        "expired": "Expired",
-        "install": "Install",
-        "renew": "Renew"
     },
     "connectors": {
         "none": "No apps needed",
@@ -109,7 +70,6 @@
         "more": "+{count} more"
     },
     "detail": {
-        "price": "Price",
         "coworkers": "Coworkers",
         "useCases": "Use cases",
         "alsoDoes": "{coworker} also does",
@@ -121,8 +81,7 @@
         "whatYouNeed": "What you'll need",
         "carousel": "coworkers in this template",
         "securityTitle": "Security",
-        "securityBody": "Credentials and private data were stripped from this template. Apps arrive disconnected, you authorize them after the import.",
-        "cancelAnytime": "Cancel anytime from your billing settings."
+        "securityBody": "Credentials and private data were stripped from this template. Apps arrive disconnected, you authorize them after the import."
     },
     "library": {
         "title": "Template library",
@@ -348,206 +307,6 @@
             "done": "Done"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "Coworkers ({count})",
-            "empty": "No coworker captured yet. Capture one from your sandbox so people can install this setup.",
-            "noRole": "No role yet",
-            "connectors": "{count, plural, one {# connector} other {# connectors}}",
-            "setup": {
-                "guided": "Guided install",
-                "none": "No install",
-                "missing": "Install answer missing"
-            },
-            "removeTitle": "Remove {name}?",
-            "removeDescription": "The archive captured from its folder is deleted too. Adding the coworker back means capturing it again.",
-            "removeConfirm": "Remove",
-            "removeLabel": "Remove {name}",
-            "capture": "Capture from your sandbox",
-            "removeNote": "Removing a coworker also deletes the archive captured from its folder. Adding it back means capturing it again."
-        },
-        "list": {
-            "newTemplate": "New template",
-            "emptyTitle": "No templates yet",
-            "emptyDescription": "Describe a coworker setup once, and we review it before it reaches the marketplace."
-        },
-        "row": {
-            "agents": "{count, plural, one {# agent} other {# agents}}"
-        },
-        "tabs": {
-            "details": "Details",
-            "pricing": "Pricing",
-            "media": "Media",
-            "faq": "FAQ",
-            "agents": "Coworkers"
-        },
-        "dialog": {
-            "title": "My templates",
-            "description": "Draft a template from your sandbox, then hand it over. We review it before it goes live.",
-            "pickTitle": "Pick a template",
-            "pickDescription": "Or start a new one to capture a coworker from your sandbox into it."
-        },
-        "toasts": {
-            "saved": "Template saved.",
-            "submitted": "Submitted. We will get back to you."
-        },
-        "footer": {
-            "requirements": {
-                "title": "A title",
-                "tagline": "A tagline",
-                "description": "A description",
-                "metaDescription": "A meta description of {min} to {max} characters",
-                "agent": "At least one captured coworker",
-                "installAnswers": "An install answer for every coworker",
-                "payouts": "A Stripe account that can receive payouts"
-            },
-            "live": "This template is live on the marketplace. Reach out to the Rerun team to change it.",
-            "inReview": "We are reviewing this template. Withdraw it to keep editing.",
-            "withdraw": "Withdraw",
-            "completeChecklist": "Complete the checklist first",
-            "saveFirst": "Save your changes first",
-            "sentBack": "We sent this one back",
-            "deleteTitle": "Delete this template for good?",
-            "deleteDescription": "The template, its media and every coworker captured for it are removed. This cannot be undone.",
-            "deleteTooltip": "Delete this template for good",
-            "deleteLabel": "Delete template",
-            "checklistLabel": "Submission checklist: {met} of {total} done",
-            "ready": "Ready to submit",
-            "checklistHint": "What a template needs before we review it.",
-            "setUpPayouts": "Set up payouts",
-            "save": "Save",
-            "submit": "Submit for review"
-        }
-    },
-    "pricing": {
-        "title": "Pricing",
-        "models": {
-            "free": "Free",
-            "one_time": "One-time purchase",
-            "recurring": "Monthly subscription"
-        },
-        "helpers": {
-            "free": "Anyone on a Rerun plan can install it.",
-            "one_time": "Charged once. The buyer keeps it for good.",
-            "recurring": "Charged every month. Access ends when the buyer cancels."
-        },
-        "modelHelp": "{helper} Buyers still need an active Rerun plan to install a template.",
-        "priceLabel": "Price (USD)",
-        "priceHelp": "Minimum {min}. Changing it later only applies to new buyers.",
-        "payoutsTitle": "Payouts are not enabled",
-        "payoutsBody": "You can save this price now, but a paid template cannot be submitted for review until Stripe payouts are enabled.",
-        "setUpPayouts": "Set up payouts",
-        "payout": {
-            "yourPrice": "Your price{recurring, select, true { per month} other {}}",
-            "fee": "Rerun fee ({fee})",
-            "earn": "You earn{recurring, select, true { per month} other {}}",
-            "vat": "VAT is added on top of your price at checkout and paid by the buyer, so it never comes out of your side. What you earn is the same wherever they are."
-        }
-    },
-    "payouts": {
-        "expired": "Your setup link expired, reopening Stripe.",
-        "title": "Payouts",
-        "subtitle": "Where the money from your paid templates lands.",
-        "yourPrice": "Your price",
-        "yourPriceValue": "You set it per template, excluding VAT",
-        "commission": "Rerun commission",
-        "schedule": "Payout schedule",
-        "scheduleValue": "Stripe standard",
-        "planNote": "Buyers still need an active Rerun plan to install a template, so a purchase unlocks the template and nothing else.",
-        "states": {
-            "not_started": {
-                "headline": "Get paid for your templates",
-                "body": "Rerun keeps {fee} of each sale. It lands on your bank account through Stripe.",
-                "cta": "Set up payouts"
-            },
-            "incomplete": {
-                "headline": "Finish your Stripe setup",
-                "body": "Stripe still needs a few details before it can pay you.",
-                "cta": "Finish setup"
-            },
-            "pending_verification": {
-                "headline": "Stripe is verifying your details",
-                "body": "This usually takes a few minutes. You can keep drafting templates in the meantime.",
-                "cta": "Check status"
-            },
-            "restricted": {
-                "headline": "Payouts are paused",
-                "body": "Stripe has restricted this account. Your published templates stay online, but nobody can buy them until this is resolved.",
-                "cta": "Fix on Stripe"
-            },
-            "ready": {
-                "headline": "You are set up for payouts",
-                "body": "Price a template and it goes on sale once we review it. Rerun keeps {fee} of each sale.",
-                "cta": "Open Stripe dashboard"
-            }
-        },
-        "stripeReported": "Stripe reported: {reason}",
-        "terms": "Continuing means you accept the <link>Marketplace Creator Terms</link>, including how refunds and chargebacks are settled.",
-        "sidebar": {
-            "payouts": "Payouts",
-            "revenue": "Revenue"
-        },
-        "stateLabels": {
-            "not_started": "Not set up",
-            "incomplete": "Action needed",
-            "pending_verification": "In review",
-            "restricted": "Restricted",
-            "ready": "Ready"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "A business website",
-                "mcc": "Your line of business"
-            },
-            "external_account": "A bank account",
-            "individual": {
-                "verification": {
-                    "document": "An identity document",
-                    "additional_document": "A proof of address"
-                },
-                "id_number": "Your national ID number",
-                "address": {
-                    "line1": "Your address"
-                },
-                "dob": {
-                    "day": "Your date of birth"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Accepting the Stripe terms"
-            }
-        },
-        "saleKinds": {
-            "one_time": "One-time",
-            "recurring": "Monthly",
-            "refund": "Refund"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 days",
-            "12m": "12 months",
-            "all": "All time"
-        },
-        "noAccountTitle": "No payouts account yet",
-        "noAccountDescription": "Set up payouts to start selling your templates.",
-        "setUpPayouts": "Set up payouts",
-        "title": "Revenue",
-        "openDashboard": "Open Stripe dashboard",
-        "youEarned": "You earned",
-        "noSales": "No sales in this period.",
-        "recentSales": "Recent sales",
-        "date": "Date",
-        "template": "Template",
-        "type": "Type",
-        "sales": "Sales",
-        "gross": "Gross",
-        "fee": "Rerun fee",
-        "pending": "Pending payout",
-        "available": "Available now",
-        "subscriptions": "{count, plural, one {# active subscription} other {# active subscriptions}}",
-        "perMonth": "{amount}/mo"
-    },
     "categories": {
         "agencies": "Agencies",
         "ecommerce": "E-commerce",
@@ -571,26 +330,12 @@
         "place": "{count, plural, one {Place # coworker} other {Place # coworkers}}",
         "placeCaption": "{count, plural, one {Drag it onto your board, ready to run.} other {Drag them onto your board, ready to run.}}",
         "trialInstall": "Start free trial & install",
-        "trialThenSubscribe": "Start free trial, then subscribe {price}/mo",
-        "trialThenPay": "Start free trial, then pay {price}",
         "planInstall": "Subscribe {plan}/mo & install",
-        "planThenSubscribe": "Subscribe {plan}/mo, then subscribe {price}/mo",
-        "planThenPay": "Subscribe {plan}/mo, then pay {price}",
-        "subscribe": "Subscribe {price}/mo",
-        "pay": "Pay {price}",
-        "payCaption": "This template, billed separately.",
         "useTemplate": "Use this template",
         "nothingCaptured": "No coworker has been captured into this template yet.",
         "open": "Open {name}",
         "alreadyOnBoard": "Already on your board.",
-        "installAgain": "Install again",
-        "sandboxCannotBuy": "Switch to a workspace to buy templates.",
-        "trialBilledSeparately": "{terms} This template is billed separately.",
-        "trialUsedBilledSeparately": "Your free trial has been used. Billed today; this template is billed separately.",
-        "resubscribe": "Resubscribe {price}/mo",
-        "lapsed": "Your subscription ended. The coworkers this template installed are disabled.",
-        "billedTo": "Billed to {workspace}. Your {brand} plan is already active.",
-        "yours": "Your template, no charge."
+        "installAgain": "Install again"
     },
     "boardAlt": "{title} coworker board"
 }

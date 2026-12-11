@@ -1,4 +1,4 @@
-import { DESKTOP_SHELL_API_VERSION, type DesktopShellApi, type DesktopShellCapability } from '@rerun/contracts'
+import { DESKTOP_SHELL_API_VERSION, DESKTOP_SHELL_APP_NAMES, desktopShellAppName, type DesktopShellApi, type DesktopShellCapability } from '@rerun/contracts'
 
 declare global {
     interface Window {
@@ -20,4 +20,10 @@ export function desktopShell(capability?: DesktopShellCapability): DesktopShellA
 
 export function isDesktopShell(): boolean {
     return desktopShell() !== null
+}
+
+// What the computer calls the desktop app this page runs in: its settings, its permissions list it so.
+export function desktopAppName(): string {
+    const shell = desktopShell()
+    return shell ? desktopShellAppName(shell) : DESKTOP_SHELL_APP_NAMES.stable
 }

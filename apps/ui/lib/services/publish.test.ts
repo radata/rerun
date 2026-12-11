@@ -60,8 +60,8 @@ describe('showPublished', () => {
     })
     afterEach(() => vi.unstubAllEnvs())
 
-    it('finds a page by its slug, its address, or its address without https://', async () => {
-        for (const asked of [SLUG, `https://${SLUG}.rerun.site/tasks`, `${SLUG}.rerun.site`]) {
+    it('finds a page by its slug, its address, its address without https://, or its address on an agency’s pages domain', async () => {
+        for (const asked of [SLUG, `https://${SLUG}.rerun.site/tasks`, `${SLUG}.rerun.site`, `https://${SLUG}.pages.acme-sites.com/`]) {
             await expect(showPublished(workspaceActor(7), asked)).resolves.toMatchObject({ status: 'shown', slug: SLUG, title: 'Command center' })
         }
     })

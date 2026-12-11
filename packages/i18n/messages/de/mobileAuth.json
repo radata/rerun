@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "Deine Coworker laufen mit KI",
-        "body": "Um deine Aufgaben zu erledigen, sendet Rerun deine Nachrichten, Fotos, Sprachnachrichten, Dateien und Website an KI-Anbieter: OpenAI, Anthropic und Google über OpenRouter sowie jeden Anbieter, den du selbst verbindest.",
-        "noTraining": "Die Anbieter von Rerun trainieren nicht mit deinen Daten.",
+        "body": "Um deine Aufgaben zu erledigen, sendet {brand} deine Nachrichten, Fotos, Sprachnachrichten, Dateien und Website an KI-Anbieter: OpenAI, Anthropic und Google über OpenRouter sowie jeden Anbieter, den du selbst verbindest.",
+        "noTraining": "Die Anbieter von {brand} trainieren nicht mit deinen Daten.",
         "privacy": "Datenschutzerklärung",
         "notNow": "Nicht jetzt",
         "agree": "Zustimmen und weiter"

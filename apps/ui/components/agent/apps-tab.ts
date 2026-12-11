@@ -61,7 +61,7 @@ export function groupTiles(tiles: AppTile[]): AppTile[][] {
     return [...groups.values()]
 }
 
-export function matchesQuery(query: string, ...fields: Array<string | null | undefined>): boolean {
+function tileMatchesQuery(query: string, ...fields: Array<string | null | undefined>): boolean {
     const needle = query.trim().toLowerCase()
     if (!needle) return true
     return fields.some(field => field?.toLowerCase().includes(needle))
@@ -72,14 +72,14 @@ export function matchesQuery(query: string, ...fields: Array<string | null | und
 // tile keeps it on screen.
 export function tileMatches(query: string, tile: AppTile, found?: ReadonlySet<string>): boolean {
     if (tile.slug && found?.has(tile.slug)) return true
-    if (tile.kind === 'mcp') return matchesQuery(query, tile.name, tile.account, tile.server.name)
-    if (tile.kind === 'vault') return matchesQuery(query, tile.name, tile.account, tile.slug, vaultAccountLabel(tile.item))
-    return matchesQuery(query, tile.name, tile.account, tile.slug)
+    if (tile.kind === 'mcp') return tileMatchesQuery(query, tile.name, tile.account, tile.server.name)
+    if (tile.kind === 'vault') return tileMatchesQuery(query, tile.name, tile.account, tile.slug, vaultAccountLabel(tile.item))
+    return tileMatchesQuery(query, tile.name, tile.account, tile.slug)
 }
 
 export function vaultEntryMatches(query: string, item: VaultItemSummary, found?: ReadonlySet<string>): boolean {
     if (item.slug && found?.has(item.slug)) return true
-    return matchesQuery(query, item.name, vaultAccountLabel(item), item.slug, item.envKeys.join(' '))
+    return tileMatchesQuery(query, item.name, vaultAccountLabel(item), item.slug, item.envKeys.join(' '))
 }
 
 // An app already on the coworker, or one click away in the Vault, is never offered a second time

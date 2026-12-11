@@ -73,16 +73,16 @@ export async function notifyBudgetExhausted(workspaceId: number): Promise<void> 
         )
         if (recentError) throw new Error(recentError.message)
 
-        const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'is_sandbox', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
+        const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
         if (!workspace) return
         const { organization_id } = workspace
         const managedBudget = organization_id ? await getWorkspaceBudget(workspaceId) : null
         const creditNotGiven = !!managedBudget && !(await everHadCredit(supabase, workspaceId, managedBudget))
         if (organization_id && !creditNotGiven) await alertOrganizationOutOfCredit(supabase, { ...workspace, organization_id }).catch(err => console.error('[notification] organization credit alert failed', err))
 
-        const { insert, email } = decideBudgetNotice({ recentNoticeExists: (recent?.length ?? 0) > 0, isSandbox: workspace.is_sandbox })
+        const { insert, email } = decideBudgetNotice({ recentNoticeExists: (recent?.length ?? 0) > 0 })
         if (!insert) return
-        // Told with the notice, once each time the credit runs out, never for a sandbox.
+        // Told with the notice, once each time the credit runs out.
         void emitWebhookEvent(workspaceId, { type: 'credit.exhausted', dedupKey: `credit:out:${new Date().toISOString().slice(0, 10)}`, data: { credit: { remaining_micros: 0, managed: !!workspace.organization_id } } })
 
         const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })

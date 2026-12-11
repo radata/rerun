@@ -7,13 +7,14 @@ import type { Database } from '@/app/api/database.types'
 import { keeper } from '@/ee/lib/organizations/keeper'
 import { organizationDefaultOrigin, organizationOrigin } from '@/lib/brand/host'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
+import { splitPagesHost } from '@/lib/published/host'
 import { THEME_CSS_FORMAT } from '@/lib/brand/theme-css'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 
-const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'chief_of_staff_image_url', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'theme'] as const
+const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'theme'] as const
 
 type BrandRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BRAND_COLUMNS)[number]>
 
@@ -24,7 +25,6 @@ export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: strin
         name: row.name,
         iconUrl: row.icon_url,
         color: row.color,
-        chiefOfStaffImageUrl: row.chief_of_staff_image_url,
         supportEmail: row.support_email,
         emailDomain,
         appUrl: organizationOrigin(row.slug, hostname),
@@ -64,7 +64,7 @@ async function readEmailDomain(supabase: Client, organizationId: string): Promis
 // The first domain they had served keeps being the one they are reached at, while it points here: one
 // that stopped is still answered for a day, and no link is written to it, a sign-in link least of all.
 async function readServedHostname(supabase: Client, organizationId: string): Promise<string | null> {
-    const { data, error } = await selectMany(supabase, 'organization_domains', ['hostname'] as const, { organization_id: organizationId, status: 'active', failing_since: { isNull: true } }, { column: 'created_at', ascending: true }, 1)
+    const { data, error } = await selectMany(supabase, 'organization_domains', ['hostname'] as const, { organization_id: organizationId, kind: 'app', status: 'active', failing_since: { isNull: true } }, { column: 'created_at', ascending: true }, 1)
     if (error) throw new Error(`Could not read the domain of organization ${organizationId}: ${error.message}`)
     return data?.[0]?.hostname ?? null
 }
@@ -76,12 +76,16 @@ export type HostedOrganization = { brand: Brand; organizationId: string; suspend
 
 const brandsOfWorkspaces = keeper(readBrandOfWorkspace)
 const organizationsOfHosts = keeper(readOrganizationOfHost)
+const pagesHostsOfOrganizations = keeper(readPagesHost)
+const organizationsOfPagesHosts = keeper(readOrganizationOfPagesHost)
 
 // Its team just changed what it shows or where it is served. The other processes follow within the
 // half minute.
 export function forgetOrganizationBrands(): void {
     brandsOfWorkspaces.forget()
     organizationsOfHosts.forget()
+    pagesHostsOfOrganizations.forget()
+    organizationsOfPagesHosts.forget()
 }
 
 // Null for a workspace that answers to Rerun itself. A read that failed throws: taken for "no
@@ -119,9 +123,35 @@ async function readOrganizationOfHost(key: string): Promise<HostedOrganization |
 }
 
 async function ownerOfDomain(supabase: Client, hostname: string): Promise<{ id: string } | null> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organization_domains', ['organization_id'] as const, { hostname, status: 'active' })
+    const { data, error } = await selectMaybeSingle(supabase, 'organization_domains', ['organization_id'] as const, { hostname, kind: 'app', status: 'active' })
     if (error) throw new Error(`Could not read the owner of ${hostname}: ${error.message}`)
     return data && { id: data.organization_id }
+}
+
+// The domain the pages of an organization's workspaces are published under, once it is proven.
+export async function pagesHostOfWorkspace(workspaceId: number): Promise<string | null> {
+    const brand = await organizationBrandOfWorkspace(workspaceId)
+    return brand?.organizationId ? pagesHostsOfOrganizations.get(brand.organizationId) : null
+}
+
+async function readPagesHost(organizationId: string): Promise<string | null> {
+    const { data, error } = await selectMaybeSingle(createServiceRoleClient(), 'organization_domains', ['hostname'] as const, { organization_id: organizationId, kind: 'pages', status: 'active' })
+    if (error) throw new Error(`Could not read the pages domain of organization ${organizationId}: ${error.message}`)
+    return data?.hostname ?? null
+}
+
+// A page asked on an organization's pages domain: `<slug>.pages.agency.com`. Only a name one label
+// under a proven pages domain is one.
+export async function organizationOfPagesHost(hostname: string): Promise<{ organizationId: string; slug: string } | null> {
+    const page = splitPagesHost(hostname)
+    const organizationId = page && (await organizationsOfPagesHosts.get(page.parent))
+    return page && organizationId ? { organizationId, slug: page.slug } : null
+}
+
+async function readOrganizationOfPagesHost(hostname: string): Promise<string | null> {
+    const { data, error } = await selectMaybeSingle(createServiceRoleClient(), 'organization_domains', ['organization_id'] as const, { hostname, kind: 'pages', status: 'active' })
+    if (error) throw new Error(`Could not read the owner of ${hostname}: ${error.message}`)
+    return data?.organization_id ?? null
 }
 
 // Where third parties call a workspace for years (a trigger's URL): the default address, which a

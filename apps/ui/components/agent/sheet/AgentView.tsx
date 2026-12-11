@@ -6,7 +6,6 @@ import { SidePanelTabSwitcher } from '@/components/layout/SidePanelTabSwitcher'
 import { Button } from '@/components/ui/button'
 import { useAgentBuddyMood } from '@/hooks/useAgentBuddyMood'
 import { useConnectorServices } from '@/hooks/useConnectorServices'
-import { useIsTemplateAuthor } from '@/hooks/useIsTemplateAuthor'
 import { AGENT_SHEET_VIEWS, agentSheetViewOf, type AgentViewTab } from '@/lib/board/agent-sheet-views'
 import type { IsoAgent } from '@/lib/board/types'
 import { ChevronLeftIcon, XIcon } from '@/lib/icons'
@@ -53,12 +52,10 @@ export function AgentViewHeader({ name, avatar, title, onBack, onClose }: { name
 /** A screen of the coworker, in place of the thread. Its header is a breadcrumb, coworker / screen, whose first step goes back to the card. */
 export function AgentView({ agent, tab, onTabChange, onBack, onClose, onOpenSession, overlay, avatar, withoutTabs }: AgentViewProps) {
     const t = useTranslations('agent.agentView')
-    const isTemplateAuthor = useIsTemplateAuthor()
     const mood = useAgentBuddyMood(agent.id)
     const servicesNeedConfig = useConnectorServices(agent.id).needsConfig
-    // The install editor is the template author's: anyone else sent there lands on the screen's first tab.
     const allowed = useAgentTabAllowed()
-    const hidden = (id: AgentViewTab) => (id === 'setup' && !isTemplateAuthor) || !!withoutTabs?.includes(id) || !allowed(id)
+    const hidden = (id: AgentViewTab) => !!withoutTabs?.includes(id) || !allowed(id)
     const siblings: readonly AgentViewTab[] = AGENT_SHEET_VIEWS[agentSheetViewOf(tab)]
     const shown: AgentViewTab = hidden(tab) ? (siblings.find(id => !hidden(id)) ?? siblings[0]) : tab
     const view = agentSheetViewOf(shown)

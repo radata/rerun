@@ -31,7 +31,7 @@ type Row = Record<string, unknown>
 function memoryKeys(): Row[] {
     const rows: Row[] = []
     const db = fakeSupabase((table, calls: readonly SupabaseCall[]) => {
-        if (table === 'workspaces') return { data: { subscription_status: 'active', is_sandbox: false } }
+        if (table === 'workspaces') return { data: { subscription_status: 'active' } }
         if (table !== 'api_keys') return undefined
         const write = calls.find(call => call.method === 'insert' || call.method === 'update')
         if (write?.method === 'insert') {

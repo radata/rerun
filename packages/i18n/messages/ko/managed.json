@@ -3,7 +3,6 @@
     "contactShort": "문의",
     "pay": "결제하기",
     "removeAsk": "멤버 제거는 {manager}에 요청하세요",
-    "templateUnavailable": "이 워크스페이스에서는 사용할 수 없어요",
     "paused": {
         "title": "이 워크스페이스는 일시 중지됐어요.",
         "body": "다시 사용하려면 {manager}에 문의하세요.",

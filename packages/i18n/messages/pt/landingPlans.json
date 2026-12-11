@@ -109,7 +109,7 @@
         },
         "7": {
             "question": "Os templates estão incluídos?",
-            "answer": "Os templates da biblioteca estão incluídos, exceto aqueles cujo criador definiu um preço: esses são cobrados à parte do seu plano, e a página deles avisa."
+            "answer": "Sim. Todos os templates da biblioteca estão incluídos no seu plano."
         },
         "8": {
             "question": "Vocês cobram por tarefa ou por execução?",

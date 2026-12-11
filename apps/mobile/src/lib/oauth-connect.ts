@@ -1,10 +1,9 @@
 import * as WebBrowser from 'expo-web-browser'
 
+import type { Caller } from '@/api/client'
 import { claimMcpSignIn, connectMcpServer } from '@/api/mcp'
 import { claimServiceSignIn, connectService, readService } from '@/api/services'
 import { translatorFor } from '@/i18n/translator'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 export type ConnectOutcome = { status: 'connected' } | { status: 'cancelled' } | { status: 'error'; message: string }
 

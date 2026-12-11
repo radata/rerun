@@ -1,6 +1,7 @@
 import { isIPv4 } from 'node:net'
 import { z } from 'zod'
 import { env } from '../config/env.js'
+import { productText } from '../brand/brand.js'
 import { NonPublicHostError, assertPublicUrl, isHttpUrl } from '../lib/public-fetch.js'
 
 export const PUBLIC_HTTP_URL_MESSAGE = 'only http and https URLs on public hosts are accepted'
@@ -31,7 +32,7 @@ export function isEngineAddress(url: string): boolean {
 export class EngineAddressError extends NonPublicHostError {
     constructor(url: string) {
         super(new URL(url).host)
-        this.message = `${new URL(url).origin} is the Rerun engine of this machine, not an app nor the site you are looking for: it answers Unauthorized to any browser, whatever the site's session. Open the site by its public address (https://...), and an app you started on this machine on the port it printed.`
+        this.message = productText(`${new URL(url).origin} is the Rerun engine of this machine, not an app nor the site you are looking for: it answers Unauthorized to any browser, whatever the site's session. Open the site by its public address (https://...), and an app you started on this machine on the port it printed.`)
         this.name = 'EngineAddressError'
     }
 }

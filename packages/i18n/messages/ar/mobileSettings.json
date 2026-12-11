@@ -14,7 +14,7 @@
         "groupByBox": "حسب Box",
         "openLinksIn": "فتح الروابط في",
         "linksBrowser": "المتصفح",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "اللغة",
         "notifications": "الإشعارات",
         "pushOff": "الإشعارات متوقفة",
@@ -138,7 +138,7 @@
             "deny": "تم الرفض. لن يقوم {agent} بذلك.",
             "reply": "تم الإرسال. {agent} يعمل على ذلك.",
             "failed": "لم يُرسل: {reason}",
-            "signedOut": "افتح Rerun لتسجيل الدخول مجددًا.",
+            "signedOut": "افتح {brand} لتسجيل الدخول مجددًا.",
             "fallbackAgent": "زميلك"
         }
     }

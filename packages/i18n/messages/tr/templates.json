@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" artık mevcut değil",
-        "buyFailed": "\"{title}\" satın alınamadı",
         "alreadyOnBoard": "\"{title}\" zaten panonuzda",
         "alreadyOnBoardHint": "Coworker'ları onları bıraktığınız yerde açılıyor.",
         "notImported": "{name} içe aktarılamadı.",
@@ -18,17 +17,6 @@
         "settingUp": "\"{title}\" kuruluyor",
         "settingUpHint": "Coworker'larınız birazdan panoda görünecek.",
         "setUpFailed": "\"{title}\" kurulamadı"
-    },
-    "price": {
-        "free": "Ücretsiz",
-        "monthly": "{amount}/ay",
-        "useForFree": "Ücretsiz kullan",
-        "hire": "{count, plural, one {Bu coworker'ı işe alın · {price}} other {Bu # coworker'ı işe alın · {price}}}",
-        "hireCard": "İşe al · {price}",
-        "purchased": "Satın alındı",
-        "expired": "Süresi doldu",
-        "install": "Kur",
-        "renew": "Yenile"
     },
     "connectors": {
         "none": "Uygulama gerekmez",
@@ -50,7 +38,6 @@
         "more": "+{count} tane daha"
     },
     "detail": {
-        "price": "Fiyat",
         "coworkers": "Coworker'lar",
         "useCases": "Kullanım alanları",
         "alsoDoes": "{coworker} bunları da yapar",
@@ -62,8 +49,7 @@
         "whatYouNeed": "İhtiyacınız olanlar",
         "carousel": "bu şablondaki coworker'lar",
         "securityTitle": "Güvenlik",
-        "securityBody": "Kimlik bilgileri ve özel veriler bu şablondan çıkarıldı. Uygulamalar bağlantısız gelir, içe aktarmadan sonra onları siz yetkilendirirsiniz.",
-        "cancelAnytime": "Faturalandırma ayarlarınızdan istediğiniz zaman iptal edin."
+        "securityBody": "Kimlik bilgileri ve özel veriler bu şablondan çıkarıldı. Uygulamalar bağlantısız gelir, içe aktarmadan sonra onları siz yetkilendirirsiniz."
     },
     "library": {
         "title": "Şablon kütüphanesi",
@@ -289,206 +275,6 @@
             "done": "Bitti"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "Coworker'lar ({count})",
-            "empty": "Henüz yakalanan coworker yok. İnsanların bu kurulumu yükleyebilmesi için sandbox'ınızdan bir tane yakalayın.",
-            "noRole": "Henüz rol yok",
-            "connectors": "{count, plural, one {# bağlayıcı} other {# bağlayıcı}}",
-            "setup": {
-                "guided": "Rehberli kurulum",
-                "none": "Kurulum yok",
-                "missing": "Kurulum yanıtı eksik"
-            },
-            "removeTitle": "{name} kaldırılsın mı?",
-            "removeDescription": "Klasöründen yakalanan arşiv de silinir. Coworker'ı geri eklemek için onu yeniden yakalamanız gerekir.",
-            "removeConfirm": "Kaldır",
-            "removeLabel": "Kaldır: {name}",
-            "capture": "Sandbox'ınızdan yakalayın",
-            "removeNote": "Bir coworker'ı kaldırmak, klasöründen yakalanan arşivi de siler. Geri eklemek için onu yeniden yakalamanız gerekir."
-        },
-        "list": {
-            "newTemplate": "Yeni şablon",
-            "emptyTitle": "Henüz şablon yok",
-            "emptyDescription": "Bir coworker kurulumunu bir kez tanımlayın, pazar yerine ulaşmadan önce onu biz inceleriz."
-        },
-        "row": {
-            "agents": "{count, plural, one {# agent} other {# agent}}"
-        },
-        "tabs": {
-            "details": "Ayrıntılar",
-            "pricing": "Fiyatlandırma",
-            "media": "Medya",
-            "faq": "SSS",
-            "agents": "Coworker'lar"
-        },
-        "dialog": {
-            "title": "Şablonlarım",
-            "description": "Sandbox'ınızdan bir şablon taslağı hazırlayın, ardından bize iletin. Yayına girmeden önce onu inceleriz.",
-            "pickTitle": "Bir şablon seçin",
-            "pickDescription": "Veya sandbox'ınızdan bir coworker yakalamak için yeni bir şablon başlatın."
-        },
-        "toasts": {
-            "saved": "Şablon kaydedildi.",
-            "submitted": "Gönderildi. Size geri döneceğiz."
-        },
-        "footer": {
-            "requirements": {
-                "title": "Bir başlık",
-                "tagline": "Bir slogan",
-                "description": "Bir açıklama",
-                "metaDescription": "{min} ile {max} karakter arası bir meta açıklama",
-                "agent": "En az bir yakalanmış coworker",
-                "installAnswers": "Her coworker için bir kurulum yanıtı",
-                "payouts": "Ödeme alabilen bir Stripe hesabı"
-            },
-            "live": "Bu şablon pazar yerinde yayında. Değiştirmek için Rerun ekibiyle iletişime geçin.",
-            "inReview": "Bu şablonu inceliyoruz. Düzenlemeye devam etmek için geri çekin.",
-            "withdraw": "Geri çek",
-            "completeChecklist": "Önce kontrol listesini tamamlayın",
-            "saveFirst": "Önce değişikliklerinizi kaydedin",
-            "sentBack": "Bunu size geri gönderdik",
-            "deleteTitle": "Bu şablon kalıcı olarak silinsin mi?",
-            "deleteDescription": "Şablon, medyası ve onun için yakalanan her coworker kaldırılır. Bu işlem geri alınamaz.",
-            "deleteTooltip": "Bu şablonu kalıcı olarak sil",
-            "deleteLabel": "Şablonu sil",
-            "checklistLabel": "Gönderim kontrol listesi: {met}/{total} tamam",
-            "ready": "Göndermeye hazır",
-            "checklistHint": "Bir şablonun incelemeden önce ihtiyaç duydukları.",
-            "setUpPayouts": "Ödemeleri ayarla",
-            "save": "Kaydet",
-            "submit": "İncelemeye gönder"
-        }
-    },
-    "pricing": {
-        "title": "Fiyatlandırma",
-        "models": {
-            "free": "Ücretsiz",
-            "one_time": "Tek seferlik satın alma",
-            "recurring": "Aylık abonelik"
-        },
-        "helpers": {
-            "free": "Rerun planı olan herkes kurabilir.",
-            "one_time": "Bir kez ücretlendirilir. Alıcı onu kalıcı olarak saklar.",
-            "recurring": "Her ay ücretlendirilir. Alıcı iptal ettiğinde erişim sona erer."
-        },
-        "modelHelp": "{helper} Alıcıların bir şablonu kurmak için yine de etkin bir Rerun planına ihtiyacı vardır.",
-        "priceLabel": "Fiyat (USD)",
-        "priceHelp": "En az {min}. Sonradan değiştirmek yalnızca yeni alıcılar için geçerli olur.",
-        "payoutsTitle": "Ödemeler etkin değil",
-        "payoutsBody": "Bu fiyatı şimdi kaydedebilirsiniz, ancak Stripe ödemeleri etkinleşene kadar ücretli bir şablon incelemeye gönderilemez.",
-        "setUpPayouts": "Ödemeleri ayarla",
-        "payout": {
-            "yourPrice": "Fiyatınız{recurring, select, true { (aylık)} other {}}",
-            "fee": "Rerun ücreti ({fee})",
-            "earn": "Kazancınız{recurring, select, true { (aylık)} other {}}",
-            "vat": "KDV, ödeme sırasında fiyatınızın üzerine eklenir ve alıcı tarafından ödenir, yani asla sizin payınızdan düşülmez. Alıcı nerede olursa olsun kazancınız aynıdır."
-        }
-    },
-    "payouts": {
-        "expired": "Kurulum bağlantınızın süresi doldu, Stripe yeniden açılıyor.",
-        "title": "Ödemeler",
-        "subtitle": "Ücretli şablonlarınızdan gelen paranın yattığı yer.",
-        "yourPrice": "Fiyatınız",
-        "yourPriceValue": "Her şablon için KDV hariç siz belirlersiniz",
-        "commission": "Rerun komisyonu",
-        "schedule": "Ödeme takvimi",
-        "scheduleValue": "Stripe standart",
-        "planNote": "Alıcıların bir şablonu kurmak için yine de etkin bir Rerun planına ihtiyacı vardır, yani bir satın alma yalnızca şablonun kilidini açar.",
-        "states": {
-            "not_started": {
-                "headline": "Şablonlarınızdan kazanç elde edin",
-                "body": "Rerun her satıştan {fee} alır. Kalanı Stripe üzerinden banka hesabınıza yatar.",
-                "cta": "Ödemeleri ayarla"
-            },
-            "incomplete": {
-                "headline": "Stripe kurulumunuzu tamamlayın",
-                "body": "Stripe'ın size ödeme yapabilmesi için birkaç bilgiye daha ihtiyacı var.",
-                "cta": "Kurulumu tamamla"
-            },
-            "pending_verification": {
-                "headline": "Stripe bilgilerinizi doğruluyor",
-                "body": "Bu genellikle birkaç dakika sürer. Bu sırada şablon taslakları hazırlamaya devam edebilirsiniz.",
-                "cta": "Durumu kontrol et"
-            },
-            "restricted": {
-                "headline": "Ödemeler duraklatıldı",
-                "body": "Stripe bu hesabı kısıtladı. Yayınlanan şablonlarınız çevrimiçi kalır, ancak bu sorun çözülene kadar kimse onları satın alamaz.",
-                "cta": "Stripe'ta düzelt"
-            },
-            "ready": {
-                "headline": "Ödemeler için hazırsınız",
-                "body": "Bir şablona fiyat verin, incelememizin ardından satışa çıkar. Rerun her satıştan {fee} alır.",
-                "cta": "Stripe panosunu aç"
-            }
-        },
-        "stripeReported": "Stripe bildirdi: {reason}",
-        "terms": "Devam ederek, iade ve ters ibrazların nasıl çözüldüğü dahil <link>Pazar Yeri Creator Koşulları</link> metnini kabul etmiş olursunuz.",
-        "sidebar": {
-            "payouts": "Ödemeler",
-            "revenue": "Gelir"
-        },
-        "stateLabels": {
-            "not_started": "Ayarlanmadı",
-            "incomplete": "İşlem gerekiyor",
-            "pending_verification": "İncelemede",
-            "restricted": "Kısıtlı",
-            "ready": "Hazır"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "Bir işletme web sitesi",
-                "mcc": "Faaliyet alanınız"
-            },
-            "external_account": "Bir banka hesabı",
-            "individual": {
-                "verification": {
-                    "document": "Bir kimlik belgesi",
-                    "additional_document": "Bir adres belgesi"
-                },
-                "id_number": "Ulusal kimlik numaranız",
-                "address": {
-                    "line1": "Adresiniz"
-                },
-                "dob": {
-                    "day": "Doğum tarihiniz"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Stripe koşullarını kabul etme"
-            }
-        },
-        "saleKinds": {
-            "one_time": "Tek seferlik",
-            "recurring": "Aylık",
-            "refund": "İade"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 gün",
-            "12m": "12 ay",
-            "all": "Tüm zamanlar"
-        },
-        "noAccountTitle": "Henüz ödeme hesabı yok",
-        "noAccountDescription": "Şablonlarınızı satmaya başlamak için ödemeleri ayarlayın.",
-        "setUpPayouts": "Ödemeleri ayarla",
-        "title": "Gelir",
-        "openDashboard": "Stripe panosunu aç",
-        "youEarned": "Kazancınız",
-        "noSales": "Bu dönemde satış yok.",
-        "recentSales": "Son satışlar",
-        "date": "Tarih",
-        "template": "Şablon",
-        "type": "Tür",
-        "sales": "Satışlar",
-        "gross": "Brüt",
-        "fee": "Rerun ücreti",
-        "pending": "Bekleyen ödeme",
-        "available": "Şu an kullanılabilir",
-        "subscriptions": "{count, plural, one {# etkin abonelik} other {# etkin abonelik}}",
-        "perMonth": "{amount}/ay"
-    },
     "categories": {
         "agencies": "Ajanslar",
         "ecommerce": "E-ticaret",
@@ -512,26 +298,12 @@
         "place": "{count, plural, one {# coworker yerleştir} other {# coworker yerleştir}}",
         "placeCaption": "{count, plural, one {Panonuza sürükleyin, çalışmaya hazır.} other {Panonuza sürükleyin, çalışmaya hazırlar.}}",
         "trialInstall": "Ücretsiz denemeyi başlat ve kur",
-        "trialThenSubscribe": "Ücretsiz denemeyi başlat, ardından {price}/ay abone ol",
-        "trialThenPay": "Ücretsiz denemeyi başlat, ardından {price} öde",
         "planInstall": "{plan}/ay abone ol ve kur",
-        "planThenSubscribe": "{plan}/ay abone ol, ardından {price}/ay abone ol",
-        "planThenPay": "{plan}/ay abone ol, ardından {price} öde",
-        "subscribe": "{price}/ay abone ol",
-        "pay": "{price} öde",
-        "payCaption": "Bu şablon ayrı faturalandırılır.",
         "useTemplate": "Bu şablonu kullan",
         "nothingCaptured": "Bu şablona henüz hiçbir coworker yakalanmadı.",
         "open": "Aç: {name}",
         "alreadyOnBoard": "Zaten panonuzda.",
-        "installAgain": "Yeniden kur",
-        "sandboxCannotBuy": "Şablon satın almak için bir çalışma alanına geçin.",
-        "trialBilledSeparately": "{terms} Bu şablon ayrı faturalandırılır.",
-        "trialUsedBilledSeparately": "Ücretsiz denemenizi kullandınız. Bugün faturalandırılır; bu şablon ayrı faturalandırılır.",
-        "resubscribe": "{price}/ay yeniden abone ol",
-        "lapsed": "Aboneliğiniz sona erdi. Bu şablonun kurduğu coworker'lar devre dışı.",
-        "billedTo": "Fatura: {workspace}. {brand} planınız zaten etkin.",
-        "yours": "Sizin şablonunuz, ücret yok."
+        "installAgain": "Yeniden kur"
     },
     "boardAlt": "{title} coworker panosu"
 }

@@ -761,5 +761,11 @@
         },
         "captureGone": "La captura ya no se conserva",
         "captureAlt": "La ventana que vio el coworker"
+    },
+    "audio": {
+        "play": "Reproducir {name}",
+        "pause": "Pausar {name}",
+        "seek": "Avanzar en {name}",
+        "download": "Descargar {name}"
     }
 }

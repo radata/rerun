@@ -5,14 +5,13 @@ import { useTranslations } from 'use-intl'
 import { useEffect, useRef, useState } from 'react'
 import { Alert } from 'react-native'
 
+import type { Caller } from '@/api/client'
 import { deleteConversationMessage } from '@/api/chat'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import { showActionSheet } from '@/components/ui/system-dialogs'
 import { environment } from '@/config/environment'
 import * as Haptics from '@/lib/haptics'
 import { useStableCallback } from '@/lib/use-stable-callback'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 type ChatLike = {
     messages: UIMessage[]

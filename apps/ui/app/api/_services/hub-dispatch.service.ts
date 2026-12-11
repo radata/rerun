@@ -1,7 +1,7 @@
 import { workspaceActor, type Actor, agentRowIdOf } from '@/app/api/_auth/access'
 import { auditByOf } from '@/app/api/_services/audit.service'
 import { getServiceDetails, installService, listInstalledServices, searchServices, uninstallService } from '@/app/api/_services/services.service'
-import { brandDescriptions, brandText } from '@/lib/brand/text'
+import { brandStrings } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { searchDocs } from '@/lib/foreman/search-docs'
 import { asCsvList, asStringOrEmpty, requireString } from '@/lib/mcp/args'
@@ -41,10 +41,10 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
     switch (name) {
         case 'service_search': {
             const [{ results }, brand] = await Promise.all([searchServices(agentId, asStringOrEmpty(args.query), asStringOrEmpty(args.category), actor), workspaceBrand(workspaceId)])
-            return { results: results.map(result => ({ ...result, setupReason: brandText(result.setupReason, brand) })) }
+            return { results: brandStrings(results, brand) }
         }
         case 'service_details':
-            return brandDescriptions(await getServiceDetails(agentId, requireString(args.slug, 'slug'), actor), await workspaceBrand(workspaceId))
+            return brandStrings(await getServiceDetails(agentId, requireString(args.slug, 'slug'), actor), await workspaceBrand(workspaceId))
         case 'service_install':
             return installService(agentId, requireString(args.slug, 'slug'), asStringRecord(args.values), asStringOrEmpty(args.authMethodId), actor)
         case 'service_list_installed':

@@ -14,7 +14,6 @@
             "accessEnds": "Toegang eindigt",
             "amount": "Bedrag",
             "archivedOn": "Gearchiveerd op",
-            "archivedSince": "Gearchiveerd sinds",
             "coworker": "Coworker",
             "coworkers": "Coworkers",
             "coworkersSaved": "Coworkers bewaard",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "Je {brand}-proefperiode is afgelopen, je workspace wordt over 2 uur gepauzeerd",
         "paymentFailed": "Betaling geweigerd: je workspace pauzeert over {days, plural, =1 {een dag} other {# dagen}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {Je {brand}-abonnement eindigt morgen} other {Je {brand}-abonnement eindigt over # dagen}}",
-        "archiveExpiring": "{kind, select, sandbox {Je gearchiveerde {brand}-sandbox wordt verwijderd op {date}} other {Je gepauzeerde {brand}-workspace wordt verwijderd op {date}}}",
-        "sandboxIdle": "Je {brand}-sandbox wordt op {date} gearchiveerd, tenzij je hem opent",
+        "archiveExpiring": "Je gepauzeerde {brand}-workspace wordt verwijderd op {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Je {brand}-abonnement verlengt morgen} other {Je {brand}-abonnement verlengt over # dagen}}",
-        "creatorPitch": "Verkoop de coworkers die je op Rerun bouwt",
         "organizationCreditOut": "{workspaceName} heeft geen tegoed meer",
         "organizationBillingWelcome": "{organization} staat klaar op {brand}",
         "organizationBillingPaymentFailed": "Betaling geweigerd voor {organization}",
@@ -214,39 +211,13 @@
         "footnote": "De vragen gaan vanzelf weer open als je in je workspace komt."
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {Je gearchiveerde {brand}-sandbox wordt verwijderd op {date}} other {Je gepauzeerde {brand}-workspace wordt verwijderd op {date}}}",
-        "heading": "{kind, select, sandbox {Je gearchiveerde sandbox wordt verwijderd op {date}} other {Je gepauzeerde workspace wordt verwijderd op {date}}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong> is gearchiveerd sinds <strong>{pausedOn}</strong>. De coworkers en alles wat ze weten zijn nog bewaard, en dit is de laatste week dat dat zo is.} other {<strong>{workspaceName}</strong> is gepauzeerd sinds <strong>{pausedOn}</strong>. De coworkers en alles wat ze weten zijn nog bewaard, en dit is de laatste week dat dat zo is.}}",
-        "statusUnnamed": "{kind, select, sandbox {Je workspace is gearchiveerd sinds <strong>{pausedOn}</strong>. De coworkers en alles wat ze weten zijn nog bewaard, en dit is de laatste week dat dat zo is.} other {Je workspace is gepauzeerd sinds <strong>{pausedOn}</strong>. De coworkers en alles wat ze weten zijn nog bewaard, en dit is de laatste week dat dat zo is.}}",
-        "deletion": "{kind, select, sandbox {Op <strong>{date}</strong> wordt de bewaarde kopie definitief verwijderd en kan die niet meer worden hersteld. Open je sandbox en vraag vóór die datum de heractivering aan om hem precies zo terug te krijgen als je hem achterliet.} other {Op <strong>{date}</strong> wordt de bewaarde kopie definitief verwijderd en kan die niet meer worden hersteld. Neem vóór die datum een abonnement en je workspace komt precies zo terug als je hem achterliet.}}",
-        "button": "{kind, select, sandbox {Mijn sandbox openen} other {Mijn workspace terughalen}}",
-        "footnote": "{kind, select, sandbox {Dit is de laatste e-mail over deze sandbox.} other {Dit is de laatste e-mail over deze workspace.}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "Gemaakt op basis van je openbare werk. Claim je profiel en je sandbox.",
-        "previewApplication": "Je bent erbij. Claim je sandbox en begin met templates bouwen.",
-        "headingOutreach": "Gefeliciteerd, {firstName}",
-        "headingApplication": "Je bent erbij, {firstName}",
-        "introOutreach": "Je profiel is net toegevoegd aan onze lijst van professionals die AI-coworkers ontwerpen en inzetten. We hebben je vermelding vooraf ingevuld op basis van je openbare werk.",
-        "introApplication": "We hebben je aanmelding voor het Rerun Creator-programma bekeken en we zouden je graag aan boord hebben.",
-        "cardAlt": "Rerun Expert-kaart van {firstName}",
-        "sandbox": "Met de link hieronder maak je je creator-account aan en krijg je een sandbox: een onbeperkte workspace waarin je coworkers bouwt, ze vastlegt als templates en ze publiceert op de marketplace. Creators houden de omzet van elke betaalde template die ze uitbrengen.",
-        "button": "Mijn Box claimen",
-        "conditions": "Je wordt gevraagd de programmavoorwaarden te accepteren voordat de sandbox opent. Dat duurt een minuut. Je openbare vermelding kun je altijd zelf bewerken vanuit de app.",
-        "fallbackLink": "Werkt de knop niet? Plak dit in je browser: <link>{url}</link>",
-        "signoff": "Het Rerun-team",
-        "unsubscribe": "Mijn profiel verwijderen"
-    },
-    "creatorPitch": {
-        "preview": "Verkoop de coworkers die je op Rerun bouwt",
-        "headingNamed": "{firstName}, verkoop wat je hebt gebouwd",
-        "heading": "Verkoop wat je hebt gebouwd",
-        "bodyWithAgent": "Je hebt <strong>{agentName}</strong> gebouwd in Rerun. Lost hij een probleem op dat anderen ook hebben? Dan kun je hem verpakken als template die ze met één klik installeren.",
-        "bodyWithoutAgent": "Je hebt werkende coworkers gebouwd in Rerun. Lost een ervan een probleem op dat anderen ook hebben? Dan kun je hem verpakken als template die ze met één klik installeren.",
-        "creator": "Als Rerun Creator bepaal jij de prijs, wij regelen de checkout en de uitbetalingen, en kopers krijgen een setup die al draait.",
-        "button": "Creator worden",
-        "footnoteWithAgent": "Begin met {agentName}, of bouw iets nieuws voor de marketplace.",
-        "footnoteWithoutAgent": "Begin met een coworker die je al hebt, of bouw iets nieuws voor de marketplace."
+        "preview": "Je gepauzeerde {brand}-workspace wordt verwijderd op {date}",
+        "heading": "Je gepauzeerde workspace wordt verwijderd op {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> is gepauzeerd sinds <strong>{pausedOn}</strong>. De coworkers en alles wat ze weten zijn nog bewaard, en dit is de laatste week dat dat zo is.",
+        "statusUnnamed": "Je workspace is gepauzeerd sinds <strong>{pausedOn}</strong>. De coworkers en alles wat ze weten zijn nog bewaard, en dit is de laatste week dat dat zo is.",
+        "deletion": "Op <strong>{date}</strong> wordt de bewaarde kopie definitief verwijderd en kan die niet meer worden hersteld. Neem vóór die datum een abonnement en je workspace komt precies zo terug als je hem achterliet.",
+        "button": "Mijn workspace terughalen",
+        "footnote": "Dit is de laatste e-mail over deze workspace."
     },
     "paymentFailed": {
         "heading": "Je betaling is geweigerd",
@@ -266,13 +237,6 @@
         "body": "Je vroeg ons je te herinneren voordat het abonnement van <strong>{workspace}</strong> verlengt. Het verlengt op <strong>{date}</strong> en dan wordt de opgeslagen kaart belast. Tot die datum blijven je coworkers gewoon draaien.",
         "button": "Mijn abonnement bekijken",
         "footnote": "Wil je opzeggen? Doe het vóór {date} via Facturatie in je workspace-menu, dan wordt je kaart niet opnieuw belast."
-    },
-    "sandboxIdle": {
-        "preview": "Je {brand}-sandbox wordt op {date} gearchiveerd, tenzij je hem opent",
-        "heading": "Je sandbox wordt gearchiveerd op {date}",
-        "unused": "Je {brand}-sandbox is niet meer geopend sinds <strong>{lastActive}</strong>. Een sandbox houdt een machine voor je draaiende, dus een die 30 dagen ongebruikt blijft, wordt gearchiveerd om die vrij te maken.",
-        "openBefore": "Open je sandbox vóór <strong>{date}</strong> en er verandert niets. Na die datum worden de coworkers en hun gegevens bewaard, maar om hem terug te krijgen moet je ons vragen hem te heractiveren.",
-        "button": "Mijn sandbox openen"
     },
     "subscriptionEnding": {
         "preview": "Je {brand}-abonnement eindigt op {date}",

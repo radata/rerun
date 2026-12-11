@@ -11,6 +11,8 @@ import { rerunCatalogModel } from '../../agents/rerun-upstream.js'
 import { sendsReasoningBack } from '../../agents/opencode.js'
 import { withoutQuickRepliesCalls } from '../../agents/quick-replies-stream.js'
 import { CLI_PROVIDERS } from '../../agents/types.js'
+import { forgetCodexThread } from '../../agents/codex-threads.js'
+import { providerRuntime } from '../../agents/provider-registry.js'
 import { CUSTOM_ENDPOINT_PATIENCE_MS } from '../../agents/custom-endpoint-fetch.js'
 import { ensureCliAuth } from '../../connections/cli-auth.js'
 import { listMessagesAfter } from '../../db/repos/messages.js'
@@ -279,7 +281,11 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
     if (Math.max(measured, estimated) < threshold) return working
     // A summary only shrinks the history. When the measure stays over the threshold without it (a CLI
     // that loads its own prompt and servers), every turn would be summarised again for nothing (RER-851).
-    if (CLI_PROVIDERS.has(ctx.provider) && estimated < threshold && measured -estimateTokens(working, undefined, 0, charsPerToken) + COMPACTION_TAIL_TOKEN_BUDGET + COMPACTION_SUMMARY_TEXT_TOKENS >= threshold) return working
+    if (CLI_PROVIDERS.has(ctx.provider) && estimated < threshold && measured -estimateTokens(working, undefined, 0, charsPerToken) + COMPACTION_TAIL_TOKEN_BUDGET + COMPACTION_SUMMARY_TEXT_TOKENS >= threshold) {
+        // On Codex that gap is the thread's own history, results it still holds whole: a new thread from `working` drops it (RER-954).
+        if (providerRuntime(ctx.provider).keepsThread) forgetCodexThread(agentId, ctx.sessionId)
+        return working
+    }
 
     const offset = priorSummary ? 1 : 0
     const tailStart = tailStartIndex(working, COMPACTION_TAIL_TOKEN_BUDGET, charsPerToken)
@@ -297,6 +303,8 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
         const summaryMessage = summaryMessageOf(SUMMARY_PREAMBLE, summary.text)
         const throughRow = live[newThroughIndex].row
         await saveCheckpoint(agentId, ctx.sessionId, { summaryMessage, throughMessageId: throughRow.id, throughCreatedAt: throughRow.createdAt })
+        // A resumed thread replays its whole history and never reads the summary (RER-954).
+        if (providerRuntime(ctx.provider).keepsThread) forgetCodexThread(agentId, ctx.sessionId)
 
         const view = repairToolPairs([summaryMessage, ...tail])
         const tokensRecovered = Math.max(0, estimateTokens(middle, undefined, 0, charsPerToken) - estimateTokens([summaryMessage], undefined, 0, charsPerToken))

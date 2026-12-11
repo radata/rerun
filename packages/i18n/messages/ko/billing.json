@@ -213,20 +213,6 @@
             "finalizing": "구독 마무리 중"
         }
     },
-    "templatePurchase": {
-        "title": "구매해 주셔서 감사해요",
-        "waiting": "구매를 마무리하고 있어요. 잠시만 기다려 주세요.",
-        "timeout": "결제가 완료됐어요. 표시되기까지 평소보다 오래 걸리고 있으니 잠시 후 새로고침하세요.",
-        "fallbackTitle": "내 템플릿",
-        "readyOne": "\"{title}\" 구매 완료. 동료를 배치할까요?",
-        "readyMany": "\"{title}\" 구매 완료. 동료 {count}명을 배치할까요?",
-        "needsPlan": "\"{title}\" 구매 완료. 설치하려면 활성 {brand} 요금제가 필요해요.",
-        "finalizing": "구매 마무리 중",
-        "close": "닫기",
-        "placeOne": "동료 배치",
-        "placeMany": "동료 {count}명 배치",
-        "subscribe": "구독"
-    },
     "checkout": {
         "trialEndFallback": "체험 종료일",
         "badge": {

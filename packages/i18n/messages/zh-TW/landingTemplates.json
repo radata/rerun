@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "免費",
-        "monthly": "{amount}/月",
-        "useForFree": "免費使用",
-        "hire": "{count, plural, other {僱用這 # 位同事 · {price}}}",
-        "hireCard": "僱用 · {price}"
+        "useForFree": "免費使用"
     },
     "categories": {
         "agencies": "代理商",

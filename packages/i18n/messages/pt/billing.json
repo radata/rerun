@@ -213,20 +213,6 @@
             "finalizing": "Finalizando assinatura"
         }
     },
-    "templatePurchase": {
-        "title": "Obrigado pela sua compra",
-        "waiting": "Finalizando sua compra, leva só um instante.",
-        "timeout": "Seu pagamento foi aprovado. Está demorando mais que o normal para aparecer, atualize em instantes.",
-        "fallbackTitle": "seu template",
-        "readyOne": "\"{title}\" é seu. Pronto para colocar o coworker dele?",
-        "readyMany": "\"{title}\" é seu. Pronto para colocar os {count} coworkers dele?",
-        "needsPlan": "\"{title}\" é seu. É preciso um plano {brand} ativo para instalá-lo.",
-        "finalizing": "Finalizando compra",
-        "close": "Fechar",
-        "placeOne": "Colocar o coworker",
-        "placeMany": "Colocar {count} coworkers",
-        "subscribe": "Assinar"
-    },
     "checkout": {
         "trialEndFallback": "o fim do seu teste",
         "badge": {

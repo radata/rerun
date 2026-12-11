@@ -3,7 +3,6 @@
 import { Icon } from '@/components/ui/icon'
 import { TemplateBoardPreview } from '@rerun/ui/iso-grid'
 import { Badge } from '@rerun/ui/primitives'
-import { TemplatePriceBadge } from '@/components/templates/TemplatePriceBadge'
 import { templateStatusLabel, templateStatusTone } from '@/lib/templates/status'
 import type { LibraryTemplate } from '@/lib/templates/library'
 import { LayersIcon } from '@/lib/icons'
@@ -27,9 +26,6 @@ export function TemplateDetailMedia({ template, showStatus }: { template: Librar
                     </Badge>
                 </span>
             )}
-            <span className="absolute end-3 top-3 z-10 flex rounded-full bg-background/70 backdrop-blur empty:hidden">
-                <TemplatePriceBadge pricing={template.pricing} access={template.access} />
-            </span>
         </div>
     )
 }

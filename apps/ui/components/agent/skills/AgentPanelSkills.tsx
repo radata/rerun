@@ -3,7 +3,7 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { importSkillAction, listSkillsAction } from '@/app/api/_actions/agent.actions'
 import { listBrainSkillsAction, setCoworkerUsesBrainSkillAction } from '@/app/api/_actions/brain.actions'
-import { invalidateAllAgentSkillSummaries, setAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
+import { invalidateAllAgentSkillSummaries, setAgentSkillSummaries, useAgentSkillsRevision } from '@/hooks/useAgentSkillSummaries'
 import { SkillEditor } from '@/components/agent/skills/SkillEditor'
 import { AddFromBrain, BrainSkillOrigin, RemoveFromBrainSkill } from '@/components/agent/skills/AgentBrainSkills'
 import { ShareSkillToBrainDialog, type SkillToShare } from '@/components/brain/ShareSkillToBrainDialog'
@@ -76,9 +76,21 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
         consumeRequestedRef.current = onFocusConsumed
     })
 
+    // A run that writes or deletes a skill says so through the store: the list on screen follows,
+    // without the skeleton, since it is already there.
+    const revision = useAgentSkillsRevision(agentId)
+    // Two readings can cross: only the last one asked for lands.
+    const latestLoadRef = useRef(0)
+
     const load = useCallback(async () => {
-        setLoading(true)
+        const loadId = ++latestLoadRef.current
         const [list, brain] = await Promise.all([listSkillsAction(agentId), listBrainSkillsAction()])
+        if (loadId !== latestLoadRef.current) return
+        // A reading that failed keeps what is on screen, and in the `/` menu: the engine may be restarting.
+        if (!list) {
+            setLoading(false)
+            return
+        }
         const own = new Set(list.map(skill => skill.slug))
         const self = memberOf(agentId, brain?.coworkers ?? [])
         const fromBrain = (brain?.skills ?? []).filter(skill => !own.has(skill.slug) && usesSkill(skill.audience, self))
@@ -104,7 +116,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
 
     useEffect(() => {
         load()
-    }, [load])
+    }, [load, revision])
 
     const handleUploadFile = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
@@ -170,15 +182,9 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
             }
             toast.success(t(uses ? 'addedFromBrain' : 'removedFromBrain', { name: agentName, skill: skill.name }))
             invalidateAllAgentSkillSummaries()
-            void load()
         },
-        [agentId, agentName, load, t, errorText],
+        [agentId, agentName, t, errorText],
     )
-
-    const shared = useCallback(() => {
-        invalidateAllAgentSkillSummaries()
-        void load()
-    }, [load])
 
     const actionButtons = (
         <div className="flex flex-wrap items-center gap-1.5">
@@ -217,7 +223,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                     agentId={agentId}
                     slug={view.mode === 'edit' ? view.slug : undefined}
                     readOnly={view.mode === 'edit' ? view.readOnly : undefined}
-                    onDone={() => { setView({ mode: 'list' }); load() }}
+                    onDone={() => { setView({ mode: 'list' }); setLoading(true); load() }}
                     onBack={() => setView({ mode: 'list' })}
                 />
             </PanelSteps>
@@ -326,7 +332,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                     </PanelScroller>
                 )}
             </div>
-            <ShareSkillToBrainDialog sharing={sharing} directory={directory} audienceAvailable={audienceAvailable} onClose={() => setSharing(null)} onShared={shared} />
+            <ShareSkillToBrainDialog sharing={sharing} directory={directory} audienceAvailable={audienceAvailable} onClose={() => setSharing(null)} onShared={invalidateAllAgentSkillSummaries} />
         </PanelSteps>
     )
 }

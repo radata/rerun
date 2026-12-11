@@ -53,7 +53,7 @@ async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCre
     // One trial per workspace, marked by `trial_ends_at`: the column is never cleared by the Stripe
     // sync (applySubscriptionToWorkspace), so non-null means the trial is spent, whatever came after.
     //
-    // A workspace already entitled without Stripe behind it (a retired invitation code, a sandbox) is
+    // A workspace already entitled without Stripe behind it (a retired invitation code) is
     // the other way in here, and it must be billed from day one: a redeemed code left `trial_ends_at`
     // null, so without this check it would be handed a trial on top of the plan it already has.
     const supabase = createServiceRoleClient()
@@ -102,7 +102,7 @@ async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCre
 // handler turns into agents switched off and the workspace paused.
 //
 // Returns whether the workspace is entitled once this is done. Anything that disqualifies it (an
-// anonymous session, a sandbox, a trial already spent, the card arm) answers false rather than
+// anonymous session, a trial already spent, the card arm) answers false rather than
 // throwing: the caller falls back on the card checkout, which knows how to bill a spent trial.
 // The app sells nothing and has no card checkout to fall back on, so a trial it starts skips the arm.
 export async function startCardlessTrial(client: ForemanClient = 'web'): Promise<boolean> {
@@ -111,8 +111,8 @@ export async function startCardlessTrial(client: ForemanClient = 'web'): Promise
 
     const workspaceId = await requireWorkspaceId()
     const supabase = createServiceRoleClient()
-    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'is_sandbox', 'organization_id'] as const, { id: workspaceId })
-    if (!workspace || workspace.is_sandbox) return false
+    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
+    if (!workspace) return false
     refuseManagedWorkspace(workspace)
     if (isSubscriptionEntitled(workspace.subscription_status)) return true
     if (workspace.trial_ends_at) return false

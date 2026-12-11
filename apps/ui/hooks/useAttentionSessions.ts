@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { useAgentLiveSessions } from '@/hooks/useAgentLiveSessions'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { ChatErrorCopy } from '@/lib/chat-error'
 import type { SessionStatus } from '@/lib/board/types'
@@ -34,7 +35,9 @@ export type AttentionSession = {
  * `agentId` is left out. The store only carries ids and statuses, so titles are read on the side.
  */
 export function useAttentionSessions(agentId?: string): AttentionSession[] {
-    const sessions = useBoardStore(s => s.sessions)
+    const board = useBoardStore(s => s.sessions)
+    const agentSessions = useAgentLiveSessions(agentId ?? '')
+    const sessions = agentId ? agentSessions : board
     const { user } = useSession()
     const userId = user?.id
     const tErrors = useTranslations('chatErrors')
@@ -44,7 +47,7 @@ export function useAttentionSessions(agentId?: string): AttentionSession[] {
         tErrorsRef.current = tErrors
     }, [tErrors])
 
-    const attention = useMemo(() => sessions.filter(s => ATTENTION_STATUSES.has(s.status) && (!agentId || s.agentId === agentId)), [sessions, agentId])
+    const attention = useMemo(() => sessions.filter(s => ATTENTION_STATUSES.has(s.status)), [sessions])
     const ids = useMemo(() => attention.map(s => s.id).sort().join(','), [attention])
 
     const [details, setDetails] = useState<Record<string, AttentionDetail>>({})

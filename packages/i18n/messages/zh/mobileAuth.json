@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "您的同事由 AI 驱动",
-        "body": "为完成您的任务，Rerun 会将您的消息、照片、语音消息、文件和网站发送给 AI 服务商：通过 OpenRouter 的 OpenAI、Anthropic 和 Google，以及您自行连接的任何服务商。",
-        "noTraining": "Rerun 的服务商不会使用您的数据进行训练。",
+        "body": "为完成您的任务，{brand} 会将您的消息、照片、语音消息、文件和网站发送给 AI 服务商：通过 OpenRouter 的 OpenAI、Anthropic 和 Google，以及您自行连接的任何服务商。",
+        "noTraining": "{brand} 的服务商不会使用您的数据进行训练。",
         "privacy": "隐私政策",
         "notNow": "暂不",
         "agree": "同意并继续"

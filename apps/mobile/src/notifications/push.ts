@@ -7,14 +7,12 @@ import { AndroidImportance } from 'expo-notifications'
 import * as SecureStore from 'expo-secure-store'
 import { Platform } from 'react-native'
 
-import { appBuild, hub } from '@/api/client'
+import { appBuild, hub, type Caller } from '@/api/client'
 import { onCustomServer } from '@/config/environment'
 import { translatorFor } from '@/i18n/translator'
 import { clientPlatform } from '@/lib/client-platform'
 
 import { registerPushCategories } from './categories'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 const ASKED_KEY = 'rerun.push-asked'
 

@@ -1,8 +1,6 @@
 import { mobileApi, type ComputerSummary, type RemoteComputerRule } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export type { ComputerSummary }
 

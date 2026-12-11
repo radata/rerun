@@ -29,7 +29,6 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         userId: 'user-1',
         workspaceId: 1,
         isFounder: true,
-        isSandbox: false,
         signedUpAt: ago(30 * HOUR),
         onboardingCompletedAt: ago(30 * HOUR),
         trialEndsAt: ahead(5 * DAY),
@@ -167,11 +166,6 @@ describe('pickLifecycleEmail', () => {
 
         const stale = snapshot({ onboardingCompletedAt: null, signedUpAt: ago(3 * DAY) })
         expect(pickLifecycleEmail(stale, NOW)).toBeNull()
-    })
-
-    it('never emails a sandbox workspace', () => {
-        const sandbox = snapshot({ isSandbox: true, onboardingCompletedAt: null, trialEndsAt: ago(HOUR), subscriptionEntitled: false, trialLapsed: true })
-        expect(pickLifecycleEmail(sandbox, NOW)).toBeNull()
     })
 
     it('picks the same agent on a retry when two were created together', () => {
@@ -351,10 +345,6 @@ describe('the archive expiry notice', () => {
     it('ignores the category opt-out and the daily cap', () => {
         const muted = paused({ wantsBilling: false, wantsProduct: false, sent: [sent('agent_idle', { sentAt: ago(HOUR) })] })
         expect(pickLifecycleEmail(muted, NOW)?.sequenceKey).toBe('workspace_archive_expiring')
-    })
-
-    it('stays silent for a sandbox', () => {
-        expect(pickLifecycleEmail(paused({ isSandbox: true }), NOW)).toBeNull()
     })
 })
 

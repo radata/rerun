@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "在下方回覆，或",
-        "typeOnWeb": "請在網頁版 Rerun 輸入，切勿在此對話中輸入。",
+        "typeOnWeb": "請在網頁版 {brand} 輸入，切勿在此對話中輸入。",
         "needsYou": "{name} 需要您"
     },
     "steps": {

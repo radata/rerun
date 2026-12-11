@@ -1,5 +1,5 @@
-import { FOREMAN_AGENT_ID, type Conversation } from '@rerun/contracts'
-import { useId, useMemo } from 'react'
+import { FOREMAN_AGENT_ID, THREAD_PAGE_SIZE, type Conversation, type ConversationListPage } from '@rerun/contracts'
+import { useCallback, useId, useMemo } from 'react'
 
 import { fetchAgentConversations } from '@/api/chat'
 import { fetchForemanConversations } from '@/api/foreman'
@@ -9,38 +9,53 @@ import { coworkerScreenPart } from '@/data/local-cache'
 import { useBurstReload, useLiveReload } from '@/data/useLiveReload'
 
 // `fresh`: the hub sent this list since the screen opened, not earlier in the launch nor on a past visit.
-export type LiveConversations = { conversations: Conversation[]; loaded: boolean; fresh: boolean; reload: () => Promise<unknown> }
+// It holds the latest updated page of them, General and the one on screen included: `complete` when that
+// is all of them. The threads of General, and of the Threads sheet, read the older ones a page at a time.
+export type LiveConversations = { conversations: Conversation[]; loaded: boolean; fresh: boolean; reload: () => Promise<unknown>; complete: boolean }
 
 const NONE: Conversation[] = []
 
-// A coworker's conversations, newest first, opened on what the last visit read.
-export function useCoworkerConversations(agentId: string): LiveConversations {
-    return useLiveConversations(agentId)
+// A coworker's conversations, newest first, opened on what the last visit read. `onScreen`: the
+// conversation the screen shows, always in the list however far back it sits.
+export function useCoworkerConversations(agentId: string, onScreen?: string | null): LiveConversations {
+    return useLiveConversations(agentId, onScreen ?? null)
 }
 
 // The Foreman's General and its threads: this person's own, unlike a coworker's.
-export function useForemanConversations(): LiveConversations {
-    return useLiveConversations(FOREMAN_AGENT_ID)
+export function useForemanConversations(onScreen?: string | null): LiveConversations {
+    return useLiveConversations(FOREMAN_AGENT_ID, onScreen ?? null)
 }
 
-function useLiveConversations(agentId: string): LiveConversations {
+const byLatestUpdate = (a: Conversation, b: Conversation) => b.updatedAt.localeCompare(a.updatedAt)
+
+// A full page: older threads may be left past it. The conversation on screen comes whatever its date,
+// so it does not count.
+function holdsAPage(conversations: readonly Conversation[], onScreen: string | null): boolean {
+    return conversations.filter(conversation => conversation.kind === 'thread' && conversation.id !== onScreen).length >= THREAD_PAGE_SIZE
+}
+
+function useLiveConversations(agentId: string, onScreen: string | null): LiveConversations {
     const { session, me } = useAuth()
     const foreman = agentId === FOREMAN_AGENT_ID
     const userId = me?.user.id
     // Two chats of the same coworker can be stacked (a push opens a second one): each needs its own
-    // channel, supabase.channel() hands back the existing instance for a topic already taken. They
-    // share one list.
+    // channel, supabase.channel() hands back the existing instance for a topic already taken. Those on
+    // the same conversation share one list.
     const channelId = useId()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const persisted = useMemo(() => (workspaceId === undefined ? undefined : coworkerScreenPart(workspaceId, agentId, 'conversations')), [workspaceId, agentId])
-    const list = useHub(
-        accessToken && workspaceId !== undefined ? `conversations:${workspaceId}:${agentId}` : null,
-        async () => {
+    const readPage = useCallback(
+        (page: ConversationListPage) => {
             const caller = { accessToken: accessToken!, workspaceId: workspaceId! }
-            const fetched = await (foreman ? fetchForemanConversations(caller) : fetchAgentConversations(caller, agentId))
-            return [...fetched].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+            return foreman ? fetchForemanConversations(caller, page) : fetchAgentConversations(caller, agentId, page)
         },
+        [accessToken, workspaceId, foreman, agentId]
+    )
+    const listKey = accessToken && workspaceId !== undefined ? `conversations:${workspaceId}:${agentId}:${onScreen ?? ''}` : null
+    const list = useHub(
+        listKey,
+        async () => [...(await readPage({ limit: THREAD_PAGE_SIZE, ...(onScreen ? { with: onScreen } : {}) }))].sort(byLatestUpdate),
         // Read at each opening: a conversation answered elsewhere meanwhile must not open as it was.
         { persisted, freshFor: 0, foreground: false }
     )
@@ -62,5 +77,7 @@ function useLiveConversations(agentId: string): LiveConversations {
         reloadSoon
     )
 
-    return { conversations: list.value ?? NONE, loaded: list.value !== null || list.fresh || list.failed, fresh: list.answeredHere, reload }
+    const conversations = list.value ?? NONE
+    const loaded = list.value !== null || list.fresh || list.failed
+    return { conversations, loaded, fresh: list.answeredHere, reload, complete: loaded && !holdsAPage(conversations, onScreen) }
 }

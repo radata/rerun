@@ -1,4 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native'
+import { MESSAGE_PAGE_TURNS } from '@rerun/contracts'
 import { AppState, type AppStateStatus } from 'react-native'
 
 import { clearLocalCache, saveTranscript } from '@/data/local-cache'
@@ -626,7 +627,7 @@ describe('useCoworkerChat a page at a time', () => {
         const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
         await act(async () => {})
 
-        expect(endpoints.page).toHaveBeenCalledWith(caller, 's1', { turns: 30 })
+        expect(endpoints.page).toHaveBeenCalledWith(caller, 's1', { turns: MESSAGE_PAGE_TURNS })
         expect(endpoints.messages).not.toHaveBeenCalled()
         expect(mockChat.setMessages).toHaveBeenCalledWith(last)
         expect(result.current.olderLeft).toBe(true)

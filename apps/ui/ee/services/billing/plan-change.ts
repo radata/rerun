@@ -22,6 +22,11 @@ import { requireEditablePlanSubscription, subscriptionHasPaymentMethod } from '.
 // disk is full, or keeping its size, is never refused for it.
 export async function assertMachineFits(workspaceId: number, target: { machineSize: MachineSize; storagePacks: number }, items: Stripe.SubscriptionItem[]): Promise<void> {
     if (machineDiskGib(target.machineSize, target.storagePacks) >= machineDiskGib(machineOfItems(items).size, quantitiesFromItems(items).quantities.storage_pack)) return
+    await assertMachineHolds(workspaceId, target)
+}
+
+// What the machine holds today fits on the disk of `target`, with the storage the workspace was given.
+export async function assertMachineHolds(workspaceId: number, target: { machineSize: MachineSize; storagePacks: number }): Promise<void> {
     const [machine, { data: workspace }] = await Promise.all([readMachine(workspaceId), selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['gifted_storage_gib'] as const, { id: workspaceId })])
     const diskGib = machineDiskGib(target.machineSize, target.storagePacks, workspace?.gifted_storage_gib ?? 0)
     if (!machine || diskGib >= machine.diskGib || fitsOnDisk(machine.usedDiskGib, diskGib)) return

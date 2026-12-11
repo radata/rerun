@@ -20,7 +20,7 @@ vi.mock('@rerun/cloud/billing', async () => ({
 
 const { readAgentModels, setAgentModel } = await import('./agent-model.service')
 
-const ctx = { userId: 'u1', role: 'member', boxScope: 'all', workspace: { id: 7, subscription_status: 'active', is_sandbox: false } } as unknown as WorkspaceContext
+const ctx = { userId: 'u1', role: 'member', boxScope: 'all', workspace: { id: 7, subscription_status: 'active' } } as unknown as WorkspaceContext
 const actor = { kind: 'user', userId: 'u1', workspaceId: 7, role: 'member', boxScope: 'all' }
 const connection = (patch: object) => ({ id: 'claude', name: 'Claude', provider: 'claude-code', models: ['claude-opus-5-5'], extraModels: [], createdAt: '', connected: true, credentialRejected: false, planLimits: null, ...patch })
 

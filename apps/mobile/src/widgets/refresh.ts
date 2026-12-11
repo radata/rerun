@@ -1,19 +1,18 @@
+import type { Caller } from '@/api/client'
 import { fetchBoard } from '@/api/board'
 import { toHomeCoworkers } from '@/components/home/board'
-import { translatorFor } from '@/i18n/translator'
+import { currentBrandName, translatorFor } from '@/i18n/translator'
 
 import { facesDirectory, withDrawnFaces } from './activity-roster'
 import CrewWidget from './CrewWidget'
 import { crewWidgetPropsOf, EMPTY_CREW_WIDGET } from './crew-props'
 import { endCrewActivity, syncCrewActivity } from './live-activity'
 
-type Caller = { accessToken: string; workspaceId: number }
-
 // The crew read again by the app woken in the background, for the widgets and the Live Activity,
 // which would otherwise wait for the app to be opened.
 export async function refreshWidgets(caller: Caller): Promise<void> {
     const { agents, overview } = await fetchBoard(caller)
-    const props = withDrawnFaces(crewWidgetPropsOf(toHomeCoworkers(agents, overview), translatorFor('mobileHome'), facesDirectory))
+    const props = withDrawnFaces(crewWidgetPropsOf(toHomeCoworkers(agents, overview), translatorFor('mobileHome'), facesDirectory, currentBrandName()))
     CrewWidget.updateSnapshot(props)
     await syncCrewActivity(props)
 }

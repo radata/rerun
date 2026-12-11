@@ -247,7 +247,10 @@
         "slots": "由 {organization} 提供",
         "given": "由 {organization} 提供",
         "full": "所有帳號皆已使用",
+        "fullCoworkers": "所有 Slack 名額皆已使用",
         "askMore": "請 {organization} 新增一個帳號",
-        "disconnectDescription": "其 coworker 會立即失去 {provider} 工具。名額將空出給其他帳號。"
+        "askMoreCoworker": "請 {organization} 再新增一個 Slack 名額",
+        "disconnectDescription": "其 coworker 會立即失去 {provider} 工具。名額將空出給其他帳號。",
+        "disconnectDescriptionCoworker": "它會立即離開你的 Slack。它的名額會空出來，留給另一位同事。"
     }
 }

@@ -1,7 +1,6 @@
 {
     "loading": "Cargando...",
     "signIn": "Iniciar sesión",
-    "purchaseCancelled": "Compra cancelada",
     "help": {
         "label": "Ayuda",
         "contactSupport": "Contactar con soporte"
@@ -47,30 +46,14 @@
         "resize": "Cambiar tamaño del panel"
     },
     "paused": {
-        "title": "Workspace en pausa.",
         "paymentFailed": "Pago fallido, workspace en pausa.",
-        "saved": "Tus coworkers y sus datos están guardados.",
         "savedUntil": "Tus coworkers y sus datos están guardados hasta el {date}.",
-        "updatePayment": "Actualizar pago",
-        "subscribe": "Suscríbete para restaurar"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox archivado tras 30 días sin uso.",
-        "requested": "Reactivación solicitada.",
-        "declined": "Reactivación rechazada.",
-        "declinedHint": "Contáctanos si crees que es un error.",
-        "savedUntil": "Tus coworkers y sus datos están guardados hasta el {date}.",
-        "expired": "Sus datos guardados caducaron, una reactivación empieza con un sandbox vacío.",
-        "requestedReason": "Estamos revisando tu solicitud",
-        "request": "Solicitar reactivación"
+        "updatePayment": "Actualizar pago"
     },
     "restoring": {
-        "title": "Restaurando tu workspace…",
-        "waitingApproved": "Reactivación aprobada, eres el siguiente.",
         "waitingPaid": "Pago recibido, eres el siguiente.",
         "waitingHint": "Vuelve solo en unos minutos.",
         "failed": "Tu restauración necesita una revisión de nuestra parte.",
-        "failedApproved": "Ya nos avisaron y estamos recuperando tu sandbox a mano.",
         "failedPaid": "Pago recibido. Ya nos avisaron y estamos recuperando tu workspace a mano.",
         "steps": {
             "machine": "Máquina asignada",
@@ -83,7 +66,6 @@
         "defaultName": "Workspace",
         "rename": "Renombrar el workspace",
         "summary": {
-            "sandbox": "Sandbox de experto",
             "seats": "{count, plural, one {# puesto} other {# puestos}}",
             "unlimitedSeats": "puestos ilimitados",
             "limits": "{agents} coworkers · {seats}",
@@ -110,13 +92,6 @@
         "computers": "Computadoras",
         "servers": "Servidores",
         "newWorkspace": "Nuevo workspace",
-        "templates": "Templates",
-        "myTemplates": "Mis templates",
-        "newTemplate": "Nuevo template",
-        "expert": "Experto",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Preparando el sandbox…",
-        "publicProfile": "Perfil público",
         "admin": "Admin",
         "adminPanel": "Panel de admin",
         "account": "Cuenta",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "Centro de control",
         "description": "{named, select, yes {Ve a un agente, un ajuste o una conversación, o pregunta a {name}.} other {Ve a un agente, un ajuste o una conversación, o pregunta a tu Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Ve a un coworker, un ajuste o una conversación.",
         "back": "Atrás",
         "askRerun": "{named, select, yes {Pregunta a {name}} other {Pregunta a tu Chief of Staff}}",
         "quotedQuery": "“{query}”",
@@ -383,5 +359,44 @@
             "display": "Visualización",
             "desktop": "App de escritorio"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Copia de seguridad nocturna en curso",
+            "description": "Tus coworkers duermen mientras se guardan sus datos."
+        },
+        "updating": {
+            "title": "Actualizando tu máquina",
+            "description": "Tus coworkers reciben el último motor."
+        },
+        "restarting": {
+            "title": "Reiniciando tu máquina",
+            "description": "Tus coworkers despiertan en un momento."
+        },
+        "archived": {
+            "title": "Tu máquina está archivada",
+            "description": "Tus coworkers y sus datos están a salvo. Reactívala para despertarlos."
+        },
+        "restoring": {
+            "title": "Reactivando tu máquina",
+            "description": "Tus datos vuelven y luego tus coworkers despiertan."
+        },
+        "back": {
+            "title": "Tu máquina ha vuelto",
+            "description": "Tus coworkers están despiertos de nuevo."
+        },
+        "eta": "Volverá en unos {minutes, plural, one {# minuto} other {# minutos}}",
+        "etaSoon": "Volverá en un momento",
+        "etaUnknown": "Volverá en unos minutos",
+        "reactivate": "Reactivar",
+        "tile": {
+            "backup": "Dormido durante la copia de seguridad",
+            "updating": "Dormido durante la actualización",
+            "restarting": "Despertando tras el reinicio",
+            "archived": "Archivado con la máquina",
+            "restoring": "Despertando"
+        },
+        "modelWaiting": "Esperando a la máquina",
+        "composer": "Podrás enviar tu mensaje cuando la máquina vuelva."
     }
 }

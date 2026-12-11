@@ -168,7 +168,36 @@
             "confirm": "Khởi động lại"
         },
         "restarting": "Máy đang khởi động lại",
-        "summary": "{state}, ổ đĩa {percent}%"
+        "summary": "{state}, ổ đĩa {percent}%",
+        "size": {
+            "title": "Kích cỡ máy",
+            "description": "Máy mà {name} đang chạy: bộ nhớ, bộ xử lý và ổ đĩa.",
+            "rows": {
+                "organization": "Tổ chức của bạn trả",
+                "machine": "Máy"
+            },
+            "cost": {
+                "more": "Thêm {amount} mỗi tháng, từ hôm nay",
+                "less": "Bớt {amount} mỗi tháng, từ hóa đơn tiếp theo"
+            },
+            "grows": "Khởi động lại một lần, chưa đầy một phút",
+            "shrinks": "Chuyển sang máy mới, ngoại tuyến vài phút",
+            "keeps": "Tệp, coworker và cuộc trò chuyện đều được giữ nguyên.",
+            "move": "Chuyển sang {size}",
+            "tooFull": "Đang chứa {used} GB, quá nhiều cho {disk} GB.",
+            "resizing": "Đang đổi kích cỡ, sẵn sàng sau vài phút",
+            "changeSize": "Đổi kích cỡ"
+        },
+        "perf": {
+            "title": "Máy",
+            "now": "Hiện tại",
+            "day": "24 giờ qua",
+            "overloaded": "Quá tải {duration} trong 24 giờ qua{count, plural, =0 {} other { · # tác vụ thất bại}}",
+            "calm": "Không quá tải trong 24 giờ qua",
+            "notRunning": "Số liệu hiển thị khi máy chạy",
+            "ago": "24 giờ trước",
+            "nowTick": "Bây giờ"
+        }
     },
     "danger": {
         "archive": "Lưu trữ",
@@ -335,13 +364,6 @@
             "name": "Tên ảnh",
             "namePlaceholder": "Tên",
             "remove": "Xóa {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Hiển thị trong mọi workspace bạn vận hành.",
-            "chiefOfStaffInitials": "Nếu không có ảnh, nó sẽ hiện chữ cái đầu.",
-            "upload": "Tải lên",
-            "replace": "Thay thế",
-            "useInitials": "Dùng chữ cái đầu",
             "problems": {
                 "type": "{name} không phải ảnh PNG, JPEG hoặc WebP.",
                 "tooLarge": "{name} vượt quá {max} MB."
@@ -401,6 +423,22 @@
             "records": "Thêm các bản ghi này tại nơi bạn mua tên miền",
             "seen": "Chúng tôi thấy nó đã trỏ về đây",
             "https": "Mở được qua HTTPS"
+        },
+        "pages": {
+            "title": "Trang đã xuất bản",
+            "add": "Dùng tên miền của bạn",
+            "address": "trang-cua-ban.{hostname}",
+            "shared": "Tên miền dùng chung",
+            "own": "Tên miền của bạn",
+            "removeDescription": "Các trang sẽ quay về tên miền dùng chung. Liên kết của chúng dưới tên miền của bạn sẽ ngừng hoạt động.",
+            "dialog": {
+                "title": "Xuất bản trang dưới tên miền của bạn",
+                "description": "Mỗi trang khách hàng của bạn xuất bản đều có địa chỉ riêng dưới tên miền này.",
+                "domain": "Tên miền",
+                "invalid": "Hãy nhập một tên miền bắt đầu bằng pages., như pages.acme.com",
+                "apex": "Hãy dùng tên miền phụ, như pages.{hostname}",
+                "submit": "Thêm tên miền"
+            }
         },
         "email": {
             "title": "Email",
@@ -567,7 +605,6 @@
         "admin": "Quản trị",
         "search": "Tìm kiếm",
         "inbox": "Hộp thư",
-        "chief": "Chief of Staff",
         "credits": "Credit",
         "creditsLeft": "Còn {amount}",
         "tier": "Cân bằng",
@@ -581,7 +618,6 @@
         "optionSmall": "38 đội nhỏ",
         "optionHiring": "7 đội đang tuyển dụng",
         "lines": {
-            "chief": "Đã điểm danh buổi sáng xong.",
             "nova": "Bản nháp đã sẵn sàng: 900 từ, ba phần.",
             "ledger": "Hóa đơn tháng Mười",
             "pulse": "Duyệt các khách hàng tiềm năng ở Lyon",
@@ -731,6 +767,8 @@
         "monthly": "{amount} mỗi tháng",
         "perWorkspace": "{amount} mỗi workspace, chưa gồm thuế",
         "perWorkspaceAndApps": "{workspace} mỗi workspace và {apps} cho Ứng dụng Pro, chưa gồm thuế",
+        "perWorkspaceAndMachines": "{workspace} mỗi workspace và {machines} cho máy lớn hơn, chưa gồm thuế",
+        "perWorkspaceAppsAndMachines": "{workspace} mỗi workspace, {apps} cho Ứng dụng Pro và {machines} cho máy lớn hơn, chưa gồm thuế",
         "renews": "Gia hạn vào {date}",
         "pastDue": "Lần thanh toán gần nhất của bạn đã thất bại",
         "endsOn": "Kết thúc vào {date}",
@@ -1196,11 +1234,17 @@
         "discard": "Bỏ thay đổi",
         "fewer": "Bớt một tài khoản cho {app}",
         "more": "Thêm một tài khoản cho {app}",
+        "fewerCoworker": "Bớt một coworker cho {app}",
+        "moreCoworker": "Thêm một coworker cho {app}",
         "workspace": {
             "connected": "Đã kết nối {accounts}/{slots, plural, other {# tài khoản}}",
             "none": "Chưa kết nối tài khoản nào",
-            "hint": "{price} mỗi tài khoản mỗi tháng, cộng vào hóa đơn white label của bạn. Khách hàng của bạn kết nối tối đa số tài khoản này, dưới thương hiệu của bạn.",
-            "hintManual": "{price} mỗi tài khoản mỗi tháng, cộng vào hóa đơn hợp đồng của bạn. Khách hàng của bạn kết nối tối đa số tài khoản này, dưới thương hiệu của bạn."
+            "coworkers": "{coworkers}/{slots, plural, other {# coworker}} trong Slack",
+            "noCoworker": "Chưa có coworker nào trong Slack",
+            "price": "{price} mỗi tài khoản mỗi tháng",
+            "pricePerCoworker": "{price} mỗi coworker mỗi tháng",
+            "hint": "Được cộng vào hóa đơn white label của bạn mỗi tháng. Khách hàng của bạn dùng tối đa số bạn cấp, dưới thương hiệu của bạn.",
+            "hintManual": "Được cộng vào hóa đơn hợp đồng của bạn mỗi tháng. Khách hàng của bạn dùng tối đa số bạn cấp, dưới thương hiệu của bạn."
         }
     }
 }

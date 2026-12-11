@@ -213,20 +213,6 @@
             "finalizing": "Finalisation de l'abonnement"
         }
     },
-    "templatePurchase": {
-        "title": "Merci pour votre achat",
-        "waiting": "Finalisation de votre achat, cela ne prend qu'un instant.",
-        "timeout": "Votre paiement est passé. Il met plus de temps que d'habitude à apparaître, actualisez dans un instant.",
-        "fallbackTitle": "votre modèle",
-        "readyOne": "« {title} » est à vous. Prêt à placer son coworker ?",
-        "readyMany": "« {title} » est à vous. Prêt à placer ses {count} coworkers ?",
-        "needsPlan": "« {title} » est à vous. Un abonnement {brand} actif est nécessaire pour l'installer.",
-        "finalizing": "Finalisation de l'achat",
-        "close": "Fermer",
-        "placeOne": "Placer son coworker",
-        "placeMany": "Placer {count} coworkers",
-        "subscribe": "S'abonner"
-    },
     "checkout": {
         "trialEndFallback": "la fin de votre essai",
         "badge": {

@@ -9,15 +9,18 @@ import { Textarea } from '@/components/ui/textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useErrorText } from '@/hooks/useErrorText'
 import type { EngineMemory } from '@/lib/engine/types'
 import { BrainIcon, PlusIcon, SearchIcon, Trash2Icon, XIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
+import { MAX_MEMORY_CHARS } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
+import { toast } from 'sonner'
 
 type AgentPanelMemoriesProps = {
     agentId: string
@@ -70,6 +73,7 @@ function MemoryRow({ memory, deleteDisabledReason, onDelete }: { memory: EngineM
 export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
     const boxManageReason = useBoxManageReason(agentId)
     const t = useTranslations('agent.agentPanelMemories')
+    const errorText = useErrorText()
     const [memories, setMemories] = useState<EngineMemory[]>([])
     const [loading, setLoading] = useState(true)
     const [creating, setCreating] = useState(false)
@@ -95,8 +99,11 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
         load()
     }, [load])
 
+    const contentLength = content.trim().length
+    const tooLong = contentLength > MAX_MEMORY_CHARS
+
     const handleCreate = useCallback(async () => {
-        if (!content.trim()) return
+        if (!content.trim() || tooLong) return
         setSaving(true)
         const result = await createMemoryAction(agentId, {
             content: content.trim(),
@@ -110,8 +117,10 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
             setTags('')
             setCreating(false)
             load()
+        } else {
+            toast.error(errorText(result))
         }
-    }, [agentId, content, kind, tags, load])
+    }, [agentId, content, kind, tags, tooLong, load, errorText])
 
     const handleSearch = useCallback(async () => {
         if (!query.trim()) {
@@ -179,12 +188,13 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
 
             {creating && canManage && (
                 <div className="flex flex-col gap-2 p-3 border-b border-border bg-muted/30">
-                    <Textarea value={content} onChange={e => setContent(e.target.value)} placeholder={t('form.contentPlaceholder')} className="text-xs min-h-20" />
+                    <Textarea value={content} onChange={e => setContent(e.target.value)} placeholder={t('form.contentPlaceholder')} aria-invalid={tooLong || undefined} className="text-xs min-h-20 max-h-80" />
+                    {tooLong && <p className="text-xs text-destructive">{t('form.tooLong', { count: contentLength, max: MAX_MEMORY_CHARS })}</p>}
                     <div className="flex gap-2">
                         <Input hideRequired value={kind} onChange={e => setKind(e.target.value)} placeholder={t('form.kindPlaceholder')} className="h-8 text-xs" />
                         <Input hideRequired value={tags} onChange={e => setTags(e.target.value)} placeholder={t('form.tagsPlaceholder')} className="h-8 text-xs" />
                     </div>
-                    <Button size="sm" loading={saving} onClick={handleCreate} disabled={!content.trim()}>
+                    <Button size="sm" loading={saving} onClick={handleCreate} disabled={!content.trim() || tooLong}>
                         {t('form.save')}
                     </Button>
                 </div>

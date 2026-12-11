@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "ה-Rewind שלך ל-{year}",
+        "close": "סגירה",
+        "previous": "הקודם",
+        "next": "הבא",
+        "soundOn": "להפעיל מוזיקה",
+        "soundOff": "להשתיק מוזיקה"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "שנה של {workspace}",
+        "firstDays": "ה{days, plural, one {יום הראשון} two {# הימים הראשונים} other {# הימים הראשונים}} שלך עם {maker}",
+        "team": "{count, plural, one {עמית אחד} two {# עמיתים} other {# עמיתים}} בצוות"
+    },
+    "hours": {
+        "kicker": "זמן עבודה",
+        "unit": "שעות",
+        "weeks": "זה שווה ערך ל-{weeks, plural, one {שבוע עבודה מלא} two {# שבועות עבודה מלאים} other {# שבועות עבודה מלאים}}.",
+        "people": "זה שווה ערך ל-{people} אנשים שעובדים במשרה מלאה כל השנה.",
+        "runs": "ב-{runs} הרצות.",
+        "legend": "כל דמות היא אדם אחד שעובד במשרה מלאה במשך שנה"
+    },
+    "night": {
+        "kicker": "בזמן שישנת",
+        "unit": "הרצות בין 23:00 ל-7:00",
+        "share": "{percent}% מכל מה שהצוות שלך עשה.",
+        "midnight": "00:00",
+        "noon": "12:00"
+    },
+    "mvp": {
+        "kicker": "עמית השנה",
+        "runs": "{runs} הרצות · {hours} שעות",
+        "busiest": "היום העמוס ביותר: {date}, {runs} הרצות",
+        "rest": "שאר הצוות"
+    },
+    "marathon": {
+        "kicker": "המרתון",
+        "lead": "{coworker} עבד במשך",
+        "on": "על משימה אחת"
+    },
+    "apps": {
+        "kicker": "הכלים שלך",
+        "title": "השתמשו ב-{app} {calls} פעמים",
+        "calls": "{calls} קריאות"
+    },
+    "reading": {
+        "kicker": "קריאה וכתיבה",
+        "pages": "דפי אינטרנט נקראו",
+        "words": "מילים נכתבו",
+        "books": "באורך של {books, plural, one {עותק אחד} two {# עותקים} other {# עותקים}} של \"מלחמה ושלום\".",
+        "files": "{files} קבצים נמסרו"
+    },
+    "memory": {
+        "kicker": "מה שהם זוכרים הכי טוב",
+        "recalls": "{coworker} שלף את זה {recalls} פעמים"
+    },
+    "persona": {
+        "kicker": "הצוות שלך הוא",
+        "top": "בין {percent}% המובילים ב-{maker}",
+        "night-shift": {
+            "title": "משמרת הלילה",
+            "line": "רוב העבודה קורית כשהאורות כבויים."
+        },
+        "lead-machine": {
+            "title": "מכונת הלידים",
+            "line": "לידים נכנסים, צנרת יוצאת, בכל יום."
+        },
+        "conductor": {
+            "title": "המנצח",
+            "line": "עמיתים מעבירים עבודה זה לזה כמו תזמורת."
+        },
+        "researcher": {
+            "title": "החוקר",
+            "line": "קורא הכול, ואז כותב."
+        }
+    },
+    "share": {
+        "kicker": "לשתף את ה-Rewind שלך",
+        "download": "להוריד",
+        "copyLink": "להעתיק קישור",
+        "share": "לשתף",
+        "hours": "שעות עבודה",
+        "runs": "הרצות",
+        "mvp": "עמית השנה",
+        "apps": "האפליקציות המובילות",
+        "made": "נוצר עם {maker}",
+        "shareTitle": "ה-Rewind שלנו ל-{year}",
+        "copied": "הקישור הועתק",
+        "copyFailed": "לא ניתן היה להעתיק את הקישור.",
+        "shareFailed": "לא ניתן היה לעדכן את הקישור. נסה שוב.",
+        "downloadFailed": "לא ניתן היה ליצור את הכרטיס. נסה שוב.",
+        "stopSharing": "להפסיק לשתף",
+        "stopped": "הקישור הציבורי כבוי",
+        "publicTitle": "להפוך את ה-Rewind שלך לציבורי?",
+        "publicDescription": "כל מי שיש לו את הקישור יראה את סיפור השנה שלך: שעות, הרצות, עמיתים ואפליקציות. זיכרון השנה נשאר פרטי. אפשר לכבות את הקישור בכל עת.",
+        "publicConfirm": "להפוך לציבורי"
+    },
+    "corner": {
+        "title": "ה-Rewind שלך ל-{year} מוכן",
+        "dismiss": "להסתיר",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "ה-Rewind של {workspace} ל-{year}",
+        "description": "{hours, plural, one {שעת עבודה אחת} two {# שעות עבודה} other {# שעות עבודה}} ו{runs, plural, one {הרצה אחת} two {# הרצות} other {# הרצות}}, מסופרות כסיפור."
+    }
+}

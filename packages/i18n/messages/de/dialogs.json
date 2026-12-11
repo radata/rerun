@@ -348,7 +348,6 @@
         "description": "Sieh dir an, was diese Vorlage installiert, und platziere ihre Coworker dann auf deinem Board."
     },
     "createTemplate": {
-        "defaultDescription": "Entwirf eine Vorlage aus deiner Sandbox. Das Rerun-Team prüft sie, bevor sie live geht.",
         "title": "Neue Vorlage",
         "doneLabel": "Vorlage öffnen",
         "titleField": "Titel",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · Die öffentliche Adresse ergibt sich aus dem Titel.",
         "titleRequired": "Ein Titel ist erforderlich",
         "continue": "Weiter"
-    },
-    "expertProfile": {
-        "title": "Dein öffentliches Profil",
-        "submit": "Speichern & veröffentlichen",
-        "submitting": "Wird gespeichert…",
-        "saved": "Dein öffentliches Profil wurde aktualisiert."
     },
     "apiKeys": {
         "title": "API-Schlüssel",
@@ -735,33 +728,6 @@
         "subtitle": "Heute sind zu viele Teams dazugekommen und alle Maschinen sind belegt. Du stehst auf der Warteliste: Deine Antworten sind gespeichert, und diese Seite schaltet sich von selbst frei, sobald eine Maschine frei wird.",
         "signedInAs": "Angemeldet als <b>{email}</b>",
         "signOut": "Abmelden"
-    },
-    "sandboxReactivation": {
-        "title": "Reaktivierung anfragen",
-        "description": "Deine Sandbox kommt zurück, sobald wir deine Anfrage genehmigt haben.",
-        "asideTitle": "Warum wurde meine Sandbox archiviert?",
-        "points": {
-            "archived": {
-                "label": "Nach 30 Tagen ohne Nutzung archiviert",
-                "description": "Eine Sandbox hält eine Maschine am Laufen, eine ungeöffnete gibt sie also frei."
-            },
-            "kept": {
-                "label": "Nichts wurde weggeworfen",
-                "description": "Deine Coworker, ihr Gedächtnis und ihre Dateien sind im Archiv gespeichert."
-            },
-            "reviewed": {
-                "label": "Wir prüfen jede Anfrage",
-                "description": "Erzähl uns, was du baust, und wir holen deine Sandbox zurück."
-            },
-            "restored": {
-                "label": "Zurück wie du sie verlassen hast",
-                "description": "Nach der Genehmigung dauert die Wiederherstellung ein paar Minuten."
-            }
-        },
-        "noteLabel": "Was möchtest du bauen?",
-        "noteHint": "Ein, zwei Sätze reichen.",
-        "submit": "Anfrage senden",
-        "failed": "Deine Anfrage konnte nicht gesendet werden. Versuch es noch mal."
     },
     "paidApp": {
         "slotAdded": "Platz zu deinem Tarif hinzugefügt.",

@@ -1,6 +1,6 @@
 import 'server-only'
 
-// A write that only says "still alive" (a key in use, a sandbox at work) goes out at most once per
+// A write that only says "still alive" (a key in use) goes out at most once per
 // interval, remembered in this process only. Another process keeps its own memory, so the worst case
 // is a few more writes, never fewer than one per interval.
 const MAX_ENTRIES = 10_000

@@ -14,6 +14,8 @@ import { PinnedRowLabel, PinToggle, type PinnedRow } from '@/components/agent/Mo
 import { ModelRowMenu, useHoverSubmenu } from '@/components/agent/ModelRowMenu'
 import { usePinnedModels } from '@/hooks/usePinnedModels'
 import { useClaudePlanOffered } from '@/components/connections/NoPlanNotice'
+import { MachineWaitPill } from '@/components/machine/MachineTransition'
+import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { IntelligenceLevel } from '@/components/ui/intelligence-level'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
@@ -112,6 +114,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     const openedOnRequestRef = useRef(false)
     const { availableGroups, connectionOf, pinnedModel, pinnedConnectionId, pinnedEffort, resolvedModel, resolvedConnectionId, followsBoxDefault, supportsBoxDefault, boxDefaultPick, setDefault, followBoxDefault, refreshConnections, loading } =
         useAvailableModels(agentId)
+    const machineAway = useMachineAway()
     const { selection, select } = useAgentModel(agentId, conversationId)
     const { shown: confirming, key: confirmationKey, confirm: confirmChange } = useModelConfirmation()
     const errorText = useErrorText()
@@ -285,6 +288,8 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     )
 
     if (!features.modelPicker) return null
+
+    if (loading && machineAway) return <MachineWaitPill state={machineAway} />
 
     if (loading) {
         return (

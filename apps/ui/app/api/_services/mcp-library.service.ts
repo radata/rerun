@@ -3,7 +3,6 @@ import 'server-only'
 import { assertSpaceAccess, type Actor } from '@/app/api/_auth/access'
 import { asString, requireString } from '@/lib/mcp/args'
 import { MAX_LIBRARY_RESULTS } from '@/lib/mcp/library-tools'
-import { templateAccessByWorkspace } from '@/lib/templates/entitlement'
 import { installTemplate } from '@/lib/templates/install'
 import { assertTemplateInstallable } from '@/lib/templates/install-guard'
 import { toLibraryTemplates, type LibraryTemplate } from '@/lib/templates/library'
@@ -20,8 +19,6 @@ function templateView(template: LibraryTemplate) {
         coworkers: template.archiveAgentNames,
         apps: template.connectors.map(connector => connector.slug),
         setupMinutes: template.setupMinutes,
-        pricing: template.pricing,
-        owned: template.owned,
     }
 }
 
@@ -29,17 +26,14 @@ const userOf = (actor: Actor) => (actor.kind === 'user' ? actor.userId : null)
 const staffOf = (actor: Actor) => actor.kind === 'user' && !!actor.organizationStaff
 
 // As the library shows it to this workspace: what can be installed (a template with coworkers to
-// copy), and for a workspace an organization manages, only what it already holds among what its
-// organization lets it see.
+// copy), among what its organization lets it see when one manages it.
 async function searchLibrary(actor: Actor, args: Record<string, unknown>) {
     const supabase = createServiceRoleClient()
     const category = asString(args.category)
     const query = asString(args.query)?.toLowerCase()
     const scope = await libraryScopeOf(supabase, { workspaceId: actor.workspaceId, organizationStaff: staffOf(actor), userId: userOf(actor) })
-    const [rows, access] = await Promise.all([libraryRowsInScope(supabase, scope), templateAccessByWorkspace(supabase, actor.workspaceId)])
-    const managed = !!scope.organizationId
-    const matching = toLibraryTemplates(rows, userOf(actor), access)
-        .filter(template => template.archiveAgentNames.length > 0 && (!managed || template.owned))
+    const matching = toLibraryTemplates(await libraryRowsInScope(supabase, scope))
+        .filter(template => template.archiveAgentNames.length > 0)
         .filter(template => !category || template.category === category)
         .filter(template => !query || `${template.title} ${template.tagline} ${template.tags.join(' ')}`.toLowerCase().includes(query))
         .sort((a, b) => Number(b.featured) - Number(a.featured))

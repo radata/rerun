@@ -761,5 +761,11 @@
         },
         "captureGone": "הצילום כבר לא נשמר",
         "captureAlt": "החלון שהעמית ראה"
+    },
+    "audio": {
+        "play": "להפעיל את {name}",
+        "pause": "להשהות את {name}",
+        "seek": "לדלג בתוך {name}",
+        "download": "להוריד את {name}"
     }
 }

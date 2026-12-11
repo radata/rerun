@@ -12,6 +12,7 @@ import { Icon } from '@/components/ui/Icon'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
+import { useBrandName } from '@/data/useBrand'
 
 import { ConnectionBadge, LOGO_TILE, ProviderRow, ReadOnlyNote, SheetFrame, UsageBar } from './bits'
 import { signsIn } from './routes'
@@ -80,8 +81,9 @@ function DefaultCard({ view, readOnly, onChange, onFix }: { view: AiConnectionsV
     const creditGone = source?.status === 'credit_used_up'
     const canChange = view.connections.some(connection => connection.status === 'connected')
     const t = useTranslations('mobileProviders.list')
+    const brandName = useBrandName()
     const subtitle = !broken
-        ? t('via', { name: source?.name ?? 'Rerun' })
+        ? t('via', { name: source?.name ?? brandName })
         : creditGone
           ? canChange
               ? t('creditsUsedUpPickModel', { backOn: view.credit.backOn })

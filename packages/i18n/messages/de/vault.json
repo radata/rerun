@@ -78,6 +78,7 @@
         "moreScopes": "Ein Coworker braucht {count, plural, one {eine Berechtigung} other {# Berechtigungen}}, die {name} nicht erteilt hat. Verbinden Sie es erneut, um sie zu erlauben.",
         "notSetUp": "{name} ist noch nicht eingerichtet.",
         "reconnect": "Neu verbinden",
+        "changeCredentials": "Zugangsdaten ändern",
         "everyone": "Alle Coworker",
         "everyoneHint": "Später hinzugefügte Coworker bekommen sie auch.",
         "coworkers": "Coworker",
@@ -138,7 +139,22 @@
         "addServers": "{count} Server hinzufügen",
         "incomplete": "Gib jedem Server einen Namen und eine Adresse oder einen Befehl",
         "partlyAdded": "{count, plural, one {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}} other {# Server hinzugefügt, der nächste ist fehlgeschlagen: {reason}}}",
-        "addHeader": "Header hinzufügen"
+        "addHeader": "Header hinzufügen",
+        "auth": {
+            "key": "API-Schlüssel",
+            "keyPlaceholder": "Schlüssel einfügen",
+            "keyHint": "Wird bei jedem Aufruf gesendet. Keine Anmeldung im Browser.",
+            "emptyKeyHint": "Leer lassen, um dich im Browser anzumelden, falls der Server danach fragt.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "In der Adresse",
+                "bearerShort": "Bearer",
+                "queryShort": "In der URL"
+            },
+            "param": "Parametername",
+            "useHeaders": "Stattdessen eigene Header verwenden",
+            "useKey": "Stattdessen einen API-Schlüssel verwenden"
+        }
     },
     "editMcp": {
         "title": "Server",

@@ -16,7 +16,11 @@ import { FOREMAN_COLUMN_QUERY, loadForemanOpen } from '@/lib/foreman-open'
 import { useResolvedIsMobile } from '@rerun/ui/primitives'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
-import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
+import { ForemanSurfaceSync } from '@/components/foreman/useForemanSurface'
+import { useBrand } from '@/components/brand/BrandProvider'
+import { hasChiefOfStaff } from '@rerun/contracts'
 
 /**
  * The dashboard frame: the board card and, docked to its right or left, the orb's chat. Docked,
@@ -34,7 +38,8 @@ import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
  */
 export function BoardChatSplit({ initialOpen, initialPlacement, children }: { initialOpen: boolean | null; initialPlacement: ForemanPlacement | null; children: ReactNode }) {
     useForemanThreadsSync()
-    const visible = useForemanStore(selectForemanVisible)
+    const visible = useForemanVisible()
+    const chiefOfStaff = hasChiefOfStaff(useBrand())
     const requested = useForemanStore(state => state.open)
     const resolved = requested ?? initialOpen
     // The Simple view, from `md`: the column takes the middle beside the list, and only while no coworker
@@ -105,9 +110,8 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
                     'grid flex-1 min-h-0 w-full grid-cols-1 grid-rows-[minmax(0,1fr)] duration-300 ease-in-out',
                     // Read from the hook rather than written `motion-reduce:md:transition-none`,
                     // whose two variants are only told apart by source order.
-                    visible && (reduceMotion ? 'md:transition-none' : 'md:transition-[grid-template-columns]'),
-                    // While the list is dragged its track follows the pointer, not an animation.
-                    'in-data-resizing:md:transition-none',
+                    // In the Simple view the Chief of Staff takes the middle in place, as a coworker does (RER-356).
+                    visible && (reduceMotion || simple ? 'md:transition-none' : 'md:transition-[grid-template-columns]'),
                     // Tracks, never a custom property: without `@property` a CSS variable is not
                     // interpolated and the column would jump instead of opening. Always three, one
                     // on each side of the board, so going from one dock to the other stays an
@@ -127,9 +131,13 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
                 <div className={cn('min-w-0 bg-background md:rounded-3xl md:border md:border-border md:shadow overflow-hidden md:overflow-auto h-full', visible && 'md:col-start-2 md:row-start-1', simple && open && 'md:rounded-e-none')}>{children}</div>
                 {/* Signing in to another account without reloading starts from a fresh column,
                     which re-reads that account's phase and conversation. */}
-                <div className={visible ? 'contents' : 'hidden'}>
-                    <ForemanColumn key={accountSwitches} open={open} placement={placement} pinned={simple} />
-                </div>
+                {chiefOfStaff ? (
+                    <div className={visible ? 'contents' : 'hidden'}>
+                        <ForemanColumn key={accountSwitches} open={open} placement={placement} pinned={simple} />
+                    </div>
+                ) : (
+                    <ForemanSurfaceSync key={accountSwitches} />
+                )}
             </div>
             {visible && <ForemanDropPreview />}
             <AppBootCover />

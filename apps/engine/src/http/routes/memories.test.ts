@@ -13,6 +13,7 @@ const { writeAgentConfig } = await import('../../agents/config-write.js')
 const { agentDir } = await import('../../config/paths.js')
 const { writeMemoryFile } = await import('../../memory/files.js')
 const { getSystemDb } = await import('../../db/systemDb.js')
+const { MAX_MEMORY_CHARS } = await import('@rerun/contracts')
 
 const id = 'memoryagent'
 const app = createServer()
@@ -57,6 +58,18 @@ describe('agent memories over HTTP', () => {
 
     it('rejects an empty memory', async () => {
         expect((await send('POST', '', { content: '' })).status).toBe(400)
+    })
+
+    // A pasted document of 5 MB made every run that recalled it fail at the provider (RER-980).
+    it('refuses a memory over the cap and writes nothing, and keeps one at the cap', async () => {
+        const before = (await list()).length
+        const res = await send('POST', '', { content: 'x'.repeat(MAX_MEMORY_CHARS + 1) })
+        expect(res.status).toBe(400)
+        expect(((await res.json()) as { error: string }).error).toContain(`${MAX_MEMORY_CHARS} characters at most`)
+        expect(await list()).toHaveLength(before)
+
+        await remember('y'.repeat(MAX_MEMORY_CHARS))
+        expect(await list()).toHaveLength(before + 1)
     })
 
     it('404s when writing to an unknown agent', async () => {
@@ -120,6 +133,12 @@ describe('agent memories over HTTP', () => {
         const memoryId = await remember('Keep me as I am')
         expect((await send('PATCH', `/${memoryId}`, { content: '   ' })).status).toBe(400)
         expect((await list()).find(m => m.id === memoryId)?.content).toBe('Keep me as I am')
+    })
+
+    it('refuses a rewrite over the cap and keeps the memory as it was', async () => {
+        const memoryId = await remember('Short and sweet')
+        expect((await send('PATCH', `/${memoryId}`, { content: 'x'.repeat(MAX_MEMORY_CHARS + 1) })).status).toBe(400)
+        expect((await list()).find(m => m.id === memoryId)?.content).toBe('Short and sweet')
     })
 
     it('deletes one memory', async () => {

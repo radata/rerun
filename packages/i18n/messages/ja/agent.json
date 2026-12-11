@@ -30,10 +30,6 @@
         "title": "スレッド",
         "newThread": "新しいスレッド",
         "close": "閉じる",
-        "filters": {
-            "all": "すべて",
-            "needs": "対応待ち"
-        },
         "places": {
             "needsYou": "対応待ち",
             "chats": "チャット",
@@ -51,6 +47,7 @@
         "emptyChats": "チャットはまだありません。",
         "emptyThreads": "スレッドはまだありません。",
         "running": "実行中",
+        "notOpened": "未読",
         "startedBy": "{name}が開始",
         "moreFor": "{title}のその他の操作",
         "loadOlderFailed": "以前のスレッドを読み込めませんでした。もう一度お試しください",
@@ -105,16 +102,15 @@
             "monitoring": "モニタリング",
             "logs": "ログ",
             "settings": "一般",
-            "tools": "機能",
-            "setup": "インストール"
+            "tools": "機能"
         }
     },
     "openChatsTabs": {
         "closeTab": "{title}を閉じる",
         "closeTabMenu": "タブを閉じる",
+        "closeOtherTabs": "他のタブを閉じる",
         "newThread": "新しいスレッド",
-        "general": "全般",
-        "moreTabs": "{count, plural, other {開いているスレッドがほかに#件}}"
+        "general": "全般"
     },
     "resumeChat": {
         "continue": "<name>{title}</name>を<verb>続ける</verb>",
@@ -938,10 +934,6 @@
             "label": "ログ",
             "description": "アクティビティと実行のログ"
         },
-        "setup": {
-            "label": "インストール",
-            "description": "誰かが初めてインストールしたときに、このコワーカーが行うこと"
-        },
         "settings": {
             "label": "設定",
             "description": "このコワーカーを設定"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "お支払い情報を更新すると、{name}は止まったところからそのまま再開します。",
             "updatePayment": "支払い情報を更新",
             "subscribe": "購読して復元"
-        },
-        "sandboxArchived": {
-            "title": "サンドボックスとともに{name}はアーカイブされています",
-            "requestReactivation": "ボードから再有効化をリクエストすると、{name}は止まったところからそのまま再開します。"
         },
         "restoring": {
             "title": "{name}はまもなく戻ります",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "このコワーカーはまだ設定されていません",
         "setUp": "設定する"
-    },
-    "agentPanelSetup": {
-        "unreachable": "このコワーカーのエンジンに接続できませんでした。",
-        "saveFailed": "保存できませんでした",
-        "intro": "このエージェントのコピーは、認証情報も接続も一切ない状態で他の人のアカウントに届きます。この手順は、その人が初めて開いたときにコピーが自分で実行する内容です。",
-        "saved": "保存しました",
-        "saving": "保存中...",
-        "save": "保存"
     },
     "agentPanelSettings": {
         "unreachable": "このコワーカーのエンジンに接続できませんでした。",
@@ -1219,7 +1199,7 @@
             "description": "コワーカーのすべての実行がここに記録されるため、何をなぜ行ったのかをステップごとに確認できます。"
         },
         "tokens": "{total}トークン",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "キャッシュ書き込み{total}",
         "stepCount": "{count, plural, other {#ステップ}}",
         "step": "ステップ{number}",
         "noSteps": "この実行で記録されたステップはありません。",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "ユーザーは簡潔な回答を好む。",
             "kindPlaceholder": "種類（例：preference）",
             "tagsPlaceholder": "タグ（カンマ区切り）",
-            "save": "メモリを保存"
+            "save": "メモリを保存",
+            "tooLong": "{count, number} / {max, number}文字。このテキストを複数のメモリに分けてください。"
         },
         "empty": {
             "noMatches": "一致するものはありません",

@@ -39,7 +39,7 @@ const source = (patch: Partial<BoxConnection>): BoxConnection => ({
 })
 
 const rerun = source({ id: RERUN_CONNECTION_ID, name: 'Rerun', provider: 'rerun', models: [RERUN_MODELS.balanced] })
-const contextOf = (workspace: object) => ({ userId: 'u1', supabase: {}, workspace: { id: 7, subscription_status: 'active', is_sandbox: false, organization_id: null, ...workspace } }) as unknown as WorkspaceContext
+const contextOf = (workspace: object) => ({ userId: 'u1', supabase: {}, workspace: { id: 7, subscription_status: 'active', organization_id: null, ...workspace } }) as unknown as WorkspaceContext
 
 describe('the AI providers the app lists', () => {
     beforeEach(() => {

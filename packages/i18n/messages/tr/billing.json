@@ -213,20 +213,6 @@
             "finalizing": "Abonelik tamamlanıyor"
         }
     },
-    "templatePurchase": {
-        "title": "Satın aldığınız için teşekkürler",
-        "waiting": "Satın alma işleminiz tamamlanıyor, bu yalnızca bir dakika sürer.",
-        "timeout": "Ödemeniz geçti. Görünmesi her zamankinden uzun sürüyor, birazdan sayfayı yenileyin.",
-        "fallbackTitle": "şablonunuz",
-        "readyOne": "\"{title}\" artık sizin. Coworker'ını yerleştirmeye hazır mısınız?",
-        "readyMany": "\"{title}\" artık sizin. {count} coworker'ını yerleştirmeye hazır mısınız?",
-        "needsPlan": "\"{title}\" artık sizin. Kurmak için aktif bir {brand} planı gerekir.",
-        "finalizing": "Satın alma tamamlanıyor",
-        "close": "Kapat",
-        "placeOne": "Coworker'ını yerleştir",
-        "placeMany": "{count} coworker'ı yerleştir",
-        "subscribe": "Abone ol"
-    },
     "checkout": {
         "trialEndFallback": "deneme bitiş",
         "badge": {

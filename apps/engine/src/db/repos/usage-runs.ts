@@ -14,6 +14,8 @@ type Row = {
     model: string | null
     input_tokens: number | null
     output_tokens: number | null
+    cached_input_tokens: number | null
+    cache_write_tokens: number | null
     cost_micros: number | null
     starter_kind: string | null
     starter_id: string | null
@@ -44,7 +46,7 @@ async function agentRuns(agentId: string, query: UsageRunsWindow): Promise<Row[]
     const where = query.since ? `(${window} AND (r.started_at >= ? OR r.status = 'running')) OR r.finished_at >= ?` : window
     const result = await client.execute({
         sql: `SELECT r.id, r.agent_id, r.status, r.started_at, r.finished_at, r.provider, r.model, r.input_tokens, r.output_tokens,
-                     r.cost_micros, r.starter_kind, r.starter_id, r.trigger_source, r.trigger_slug,
+                     r.cached_input_tokens, r.cache_write_tokens, r.cost_micros, r.starter_kind, r.starter_id, r.trigger_source, r.trigger_slug,
                      s.source AS session_source, s.origin_agent_id
               FROM runs r LEFT JOIN sessions s ON s.id = r.session_id
               WHERE ${where}
@@ -82,6 +84,8 @@ export async function listUsageRuns(agentIds: string[], query: UsageRunsWindow):
             model: row.model,
             inputTokens: Number(row.input_tokens ?? 0),
             outputTokens: Number(row.output_tokens ?? 0),
+            cachedInputTokens: Number(row.cached_input_tokens ?? 0),
+            cacheWriteTokens: Number(row.cache_write_tokens ?? 0),
             costMicros: row.cost_micros === null ? null : Number(row.cost_micros),
             starterKind: starter.kind,
             starterId: starter.id,

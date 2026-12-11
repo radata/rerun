@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" כבר לא זמינה",
-        "buyFailed": "לא ניתן היה לרכוש את \"{title}\"",
         "alreadyOnBoard": "\"{title}\" כבר נמצאת בלוח שלך",
         "alreadyOnBoardHint": "העמיתים שלה נפתחים במקום שבו השארת אותם.",
         "notImported": "לא ניתן היה לייבא את {name}.",
@@ -18,17 +17,6 @@
         "settingUp": "מגדירים את \"{title}\"",
         "settingUpHint": "העמיתים שלך יופיעו בלוח בעוד רגע.",
         "setUpFailed": "לא ניתן היה להגדיר את \"{title}\""
-    },
-    "price": {
-        "free": "חינם",
-        "monthly": "{amount} לחודש",
-        "useForFree": "להשתמש בחינם",
-        "hire": "{count, plural, one {לגייס את העמית הזה · {price}} two {לגייס את שני העמיתים האלה · {price}} other {לגייס את # העמיתים האלה · {price}}}",
-        "hireCard": "לגייס · {price}",
-        "purchased": "נרכשה",
-        "expired": "פג תוקף",
-        "install": "להתקין",
-        "renew": "לחדש"
     },
     "connectors": {
         "none": "לא נדרשות אפליקציות",
@@ -50,7 +38,6 @@
         "more": "+{count} נוספים"
     },
     "detail": {
-        "price": "מחיר",
         "coworkers": "עמיתים",
         "useCases": "שימושים",
         "alsoDoes": "{coworker} עושה גם",
@@ -62,8 +49,7 @@
         "whatYouNeed": "מה תצטרך",
         "carousel": "עמיתים בתבנית הזו",
         "securityTitle": "אבטחה",
-        "securityBody": "פרטי הגישה והמידע הפרטי הוסרו מהתבנית הזו. האפליקציות מגיעות מנותקות, ואתה מאשר אותן אחרי הייבוא.",
-        "cancelAnytime": "אפשר לבטל בכל עת מהגדרות החיוב."
+        "securityBody": "פרטי הגישה והמידע הפרטי הוסרו מהתבנית הזו. האפליקציות מגיעות מנותקות, ואתה מאשר אותן אחרי הייבוא."
     },
     "library": {
         "title": "ספריית תבניות",
@@ -289,206 +275,6 @@
             "done": "סיום"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "עמיתים ({count})",
-            "empty": "עדיין לא נלכד עמית. לכוד אחד מארגז החול שלך כדי שאנשים יוכלו להתקין את ההגדרה הזו.",
-            "noRole": "עדיין אין תפקיד",
-            "connectors": "{count, plural, one {מחבר אחד} two {שני מחברים} other {# מחברים}}",
-            "setup": {
-                "guided": "התקנה מודרכת",
-                "none": "ללא התקנה",
-                "missing": "חסרה תשובת התקנה"
-            },
-            "removeTitle": "להסיר את {name}?",
-            "removeDescription": "גם הארכיון שנלכד מהתיקייה שלו נמחק. כדי להוסיף את העמית שוב צריך ללכוד אותו מחדש.",
-            "removeConfirm": "להסיר",
-            "removeLabel": "להסיר את {name}",
-            "capture": "ללכוד מארגז החול שלך",
-            "removeNote": "הסרת עמית מוחקת גם את הארכיון שנלכד מהתיקייה שלו. כדי להוסיף אותו שוב צריך ללכוד אותו מחדש."
-        },
-        "list": {
-            "newTemplate": "תבנית חדשה",
-            "emptyTitle": "עדיין אין תבניות",
-            "emptyDescription": "תאר הגדרת עמיתים פעם אחת, ואנחנו נבדוק אותה לפני שהיא מגיעה למרקטפלייס."
-        },
-        "row": {
-            "agents": "{count, plural, one {סוכן אחד} two {שני סוכנים} other {# סוכנים}}"
-        },
-        "tabs": {
-            "details": "פרטים",
-            "pricing": "תמחור",
-            "media": "מדיה",
-            "faq": "שאלות נפוצות",
-            "agents": "עמיתים"
-        },
-        "dialog": {
-            "title": "התבניות שלי",
-            "description": "צור טיוטת תבנית מארגז החול שלך, ואז העבר אותה אלינו. אנחנו בודקים אותה לפני שהיא עולה לאוויר.",
-            "pickTitle": "בחר תבנית",
-            "pickDescription": "או התחל תבנית חדשה כדי ללכוד לתוכה עמית מארגז החול שלך."
-        },
-        "toasts": {
-            "saved": "התבנית נשמרה.",
-            "submitted": "נשלח. נחזור אליך."
-        },
-        "footer": {
-            "requirements": {
-                "title": "כותרת",
-                "tagline": "שורת תיאור",
-                "description": "תיאור",
-                "metaDescription": "תיאור מטא של {min} עד {max} תווים",
-                "agent": "לפחות עמית אחד שנלכד",
-                "installAnswers": "תשובת התקנה לכל עמית",
-                "payouts": "חשבון Stripe שיכול לקבל תשלומים"
-            },
-            "live": "התבנית הזו פעילה במרקטפלייס. פנה לצוות Rerun כדי לשנות אותה.",
-            "inReview": "אנחנו בודקים את התבנית הזו. משוך אותה כדי להמשיך לערוך.",
-            "withdraw": "למשוך",
-            "completeChecklist": "השלם קודם את רשימת הבדיקה",
-            "saveFirst": "שמור קודם את השינויים",
-            "sentBack": "החזרנו את התבנית הזו",
-            "deleteTitle": "למחוק את התבנית הזו לצמיתות?",
-            "deleteDescription": "התבנית, המדיה שלה וכל העמיתים שנלכדו עבורה יוסרו. אי אפשר לבטל את הפעולה.",
-            "deleteTooltip": "למחוק את התבנית הזו לצמיתות",
-            "deleteLabel": "למחוק תבנית",
-            "checklistLabel": "רשימת בדיקה להגשה: {met} מתוך {total} הושלמו",
-            "ready": "מוכנה להגשה",
-            "checklistHint": "מה תבנית צריכה לפני שאנחנו בודקים אותה.",
-            "setUpPayouts": "להגדיר תשלומים",
-            "save": "לשמור",
-            "submit": "להגיש לבדיקה"
-        }
-    },
-    "pricing": {
-        "title": "תמחור",
-        "models": {
-            "free": "חינם",
-            "one_time": "רכישה חד-פעמית",
-            "recurring": "מנוי חודשי"
-        },
-        "helpers": {
-            "free": "כל מי שיש לו תוכנית Rerun יכול להתקין אותה.",
-            "one_time": "חיוב חד-פעמי. הקונה שומר אותה לתמיד.",
-            "recurring": "חיוב כל חודש. הגישה מסתיימת כשהקונה מבטל."
-        },
-        "modelHelp": "{helper} הקונים עדיין צריכים תוכנית Rerun פעילה כדי להתקין תבנית.",
-        "priceLabel": "מחיר (USD)",
-        "priceHelp": "מינימום {min}. שינוי מאוחר יותר חל רק על קונים חדשים.",
-        "payoutsTitle": "התשלומים לא מופעלים",
-        "payoutsBody": "אפשר לשמור את המחיר הזה עכשיו, אבל אי אפשר להגיש תבנית בתשלום לבדיקה עד שתשלומי Stripe יופעלו.",
-        "setUpPayouts": "להגדיר תשלומים",
-        "payout": {
-            "yourPrice": "המחיר שלך{recurring, select, true { לחודש} other {}}",
-            "fee": "עמלת Rerun ({fee})",
-            "earn": "אתה מרוויח{recurring, select, true { לחודש} other {}}",
-            "vat": "מע״מ מתווסף למחיר שלך בקופה ומשולם על ידי הקונה, כך שהוא אף פעם לא יורד מהחלק שלך. מה שאתה מרוויח זהה בכל מקום שבו הם נמצאים."
-        }
-    },
-    "payouts": {
-        "expired": "קישור ההגדרה שלך פג, פותחים את Stripe מחדש.",
-        "title": "תשלומים",
-        "subtitle": "לאן מגיע הכסף מהתבניות בתשלום שלך.",
-        "yourPrice": "המחיר שלך",
-        "yourPriceValue": "אתה קובע אותו לכל תבנית, לא כולל מע״מ",
-        "commission": "עמלת Rerun",
-        "schedule": "לוח זמנים לתשלומים",
-        "scheduleValue": "סטנדרט של Stripe",
-        "planNote": "הקונים עדיין צריכים תוכנית Rerun פעילה כדי להתקין תבנית, כך שרכישה פותחת את התבנית ותו לא.",
-        "states": {
-            "not_started": {
-                "headline": "לקבל תשלום על התבניות שלך",
-                "body": "Rerun שומרת {fee} מכל מכירה. הכסף מגיע לחשבון הבנק שלך דרך Stripe.",
-                "cta": "להגדיר תשלומים"
-            },
-            "incomplete": {
-                "headline": "השלם את הגדרת Stripe",
-                "body": "Stripe עדיין צריכה כמה פרטים לפני שהיא יכולה לשלם לך.",
-                "cta": "להשלים הגדרה"
-            },
-            "pending_verification": {
-                "headline": "Stripe מאמתת את הפרטים שלך",
-                "body": "זה בדרך כלל לוקח כמה דקות. בינתיים אפשר להמשיך לכתוב טיוטות של תבניות.",
-                "cta": "לבדוק סטטוס"
-            },
-            "restricted": {
-                "headline": "התשלומים מושהים",
-                "body": "Stripe הגבילה את החשבון הזה. התבניות שפרסמת נשארות באוויר, אבל אף אחד לא יכול לרכוש אותן עד שזה ייפתר.",
-                "cta": "לתקן ב-Stripe"
-            },
-            "ready": {
-                "headline": "אתה מוכן לקבל תשלומים",
-                "body": "תמחר תבנית והיא תעלה למכירה ברגע שנבדוק אותה. Rerun שומרת {fee} מכל מכירה.",
-                "cta": "לפתוח את לוח הבקרה של Stripe"
-            }
-        },
-        "stripeReported": "Stripe דיווחה: {reason}",
-        "terms": "המשך פירושו שאתה מקבל את <link>תנאי היוצרים במרקטפלייס</link>, כולל האופן שבו מוסדרים החזרים וביטולי עסקה.",
-        "sidebar": {
-            "payouts": "תשלומים",
-            "revenue": "הכנסות"
-        },
-        "stateLabels": {
-            "not_started": "לא הוגדר",
-            "incomplete": "נדרשת פעולה",
-            "pending_verification": "בבדיקה",
-            "restricted": "מוגבל",
-            "ready": "מוכן"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "אתר של העסק",
-                "mcc": "תחום העיסוק שלך"
-            },
-            "external_account": "חשבון בנק",
-            "individual": {
-                "verification": {
-                    "document": "מסמך מזהה",
-                    "additional_document": "אישור כתובת"
-                },
-                "id_number": "מספר תעודת הזהות שלך",
-                "address": {
-                    "line1": "הכתובת שלך"
-                },
-                "dob": {
-                    "day": "תאריך הלידה שלך"
-                }
-            },
-            "tos_acceptance": {
-                "date": "אישור התנאים של Stripe"
-            }
-        },
-        "saleKinds": {
-            "one_time": "חד-פעמי",
-            "recurring": "חודשי",
-            "refund": "החזר"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 ימים",
-            "12m": "12 חודשים",
-            "all": "כל הזמן"
-        },
-        "noAccountTitle": "עדיין אין חשבון תשלומים",
-        "noAccountDescription": "הגדר תשלומים כדי להתחיל למכור את התבניות שלך.",
-        "setUpPayouts": "להגדיר תשלומים",
-        "title": "הכנסות",
-        "openDashboard": "לפתוח את לוח הבקרה של Stripe",
-        "youEarned": "הרווחת",
-        "noSales": "אין מכירות בתקופה הזו.",
-        "recentSales": "מכירות אחרונות",
-        "date": "תאריך",
-        "template": "תבנית",
-        "type": "סוג",
-        "sales": "מכירות",
-        "gross": "ברוטו",
-        "fee": "עמלת Rerun",
-        "pending": "תשלום ממתין",
-        "available": "זמין עכשיו",
-        "subscriptions": "{count, plural, one {מנוי פעיל אחד} two {שני מנויים פעילים} other {# מנויים פעילים}}",
-        "perMonth": "{amount} לחודש"
-    },
     "categories": {
         "agencies": "סוכנויות",
         "ecommerce": "מסחר אלקטרוני",
@@ -512,26 +298,12 @@
         "place": "{count, plural, one {להציב עמית אחד} two {להציב שני עמיתים} other {להציב # עמיתים}}",
         "placeCaption": "{count, plural, one {גרור אותו ללוח שלך, מוכן לרוץ.} two {גרור אותם ללוח שלך, מוכנים לרוץ.} other {גרור אותם ללוח שלך, מוכנים לרוץ.}}",
         "trialInstall": "להתחיל ניסיון חינם ולהתקין",
-        "trialThenSubscribe": "להתחיל ניסיון חינם, ואז מנוי ב-{price} לחודש",
-        "trialThenPay": "להתחיל ניסיון חינם, ואז לשלם {price}",
         "planInstall": "מנוי ב-{plan} לחודש והתקנה",
-        "planThenSubscribe": "מנוי ב-{plan} לחודש, ואז מנוי ב-{price} לחודש",
-        "planThenPay": "מנוי ב-{plan} לחודש, ואז לשלם {price}",
-        "subscribe": "מנוי ב-{price} לחודש",
-        "pay": "לשלם {price}",
-        "payCaption": "התבנית הזו, בחיוב נפרד.",
         "useTemplate": "להשתמש בתבנית הזו",
         "nothingCaptured": "עדיין לא נלכד עמית לתוך התבנית הזו.",
         "open": "לפתוח את {name}",
         "alreadyOnBoard": "כבר נמצאת בלוח שלך.",
-        "installAgain": "להתקין שוב",
-        "sandboxCannotBuy": "עבור לסביבת עבודה כדי לרכוש תבניות.",
-        "trialBilledSeparately": "{terms} התבנית הזו מחויבת בנפרד.",
-        "trialUsedBilledSeparately": "כבר השתמשת בניסיון החינם. החיוב היום; התבנית הזו מחויבת בנפרד.",
-        "resubscribe": "לחדש מנוי ב-{price} לחודש",
-        "lapsed": "המנוי שלך הסתיים. העמיתים שהתבנית הזו התקינה מושבתים.",
-        "billedTo": "החיוב על {workspace}. תוכנית {brand} שלך כבר פעילה.",
-        "yours": "התבנית שלך, ללא חיוב."
+        "installAgain": "להתקין שוב"
     },
     "boardAlt": "לוח העמיתים של {title}"
 }

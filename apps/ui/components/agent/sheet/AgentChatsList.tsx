@@ -2,19 +2,21 @@
 
 import { SlackIcon } from '@rerun/ui/experts'
 import { InboxRow } from '@rerun/ui/inbox'
-import { Badge } from '@rerun/ui/primitives'
+import { Badge, StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { toast as notify } from 'sonner'
 
 import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
-import type { ThreadPlaces } from '@rerun/contracts'
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry, ThreadPlaces } from '@rerun/contracts'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
+import { useAgentLiveSessions } from '@/hooks/useAgentLiveSessions'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
+import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { isAutomatedSource } from '@/lib/chat/history-filter'
 import { ArchiveIcon, CalendarClock, CheckCheckIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
 import { messageDayLabel, messageTime } from '@/lib/time'
@@ -24,6 +26,7 @@ import { useBoardStore } from '@/stores/board.store'
 import { ChatRowRenameField, useSessionRename, type SessionRename } from './SessionRename'
 import { ArchivedThreads, InboxThreadActions, InboxThreadMenu, useThreadArchive, type ThreadRowActions } from './ThreadArchive'
 import { inPlace, requestOfPlace, type ThreadPlace } from './thread-groups'
+import type { ThreadsLabels } from './ThreadsParts'
 import { ThreadsRail } from './ThreadsRail'
 import { useThreadPages } from './useThreadPages'
 
@@ -43,22 +46,28 @@ type AgentChatsListProps = {
     onThreadGone: (sessionId: string) => void
     onCreateNew: () => void
     onClose: () => void
+    // The Chief of Staff's General, on top of its chats, and how its list is named.
+    pinned?: ReactNode
+    labels?: ThreadsLabels
 }
 
 /**
  * The coworker's threads, sorted into places: what waits on the person, the chats, what another
  * coworker opened, and one place per routine. Each place reads its own newest threads, then the
  * older ones as the list scrolls. A request is a thread like any other, only marked, and opening it
- * leads back into it. General is not listed: it has its own tab, always there.
+ * leads back into it. A coworker's General is not listed: it has its own tab, always there. The
+ * Chief of Staff's has none, so it comes pinned on top of the chats.
  */
-export function AgentChatsList({ agentId, agentName, activeSessionId, initialFilter, onSelect, onRename, onThreadGone, onCreateNew, onClose }: AgentChatsListProps) {
+export function AgentChatsList({ agentId, agentName, activeSessionId, initialFilter, onSelect, onRename, onThreadGone, onCreateNew, onClose, pinned, labels }: AgentChatsListProps) {
     const t = useTranslations('agent.agentChatsList')
+    const tErrors = useTranslations('errors')
     const locale = useLocale()
     const [adopting, setAdopting] = useState<string | null>(null)
     const attention = useAttentionSessions(agentId)
     const markSessionsHandled = useBoardStore(s => s.markSessionsHandled)
-    // What runs right now comes from the board's live statuses, not from the history.
-    const sessions = useBoardStore(s => s.sessions)
+    // What runs right now comes from the live statuses, not from the history.
+    const sessions = useAgentLiveSessions(agentId)
+    const unseenIds = useCountedUnseenSessionIds(agentId)
 
     const [place, setPlace] = useState<ThreadPlace>(initialFilter === 'needs' || attention.length > 0 ? 'needs' : 'chats')
     const [query, setQuery] = useState('')
@@ -86,7 +95,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         }
     }, [agentId])
 
-    const runningIds = useMemo(() => new Set(sessions.filter(s => s.agentId === agentId && s.status === 'working').map(s => s.id)), [sessions, agentId])
+    const runningIds = useMemo(() => new Set(sessions.filter(s => s.status === 'working').map(s => s.id)), [sessions])
     const adopt = (entry: SessionHistoryEntry) => adoptEngineSessionAction(agentId, entry.engineSessionId, entry.title)
     const threads = useThreadArchive({ live: pages.entries ?? [], archived: archivedPage.entries, archivedTotal: archivedPage.total, resolveId: adopt, onGone: onThreadGone })
     const searchedIds = useMemo(() => new Set((pages.entries ?? []).map(entry => entry.engineSessionId)), [pages.entries])
@@ -115,6 +124,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         try {
             onSelect(await adoptEngineSessionAction(agentId, entry.engineSessionId, entry.title), entry.title)
         } catch {
+            notify.error(tErrors('generic'))
         } finally {
             setAdopting(null)
         }
@@ -139,6 +149,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
             entry={entry}
             active={!!entry.id && entry.id === activeSessionId}
             running={!!entry.id && runningIds.has(entry.id)}
+            unseen={!!entry.id && unseenIds.has(entry.id)}
             adopting={adopting === entry.engineSessionId}
             onOpen={() => void open(entry)}
             rename={rename}
@@ -208,6 +219,8 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                 scrollRef={scrollRef}
                 onCreateNew={onCreateNew}
                 onClose={onClose}
+                pinned={pinned}
+                labels={labels}
             />
             {threads.dialogs}
         </div>
@@ -215,7 +228,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
 }
 
 // `history` arrives most recent first, so the days come out in order too.
-export function groupByDay(entries: SessionHistoryEntry[], locale?: string) {
+function groupByDay(entries: SessionHistoryEntry[], locale?: string) {
     const now = new Date()
     const days: { day: string; entries: SessionHistoryEntry[] }[] = []
     for (const entry of entries) {
@@ -227,7 +240,8 @@ export function groupByDay(entries: SessionHistoryEntry[], locale?: string) {
     return days
 }
 
-type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: boolean; adopting: boolean; onOpen: () => void }
+// `unseen`: a run finished in it that the reader has not opened, one of those its coworker's number counts.
+type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: boolean; unseen?: boolean; adopting: boolean; onOpen: () => void }
 
 /**
  * A row of the list with what can be done to it. The row is one button from edge to edge, so its
@@ -310,7 +324,7 @@ export function ChatListRow({ rename, actions, ...row }: ChatRowProps & { rename
     )
 }
 
-function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
+function ChatRow({ entry, active, running, unseen = false, adopting, onOpen }: ChatRowProps) {
     const t = useTranslations('agent.agentChatsList')
     const locale = useLocale()
     const SourceIcon = entry.source === 'trigger' ? WebhookIcon : CalendarClock
@@ -328,7 +342,7 @@ function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
                 <span className="flex min-w-0 items-center gap-1.5">
                     {isAutomated(entry) && !routine && <SourceIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
                     {entry.fromSlack && <SlackIcon label={t('fromSlack')} className="size-3.5 shrink-0 text-muted-foreground" />}
-                    <span className={cn('truncate text-sm font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')}>{entry.title}</span>
+                    <span className={cn('truncate text-sm', unseen ? 'font-semibold' : 'font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')}>{entry.title}</span>
                     {running && (
                         <Badge size="xs" tone="green" glow={false}>
                             {t('running')}
@@ -343,7 +357,14 @@ function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
                 )}
                 {entry.originAgentName && <span className="truncate text-xs text-muted-foreground">{t('startedBy', { name: entry.originAgentName })}</span>}
             </span>
-            {adopting ? <LoaderIcon className="size-3.5 shrink-0 animate-spin text-muted-foreground" /> : <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{messageTime(entry.updatedAt, locale)}</span>}
+            {adopting ? (
+                <LoaderIcon className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+            ) : (
+                <span className={cn('flex shrink-0 items-center gap-1.5 text-[11px] tabular-nums', unseen ? 'font-medium text-foreground' : 'text-muted-foreground')}>
+                    {unseen && <StatusDot tone="brand" label={t('notOpened')} />}
+                    {messageTime(entry.updatedAt, locale)}
+                </span>
+            )}
         </button>
     )
 }

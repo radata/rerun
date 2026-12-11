@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "無法連線到 Rerun",
+        "title": "無法連線到 {brand}",
         "body": "請檢查您的網路連線。App 會自動重新連線到 {host}。",
         "unavailable": "{host} 目前沒有回應。App 會自動再試一次。",
         "retry": "再試一次"
     },
     "incompatible": {
-        "title": "請更新 Rerun 以繼續使用",
+        "title": "請更新 {brand} 以繼續使用",
         "body": "這個版本的 App 太舊，無法搭配 {host} 使用。",
         "download": "下載最新版本",
         "downloading": "正在下載更新… {percent}%",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "您使用的是最新版本",
-        "upToDateDetail": "Rerun {version} 是最新版本。",
+        "upToDateDetail": "{brand} {version} 是最新版本。",
         "failed": "無法檢查更新",
-        "readyToInstall": "Rerun {version} 已可安裝",
+        "readyToInstall": "{brand} {version} 已可安裝",
         "readyDetail": "App 會重新啟動以完成更新。",
         "restartNow": "立即重新啟動",
         "later": "稍後"
@@ -122,7 +122,7 @@
         "pause": "暫停同事使用這台電腦",
         "resume": "恢復同事使用這台電腦",
         "quitWithJobs": "{count, plural, other {這台電腦上有 # 項同事的工作正在執行}}",
-        "quitWithJobsDetail": "結束 Rerun 會停止這些工作。若要讓它繼續執行，請改為關閉視窗。",
+        "quitWithJobsDetail": "結束 {brand} 會停止這些工作。若要讓它繼續執行，請改為關閉視窗。",
         "quitAnyway": "仍要結束",
         "keepRunning": "繼續執行"
     },

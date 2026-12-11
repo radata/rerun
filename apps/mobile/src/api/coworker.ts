@@ -1,8 +1,6 @@
 import { mobileApi, type CoworkerFiles, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineKind, type RoutineView, type SkillSummary } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export async function renameCoworker(caller: Caller, agentId: string, name: string): Promise<void> {
     await hub(mobileApi.renameAgent, { ...caller, params: { id: agentId }, body: { name } })

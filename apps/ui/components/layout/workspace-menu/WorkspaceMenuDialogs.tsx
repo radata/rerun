@@ -3,7 +3,6 @@
 import { ComputersDialog } from '@/components/computers/ComputersDialog'
 import { AiProvidersDialog } from '@/components/dialogs/AiProvidersDialog'
 import { CreateWorkspaceDialog } from '@/components/dialogs/CreateWorkspaceDialog'
-import { ExpertProfileDialog } from '@/components/dialogs/ExpertProfileDialog'
 import { KnowledgeBaseDialog } from '@/components/dialogs/KnowledgeBaseDialog'
 import { ServersDialog } from '@/components/dialogs/ServersDialog'
 import { WorkspacePowerDialog, type PowerAction } from '@/components/layout/WorkspacePowerControl'
@@ -21,30 +20,24 @@ import { useEffect } from 'react'
 export function WorkspaceMenuDialogs({
     features,
     workspaceName,
-    isExpert,
     activeIcon,
     paidApps,
     createOpen,
     onCreateOpenChange,
     serversOpen,
     onServersOpenChange,
-    profileOpen,
-    onProfileOpenChange,
     powerAction,
     onPowerActionChange,
     onVaultClosed,
 }: {
     features: WorkspaceFeatures
     workspaceName: string
-    isExpert: boolean
     activeIcon: string
     paidApps: AppSlug[]
     createOpen: boolean
     onCreateOpenChange: (open: boolean) => void
     serversOpen: boolean
     onServersOpenChange: (open: boolean) => void
-    profileOpen: boolean
-    onProfileOpenChange: (open: boolean) => void
     powerAction: PowerAction | null
     onPowerActionChange: (action: PowerAction | null) => void
     onVaultClosed: () => void
@@ -84,7 +77,6 @@ export function WorkspaceMenuDialogs({
             {features.brain && <KnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />}
             <PaidAppDialogs apps={paidApps} />
             <WorkspacePowerDialog action={powerAction} onOpenChange={open => onPowerActionChange(open ? powerAction : null)} />
-            {isExpert && <ExpertProfileDialog open={profileOpen} onOpenChange={onProfileOpenChange} />}
         </>
     )
 }

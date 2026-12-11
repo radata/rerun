@@ -47,7 +47,20 @@ export function aiConnectionsForClient(req: Request, view: AiConnectionsView): A
     }
 }
 
-export function agentModelsForClient(req: Request, models: AgentModels): AgentModels {
+// iOS 78-79 and Android 42-43 join a subscription's usage with Intl.ListFormat, which Hermes lacks:
+// their model chip throws as soon as a group has plan windows, and closes the app in every chat
+// (RER-992). They get the groups without them: the chip shows the logo alone, the sheet no usage.
+const LIST_FORMAT_CRASH_BUILDS: Record<ClientPlatform, { first: number; last: number }> = { ios: { first: 78, last: 79 }, android: { first: 42, last: 43 } }
+
+function crashesOnPlanUsage(req: Request): boolean {
+    const client = clientOf(req)
+    if (!client) return false
+    const { first, last } = LIST_FORMAT_CRASH_BUILDS[client.platform]
+    return client.build >= first && client.build <= last
+}
+
+export function agentModelsForClient(req: Request, answer: AgentModels): AgentModels {
+    const models = crashesOnPlanUsage(req) ? { ...answer, groups: answer.groups.map(({ connectionId, label, provider, models, defaultModel }) => ({ connectionId, label, provider, models, defaultModel })) } : answer
     const leveled = clientReadsDeepEfforts(req) || !models.pinned?.effort ? models : { ...models, pinned: { ...models.pinned, effort: commonReasoningEffort(models.pinned.effort) } }
     const unknownToLegacy = unknownTo(req)
     if (!unknownToLegacy) return leveled

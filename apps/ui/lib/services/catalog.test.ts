@@ -6,7 +6,7 @@ import { compileServiceParts } from './compiler'
 import { type ServiceManifest, isPaidApp, serviceManifestSchema, takesSeveralAccounts, usesInstances } from './manifest'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
-vi.mock('@/lib/composio/client', () => ({ deleteConnectedAccount: vi.fn() }))
+vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), deleteConnectedAccount: vi.fn() }))
 
 const NOTHING_TO_CONNECT = ['autodesk', 'clerk', 'crypto-com', 'godaddy', 'malwarebytes', 'microsoft', 'mozilla', 'nuxt', 'solana', 'trivago', 'ziprecruiter']
 
@@ -110,6 +110,23 @@ describe('the whole catalog', () => {
         expect(body).toContain('`ig_user_id: "me"` to every tool that asks for it, never the `id`')
         expect(body).not.toContain('numeric account id it returns')
         expect(body).toMatch(/Carousel .*CREATE_CAROUSEL_CONTAINER.* Never pass `share_to_feed`: it is for Reels only\./)
+    })
+
+    // cob-shopify-mcp ships a whole fulfillment order at a time; Rerun's fork takes the lines to ship (RER-981).
+    it('lets a coworker ship a Shopify order, whole or line by line, with the scopes it needs asked at connection', () => {
+        const shopify = catalog.find(manifest => manifest.slug === 'shopify')
+        const methods = shopify?.authMethods ?? []
+        expect(methods.map(method => method.id)).toEqual(['client_credentials', 'default'])
+        for (const method of methods) {
+            const [server] = method.mcpServers
+            expect(server.args).toEqual(['-y', 'github:Rerun-build/cob-shopify-mcp#v0.12.1-rerun.1', 'start'])
+            const disabled = server.env.COB_SHOPIFY_DISABLE.split(',')
+            expect(disabled.filter(tool => ['create_fulfillment', 'update_fulfillment_tracking', 'get_fulfillment_orders', 'get_order_fulfillment_status'].includes(tool))).toEqual([])
+        }
+        const guide = methods[0].inputs.find(input => input.key === 'SHOPIFY_CLIENT_ID')?.guide ?? ''
+        for (const scope of ['read_merchant_managed_fulfillment_orders', 'write_merchant_managed_fulfillment_orders', 'read_third_party_fulfillment_orders', 'write_third_party_fulfillment_orders']) expect(guide).toContain(`\`${scope}\``)
+        const body = shopify?.skills[0]?.body ?? ''
+        expect(body).toMatch(/`get_fulfillment_orders`.*`create_fulfillment`.*`line_items`.*`notify_customer: true` only when the user asked/)
     })
 
     const compiled = catalog.filter(usesInstances).flatMap(manifest => manifest.authMethods.map(method => ({ slug: manifest.slug, methodId: method.id, manifest })))

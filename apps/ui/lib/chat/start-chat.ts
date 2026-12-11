@@ -5,6 +5,7 @@ import { offersTeamRequests } from '@/lib/brand/connection'
 import { chat } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { emitReplyWebhook } from '@/lib/webhooks/hub-events'
+import { discardBody } from '@/lib/net/discard-body'
 
 export type ChatParams = Parameters<typeof chat>[2]
 
@@ -19,7 +20,7 @@ export async function startChat(conn: EngineConnection, engineAgentId: string, c
     let res = await chat(conn, engineAgentId, params)
     for (const delay of delays ?? []) {
         if (res.status !== 409 || (await refusedAsArchived(res))) break
-        await res.body?.cancel().catch(() => {})
+        discardBody(res)
         await sleep(delay)
         res = await chat(conn, engineAgentId, params)
     }

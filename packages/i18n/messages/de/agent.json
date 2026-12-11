@@ -30,10 +30,6 @@
         "title": "Threads",
         "newThread": "Neuer Thread",
         "close": "Schließen",
-        "filters": {
-            "all": "Alle",
-            "needs": "Braucht dich"
-        },
         "places": {
             "needsYou": "Braucht dich",
             "chats": "Chats",
@@ -51,6 +47,7 @@
         "emptyChats": "Noch kein Chat.",
         "emptyThreads": "Noch kein Thread.",
         "running": "Läuft",
+        "notOpened": "Noch nicht geöffnet",
         "startedBy": "Gestartet von {name}",
         "moreFor": "Mehr zu {title}",
         "loadOlderFailed": "Ältere Threads konnten nicht geladen werden. Erneut versuchen",
@@ -105,16 +102,15 @@
             "monitoring": "Monitoring",
             "logs": "Logs",
             "settings": "Allgemein",
-            "tools": "Fähigkeiten",
-            "setup": "Installation"
+            "tools": "Fähigkeiten"
         }
     },
     "openChatsTabs": {
         "closeTab": "{title} schließen",
         "closeTabMenu": "Tab schließen",
+        "closeOtherTabs": "Andere Tabs schließen",
         "newThread": "Neuer Thread",
-        "general": "Allgemein",
-        "moreTabs": "{count, plural, one {# weiterer offener Thread} other {# weitere offene Threads}}"
+        "general": "Allgemein"
     },
     "resumeChat": {
         "continue": "<verb>Fortsetzen</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "Logs",
             "description": "Aktivitäts- und Ausführungslogs"
         },
-        "setup": {
-            "label": "Installation",
-            "description": "Was dieser Coworker tut, wenn ihn jemand zum ersten Mal installiert"
-        },
         "settings": {
             "label": "Einstellungen",
             "description": "Diesen Coworker konfigurieren"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "Aktualisiere deine Zahlungsdaten, und {name} macht genau dort weiter, wo er aufgehört hat.",
             "updatePayment": "Zahlung aktualisieren",
             "subscribe": "Abonnieren und wiederherstellen"
-        },
-        "sandboxArchived": {
-            "title": "{name} ist mit deiner Sandbox archiviert",
-            "requestReactivation": "Beantrage auf dem Board eine Reaktivierung, und {name} macht genau dort weiter, wo er aufgehört hat."
         },
         "restoring": {
             "title": "{name} ist auf dem Rückweg",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "Dieser Coworker ist noch nicht eingerichtet",
         "setUp": "Einrichten"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Die Engine dieses Coworkers war nicht erreichbar.",
-        "saveFailed": "Speichern fehlgeschlagen",
-        "intro": "Eine Kopie dieses Agenten kommt ohne Zugangsdaten und ohne Verbindungen in einem fremden Konto an. Diese Anleitung führt sie selbstständig aus, wenn sie zum ersten Mal geöffnet wird.",
-        "saved": "Gespeichert",
-        "saving": "Wird gespeichert...",
-        "save": "Speichern"
     },
     "agentPanelSettings": {
         "unreachable": "Die Engine dieses Coworkers war nicht erreichbar.",
@@ -1219,7 +1199,7 @@
             "description": "Jede Ausführung deines Coworkers wird hier aufgezeichnet, damit du Schritt für Schritt prüfen kannst, was er getan hat und warum."
         },
         "tokens": "{total} Tokens",
-        "tokensShort": "{total} Tok.",
+        "cacheWrite": "{total} in den Cache geschrieben",
         "stepCount": "{count, plural, one {# Schritt} other {# Schritte}}",
         "step": "Schritt {number}",
         "noSteps": "Für diese Ausführung wurden keine Schritte aufgezeichnet.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "Der Nutzer bevorzugt knappe Antworten.",
             "kindPlaceholder": "art (z. B. vorliebe)",
             "tagsPlaceholder": "tags, komma,getrennt",
-            "save": "Erinnerung speichern"
+            "save": "Erinnerung speichern",
+            "tooLong": "{count, number} / {max, number} Zeichen. Teile diesen Text in mehrere Erinnerungen auf."
         },
         "empty": {
             "noMatches": "Keine Treffer",

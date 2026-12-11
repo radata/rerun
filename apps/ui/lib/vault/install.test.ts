@@ -6,7 +6,7 @@ import { compileServiceParts } from '@/lib/services/compiler'
 import { VAULT_AGENT_REF, accountSkillsOf, compileIntoVault, vaultSkills } from './install'
 
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
-vi.mock('@/lib/composio/client', () => ({ deleteConnectedAccount: vi.fn() }))
+vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), deleteConnectedAccount: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({ createSkill: vi.fn(), deleteMcpToken: vi.fn(), deleteSkill: vi.fn(), listSkills: vi.fn(), patchMcpServers: vi.fn(), updateAgentKeys: vi.fn(), updateSkill: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({
     createVaultItem: vi.fn(async (_conn: unknown, input: Record<string, unknown>) => ({ id: 'new-item', ...input })),

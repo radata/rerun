@@ -7,7 +7,8 @@ import { memo, useMemo } from 'react'
 import { AgentLockedOverlay } from '@/components/agent/AgentLockedOverlay'
 import { AgentPanelChat } from '@/components/agent/AgentPanelChat'
 import type { ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
-import { WorkspacePausedBanner } from '@/components/layout/WorkspacePausedBanner'
+import { MachineTransitionOverlay } from '@/components/machine/MachineTransitionOverlay'
+import { useMachineTransition } from '@/components/machine/useMachineTransition'
 import { Skeleton, SkeletonChat } from '@/components/ui/skeleton'
 import { DetailsToggle } from '@/components/workspace-view/DetailsToggle'
 import { useOpenedAgents } from '@/hooks/useOpenedAgents'
@@ -42,6 +43,7 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
     const sessions = useBoardStore(s => s.sessions)
     const openedAgentIds = useOpenedAgents()
     const { access } = useWorkspaceAccess()
+    const machineAway = useMachineTransition() !== null
     const agent = agents.find(a => a.id === selectedAgentId)
     // A coworker switched off, or a paused workspace, has nothing to show: its thread would describe one that runs.
     const locked = !!agent && (access !== 'live' || !!agent.disabledAt)
@@ -70,11 +72,10 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
             ))}
             {agent && locked && (
                 <div className="absolute inset-0 z-10 flex flex-col bg-background">
-                    <AgentLockedOverlay agent={agent} />
+                    {access === 'live' ? <AgentLockedOverlay agent={agent} /> : <MachineTransitionOverlay />}
                 </div>
             )}
-            {!agent && (settling ? <ChatPaneSkeleton /> : <p className="m-auto px-6 text-center text-sm text-muted-foreground">{t('pick')}</p>)}
-            <WorkspacePausedBanner />
+            {!agent && (settling ? <ChatPaneSkeleton /> : machineAway ? <MachineTransitionOverlay /> : <p className="m-auto px-6 text-center text-sm text-muted-foreground">{t('pick')}</p>)}
         </section>
     )
 })

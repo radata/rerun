@@ -6,12 +6,14 @@ import { useCallback, useRef, useState } from 'react'
 import { Pressable, View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
 
-import { fetchMachineHealth, fetchMachineSaturation } from '@/api/machine'
+import { fetchMachineSaturation } from '@/api/machine'
 import { useAuth } from '@/auth/AuthProvider'
+import { MachineTransitionBanner } from '@/components/home/MachineTransitionBanner'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing, withAlpha } from '@/theme/tokens'
+import { useMachineBack, useMachineHealthPoll, useMachineReadEvery, useMachineTransition } from '@/data/machine-transition'
 
 // The machine reports its disk every minute, its memory every few seconds: a minute late is soon enough.
 const REFRESH_MS = 60_000
@@ -43,15 +45,14 @@ export function MachineBanner() {
     const [read, setRead] = useState<{ workspaceId: number; recap: MachineSaturationRecap | null } | null>(null)
     const [dismissedNow, setDismissedNow] = useState<{ workspaceId: number; at: string } | null>(null)
     const lastRecapRead = useRef<{ workspaceId: number; at: number } | null>(null)
+    const transition = useMachineTransition()
+    const back = useMachineBack()
+    const onHealth = useCallback((view: MachineHealthView) => setAlert(view.alert), [])
+    useMachineHealthPoll(useMachineReadEvery(REFRESH_MS), onHealth)
 
     useFocusEffect(
         useCallback(() => {
             if (!accessToken || !workspaceId) return
-            const readHealth = () =>
-                fetchMachineHealth({ accessToken, workspaceId })
-                    .then(view => setAlert(view.alert))
-                    .catch(() => {})
-            readHealth()
             const last = lastRecapRead.current
             if (!last || last.workspaceId !== workspaceId || Date.now() - last.at >= RECAP_REFRESH_MS) {
                 lastRecapRead.current = { workspaceId, at: Date.now() }
@@ -59,11 +60,11 @@ export function MachineBanner() {
                     .then(view => setRead({ workspaceId, recap: view.recap }))
                     .catch(() => {})
             }
-            const timer = setInterval(readHealth, REFRESH_MS)
-            return () => clearInterval(timer)
         }, [accessToken, workspaceId])
     )
 
+    if (transition) return <MachineTransitionBanner transition={transition} />
+    if (back) return <MachineTransitionBanner transition="back" />
     if (alert) return <MachineBannerView alert={alert} />
     const recap = read && read.workspaceId === workspaceId ? read.recap : null
     if (!recap || !workspaceId) return null

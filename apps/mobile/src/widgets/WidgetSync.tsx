@@ -6,6 +6,7 @@ import type Svg from 'react-native-svg'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import type { HomeCoworker } from '@/components/home/board'
 import { useAnsweredStickerIcons } from '@/data/sticker-icons'
+import { useBrandName } from '@/data/useBrand'
 import { translatorFor } from '@/i18n/translator'
 
 import CrewWidget from './CrewWidget'
@@ -105,7 +106,8 @@ function deleteStaleFaces() {
 // The widgets show what the Home shows: each time its coworkers change, the widgets get the same crew,
 // once the faces they need are on disk. Mounted with the Home, which reads the board for the whole app.
 export function WidgetSync({ coworkers }: { coworkers: HomeCoworker[] }) {
-    const props = useMemo(() => crewWidgetPropsOf(coworkers, translatorFor('mobileHome'), facesDirectory), [coworkers])
+    const brandName = useBrandName()
+    const props = useMemo(() => crewWidgetPropsOf(coworkers, translatorFor('mobileHome'), facesDirectory, brandName), [coworkers, brandName])
     const [tried, setTried] = useState<ReadonlySet<string>>(() => new Set())
     // The faces of each coworker's state first, sent as soon as they are drawn; then the resting face the Live
     // Activity closes on, drawn ahead because it can end from a push in the background, where nothing draws.

@@ -213,20 +213,6 @@
             "finalizing": "正在完成订阅"
         }
     },
-    "templatePurchase": {
-        "title": "感谢您的购买",
-        "waiting": "正在完成您的购买，只需片刻。",
-        "timeout": "您的付款已成功。显示时间比平时稍长，请稍后刷新。",
-        "fallbackTitle": "您的模板",
-        "readyOne": "您已拥有“{title}”。准备好放置它的同事了吗？",
-        "readyMany": "您已拥有“{title}”。准备好放置它的 {count} 位同事了吗？",
-        "needsPlan": "您已拥有“{title}”。需要有效的 {brand} 套餐才能安装。",
-        "finalizing": "正在完成购买",
-        "close": "关闭",
-        "placeOne": "放置它的同事",
-        "placeMany": "放置 {count} 位同事",
-        "subscribe": "订阅"
-    },
     "checkout": {
         "trialEndFallback": "试用结束时",
         "badge": {

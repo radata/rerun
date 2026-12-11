@@ -761,5 +761,11 @@
         },
         "captureGone": "截圖已不再保留",
         "captureAlt": "同事看到的視窗"
+    },
+    "audio": {
+        "play": "播放 {name}",
+        "pause": "暫停 {name}",
+        "seek": "在 {name} 中跳轉",
+        "download": "下載 {name}"
     }
 }

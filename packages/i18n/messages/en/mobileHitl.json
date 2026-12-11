@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "Reply below, or",
-        "typeOnWeb": "Type it from Rerun on the web, never in this chat.",
+        "typeOnWeb": "Type it from {brand} on the web, never in this chat.",
         "needsYou": "{name} needs you"
     },
     "steps": {

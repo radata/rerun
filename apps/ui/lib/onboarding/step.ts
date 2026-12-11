@@ -27,7 +27,6 @@ export function onboardingStep({ answers, entitled, billing }: OnboardingStepInp
 export type NeedsOnboardingInput = {
     role: 'admin' | 'member' | null
     onboardedAt: string | null
-    isSandbox: boolean
     archived: boolean
     agentCount: number
     // Paying for a plan rather than trying it, or run by an organization: a running workspace is never
@@ -41,7 +40,7 @@ export type NeedsOnboardingInput = {
 
 export function needsOnboarding(input: NeedsOnboardingInput): boolean {
     if (!input.hubForeman || input.role !== 'admin') return false
-    if (input.onboardedAt || input.isSandbox || input.archived) return false
+    if (input.onboardedAt || input.archived) return false
     if (input.agentCount > 0 || input.paying) return false
     return !input.arrivingByInvite
 }

@@ -13,6 +13,8 @@ import { DISK_CRITICAL, isQuiet } from './console-alerts'
 import { CreditTransferDialog } from './CreditTransferDialog'
 import { wholeCredits } from './input'
 import { InviteDialog } from './InviteDialog'
+import { MachineSection, type MachinePerformance } from './MachineSection'
+import type { MachineResize } from './MachineSize'
 import { ClientBoard, Dot, Page, Section } from './parts'
 import { InvitationList, PeopleList, PeopleSkeleton } from './PeopleList'
 import { SquareLogo } from './SquareLogo'
@@ -37,11 +39,14 @@ type WorkspaceDetailViewProps = {
     invitations: ConsoleInvitation[]
     reserveMicros: number
     machine: ConsoleMachine
+    // How its machine holds up and the way to change its size, absent where the console cannot change it.
+    resize?: MachineResize
+    performance?: MachinePerformance
     usage: ReactNode
     // What its client may do and which models it runs, absent where the view is drawn without a server behind it.
     access?: ReactNode
     models?: ReactNode
-    // The WhatsApp Pro and LinkedIn Pro accounts the organization gives it.
+    // The WhatsApp Pro, LinkedIn Pro and Slack Pro slots the organization gives it.
     proApps?: ReactNode
     // What is running right now, so its button waits and the others stay put.
     pending: DetailAction | null
@@ -67,7 +72,7 @@ type WorkspaceDetailViewProps = {
 }
 
 export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
-    const { workspace, members, invitations, reserveMicros, machine, usage, access, models, proApps, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
+    const { workspace, members, invitations, reserveMicros, machine, resize, performance, usage, access, models, proApps, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
     const t = useTranslations('organization')
     const blockReason = useBlockReason(block)
     const [inviting, setInviting] = useState(false)
@@ -79,6 +84,8 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
     const fresh = workspace.coworkerCount === 0
     // Going live only makes sense for one that is open.
     const settingUp = fresh && !isQuiet(workspace)
+
+    const resizeReason = blockReason ?? resize?.blockReason ?? unavailable
 
     const lockedReason = (person: ConsolePerson<ClientRole>) => blockReason ?? (person.role === 'admin' && adminCount <= 1 ? t('people.lastAdmin') : undefined)
 
@@ -136,6 +143,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                         <InvitationList invitations={invitations} lockedReason={blockReason} onRevoke={onRevoke} />
                     </Section>
                 </div>
+                {resize && performance && <MachineSection workspaceName={name} resize={resize} performance={performance} reason={resizeReason} />}
                 {models}
                 {proApps}
                 {access}

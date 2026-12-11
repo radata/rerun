@@ -168,7 +168,36 @@
             "confirm": "再起動"
         },
         "restarting": "マシンを再起動しています",
-        "summary": "{state}、ディスク{percent}%"
+        "summary": "{state}、ディスク{percent}%",
+        "size": {
+            "title": "マシンサイズ",
+            "description": "{name}が動くマシン：メモリ、プロセッサ、ディスク。",
+            "rows": {
+                "organization": "組織のお支払い",
+                "machine": "マシン"
+            },
+            "cost": {
+                "more": "本日から月額{amount}増",
+                "less": "次回の請求から月額{amount}減"
+            },
+            "grows": "1分以内に1回だけ再起動します",
+            "shrinks": "新しいマシンに移り、数分間オフラインになります",
+            "keeps": "ファイル、コワーカー、チャットはそのまま残ります。",
+            "move": "{size}に変更",
+            "tooFull": "{used}GBのデータがあり、{disk}GBには収まりません。",
+            "resizing": "サイズ変更中、数分で完了します",
+            "changeSize": "サイズを変更"
+        },
+        "perf": {
+            "title": "マシン",
+            "now": "現在",
+            "day": "過去24時間",
+            "overloaded": "過去24時間で{duration}過負荷{count, plural, =0 {} other { · #件のタスクが失敗}}",
+            "calm": "過去24時間に過負荷はありません",
+            "notRunning": "マシンが稼働すると数値が表示されます",
+            "ago": "24時間前",
+            "nowTick": "現在"
+        }
     },
     "danger": {
         "archive": "アーカイブ",
@@ -335,13 +364,6 @@
             "name": "画像の名前",
             "namePlaceholder": "名前",
             "remove": "{name}を削除",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "運営するすべてのワークスペースに表示されます。",
-            "chiefOfStaffInitials": "画像がない場合はイニシャルが表示されます。",
-            "upload": "アップロード",
-            "replace": "置き換え",
-            "useInitials": "イニシャルを使用",
             "problems": {
                 "type": "{name}はPNG、JPEG、WebPの画像ではありません。",
                 "tooLarge": "{name}は{max} MBを超えています。"
@@ -401,6 +423,22 @@
             "records": "ドメインを購入したサービスでこれらのレコードを追加",
             "seen": "こちらを指していることを確認",
             "https": "HTTPSで開ける"
+        },
+        "pages": {
+            "title": "公開したページ",
+            "add": "独自ドメインを使用",
+            "address": "your-page.{hostname}",
+            "shared": "共有ドメイン",
+            "own": "独自ドメイン",
+            "removeDescription": "ページは共有ドメインに戻ります。独自ドメインのリンクは使えなくなります。",
+            "dialog": {
+                "title": "独自ドメインでページを公開",
+                "description": "クライアントが公開するページごとに、このドメイン配下の専用アドレスが付きます。",
+                "domain": "ドメイン",
+                "invalid": "pages.acme.comのように、pages.で始まるドメインを入力してください",
+                "apex": "pages.{hostname}のようなサブドメインを使用してください",
+                "submit": "ドメインを追加"
+            }
         },
         "email": {
             "title": "メール",
@@ -567,7 +605,6 @@
         "admin": "管理者",
         "search": "検索",
         "inbox": "受信箱",
-        "chief": "Chief of Staff",
         "credits": "クレジット",
         "creditsLeft": "残り{amount}",
         "tier": "バランス",
@@ -581,7 +618,6 @@
         "optionSmall": "38社の小規模チーム",
         "optionHiring": "採用中の7社",
         "lines": {
-            "chief": "朝の確認が完了しました。",
             "nova": "下書きができました：900語、3セクションです。",
             "ledger": "10月の請求書",
             "pulse": "リヨンの見込み客を承認",
@@ -731,6 +767,8 @@
         "monthly": "月額{amount}",
         "perWorkspace": "ワークスペースあたり{amount}、税抜",
         "perWorkspaceAndApps": "ワークスペースあたり{workspace}、Proアプリ{apps}、税抜",
+        "perWorkspaceAndMachines": "ワークスペースあたり{workspace}、大きなマシン{machines}、税抜",
+        "perWorkspaceAppsAndMachines": "ワークスペースあたり{workspace}、Proアプリ{apps}、大きなマシン{machines}、税抜",
         "renews": "{date}に更新",
         "pastDue": "前回のお支払いに失敗しました",
         "endsOn": "{date}に終了",
@@ -1196,11 +1234,17 @@
         "discard": "破棄",
         "fewer": "{app}のアカウントを1つ減らす",
         "more": "{app}のアカウントを1つ増やす",
+        "fewerCoworker": "{app}のコワーカーを1人減らす",
+        "moreCoworker": "{app}のコワーカーを1人増やす",
         "workspace": {
             "connected": "{slots, plural, other {#アカウント}}中{accounts}を接続済み",
             "none": "接続済みのアカウントはまだありません",
-            "hint": "1アカウントあたり月額{price}で、ホワイトラベルの請求に加算されます。クライアントは、この数までのアカウントをあなたのブランドで接続できます。",
-            "hintManual": "1アカウントあたり月額{price}で、契約の請求書に加算されます。クライアントは、この数までのアカウントをあなたのブランドで接続できます。"
+            "coworkers": "{slots, plural, other {#人}}中{coworkers}人のコワーカーがSlackに参加中",
+            "noCoworker": "Slackにコワーカーはまだいません",
+            "price": "1アカウントあたり月額{price}",
+            "pricePerCoworker": "コワーカー1人あたり月額{price}",
+            "hint": "毎月、ホワイトラベルの請求に加算されます。クライアントは、あなたが付与した範囲内で、あなたのブランドで利用できます。",
+            "hintManual": "毎月、契約の請求書に加算されます。クライアントは、あなたが付与した範囲内で、あなたのブランドで利用できます。"
         }
     }
 }

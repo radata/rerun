@@ -1,7 +1,6 @@
+import type { Caller } from '@/api/client'
 import { installService } from '@/api/services'
 import { runConnect } from '@/lib/oauth-connect'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 type AddOutcome = { status: 'added' } | { status: 'needs_config'; message: string } | { status: 'web_only' } | { status: 'cancelled' } | { status: 'error'; message: string }
 

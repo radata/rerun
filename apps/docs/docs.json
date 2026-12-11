@@ -38,7 +38,7 @@
           },
           {
             "group": "Your workspace",
-            "pages": ["chief-of-staff", "brain", "vault", "teams", "account-security", "prompt-injection", "usage", "audit-log", "billing", "machine-resources", "organizations"]
+            "pages": ["chief-of-staff", "brain", "vault", "teams", "account-security", "prompt-injection", "usage", "rewind", "audit-log", "billing", "machine-resources", "organizations"]
           },
           {
             "group": "Build a coworker",
@@ -61,9 +61,7 @@
             "group": "Templates",
             "pages": [
               "templates/install",
-              "templates/create",
-              "templates/selling",
-              "templates/expert-program"
+              "templates/create"
             ]
           }
         ]
@@ -130,8 +128,7 @@
               "api/tools/vault",
               "api/tools/published-pages",
               "api/tools/sharing",
-              "api/tools/template-library",
-              "api/tools/templates"
+              "api/tools/template-library"
             ]
           },
           {
@@ -189,6 +186,18 @@
     "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
   },
   "redirects": [
+    {
+      "source": "/templates/selling",
+      "destination": "/templates/create"
+    },
+    {
+      "source": "/templates/expert-program",
+      "destination": "/templates/create"
+    },
+    {
+      "source": "/api/tools/templates",
+      "destination": "/api/tools/template-library"
+    },
     {
       "source": "/agents/connectors",
       "destination": "/agents/apps"

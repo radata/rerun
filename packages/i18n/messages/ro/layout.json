@@ -1,7 +1,6 @@
 {
     "loading": "Se încarcă...",
     "signIn": "Conectați-vă",
-    "purchaseCancelled": "Achiziție anulată",
     "help": {
         "label": "Ajutor",
         "contactSupport": "Contactați asistența"
@@ -47,30 +46,14 @@
         "resize": "Redimensionați panoul"
     },
     "paused": {
-        "title": "Spațiu de lucru suspendat.",
         "paymentFailed": "Plată eșuată, spațiu de lucru suspendat.",
-        "saved": "Coworkerii și datele lor sunt salvate.",
         "savedUntil": "Coworkerii și datele lor sunt salvate până la {date}.",
-        "updatePayment": "Actualizați plata",
-        "subscribe": "Abonați-vă pentru restaurare"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox arhivat după 30 de zile de nefolosire.",
-        "requested": "Reactivare solicitată.",
-        "declined": "Reactivare refuzată.",
-        "declinedHint": "Contactați-ne dacă credeți că este o greșeală.",
-        "savedUntil": "Coworkerii și datele lor sunt salvate până la {date}.",
-        "expired": "Datele salvate au expirat, o reactivare pornește de la un sandbox gol.",
-        "requestedReason": "Analizăm solicitarea dumneavoastră",
-        "request": "Solicitați reactivarea"
+        "updatePayment": "Actualizați plata"
     },
     "restoring": {
-        "title": "Se restaurează spațiul de lucru…",
-        "waitingApproved": "Reactivare aprobată, sunteți primul la rând.",
         "waitingPaid": "Plată primită, sunteți primul la rând.",
         "waitingHint": "Revine singur în câteva minute.",
         "failed": "Restaurarea necesită o verificare din partea noastră.",
-        "failedApproved": "Am fost alertați și readucem sandboxul manual.",
         "failedPaid": "Plată primită. Am fost alertați și readucem spațiul de lucru manual.",
         "steps": {
             "machine": "Mașină alocată",
@@ -83,7 +66,6 @@
         "defaultName": "Spațiu de lucru",
         "rename": "Redenumește spațiul de lucru",
         "summary": {
-            "sandbox": "Sandbox de expert",
             "seats": "{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
             "unlimitedSeats": "locuri nelimitate",
             "limits": "{agents} coworkeri · {seats}",
@@ -112,13 +94,6 @@
         "inviteFriends": "Invitați prieteni",
         "freeMonth": "O lună gratuită",
         "newWorkspace": "Spațiu de lucru nou",
-        "templates": "Șabloane",
-        "myTemplates": "Șabloanele mele",
-        "newTemplate": "Șablon nou",
-        "expert": "Expert",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Se pregătește sandboxul…",
-        "publicProfile": "Profil public",
         "admin": "Administrare",
         "adminPanel": "Panou de administrare",
         "account": "Cont",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "Centru de control",
         "description": "{named, select, yes {Mergeți la un agent, o setare sau o conversație, ori întrebați-l pe {name}.} other {Mergeți la un agent, o setare sau o conversație, ori întrebați-l pe Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Mergeți la un coworker, o setare sau o conversație.",
         "back": "Înapoi",
         "askRerun": "{named, select, yes {Întrebați-l pe {name}} other {Întrebați-l pe Chief of Staff}}",
         "quotedQuery": "„{query}”",
@@ -383,5 +359,44 @@
             "display": "Afișare",
             "desktop": "Aplicația desktop"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Copie de siguranță nocturnă în curs",
+            "description": "Coworkerii dorm cât timp datele lor sunt salvate."
+        },
+        "updating": {
+            "title": "Se actualizează mașina",
+            "description": "Coworkerii primesc ultima versiune a motorului."
+        },
+        "restarting": {
+            "title": "Se repornește mașina",
+            "description": "Coworkerii se trezesc în scurt timp."
+        },
+        "archived": {
+            "title": "Mașina este arhivată",
+            "description": "Coworkerii și datele lor sunt în siguranță. Reactivați mașina pentru a-i trezi."
+        },
+        "restoring": {
+            "title": "Se reactivează mașina",
+            "description": "Datele revin, apoi coworkerii se trezesc."
+        },
+        "back": {
+            "title": "Mașina a revenit",
+            "description": "Coworkerii sunt din nou treji."
+        },
+        "eta": "Revine în aproximativ {minutes, plural, one {# minut} few {# minute} other {# de minute}}",
+        "etaSoon": "Revine în scurt timp",
+        "etaUnknown": "Revine în câteva minute",
+        "reactivate": "Reactivați",
+        "tile": {
+            "backup": "Doarme în timpul copierii",
+            "updating": "Doarme în timpul actualizării",
+            "restarting": "Se trezește după repornire",
+            "archived": "Arhivat odată cu mașina",
+            "restoring": "Se trezește"
+        },
+        "modelWaiting": "Se așteaptă mașina",
+        "composer": "Puteți trimite mesajul după ce mașina revine."
     }
 }

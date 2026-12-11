@@ -17,7 +17,8 @@ import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, hasChiefOfStaff } from '@rerun/contracts'
+import { useBrand } from '@/components/brand/BrandProvider'
 import { useForemanName } from '@/hooks/useForemanName'
 
 // What reaches this person in the workspace, coworker by coworker.
@@ -28,7 +29,8 @@ export function CoworkerNotificationsPage() {
     const { prefs, update, setCoworkerRule } = useNotificationPrefs()
     // The Chief of Staff's rules are kept under the name the apps call it by, beside the board's coworkers.
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())
-    const coworkers = useMemo(() => [{ id: FOREMAN_AGENT_ID, name: foremanName }, ...agents.map(agent => ({ id: agent.id, name: agent.name }))], [agents, foremanName])
+    const chiefOfStaff = hasChiefOfStaff(useBrand())
+    const coworkers = useMemo(() => [...(chiefOfStaff ? [{ id: FOREMAN_AGENT_ID, name: foremanName }] : []), ...agents.map(agent => ({ id: agent.id, name: agent.name }))], [agents, foremanName, chiefOfStaff])
 
     return (
         <div className="px-4 py-5">

@@ -247,7 +247,10 @@
         "slots": "ניתן על ידי {organization}",
         "given": "ניתן על ידי {organization}",
         "full": "כל החשבונות בשימוש",
+        "fullCoworkers": "כל משבצות Slack בשימוש",
         "askMore": "בקשו מ-{organization} להוסיף חשבון",
-        "disconnectDescription": "ה-coworkers שלו מאבדים מיד את הכלים של {provider}. המקום שלו נשאר פנוי לחשבון אחר."
+        "askMoreCoworker": "בקשו מ-{organization} משבצת Slack נוספת",
+        "disconnectDescription": "ה-coworkers שלו מאבדים מיד את הכלים של {provider}. המקום שלו נשאר פנוי לחשבון אחר.",
+        "disconnectDescriptionCoworker": "הוא עוזב את ה-Slack שלך מיד. המקום שלו נשאר פנוי לעמית אחר."
     }
 }

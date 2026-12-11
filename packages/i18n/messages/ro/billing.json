@@ -213,20 +213,6 @@
             "finalizing": "Se finalizează abonamentul"
         }
     },
-    "templatePurchase": {
-        "title": "Vă mulțumim pentru achiziție",
-        "waiting": "Finalizăm achiziția, durează doar o clipă.",
-        "timeout": "Plata a fost efectuată. Apariția ei durează mai mult decât de obicei, reîncărcați pagina peste câteva momente.",
-        "fallbackTitle": "șablonul dvs.",
-        "readyOne": "„{title}” este al dvs. Plasăm coworkerul său?",
-        "readyMany": "„{title}” este al dvs. Plasăm {count, plural, one {coworkerul său} few {cei # coworkeri ai săi} other {cei # de coworkeri ai săi}}?",
-        "needsPlan": "„{title}” este al dvs. Pentru a-l instala este nevoie de un plan {brand} activ.",
-        "finalizing": "Se finalizează achiziția",
-        "close": "Închideți",
-        "placeOne": "Plasați coworkerul",
-        "placeMany": "{count, plural, one {Plasați # coworker} few {Plasați # coworkeri} other {Plasați # de coworkeri}}",
-        "subscribe": "Abonați-vă"
-    },
     "checkout": {
         "trialEndFallback": "sfârșitul perioadei de probă",
         "badge": {

@@ -1,4 +1,4 @@
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry } from '@rerun/contracts'
 import { isRunOf, threadOriginOf, type RoutineRef } from '@rerun/contracts'
 
 import type { ThreadsRequest } from './useThreadPages'

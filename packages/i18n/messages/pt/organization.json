@@ -168,7 +168,36 @@
             "confirm": "Reiniciar"
         },
         "restarting": "A máquina está reiniciando",
-        "summary": "{state}, disco {percent}%"
+        "summary": "{state}, disco {percent}%",
+        "size": {
+            "title": "Tamanho da máquina",
+            "description": "Onde {name} roda: memória, processadores e disco.",
+            "rows": {
+                "organization": "Sua organização paga",
+                "machine": "A máquina"
+            },
+            "cost": {
+                "more": "{amount} a mais por mês, a partir de hoje",
+                "less": "{amount} a menos por mês, a partir da próxima fatura"
+            },
+            "grows": "Reinicia uma vez, em menos de um minuto",
+            "shrinks": "Passa para uma máquina nova, alguns minutos offline",
+            "keeps": "Arquivos, coworkers e chats continuam.",
+            "move": "Mudar para {size}",
+            "tooFull": "Ela tem {used} GB, demais para {disk} GB.",
+            "resizing": "Sendo redimensionada, pronta em alguns minutos",
+            "changeSize": "Mudar tamanho"
+        },
+        "perf": {
+            "title": "Máquina",
+            "now": "Agora",
+            "day": "Últimas 24 horas",
+            "overloaded": "Saturada por {duration} nas últimas 24 horas{count, plural, =0 {} one { · # tarefa falhou} other { · # tarefas falharam}}",
+            "calm": "Nenhuma saturação nas últimas 24 horas",
+            "notRunning": "Os números aparecem quando a máquina estiver rodando",
+            "ago": "24 h atrás",
+            "nowTick": "Agora"
+        }
     },
     "danger": {
         "archive": "Arquivar",
@@ -335,13 +364,6 @@
             "name": "Nome da imagem",
             "namePlaceholder": "Nome",
             "remove": "Remover {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Exibido em cada workspace que você gerencia.",
-            "chiefOfStaffInitials": "Sem imagem, ele mostra as iniciais.",
-            "upload": "Enviar",
-            "replace": "Substituir",
-            "useInitials": "Usar iniciais",
             "problems": {
                 "type": "{name} não é uma imagem PNG, JPEG ou WebP.",
                 "tooLarge": "{name} passa de {max} MB."
@@ -401,6 +423,22 @@
             "records": "Adicione estes registros onde você comprou o domínio",
             "seen": "Vemos que ele aponta para cá",
             "https": "Ele abre em HTTPS"
+        },
+        "pages": {
+            "title": "Páginas publicadas",
+            "add": "Usar seu domínio",
+            "address": "sua-pagina.{hostname}",
+            "shared": "Domínio compartilhado",
+            "own": "Seu domínio",
+            "removeDescription": "As páginas voltam ao domínio compartilhado. Os links delas sob o seu domínio deixam de funcionar.",
+            "dialog": {
+                "title": "Publique as páginas sob o seu domínio",
+                "description": "Cada página que seus clientes publicam recebe seu próprio endereço sob este domínio.",
+                "domain": "Domínio",
+                "invalid": "Digite um domínio que comece com pages., como pages.acme.com",
+                "apex": "Use um subdomínio, como pages.{hostname}",
+                "submit": "Adicionar domínio"
+            }
         },
         "email": {
             "title": "E-mails",
@@ -567,7 +605,6 @@
         "admin": "Admin",
         "search": "Buscar",
         "inbox": "Caixa de entrada",
-        "chief": "Chief of Staff",
         "credits": "Créditos",
         "creditsLeft": "{amount} restantes",
         "tier": "Equilibrado",
@@ -581,7 +618,6 @@
         "optionSmall": "As 38 equipes pequenas",
         "optionHiring": "As 7 que estão contratando",
         "lines": {
-            "chief": "Check-in da manhã feito.",
             "nova": "O rascunho está pronto: 900 palavras, três seções.",
             "ledger": "Faturas de outubro",
             "pulse": "Aprovar os prospects de Lyon",
@@ -731,6 +767,8 @@
         "monthly": "{amount} por mês",
         "perWorkspace": "{amount} por workspace, sem impostos",
         "perWorkspaceAndApps": "{workspace} por workspace e {apps} pelos Apps Pro, sem impostos",
+        "perWorkspaceAndMachines": "{workspace} por workspace e {machines} pelas máquinas maiores, sem impostos",
+        "perWorkspaceAppsAndMachines": "{workspace} por workspace, {apps} pelos Apps Pro e {machines} pelas máquinas maiores, sem impostos",
         "renews": "Renova em {date}",
         "pastDue": "Seu último pagamento falhou",
         "endsOn": "Termina em {date}",
@@ -1196,11 +1234,17 @@
         "discard": "Descartar",
         "fewer": "Uma conta a menos para {app}",
         "more": "Uma conta a mais para {app}",
+        "fewerCoworker": "Um coworker a menos para {app}",
+        "moreCoworker": "Um coworker a mais para {app}",
         "workspace": {
             "connected": "{accounts} de {slots, plural, one {# conta conectada} other {# contas conectadas}}",
             "none": "Nenhuma conta conectada ainda",
-            "hint": "{price} por conta por mês, somados à sua fatura white label. Seu cliente conecta até esse número de contas, com a sua marca.",
-            "hintManual": "{price} por conta por mês, somados à fatura do seu contrato. Seu cliente conecta até esse número de contas, com a sua marca."
+            "coworkers": "{coworkers} de {slots, plural, one {# coworker} other {# coworkers}} no Slack",
+            "noCoworker": "Ainda não há nenhum coworker no Slack",
+            "price": "{price} por conta por mês",
+            "pricePerCoworker": "{price} por coworker por mês",
+            "hint": "Somado todo mês à sua fatura white label. Seu cliente usa até o que você der, com a sua marca.",
+            "hintManual": "Somado todo mês à fatura do seu contrato. Seu cliente usa até o que você der, com a sua marca."
         }
     }
 }

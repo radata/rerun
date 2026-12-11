@@ -17,8 +17,8 @@ export type CheckoutPayment = 'subscribe' | 'card_form' | 'card_on_file'
 // startCardlessTrial re-reads the workspace and has the last word.
 export type TrialOffer = 'cardless' | 'card_trial' | 'paid'
 
-export function trialOffer(workspace: { id: number; trial_ends_at: string | null; is_sandbox: boolean } | null | undefined): TrialOffer {
-    if (workspace?.trial_ends_at || workspace?.is_sandbox) return 'paid'
+export function trialOffer(workspace: { id: number; trial_ends_at: string | null } | null | undefined): TrialOffer {
+    if (workspace?.trial_ends_at) return 'paid'
     return workspace && trialArm(workspace.id) === 'cardless' ? 'cardless' : 'card_trial'
 }
 

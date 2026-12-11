@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "Conversations",
-        "close": "Fermer",
-        "empty": "Aucun fil pour l’instant.",
         "moreForGeneral": "Plus d’actions pour Général",
         "clear": "Effacer la conversation",
         "clearEmpty": "Rien à effacer pour l’instant",
@@ -139,7 +137,6 @@
         "tools": "Capacités",
         "monitoring": "Suivi",
         "logs": "Journaux",
-        "setup": "Installation",
         "settings": "Réglages"
     },
     "teamPulse": {

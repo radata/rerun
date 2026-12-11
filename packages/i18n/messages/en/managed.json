@@ -15,7 +15,6 @@
     "contactShort": "Contact",
     "pay": "Pay",
     "removeAsk": "Ask {manager} to remove someone",
-    "templateUnavailable": "Not available in this workspace",
     "paused": {
         "title": "This workspace is paused.",
         "body": "Contact {manager} to bring it back.",

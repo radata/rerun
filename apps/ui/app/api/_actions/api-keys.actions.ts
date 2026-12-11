@@ -22,8 +22,7 @@ import type { ActionResult } from './space.actions'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // A key acts as the whole workspace, so only an admin issues or revokes one; every member sees the
-// list. The subscription is gated too, trial included. A sandbox, which has no subscription at
-// all, is entitled by nature: see `isWorkspaceApiEntitled`.
+// list. The subscription is gated too, trial included: see `isWorkspaceApiEntitled`.
 
 const API_KEYS_ADMIN_ONLY = 'adminOnlyApiKeys' satisfies ErrorCode
 

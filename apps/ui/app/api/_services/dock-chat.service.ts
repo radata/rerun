@@ -2,7 +2,7 @@ import { COWORKER_DOCK_FOREMAN_ID, type SessionKind, type SessionStatus } from '
 
 import { assertAgentAccess } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/conversation.service'
+import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/session-history.service'
 import { sourcesOf } from '@/lib/chat/history-filter'
 import { listForemanConversations } from '@/lib/foreman/conversation'
 import { createServiceRoleClient } from '@/supabase/serviceRole'

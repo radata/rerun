@@ -14,7 +14,7 @@
         "agentsFallBack": "{agents} 將改用工作區的預設模型。",
         "automationsFallBack": "{count, plural, other {# 個自動化}}將改用工作區的預設模型。",
         "agentsAndAutomationsFallBack": "{agents} 與 {count, plural, other {# 個自動化}}將改用工作區的預設模型。",
-        "holdsDefault": "它是工作區的預設模型，將被清除：所有未選擇模型的同事都會改用 Rerun。",
+        "holdsDefault": "它是工作區的預設模型，將被清除：所有未選擇模型的同事都會改用 {brand}。",
         "nothingRuns": "憑證已移除，沒有任何工作使用它執行。"
     },
     "list": {
@@ -29,8 +29,8 @@
         "apiKeysPitch": "直接按 token 付費給您的供應商。",
         "addApiKey": "新增 API 金鑰",
         "via": "透過 {name}",
-        "creditsUsedUpPickModel": "Rerun 點數已用完，將於 {backOn} 恢復，因此沒有自訂模型的同事已暫停。請選擇其他模型讓他們繼續工作。",
-        "creditsUsedUpAddSource": "Rerun 點數已用完，將於 {backOn} 恢復，因此沒有自訂模型的同事已暫停。請新增方案或 API 金鑰讓他們繼續工作。",
+        "creditsUsedUpPickModel": "{brand} 點數已用完，將於 {backOn} 恢復，因此沒有自訂模型的同事已暫停。請選擇其他模型讓他們繼續工作。",
+        "creditsUsedUpAddSource": "{brand} 點數已用完，將於 {backOn} 恢復，因此沒有自訂模型的同事已暫停。請新增方案或 API 金鑰讓他們繼續工作。",
         "defaultBroken": "沒有自訂模型的同事已停止。請修正 {name} 或選擇其他模型。",
         "signInAgain": "重新登入",
         "addKey": "新增金鑰"
@@ -60,8 +60,8 @@
     "credit": {
         "title": "本月點數",
         "percent": "{percent}%",
-        "usedUp": "使用 Rerun 執行的同事已暫停，直到點數於 {backOn} 恢復。請選擇其他預設模型讓他們繼續工作。",
-        "included": "隨您的 Rerun 方案提供。不需金鑰，也不需任何設定。"
+        "usedUp": "使用 {brand} 執行的同事已暫停，直到點數於 {backOn} 恢復。請選擇其他預設模型讓他們繼續工作。",
+        "included": "隨您的 {brand} 方案提供。不需金鑰，也不需任何設定。"
     },
     "reconnect": {
         "signInRejected": "此登入遭拒。使用它的同事已停止，直到您重新登入。",
@@ -139,7 +139,7 @@
     "claude": {
         "claudeTokenIsApiKey": "這是 Anthropic API 金鑰。請改為新增 Anthropic (API) 連線。",
         "claudeTokenIsCode": "這是來自 Claude 的代碼。請先點選「Get token」，再將代碼貼在這裡。",
-        "approve": "在 Claude 上核准 Rerun",
+        "approve": "在 Claude 上核准 {brand}",
         "open": "開啟 Claude",
         "openAgain": "再次開啟 Claude",
         "pasteStep": "貼上代碼",
@@ -158,7 +158,7 @@
         "enterStep": "在 OpenAI 上輸入代碼",
         "copied": "已複製",
         "copyAdminMessage": "複製一則訊息給他們",
-        "adminMessage": "您好！可以請您在我們的 ChatGPT 工作區設定中開啟「Device code authorization for Codex」嗎？我需要它來將我的 ChatGPT 方案連結到 Rerun。",
+        "adminMessage": "您好！可以請您在我們的 ChatGPT 工作區設定中開啟「Device code authorization for Codex」嗎？我需要它來將我的 ChatGPT 方案連結到 {brand}。",
         "copyCode": "複製代碼",
         "openOpenAI": "開啟 OpenAI",
         "enterHint": "請在 OpenAI 的頁面輸入並核准，此畫面會自動偵測。",

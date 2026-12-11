@@ -375,7 +375,7 @@ describe('updateSession', () => {
         })
 
         it('opens the pages that bring someone to the sign-in, or let them leave', async () => {
-            for (const path of ['/auth', '/auth/confirm?token_hash=x', '/invite/abc', '/creator/join', '/creator/join/abc', '/redeem', '/offer/claim?session_id=cs_test_1', '/unsubscribe?token=x']) {
+            for (const path of ['/auth', '/auth/confirm?token_hash=x', '/invite/abc', '/redeem', '/offer/claim?session_id=cs_test_1', '/unsubscribe?token=x']) {
                 const response = await updateSession(new NextRequest(`https://app.rerun.build${path}`, { headers: DOCUMENT }))
                 expect(response.headers.get('location'), path).toBeNull()
             }
@@ -458,7 +458,6 @@ describe('arrivesByInvite', () => {
     it('recognises the landing on an invite once the callback has cleared the cookie', () => {
         expect(arrivesByInvite(request('/invite/abc'))).toBe(true)
         expect(arrivesByInvite(request('/organization/invite/abc'))).toBe(true)
-        expect(arrivesByInvite(request('/creator/join/abc'))).toBe(true)
         expect(arrivesByInvite(request('/offer/claim?session_id=cs_test_1'))).toBe(true)
     })
 

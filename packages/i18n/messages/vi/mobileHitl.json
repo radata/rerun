@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "Hãy trả lời bên dưới, hoặc",
-        "typeOnWeb": "Hãy nhập từ Rerun trên web, không nhập trong cuộc trò chuyện này.",
+        "typeOnWeb": "Hãy nhập từ {brand} trên web, không nhập trong cuộc trò chuyện này.",
         "needsYou": "{name} cần bạn"
     },
     "steps": {

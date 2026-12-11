@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { WebView, WebViewMessageEvent } from 'react-native-webview'
 
+import type { Caller } from '@/api/client'
 import { openDesktop } from '@/api/desktop'
 import { useAuth } from '@/auth/AuthProvider'
 import { mirrorScript, viewerUrl } from '@/desktop/viewer'
@@ -61,7 +62,7 @@ export function useAgentScreen(agentId: string, enabled: boolean): AgentScreen {
     const accessToken = session?.access_token ?? null
     const workspaceId = me?.workspace.id ?? null
     // A refreshed token must not drop a screen that is already showing.
-    const callerRef = useRef<{ accessToken: string; workspaceId: number } | null>(null)
+    const callerRef = useRef<Caller | null>(null)
     useEffect(() => {
         callerRef.current = accessToken && workspaceId !== null ? { accessToken, workspaceId } : null
     }, [accessToken, workspaceId])

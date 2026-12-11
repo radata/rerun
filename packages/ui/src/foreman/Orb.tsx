@@ -76,10 +76,10 @@ export type OrbProps = {
  */
 export function Orb(props: OrbProps) {
     const portraits = useCoworkerPortraits()
-    return portraits ? <ChiefOfStaffPortrait {...props} identity={portraits.chiefOfStaff} /> : <GlassOrb {...props} />
+    return portraits?.chiefOfStaff ? <ChiefOfStaffPortrait {...props} identity={portraits.chiefOfStaff} /> : <GlassOrb {...props} />
 }
 
-// A white label workspace's Chief of Staff: its agency's picture, or its initials.
+// Where a white label workspace still names a Chief of Staff: its initials, never Rerun's orb.
 function ChiefOfStaffPortrait({ state = 'idle', size, onClick, label, paused = false, className, identity }: OrbProps & { identity: PortraitIdentity }) {
     const t = useKitTranslations()
     const portrait = <CoworkerPortrait name={identity.name} imageUrl={identity.imageUrl} mood={orbMood(state)} size={size} animated={!paused} />

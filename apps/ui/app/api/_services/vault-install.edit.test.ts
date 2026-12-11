@@ -142,6 +142,25 @@ describe('editVaultMcp', () => {
         expect(updateVaultItemEnv).not.toHaveBeenCalled()
     })
 
+    // RER-1015: the key of an address is a variable only that address reads.
+    it('keeps the key its address reads, and offers that server no sign-in', async () => {
+        const url = 'https://docs.acme.test/mcp?api_key=${VAULT_COMPANY_DOCS_API_KEY}'
+        const inAddress = { ...WITH_KEY, mcpServers: [{ ...WITH_KEY.mcpServers[0], url, headers: {} }], envKeys: ['VAULT_COMPANY_DOCS_API_KEY'] }
+        vi.mocked(getVaultItem).mockResolvedValueOnce(inAddress as never)
+        await editVaultMcp('docs', { name: 'Company docs', url, headers: [{ name: 'X-Team', value: '7' }] })
+        expect(edited()).toMatchObject({ mcpServers: [{ url }], oauth: null })
+        expect(fetchPublic).not.toHaveBeenCalled()
+        expect(updateVaultItemEnv).not.toHaveBeenCalledWith({}, 'docs', { remove: expect.anything() })
+    })
+
+    it('keeps waiting on its sign-in a new address that turns a call without a key away', async () => {
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ ...LOURO, status: 'active', tokens: [] } as never)
+        vi.mocked(fetchPublic).mockResolvedValueOnce(new Response(null, { status: 405 }))
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'louro', status: 'needs_auth', transport: 'http', toolCount: 0, error: 'Unauthorized (HTTP 401)' }])
+        await expect(editVaultMcp('louro', { name: 'louro', url: 'https://mcp.louro.test/mcp' })).resolves.toMatchObject({ item: { status: 'needs_auth' }, test: null })
+        expect(vi.mocked(patchVaultItem).mock.calls[1][2]).toEqual({ status: 'needs_auth' })
+    })
+
     it('gives back signed out a server whose token the refused change already forgot', async () => {
         vi.mocked(getVaultItem).mockResolvedValueOnce({ ...LOURO, status: 'active' } as never)
         vi.mocked(fetchPublic).mockResolvedValueOnce(new Response('{}', { status: 200 }))

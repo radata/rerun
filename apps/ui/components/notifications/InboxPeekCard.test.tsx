@@ -211,6 +211,62 @@ describe('InboxPeekCard', () => {
         expect(container.querySelector('[data-proposal]')).toBeNull()
     })
 
+    it('closes once a new read finds the request answered elsewhere', () => {
+        const onClose = vi.fn()
+        render(approvalPeek(), async () => 'sent', onClose)
+        expect(onClose).not.toHaveBeenCalled()
+        render({ state: 'ready', sessionId: 'session-1', peek: { pending: null, ask: 'Sent, thanks.', before: null, proposal: null } }, async () => 'sent', onClose)
+        expect(onClose).toHaveBeenCalledOnce()
+    })
+
+    it('closes once a skill proposal is decided elsewhere', () => {
+        const onClose = vi.fn()
+        render(proposalPeek(), async () => 'sent', onClose)
+        render({ state: 'ready', sessionId: 'session-1', peek: { pending: null, ask: '', before: null, proposal: null } }, async () => 'sent', onClose)
+        expect(onClose).toHaveBeenCalledOnce()
+    })
+
+    it('keeps its receipt when its own answer is what took the request away', async () => {
+        vi.useFakeTimers()
+        const onClose = vi.fn()
+        render(approvalPeek(), async () => 'sent', onClose)
+        await click('approve')
+        render({ state: 'ready', sessionId: 'session-1', peek: { pending: null, ask: '', before: null, proposal: null } }, async () => 'sent', onClose)
+        expect(onClose).not.toHaveBeenCalled()
+        expect(container.textContent).toContain('Sent to Closer')
+        act(() => vi.advanceTimersByTime(3000))
+        expect(onClose).toHaveBeenCalledOnce()
+    })
+
+    it('stays open on a request that was answered before it opened', () => {
+        const onClose = vi.fn()
+        render({ state: 'ready', sessionId: 'session-1', peek: { pending: null, ask: 'Done, all sent.', before: null, proposal: null } }, async () => 'sent', onClose)
+        render({ state: 'ready', sessionId: 'session-1', peek: { pending: null, ask: 'Done, all sent.', before: null, proposal: null } }, async () => 'sent', onClose)
+        expect(onClose).not.toHaveBeenCalled()
+        expect(container.textContent).toContain('This was already answered.')
+    })
+
+    it('offers the next request after an answer that came too late for the previous one', async () => {
+        render(approvalPeek(), async () => 'stale')
+        await click('approve')
+        expect(container.textContent).toContain('This was already answered.')
+
+        const next = approvalPeek()
+        if (next.state !== 'ready' || !next.peek.pending) throw new Error('no request')
+        render({ ...next, peek: { ...next.peek, pending: { ...next.peek.pending, toolCallId: 'call-2' } } }, async () => 'stale')
+        expect(container.textContent).not.toContain('This was already answered.')
+        expect(container.querySelector('[data-hitl="approve"]')).not.toBeNull()
+    })
+
+    it('says when it is busy, so the request is not read again under its answer', async () => {
+        vi.useFakeTimers()
+        const onBusyChange = vi.fn()
+        act(() => root.render(createElement(InboxPeekCard, { entry: ENTRY, peek: approvalPeek(), onAnswer: async () => 'sent' as const, onDecide: async () => 'stale' as const, onClose: () => {}, onBusyChange })))
+        expect(onBusyChange).toHaveBeenLastCalledWith(false)
+        await click('approve')
+        expect(onBusyChange).toHaveBeenLastCalledWith(true)
+    })
+
     it('reads a conversation that waits on nothing anymore as answered', () => {
         render({ state: 'ready', sessionId: 'session-1', peek: { pending: null, ask: 'Done, all sent.', before: null, proposal: null } })
         expect(container.textContent).toContain('This was already answered.')

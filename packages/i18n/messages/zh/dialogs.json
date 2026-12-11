@@ -348,7 +348,6 @@
         "description": "查看此模板会安装什么，然后将其同事放到您的看板上。"
     },
     "createTemplate": {
-        "defaultDescription": "从您的沙盒起草一个模板。Rerun 团队会在上线前审核。",
         "title": "新建模板",
         "doneLabel": "打开模板",
         "titleField": "标题",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · 公开地址根据标题生成。",
         "titleRequired": "标题为必填项",
         "continue": "继续"
-    },
-    "expertProfile": {
-        "title": "您的公开主页",
-        "submit": "保存并发布",
-        "submitting": "正在保存…",
-        "saved": "您的公开主页已更新。"
     },
     "apiKeys": {
         "title": "API 密钥",
@@ -735,33 +728,6 @@
         "subtitle": "今天加入的团队太多，所有机器都已被占用。您已在候补名单中：您的回答已保存，一旦有机器空出，此页面会自动解锁。",
         "signedInAs": "已登录为 <b>{email}</b>",
         "signOut": "退出登录"
-    },
-    "sandboxReactivation": {
-        "title": "申请重新激活",
-        "description": "我们批准您的申请后，您的沙盒就会恢复。",
-        "asideTitle": "为什么我的沙盒被归档了？",
-        "points": {
-            "archived": {
-                "label": "闲置 30 天后归档",
-                "description": "沙盒会占用一台运行中的机器，所以无人打开的沙盒会把机器让出来。"
-            },
-            "kept": {
-                "label": "没有丢弃任何内容",
-                "description": "您的同事、他们的记忆和文件都随归档一起保存。"
-            },
-            "reviewed": {
-                "label": "我们会审核每个申请",
-                "description": "告诉我们您在构建什么，我们会恢复您的沙盒。"
-            },
-            "restored": {
-                "label": "完全恢复原样",
-                "description": "获批后，恢复只需几分钟。"
-            }
-        },
-        "noteLabel": "您打算构建什么？",
-        "noteHint": "一两句话就够了。",
-        "submit": "发送申请",
-        "failed": "无法发送您的申请，请重试。"
     },
     "paidApp": {
         "slotAdded": "名额已添加到您的套餐。",

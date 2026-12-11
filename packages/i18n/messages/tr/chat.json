@@ -761,5 +761,11 @@
         },
         "captureGone": "Ekran görüntüsü artık saklanmıyor",
         "captureAlt": "Coworker'ın gördüğü pencere"
+    },
+    "audio": {
+        "play": "Oynat: {name}",
+        "pause": "Duraklat: {name}",
+        "seek": "İlerlet: {name}",
+        "download": "İndir: {name}"
     }
 }

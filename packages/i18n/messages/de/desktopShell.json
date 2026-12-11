@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} ist bereit",
+        "ready": "{brand} {version} ist bereit",
         "description": "Starte die App neu, um die neue Version zu nutzen.",
         "restart": "Neu starten"
     },
@@ -34,18 +34,18 @@
             "expired": "Dieser Code ist abgelaufen. Fang neu an.",
             "invalid": "Dieser Code ist ungültig. Fang neu an.",
             "state-mismatch": "Diese Anmeldung wurde in einem anderen Fenster gestartet. Fang neu an.",
-            "network": "Rerun ist nicht erreichbar. Prüfe deine Verbindung.",
+            "network": "{brand} ist nicht erreichbar. Prüfe deine Verbindung.",
             "cancelled": "Die Anmeldung wurde abgebrochen."
         }
     },
     "settings": {
         "openAtLogin": "Bei der Anmeldung öffnen",
-        "openAtLoginMac": "Rerun startet mit deinem Mac, in der Menüleiste.",
-        "openAtLoginOther": "Rerun startet mit deinem Computer, im Infobereich.",
+        "openAtLoginMac": "{app} startet mit deinem Mac, in der Menüleiste.",
+        "openAtLoginOther": "{app} startet mit deinem Computer, im Infobereich.",
         "closeToTray": "Nach dem Schließen weiterlaufen",
-        "closeToTrayHint": "Beim Schließen des Fensters bleibt Rerun im Infobereich, Benachrichtigungen kommen weiter an.",
+        "closeToTrayHint": "Beim Schließen des Fensters bleibt {app} im Infobereich, Benachrichtigungen kommen weiter an.",
         "updates": "Updates",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Suche nach Updates…",
         "downloading": "Update wird geladen… {percent} %",
         "updateFailed": "Suche nach Updates fehlgeschlagen.",
@@ -65,7 +65,7 @@
             "needsModifier": "Füge eine Sondertaste hinzu, etwa {key}",
             "reserved": "{keys} wird verwendet von {owner, select, spotlight {Spotlight} finder {der Finder-Suche} inputSources {den Eingabequellen} appSwitcher {dem App-Umschalter} screenshot {den Bildschirmfotos} windowMenu {dem Fenstermenü} system {dem System} other {allen Apps}}",
             "taken": "{keys} wird von einer anderen App verwendet",
-            "permission": "Erlaube Rerun unter Systemeinstellungen, Datenschutz & Sicherheit, Bedienungshilfen und tippe dann erneut zweimal auf {key}"
+            "permission": "Erlaube {app} unter Systemeinstellungen, Datenschutz & Sicherheit, Bedienungshilfen und tippe dann erneut zweimal auf {key}"
         },
         "quickAskVoice": "Schnellfrage per Sprache",
         "quickAskVoiceOn": "Sprich aus jeder App mit deinem Chief of Staff.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "Deine Coworker am Bildschirmrand, über allen Apps.",
         "links": "Links öffnen",
         "linksHint": "Wo sich ein Link aus einem Chat öffnet. Die Anmeldung bei einer App läuft immer über deinen Browser.",
-        "linksInApp": "In Rerun",
+        "linksInApp": "In {brand}",
         "linksInBrowser": "In deinem Browser"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "An deinen Chief of Staff gesendet",
         "nothingHeard": "Nichts gehört. Halte die Leertaste und sprich.",
         "transcriptionFailed": "Konnte nicht in Text umgewandelt werden. Versuch es noch einmal oder tippe.",
-        "micDeniedTitle": "Rerun kann dich nicht hören",
-        "micDeniedBody": "Erlaube Rerun das Mikrofon in den Systemeinstellungen.",
+        "micDeniedTitle": "{app} kann dich nicht hören",
+        "micDeniedBody": "Erlaube {app} das Mikrofon in den Systemeinstellungen.",
         "openSettings": "Einstellungen öffnen",
         "typeInstead": "Lieber tippen",
         "toggleHint": "Enter zum Senden, Esc zum Abbrechen",
-        "cancel": "Abbrechen"
+        "cancel": "Abbrechen",
+        "unavailable": "Die Schnellfrage ist in diesem Workspace nicht verfügbar."
     },
     "server": {
         "otherServer": "Anderen Rerun-Server nutzen"
@@ -117,7 +118,7 @@
         "allNotifications": "Alle Benachrichtigungen",
         "allCoworkers": "Alle Coworker",
         "nothingWaiting": "Nichts wartet auf dich.",
-        "openInRerun": "In Rerun öffnen",
+        "openInRerun": "In {brand} öffnen",
         "replyTo": "{name} antworten",
         "send": "Senden",
         "markRead": "Als gelesen markieren",

@@ -175,5 +175,57 @@
         "title": "Máquina saturada por {duration}",
         "details": "nas últimas 24 h{count, plural, =0 {} one { · # tarefa falhou} other { · # tarefas falharam}}",
         "dismiss": "Fechar"
+    },
+    "rewind": {
+        "title": "Seu Rewind {year} está pronto",
+        "body": "A história do ano do seu time, em cerca de um minuto.",
+        "dismiss": "Ocultar",
+        "failed": "Não foi possível abrir seu Rewind.",
+        "publicTitle": "Tornar seu Rewind público?",
+        "publicBody": "Qualquer pessoa com o link vê a história do seu ano: horas, execuções, coworkers e apps. A memória do ano continua privada. Você pode desativar o link quando quiser.",
+        "publicConfirm": "Tornar público",
+        "cancel": "Cancelar",
+        "shareFailed": "Não foi possível atualizar o link. Tente novamente.",
+        "downloadFailed": "Não foi possível criar o cartão. Tente novamente."
+    },
+    "split": {
+        "pick": "Escolha um coworker à esquerda."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Backup noturno em andamento",
+            "description": "Seus coworkers dormem enquanto os dados são salvos."
+        },
+        "updating": {
+            "title": "Atualizando sua máquina",
+            "description": "Seus coworkers recebem o motor mais recente."
+        },
+        "restarting": {
+            "title": "Reiniciando sua máquina",
+            "description": "Seus coworkers acordam em instantes."
+        },
+        "archived": {
+            "title": "Sua máquina está arquivada",
+            "description": "Seus coworkers e os dados deles estão seguros."
+        },
+        "restoring": {
+            "title": "Reativando sua máquina",
+            "description": "Seus dados voltam e depois seus coworkers acordam."
+        },
+        "back": {
+            "title": "Sua máquina voltou",
+            "description": "Seus coworkers estão acordados de novo."
+        },
+        "eta": "Volta em cerca de {minutes, plural, one {# minuto} other {# minutos}}",
+        "etaSoon": "Volta em instantes",
+        "etaUnknown": "Volta em alguns minutos",
+        "tile": {
+            "backup": "Dormindo durante o backup",
+            "updating": "Dormindo durante a atualização",
+            "restarting": "Acordando após a reinicialização",
+            "archived": "Arquivado com a máquina",
+            "restoring": "Acordando"
+        },
+        "composer": "Você poderá enviar sua mensagem quando a máquina voltar."
     }
 }

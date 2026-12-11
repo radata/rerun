@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, one {# sarcină} few {# sarcini} other {# de sarcini}}",
             "noApps": "Nu necesită aplicații",
             "apps": "Aplicații: {list}",
-            "run": "Rulați coworkerul",
-            "priceMonthly": "{price}/lună"
+            "run": "Rulați coworkerul"
         }
     },
     "coworker": {

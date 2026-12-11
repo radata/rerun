@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "無料",
-        "monthly": "{amount}/月",
-        "useForFree": "無料で使う",
-        "hire": "{count, plural, =1 {このコワーカーを採用・{price}} other {コワーカー#人を採用・{price}}}",
-        "hireCard": "採用・{price}"
+        "useForFree": "無料で使う"
     },
     "categories": {
         "agencies": "代理店",

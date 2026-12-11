@@ -348,7 +348,6 @@
         "description": "Veja o que este template instala e depois coloque os coworkers dele no seu quadro."
     },
     "createTemplate": {
-        "defaultDescription": "Crie um rascunho de template a partir da sua sandbox. A equipe do Rerun revisa antes de publicar.",
         "title": "Novo template",
         "doneLabel": "Abrir o template",
         "titleField": "Título",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · O endereço público vem do título.",
         "titleRequired": "O título é obrigatório",
         "continue": "Continuar"
-    },
-    "expertProfile": {
-        "title": "Seu perfil público",
-        "submit": "Salvar e publicar",
-        "submitting": "Salvando…",
-        "saved": "Seu perfil público foi atualizado."
     },
     "apiKeys": {
         "title": "Chaves de API",
@@ -735,33 +728,6 @@
         "subtitle": "Muitas equipes entraram hoje e todas as máquinas estão ocupadas. Você está na lista de espera: suas respostas estão salvas, e esta página libera sozinha assim que uma máquina ficar livre.",
         "signedInAs": "Conectado como <b>{email}</b>",
         "signOut": "Sair"
-    },
-    "sandboxReactivation": {
-        "title": "Pedir reativação",
-        "description": "Sua sandbox volta assim que aprovarmos seu pedido.",
-        "asideTitle": "Por que minha sandbox foi arquivada?",
-        "points": {
-            "archived": {
-                "label": "Arquivada após 30 dias sem uso",
-                "description": "Uma sandbox mantém uma máquina ligada, então uma que ninguém abre a devolve."
-            },
-            "kept": {
-                "label": "Nada foi jogado fora",
-                "description": "Seus coworkers, a memória e os arquivos deles ficam salvos com o arquivo."
-            },
-            "reviewed": {
-                "label": "Analisamos cada pedido",
-                "description": "Conte o que você está criando e trazemos sua sandbox de volta."
-            },
-            "restored": {
-                "label": "De volta exatamente como você deixou",
-                "description": "Depois da aprovação, a restauração leva alguns minutos."
-            }
-        },
-        "noteLabel": "O que você pretende criar?",
-        "noteHint": "Uma ou duas frases bastam.",
-        "submit": "Enviar pedido",
-        "failed": "Não foi possível enviar seu pedido. Tente de novo."
     },
     "paidApp": {
         "slotAdded": "Vaga adicionada ao seu plano.",

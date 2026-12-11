@@ -1,4 +1,5 @@
 import { PEAK_COUNT, type VoiceMessage } from '@rerun/contracts'
+import { formatClock } from '@rerun/i18n/format'
 import { ActivityIndicator, Pressable, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -7,7 +8,6 @@ import { Icon } from '@/components/ui/Icon'
 import { fonts, spacing } from '@/theme/tokens'
 
 import type { VoicePlayback } from './useVoicePlayback'
-import { formatVoiceDuration } from './voice-duration'
 import { VoiceWaveform } from './VoiceWaveform'
 
 const BUTTON = 32
@@ -29,7 +29,7 @@ export function VoiceMessageBubble({ voice, playback }: { voice: VoiceMessage; p
                 <VoiceWaveform peaks={peaks} progress={progress} color="#ffffff" width={WAVE_WIDTH} />
             </Pressable>
             <AppText variant="caption" style={{ fontFamily: fonts.mono, color: 'rgba(255,255,255,0.7)', fontVariant: ['tabular-nums'] }}>
-                {formatVoiceDuration(playing || elapsedMs > 0 ? elapsedMs : voice.durationMs)}
+                {formatClock(playing || elapsedMs > 0 ? elapsedMs : voice.durationMs)}
             </AppText>
         </View>
     )

@@ -8,11 +8,11 @@ import { isReservedHostname, normalizeHostname } from '@/ee/lib/organizations/ho
 import { forgetOrganizationBrands } from '@/ee/services/organization-brand.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
 import { canonicalHostname } from '@/lib/brand/host'
-import { organizationRootDomain } from '@/lib/brand/root-domain'
+import { legacyRootDomains, organizationRootDomain } from '@/lib/brand/root-domain'
 import { getResendDomainsClient } from '@/lib/email/client'
 import { addressOnDomain, organizationSenderAddress } from '@/lib/email/sender'
 import { AppError } from '@/lib/i18n/action-error'
-import { publishHostname } from '@/lib/published/host'
+import { sharedPublishHostnames } from '@/lib/published/host'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
@@ -86,7 +86,7 @@ export async function setOrganizationEmailDomain({ supabase, organization }: Org
     const resend = requireResend()
     const domain = normalizeHostname(rawDomain)
     if (!domain) throw new AppError('domainInvalid')
-    if (isReservedHostname(domain, [organizationRootDomain(), publishHostname(), canonicalHostname()])) throw new AppError('domainReserved')
+    if (isReservedHostname(domain, [organizationRootDomain(), ...legacyRootDomains(), ...sharedPublishHostnames(), canonicalHostname()])) throw new AppError('domainReserved')
 
     const { data: existing, error: existingError } = await selectMaybeSingle(supabase, 'organization_email_domains', ['organization_id'] as const, { domain })
     if (existingError) throw new Error(existingError.message)

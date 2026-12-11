@@ -21,10 +21,10 @@ type NewsletterRecipientUpdate = Database['public']['Tables']['newsletter_recipi
 export const ACCOUNT_DELETED_REASON = 'account_deleted'
 
 const USER_AVATARS_BUCKET = 'user-avatars'
-const WORKSPACE_COLUMNS = ['id', 'name', 'is_sandbox', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'organization_id'] as const
+const WORKSPACE_COLUMNS = ['id', 'name', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status', 'organization_id'] as const
 const LIVE_SUBSCRIPTION_STATUSES = new Set(['active', 'trialing'])
 
-type OwnWorkspace = { id: number; name: string; isSandbox: boolean; stripeCustomerId: string | null; stripeSubscriptionId: string | null; subscriptionStatus: string | null; shared: boolean }
+type OwnWorkspace = { id: number; name: string; stripeCustomerId: string | null; stripeSubscriptionId: string | null; subscriptionStatus: string | null; shared: boolean }
 
 async function workspacesOf(admin: Client, userId: string): Promise<OwnWorkspace[]> {
     const { data: memberships, error } = await selectAll(admin, 'workspace_members', ['workspace_id'] as const, { user_id: userId, organization_staff: false })
@@ -39,7 +39,6 @@ async function workspacesOf(admin: Client, userId: string): Promise<OwnWorkspace
     return workspaces.map(workspace => ({
         id: workspace.id,
         name: workspace.name ?? DEFAULT_WORKSPACE_NAME,
-        isSandbox: workspace.is_sandbox,
         stripeCustomerId: workspace.stripe_customer_id,
         stripeSubscriptionId: workspace.stripe_subscription_id,
         subscriptionStatus: workspace.subscription_status,
@@ -87,13 +86,11 @@ async function leaveSharedWorkspace(admin: Client, userId: string, workspace: Ow
 async function shutDownOwnWorkspace(admin: Client, workspace: OwnWorkspace) {
     await stopWorkspaceCharges(admin, workspace)
 
-    if (!workspace.isSandbox) {
-        const { error } = await admin.from('workspaces').update<WorkspaceUpdate>({ boxes_deleted_at: new Date().toISOString() }).eq('id', workspace.id)
-        if (error) throw new Error(error.message)
-    }
+    const { error: workspaceError } = await admin.from('workspaces').update<WorkspaceUpdate>({ boxes_deleted_at: new Date().toISOString() }).eq('id', workspace.id)
+    if (workspaceError) throw new Error(workspaceError.message)
 
-    const { error } = await admin.from('agents').update<AgentUpdate>({ disabled_at: new Date().toISOString(), disabled_reason: ACCOUNT_DELETED_REASON }).eq('workspace_id', workspace.id).is('disabled_at', null)
-    if (error) throw new Error(error.message)
+    const { error: agentsError } = await admin.from('agents').update<AgentUpdate>({ disabled_at: new Date().toISOString(), disabled_reason: ACCOUNT_DELETED_REASON }).eq('workspace_id', workspace.id).is('disabled_at', null)
+    if (agentsError) throw new Error(agentsError.message)
 
     await uninstallWorkspaceApps(admin, workspace.id)
 }

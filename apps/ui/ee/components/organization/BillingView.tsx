@@ -76,7 +76,15 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
     const [error, setError] = useState<string | null>(null)
     const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
     const date = (iso: string | null) => (iso ? longDate(iso, locale) : '')
-    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, monthlyCents, periodEnd, cancelAt, deletionAt, card } = billing
+    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, cancelAt, deletionAt, card } = billing
+    const addOnsCents = proAppsCents + machinesCents
+    const monthlyDetail = () => {
+        const parts = { workspace: money(workspaceCents), apps: money(proAppsCents), machines: money(machinesCents) }
+        if (proAppsCents > 0 && machinesCents > 0) return t('perWorkspaceAppsAndMachines', parts)
+        if (proAppsCents > 0) return t('perWorkspaceAndApps', parts)
+        if (machinesCents > 0) return t('perWorkspaceAndMachines', parts)
+        return t('perWorkspace', { amount: parts.workspace })
+    }
 
     // The portal and a new subscription leave the page: their button stays busy until it is gone.
     const run = async (which: Exclude<Pending, null>, action: () => Promise<ConsoleResult>) => {
@@ -106,7 +114,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                         </TooltipDisabledReason>
                     }
                 />
-                <Row label={t('monthly', { amount: money(monthlyCents) })} detail={proAppsCents > 0 ? t('perWorkspaceAndApps', { workspace: money(workspaceCents), apps: money(proAppsCents) }) : t('perWorkspace', { amount: money(workspaceCents) })} />
+                <Row label={t('monthly', { amount: money(monthlyCents) })} detail={monthlyDetail()} />
                 <Row label={when} detail={status === 'active' ? t('cancelHint') : status === 'ended' ? t('endedHint') : status === 'canceling' ? t('cancelingHint') : t('pastDueHint')} />
             </Section>
             <Section title={t('payment')}>
@@ -124,7 +132,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
             </Section>
             {(status === 'canceling' || status === 'ended') && (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
-                    <p className="min-w-0 text-sm text-pretty">{status === 'canceling' ? t('keepLead', { date: date(cancelAt) }) : t('renewLead', { count: renewSeats, amount: money(whiteLabelMonthlyCents(renewSeats) + proAppsCents), date: date(deletionAt) })}</p>
+                    <p className="min-w-0 text-sm text-pretty">{status === 'canceling' ? t('keepLead', { date: date(cancelAt) }) : t('renewLead', { count: renewSeats, amount: money(whiteLabelMonthlyCents(renewSeats) + addOnsCents), date: date(deletionAt) })}</p>
                     {status === 'canceling' ? (
                         <TooltipDisabledReason reason={blockReason}>
                             <Button loading={pending === 'keep'} disabled={!!blockReason} onClick={() => run('keep', onKeep)}>
@@ -141,7 +149,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                 </div>
             )}
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <SeatsDialog open={changing} onOpenChange={setChanging} seats={seats} floor={activeWorkspaces} proAppsCents={proAppsCents} onQuote={onQuote} onChange={onChangeSeats} />
+            <SeatsDialog open={changing} onOpenChange={setChanging} seats={seats} floor={activeWorkspaces} addOnsCents={addOnsCents} onQuote={onQuote} onChange={onChangeSeats} />
         </>
     )
 }

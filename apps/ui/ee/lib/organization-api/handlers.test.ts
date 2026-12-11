@@ -6,7 +6,7 @@ import type { z } from 'zod'
 import type { OrganizationApiCall } from './handlers'
 import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[] }))
+const mocks = vi.hoisted(() => ({ applyMachineSize: vi.fn<(workspaceId: number) => Promise<void>>(async () => {}), startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[] }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
@@ -18,6 +18,7 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     readOrganizationMachine: async () => null,
     readOrganizationMachines: async () => new Map(),
 }))
+vi.mock('@rerun/cloud/engines', async importOriginal => ({ ...(await importOriginal<object>()), readMachine: async () => null, readMachineSaturation: async () => null, applyMachineSize: mocks.applyMachineSize }))
 vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: vi.fn(async () => {}), subscriptionStillCharges: async () => false }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.test/og') }))
@@ -150,6 +151,24 @@ describe('updateWorkspaceMember', () => {
     it('refuses an admin limited to some Boxes without writing the role', async () => {
         await expect(run('updateWorkspaceMember', { params: { workspaceId: String(CLIENT), userId: CLIENT_MEMBER }, body: { role: 'admin', boxScope: 'assigned' } })).rejects.toMatchObject({ code: 'adminsReachEveryBox' })
         expect(memberOf()).toMatchObject({ role: 'member', box_scope: 'all' })
+    })
+})
+
+describe('resizeWorkspace', () => {
+    it('writes the size, resizes the machine and answers the workspace at its new size', async () => {
+        await expect(run('resizeWorkspace', { params: { workspaceId: String(CLIENT) }, body: { size: 'large' } })).resolves.toMatchObject({ id: CLIENT, machineSize: 'large' })
+        expect(mocks.applyMachineSize).toHaveBeenCalledExactlyOnceWith(CLIENT)
+    })
+
+    it('is for the keys of an owner', async () => {
+        const admin: OrganizationApiCall = { ctx: organizationContext(world, { role: 'admin' }), key: { id: 'key-1', access: 'write' } }
+        await expect(runOrganizationOperation(admin, 'resizeWorkspace', { params: { workspaceId: String(CLIENT) }, query: {}, body: { size: 'large' } })).rejects.toMatchObject({ code: 'forbidden' })
+        expect(mocks.applyMachineSize).not.toHaveBeenCalled()
+    })
+
+    it('refuses a size it does not sell', async () => {
+        await expect(run('resizeWorkspace', { params: { workspaceId: String(CLIENT) }, body: { size: 'huge' } })).rejects.toBeInstanceOf(Error)
+        expect(mocks.applyMachineSize).not.toHaveBeenCalled()
     })
 })
 

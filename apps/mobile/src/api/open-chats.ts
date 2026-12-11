@@ -1,8 +1,6 @@
 import { mobileApi, type ChangeOpenChatsInput, type OpenChats } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export async function fetchOpenChats(caller: Caller, agentId: string): Promise<OpenChats> {
     return hub(mobileApi.getOpenChats, { ...caller, params: { id: agentId } })

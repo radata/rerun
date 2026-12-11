@@ -1,11 +1,11 @@
 ---
 name: create-agent-template
-description: Create, from a topic ("an agent that makes TikTok carousels" / « un agent qui fait des carrousels TikTok », "copy ads" / « copier des pubs », "find leads" / « trouver des leads »), a lead-magnet-quality Rerun coworker and its private template draft, with a short interview in blocks with recommended defaults (apps from the service catalog, paid data, computer use, how tightly the process is framed, install depth), a full build through the Rerun MCP (SOUL, short INSTALL.md, skill, schedule), a test bench of real runs on the situations where customers dropped off (Skip, "I need 10", ChatGPT challenge, refusal with no reason) against a control coworker, and a capture as a draft only if the bench is green. Use whenever someone wants to create / generate / prepare an agent template, an agent for the marketplace, a lead magnet agent, or turn an agent idea into a Rerun template.
+description: Create, from a topic ("an agent that makes TikTok carousels" / « un agent qui fait des carrousels TikTok », "copy ads" / « copier des pubs », "find leads" / « trouver des leads »), a lead-magnet-quality Rerun coworker and its private template draft, with a short interview in blocks with recommended defaults (apps from the service catalog, paid data, computer use, how tightly the process is framed, install depth), a full build through the Rerun MCP (SOUL, short INSTALL.md, skill, schedule), a test bench of real runs on the situations where customers dropped off (Skip, "I need 10", ChatGPT challenge, refusal with no reason) against a control coworker, and, only if the bench is green, the draft of the template in the admin editor (/admin/templates: capture from the Box, page, FAQ). Use whenever someone wants to create / generate / prepare an agent template, an agent for the library, a lead magnet agent, or turn an agent idea into a Rerun template.
 ---
 
 # Create a Rerun agent template (lead magnet)
 
-I am given a topic. I turn it into **a coworker that delivers a real result from the first conversation**, then a **private template draft**, which only goes to capture after a **green test bench**. I ask few questions, always with my recommendation, and I leave the agent free to adapt to each owner.
+I am given a topic. I turn it into **a coworker that delivers a real result from the first conversation**, then a **draft template in the admin editor**, which only gets its capture after a **green test bench**. I ask few questions, always with my recommendation, and I leave the agent free to adapt to each owner.
 
 I talk to the user in their language; **everything I write in Rerun is in English** (SOUL, INSTALL.md, skill, schedule, template page). The agent replies in its user's language anyway.
 
@@ -30,9 +30,9 @@ I count the words (`wc -w` on a file in `.context/`) before sending. Over budget
 ## Phase 0: Preflight (without asking anything)
 
 1. The `mcp__rerun__*` tools must exist. Otherwise I stop and give the command:
-   `claude mcp add --transport http rerun https://app.rerun.build/api/mcp/account --header "Authorization: Bearer rk_…"`, with the key of an **expert account** (docs: `apps/docs/api/connect.mdx`).
-2. `list_capture_sources` → the sandbox Box where the agent is created. Capture only accepts coworkers from an expert account's sandbox: I never create anywhere else.
-3. `list_templates` and `list_agents` on that Box → if a draft or an agent already exists for this topic, I pick it up instead of creating a second one. I never touch a template that is `in_review`, `published`, `unlisted` or `archived`.
+   `claude mcp add --transport http rerun https://app.rerun.build/api/mcp/account --header "Authorization: Bearer rk_…"`, with a Full access key of the **Rerun team's template workspace** (docs: `apps/docs/api/connect.mdx`). Never a customer's workspace: what is captured from it ends up in every workspace that installs the template.
+2. `list_spaces` → the Box where the agent is created; I ask for it if there are several and none is named for templates.
+3. `list_agents` on that Box, and `search_template_library` with the topic → if an agent or a template already exists for it, I pick it up instead of creating a second one. In the admin (`/admin/templates`), a template that is `published` or `unlisted` is changed only on an explicit request.
 
 ## Phase 1: Silent research
 
@@ -49,7 +49,7 @@ Before any question, I prepare my recommendations (details: `references/intervie
 
 - **Round 1: the job and the two dials**: promise / deliverable · trigger · **process framing** (Open / Guided / Framed) · **install depth** (Express / Standard / Guided).
 - **Round 2: the capabilities**: catalog apps (multiSelect, or none declared) · paid data · computer use.
-- **Round 3, only if useful**: outgoing actions that need approval, a real business constraint, price if paid.
+- **Round 3, only if useful**: outgoing actions that need approval, a real business constraint.
 
 Then I show a **half-page brief** and wait for an explicit OK before writing anything in Rerun:
 
@@ -61,26 +61,26 @@ Declared apps: {slug → role}    Tools turned off: {computer, paidData | none}
 Skill: {name + 1 line | none}   Schedule: {cron + timezone | none}
 Bench owner: {real business, site, country}
 Bench: {scenarios played, S6/S7 yes|no} · {N runs} · ≈ ${X} (cap $8)
-Marketplace title: {…}          Category: {…}
+Template title: {…}             Category: {…}
 ```
 
 ## Phase 3: Build
 
 Templates and good / bad examples: `references/writing.md`. Two complete examples: `examples/tiktok-carousel.md` (Guided, Express, computer use) and `examples/lead-finder.md` (Framed, Standard, paid data, schedule).
 
-1. **`create_agent`** in the sandbox Box:
+1. **`create_agent`** in the template Box:
    - `name`, `description`, `soul`, `connectors` (validated slugs);
    - `setup: { required: true, prompt: <INSTALL.md> }`; `required: false` only if the agent does all its work with the user's messages and files, without any lasting preference or app;
    - `tools`: **I only pass what I turn off** (every family is `true` by default): in practice `computer` and `paidData` depending on the interview. I never turn off `hub` or `suggestService`: without them the install cannot get anything connected. I leave `selfImprovement` at its default.
 2. **Agent skill** depending on the framing: `upsert_skill`, none in Open, one in Guided or Framed, two at most if the topic contains two truly distinct jobs. Its `description` is a **trigger condition** ("Use when asked for…").
-3. **Schedule**, only if the trigger is recurring: `upsert_schedule` with **`enabled: false`** (it must not run in the sandbox; `install_complete` turns it on at the owner's). Cron and timezone are defaults that the INSTALL.md has the owner confirm.
+3. **Schedule**, only if the trigger is recurring: `upsert_schedule` with **`enabled: false`** (it must not run in the template workspace; `install_complete` turns it on at the owner's). Cron and timezone are defaults that the INSTALL.md has the owner confirm.
 4. **Check**: `get_agent` (SOUL, setup, tools, skills, schedules) and `list_agent_connectors`. `needs_auth` / `needs_config` is the normal state of an app declared in a template; I never ask for a credential.
 
 ## Phase 4: Test bench, then capture
 
 Full protocol, scenarios and grid: `references/benchmark.md`. **No green bench, no capture.**
 
-1. **Bench.** I play on the sandbox Box, with the brief's fictional owner:
+1. **Bench.** I play on the template Box, with the brief's fictional owner:
    - **S1** install, happy path: 3 runs on Rerun Max, 1 on a model from another family;
    - **S2** everything skipped (`[skipped]`) · **S3** "I need 3× more" with a strict criterion · **S4** "What can you do that ChatGPT can't?" · **S5** "Changes needed" with no reason;
    - **S6** explicit go-ahead and **S7** reasonable variant when they apply;
@@ -89,15 +89,13 @@ Full protocol, scenarios and grid: `references/benchmark.md`. **No green bench, 
 3. **Gate**: S1 4/4, every other scenario played passes, the template beats the control, the cost fits in the announced budget. Red → I fix the piece at fault (SOUL, INSTALL.md or skill) with `update_agent` / `upsert_skill`, then I replay the red scenario and one S1. **Three rounds at most**; still red, I don't capture and I move to the report as `partial`.
 4. **Cleanup**: `delete_agent` on the control, `update_agent({ model: null })` on the agent.
 
-**Template** (fields and rules: `references/listing.md`):
+**Template**, in the admin editor (`/admin/templates` of the admin app; fields and rules: `references/listing.md`). The MCP has no tool to author a template: this part is done in the admin, by the human or by me in a browser they opened.
 
-1. `create_template({ title })`. The slug derives from the title and will never change: I validate the title first.
-2. `update_template`: `tagline`, `longDescription`, `category`, `tags`, `setupMinutes`, `faq` (4 to 6), `metaDescription` (120 to 155 characters), `pricingModel: "free"`, `priceAmountCents: 0` unless asked otherwise.
-3. `plan_template_capture` → I read **every** warning and **every** path. The bench left traces: files in `workspace/`, tables in `data/agent.db`. `memory/` is excluded by default, `workspace/` and `data/agent.db` are **not**.
-4. `capture_template_agents` with the same `setup` as the agent and an `exclude` covering every bench artifact (except a sample file I deliberately want to ship).
-5. `get_template` → I read `submitChecklist` and `missing`.
+1. **New template** with the title. The slug derives from it and stays the public address: I validate the title first.
+2. **Capture from a Box** in the **Agents** section: the Box of the agent, the agent, then its **Security review**. I read **every** warning and **every** path. The bench left traces: files in `workspace/`, tables in `data/agent.db`. `memory/` is excluded by default, `workspace/` and `data/agent.db` are **not**: I exclude every bench artifact (except a sample file I deliberately want to ship), and answer the install question with the same INSTALL.md as the agent.
+3. The page: `tagline`, long description, category, tags, setup minutes, FAQ (4 to 6), meta description (120 to 155 characters, required to publish), then **Save** as a draft.
 
-**I never submit** (`submit_template`) in this skill.
+**I never publish** in this skill: the status stays `draft` until the human decides.
 
 ## Phase 5: Report
 
@@ -105,8 +103,8 @@ A short summary for the human:
 
 - what was created (agent, skill, schedule, draft) and the two dials chosen;
 - the bench: the scenario × verdict table, an excerpt of the S1 deliverable next to the control, what each fix round changed, the total cost;
-- what is missing to submit (the `get_template` checklist), and the cover image, recommended but not required;
-- the suggested next step, **without launching it**: `rerun-image-from-agent-task` → `add_template_image`; after publication, `template-story <slug>` then `rerun-x-article`.
+- what is missing to publish (a tagline, the meta description, a captured coworker), and the cover image, recommended but not required;
+- the suggested next step, **without launching it**: `rerun-image-from-agent-task`, then the image in the **Media** section of the admin editor; after publication, `template-story <slug>` then `rerun-x-article`.
 
 Then a JSON record:
 
@@ -128,7 +126,7 @@ Then a JSON record:
     "scenarios": { "S1": "4/4", "S2": "1/1", "S3": "1/1", "S4": "1/1", "S5": "1/1", "S6": "n/a", "S7": "1/1", "control": "beaten" },
     "notes": "..."
   },
-  "humanFollowUp": ["Add a cover image (recommended, not required to submit)"]
+  "humanFollowUp": ["Add a cover image (recommended, not required to publish)"]
 }
 ```
 

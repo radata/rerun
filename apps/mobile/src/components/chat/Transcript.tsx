@@ -28,7 +28,7 @@ type TranscriptProps = {
     // Left out while a block waits on an answer.
     onRegenerate?: () => void
     ratingOf: (messageId: string) => MessageFeedbackRating | null
-    onRate: (messageId: string, rating: MessageFeedbackRating, text: string) => void
+    onRate?: (messageId: string, rating: MessageFeedbackRating, text: string) => void
     paidSourcesByTurn: Map<string, PaidTurnSources>
     authorOf: (authorId: string) => AuthorProfile | null | undefined
     startedBy: StartedBy | null

@@ -28,7 +28,6 @@ export async function readWelcomeState(ctx: WorkspaceContext): Promise<WelcomeSt
     const needed = needsOnboarding({
         role: ctx.role,
         onboardedAt: ctx.workspace.onboarded_at,
-        isSandbox: ctx.workspace.is_sandbox,
         archived: !!workspace?.boxes_archived_at,
         agentCount: agentCount ?? 0,
         paying: RERUN_CLOUD && (isPaidSubscription(status) || isLifetimePlan(ctx.workspace) || isManagedWorkspace(ctx.workspace)),

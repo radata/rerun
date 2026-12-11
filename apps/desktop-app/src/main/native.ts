@@ -12,7 +12,7 @@ import { setCoworkerDockEnabled } from './coworker-dock'
 import { storedDockPlacement } from './coworker-dock-placement'
 import { PRODUCT_NAME, shellPlatform } from './identity'
 import { getMainWindow, openLink, showMainWindow } from './main-window'
-import { t } from './messages'
+import { brandName, t } from './messages'
 import { readSettings, updateSettings } from './settings'
 import { quickAskMenuAccelerator, quickAskShortcut, setQuickAskShortcut, toggleQuickAsk, voiceQuickAsk } from './quick-ask'
 import { storedQuickAskShortcut, storedQuickAskVoiceShortcut } from './quick-ask-settings'
@@ -145,7 +145,7 @@ function trayImage(): Electron.NativeImage {
 
 function trayMenu(): Menu {
     const items: MenuItemConstructorOptions[] = [
-        { label: t('tray.open', { name: PRODUCT_NAME }), click: () => showMainWindow() },
+        { label: t('tray.open', { name: brandName() }), click: () => showMainWindow() },
         { label: t('tray.quickAsk'), accelerator: quickAskMenuAccelerator('text'), enabled: quickAskShortcut('text') !== null, click: () => toggleQuickAsk() },
         { label: t('tray.quickAskVoice'), accelerator: quickAskMenuAccelerator('voice'), enabled: quickAskShortcut('voice') !== null, click: () => voiceQuickAsk() },
         ...(waiting > 0 ? [{ label: t('tray.waiting', { count: waiting }), enabled: false }] : []),
@@ -160,14 +160,14 @@ function trayMenu(): Menu {
         },
         { label: t('menu.app.checkForUpdates'), click: () => trayActions?.checkForUpdates() },
         { type: 'separator' },
-        { label: t('menu.app.quit', { name: PRODUCT_NAME }), click: () => trayActions?.quit() },
+        { label: t('menu.app.quit', { name: brandName() }), click: () => trayActions?.quit() },
     ]
     return Menu.buildFromTemplate(items)
 }
 
 export function refreshTray(): void {
     if (!tray) return
-    tray.setToolTip(waiting > 0 ? `${PRODUCT_NAME} · ${t('tray.waiting', { count: waiting })}` : PRODUCT_NAME)
+    tray.setToolTip(waiting > 0 ? `${brandName()} · ${t('tray.waiting', { count: waiting })}` : brandName())
     tray.setContextMenu(trayMenu())
     if (process.platform === 'darwin') tray.setTitle(waiting > 0 ? String(waiting > 99 ? '99+' : waiting) : '')
 }
@@ -195,7 +195,7 @@ export function explainBackgroundOnce(): void {
     if (explainedBackground || process.platform !== 'win32' || !tray || readSettings().explainedTray) return
     explainedBackground = true
     updateSettings({ explainedTray: true })
-    tray.displayBalloon({ title: PRODUCT_NAME, content: t('tray.stillRunning', { name: PRODUCT_NAME }) })
+    tray.displayBalloon({ title: brandName(), content: t('tray.stillRunning', { name: brandName() }) })
 }
 
 // --- context menu ---------------------------------------------------------------------------------------

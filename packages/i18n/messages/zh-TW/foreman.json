@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "對話",
-        "close": "關閉",
-        "empty": "尚無討論串。",
         "moreForGeneral": "一般的更多操作",
         "clear": "清空對話",
         "clearEmpty": "目前沒有可清空的內容",
@@ -139,7 +137,6 @@
         "tools": "能力",
         "monitoring": "監控",
         "logs": "紀錄",
-        "setup": "安裝",
         "settings": "設定"
     },
     "teamPulse": {

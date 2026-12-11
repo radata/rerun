@@ -247,7 +247,10 @@
         "slots": "{organization} 제공",
         "given": "{organization} 제공",
         "full": "모든 계정이 사용 중입니다",
+        "fullCoworkers": "모든 Slack 슬롯이 사용 중입니다",
         "askMore": "{organization}에 계정 추가를 요청하세요",
-        "disconnectDescription": "해당 코워커는 {provider} 도구를 즉시 잃습니다. 자리는 다른 계정을 위해 비워집니다."
+        "askMoreCoworker": "{organization}에 Slack 슬롯 추가를 요청하세요",
+        "disconnectDescription": "해당 코워커는 {provider} 도구를 즉시 잃습니다. 자리는 다른 계정을 위해 비워집니다.",
+        "disconnectDescriptionCoworker": "바로 Slack에서 나갑니다. 그 자리는 다른 동료를 위해 비어 있게 됩니다."
     }
 }

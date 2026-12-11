@@ -22,7 +22,7 @@ import { SessionProvider, type InitialSession } from '@/supabase/session/Session
 import { getBrand } from '@/lib/brand/server'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { NoHostAccess } from '@/components/brand/NoHostAccess'
-import { workspaceBrand } from '@/lib/brand/workspace'
+import { getPageBrand } from '@/lib/brand/page'
 import { RerunOnly } from '@/components/brand/RerunOnly'
 import { WorkspaceBrandProvider } from '@/components/brand/WorkspaceBrandProvider'
 import { WorkspaceFeaturesProvider, type InitialWorkspaceFeatures } from '@/components/workspace/WorkspaceFeaturesProvider'
@@ -53,7 +53,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     const opensAccountChat = !isWhiteLabel(hostBrand) && !isTeamSession(cookieStore.get(TEAM_SESSION_COOKIE)?.value, session.user?.id)
     const managedWorkspace = session.workspace && isManagedWorkspace(session.workspace) ? session.workspace : null
     const [brand, supportChatToken, features, modelsOnOrganizationKey] = await Promise.all([
-        !isWhiteLabel(hostBrand) && managedWorkspace ? workspaceBrand(managedWorkspace.id) : hostBrand,
+        getPageBrand(),
         session.user && opensAccountChat ? supportChatTokenOf(createServiceRoleClient(), session.user.id) : null,
         managedWorkspace ? (session.membership?.organization_staff ? FULL_ACCESS : workspaceFeaturesOf(managedWorkspace.id)) : null,
         managedWorkspace ? runsOnOrganizationKey(managedWorkspace) : false,

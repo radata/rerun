@@ -4,6 +4,7 @@ import { sealAppSecrets } from '@/lib/apps/slack/connections'
 import { getRun } from '@/lib/engine/client'
 import type { StoredNotification } from '@/lib/notifications/inbound'
 import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
+import { workspaceBrand } from '@/lib/brand/workspace'
 import { relayToSlack } from './slack-outbound.service'
 
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ baseUrl: 'http://engine', apiKey: 'k' })) }))
@@ -78,6 +79,12 @@ describe('relayToSlack', () => {
         expect(getRun).not.toHaveBeenCalled()
         expect(calls('chat.postMessage')[0].text).toContain('<https://app.rerun.test/?agent=agent-1&session=row-1|open it>')
         expect(calls('reactions.add')).toEqual([{ channel: 'C1', timestamp: '1765000000.000100', name: 'x' }])
+    })
+
+    it('sends the client of an agency to its app, never to Rerun', async () => {
+        vi.mocked(workspaceBrand).mockResolvedValueOnce({ name: 'Nordlys', appUrl: 'https://nordlys.teamhq.test' } as never)
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done({ kind: 'error', message: 'Message failed: boom' })))
+        expect(calls('chat.postMessage')[0].text).toBe('I could not finish this one. The conversation is in Nordlys: <https://nordlys.teamhq.test/?agent=agent-1&session=row-1|open it>.')
     })
 
     it('leaves alone a conversation that did not start in Slack', async () => {

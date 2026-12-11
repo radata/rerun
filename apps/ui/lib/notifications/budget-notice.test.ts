@@ -4,16 +4,11 @@ import { decideBudgetNotice, suppressesErrorEmail } from './budget-notice'
 
 describe('decideBudgetNotice', () => {
     it('inserts and emails a normal workspace on the first notice', () => {
-        expect(decideBudgetNotice({ recentNoticeExists: false, isSandbox: false })).toEqual({ insert: true, email: true })
-    })
-
-    it('inserts without email for a sandbox workspace', () => {
-        expect(decideBudgetNotice({ recentNoticeExists: false, isSandbox: true })).toEqual({ insert: true, email: false })
+        expect(decideBudgetNotice({ recentNoticeExists: false })).toEqual({ insert: true, email: true })
     })
 
     it('does nothing while a recent notice exists', () => {
-        expect(decideBudgetNotice({ recentNoticeExists: true, isSandbox: false })).toEqual({ insert: false, email: false })
-        expect(decideBudgetNotice({ recentNoticeExists: true, isSandbox: true })).toEqual({ insert: false, email: false })
+        expect(decideBudgetNotice({ recentNoticeExists: true })).toEqual({ insert: false, email: false })
     })
 })
 

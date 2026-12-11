@@ -185,6 +185,7 @@ describe('classifyChatError', () => {
     it('recognises a conversation that no longer fits the model', () => {
         expect(classifyChatError('AI_APICallError: prompt is too long: 213456 tokens > 200000 maximum')).toBe('context_window')
         expect(classifyChatError('Error: This request exceeds the context window of the model.')).toBe('context_window')
+        expect(classifyChatError('JSON-RPC error -32602: Input exceeds the maximum length of 1048576 characters.')).toBe('context_window')
         expect(friendlyError('AI_APICallError: prompt is too long: 213456 tokens > 200000 maximum')).toContain('larger context window')
     })
 

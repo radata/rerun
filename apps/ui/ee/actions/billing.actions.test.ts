@@ -87,7 +87,7 @@ describe('confirmCardSetupAction', () => {
     }
 
     it('refuses a session that is not a card setup', async () => {
-        retrieved({ status: 'complete', metadata: { kind: 'template_purchase', workspace_id: '42' } })
+        retrieved({ status: 'complete', metadata: { kind: 'credit_purchase', workspace_id: '42' } })
         await expect(confirmCardSetupAction('cs_1')).resolves.toEqual({ ok: false, error: 'Not a card setup session.', code: 'notCardSetupSession' })
         expect(billing.completeCardSetupSession).not.toHaveBeenCalled()
     })

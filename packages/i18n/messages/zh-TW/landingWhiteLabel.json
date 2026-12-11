@@ -5,8 +5,8 @@
         "lead": "白牌 <keep>AI <chip>智慧代理</chip></keep>",
         "tail": "平台，專為代理商打造。",
         "first": "讓每位客戶都擁有自己的 AI 智慧代理，使用帶有您品牌和網域的應用程式。",
-        "sound": "開啟聲音觀看",
-        "mute": "靜音",
+        "video": "以您自己的品牌提供白牌 AI 智慧代理，Rerun Academy #3",
+        "play": "播放影片",
         "productHuntAlt": "Rerun White Label - Sell AI coworkers to your clients, under your own brand | Product Hunt",
         "sources": {
             "lead": "可搭配您已訂閱的 AI 服務，或您客戶的訂閱",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "我自己的網域如何運作？",
-                "answer": "您的組織附有一個以 rerun.work 結尾的網址。您最多可新增 10 個自己的網址，每個都是子網域，例如 app.youragency.com，只需設定控制台提供的兩筆 DNS 記錄。HTTPS 由 Rerun 負責。"
+                "answer": "您的組織附有一個以 teamhq.cloud 結尾的網址，這是一個從不提及 Rerun 的中立網域。您最多可新增 10 個自己的網址，每個都是子網域，例如 app.youragency.com，只需設定控制台提供的兩筆 DNS 記錄。HTTPS 由 Rerun 負責。"
             },
             "visible": {
                 "question": "Rerun 這個名稱會在哪裡出現嗎？",
-                "answer": "您的名稱、圖示、顏色、連結（支援、說明中心、條款、隱私權、付款）、智慧代理的頭像以及其電腦的背景全都屬於您。Rerun 仍會出現在三個地方：行動應用程式、您起步時使用的 rerun.work 網址，以及您設定自己的寄信網域之前寄出的電子郵件。"
+                "answer": "您的名稱、圖示、顏色、連結（支援、說明中心、條款、隱私權、付款）、智慧代理的頭像以及其電腦的背景全都屬於您。Rerun 只會出現在一個地方：行動應用程式。您起步時使用的網址、您的客戶發布的頁面，以及您設定自己的寄信網域之前寄出的電子郵件，都使用中立網域，應用程式也透過從不提及 Rerun 的畫面完成連接。"
             },
             "theme": {
                 "question": "外觀可以自訂到什麼程度？",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "寄給客戶的電子郵件來自哪個地址？",
-                "answer": "用三筆 DNS 記錄驗證一個寄信子網域後，登入驗證碼和邀請信會以您的名義，從該網域的 hey@ 寄出。在設定完成前，它們從 rerun.work 的共用地址寄出。"
+                "answer": "用三筆 DNS 記錄驗證一個寄信子網域後，登入驗證碼和邀請信會以您的名義，從該網域的 hey@ 寄出。在設定完成前，它們從 teamhq.cloud 的共用地址寄出。"
             },
             "mobile": {
                 "question": "我的客戶有行動應用程式嗎？",

@@ -1,4 +1,4 @@
-import type { AiConnectionView, ConnectionUsage, PlanWindowView, Provider } from '@rerun/contracts'
+import { planLimitTone, type AiConnectionView, type ConnectionUsage, type PlanWindowView, type Provider } from '@rerun/contracts'
 import * as WebBrowser from 'expo-web-browser'
 import type { ReactNode } from 'react'
 import { Pressable, ScrollView, View } from 'react-native'
@@ -110,9 +110,10 @@ export function ReadOnlyNote({ reason }: { reason: AccessReason | null | undefin
     )
 }
 
-// The web's planLimitTone: brand, orange past 75 %, red past 90 %.
 export function usageTone(theme: ReturnType<typeof useTheme>, percent: number): string {
-    return percent >= 90 ? theme.destructive : percent >= 75 ? TONES.orange[theme.scheme] : TONES.brand[theme.scheme]
+    const tone = planLimitTone(percent)
+    if (tone === 'destructive') return theme.destructive
+    return (tone === 'warning' ? TONES.orange : TONES.brand)[theme.scheme]
 }
 
 // The web's PlanLimitMeter and CreditMeter.

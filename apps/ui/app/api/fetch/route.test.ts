@@ -25,7 +25,7 @@ describe('POST /api/fetch', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(scrapePage).mockResolvedValue({ status: 200, ok: true, markdown: '# Reviews', rawHtml: '<title>Reviews</title>', pageStatus: 200 })
         insert.mockResolvedValue({ error: null })
     })
@@ -119,7 +119,7 @@ describe('POST /api/fetch', () => {
     })
 
     it('holds back a workspace past its pages of the minute, before the scraper is asked', async () => {
-        vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: 4242, isSandbox: false })
+        vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: 4242 })
         for (let made = 0; made < 120; made += 1) await POST(fetchRequest())
         vi.mocked(scrapePage).mockClear()
 

@@ -4,6 +4,7 @@ import type { FindRequest, FindResult, ScreenOverlayMessage, ServerConnectResult
 // What the preload hands the shell's own pages (see src/preload/index.ts).
 export type ShellLocalApi = {
     locale: string
+    brandName: string
     platform: DesktopShellPlatform
     retry(): Promise<boolean>
     updateState(): Promise<DesktopUpdateState>

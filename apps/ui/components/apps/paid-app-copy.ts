@@ -27,11 +27,16 @@ export function workspaceBlockedReason(t: AppsTranslator, overview: AppsOverview
     return undefined
 }
 
+// A client workspace asks the organization that runs it for another slot, a Slack one for a coworker.
+export function managedAskMore(t: AppsTranslator, overview: Pick<AppsOverview, 'slug'>, manager: string): string {
+    return t(overview.slug === 'slack' ? 'managed.askMoreCoworker' : 'managed.askMore', { organization: manager })
+}
+
 // Why nothing new can be connected right now, if so.
 export function blockedReason(t: AppsTranslator, overview: AppsOverview, manager: string): string | undefined {
     const workspaceBlocked = workspaceBlockedReason(t, overview)
     if (workspaceBlocked) return workspaceBlocked
-    if (overview.managed && overview.allowance === 'buy_slot') return t('managed.askMore', { organization: manager })
+    if (overview.managed && overview.allowance === 'buy_slot') return managedAskMore(t, overview, manager)
     if (overview.allowance === 'buy_slot' && overview.workspaceTrialing) return t(overview.lifetime ? 'blocked.lifetimeTrialSlot' : 'blocked.trialSlot', { provider: appInfo(overview.slug).providerLabel })
     return undefined
 }
@@ -48,7 +53,7 @@ export function slotsDescription(t: AppsTranslator, overview: AppsOverview, loca
 export function offer(t: AppsTranslator, overview: AppsOverview, locale: string, manager: string): { headline: string; detail: string } {
     if (overview.managed) {
         return overview.allowance === 'buy_slot'
-            ? { headline: t('managed.full'), detail: t('managed.askMore', { organization: manager }) }
+            ? { headline: t(overview.slug === 'slack' ? 'managed.fullCoworkers' : 'managed.full'), detail: managedAskMore(t, overview, manager) }
             : { headline: t('offer.freeSlot.headline'), detail: t('managed.given', { organization: manager }) }
     }
     const price = slotPriceLabel(t, overview)

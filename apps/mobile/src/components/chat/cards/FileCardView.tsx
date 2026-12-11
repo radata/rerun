@@ -1,4 +1,4 @@
-import type { FileCard } from '@rerun/contracts'
+import { isAudioFileName, type FileCard } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { Pressable, View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
@@ -10,6 +10,7 @@ import { isImageItem, openViewer, type ViewerItem } from '@/components/viewer/vi
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
+import { AudioFileRow } from './AudioFileRow'
 import { AuthedImage, CardFrame } from './CardParts'
 import { sizeParts } from './cards'
 
@@ -46,8 +47,8 @@ function Album({ items }: { items: ViewerItem[] }) {
     )
 }
 
-// The files a coworker hands over: photos as an album, anything else as a list. A tap opens the
-// full-screen viewer, which pages through the card and shares a file on.
+// The files a coworker hands over: photos as an album, anything else as a list. An audio file plays in
+// its row; a tap on any other opens the full-screen viewer, which pages through the card and shares a file on.
 export function useFileSize(): (size: number) => string {
     const t = useTranslations('mobileCards.file')
     const locale = useLocale()
@@ -63,29 +64,35 @@ export function FileCardView({ card, agentId }: { card: FileCard; agentId: strin
     const theme = useTheme()
     const items: ViewerItem[] = card.files.map(file => ({ url: rawFileUrl({ agentId, path: file.path, scope: file.scope }), name: file.name }))
     if (items.every(isImageItem)) return <Album items={items} />
+    // An audio file plays in its row: the viewer pages through the other files only.
+    const viewable = items.filter(item => !isAudioFileName(item.name))
 
     return (
         <CardFrame symbol="copy" title={t('title', { count: card.files.length })}>
-            {card.files.map((file, index) => (
-                <Pressable key={`${file.scope}:${file.path}`} onPress={() => openViewer(items, index)} accessibilityRole="button" accessibilityLabel={t('open', { name: file.name })} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderTopWidth: index > 0 ? 1 : 0, borderTopColor: theme.border, backgroundColor: pressed ? theme.muted : 'transparent' })}>
-                    {isImageItem(items[index]) ? (
-                        <AuthedImage url={items[index].url} style={{ width: 40, height: 40, borderRadius: radius.sm }} />
-                    ) : (
-                        <View style={{ width: 40, height: 40, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.muted }}>
-                            <Icon name="file-text" size={16} color={theme.mutedForeground} />
+            {card.files.map((file, index) =>
+                isAudioFileName(file.name) ? (
+                    <AudioFileRow key={`${file.scope}:${file.path}`} name={file.name} url={items[index].url} divided={index > 0} />
+                ) : (
+                    <Pressable key={`${file.scope}:${file.path}`} onPress={() => openViewer(viewable, viewable.indexOf(items[index]))} accessibilityRole="button" accessibilityLabel={t('open', { name: file.name })} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderTopWidth: index > 0 ? 1 : 0, borderTopColor: theme.border, backgroundColor: pressed ? theme.muted : 'transparent' })}>
+                        {isImageItem(items[index]) ? (
+                            <AuthedImage url={items[index].url} style={{ width: 40, height: 40, borderRadius: radius.sm }} />
+                        ) : (
+                            <View style={{ width: 40, height: 40, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.muted }}>
+                                <Icon name="file-text" size={16} color={theme.mutedForeground} />
+                            </View>
+                        )}
+                        <View style={{ flex: 1, gap: 2 }}>
+                            <AppText variant="callout" medium numberOfLines={1}>
+                                {file.name}
+                            </AppText>
+                            <AppText variant="caption" tone="muted">
+                                {fileSize(file.size)}
+                            </AppText>
                         </View>
-                    )}
-                    <View style={{ flex: 1, gap: 2 }}>
-                        <AppText variant="callout" medium numberOfLines={1}>
-                            {file.name}
-                        </AppText>
-                        <AppText variant="caption" tone="muted">
-                            {fileSize(file.size)}
-                        </AppText>
-                    </View>
-                    <Icon name="chevron-right" size={12} bold color={theme.mutedForeground} />
-                </Pressable>
-            ))}
+                        <Icon name="chevron-right" size={12} bold color={theme.mutedForeground} />
+                    </Pressable>
+                )
+            )}
         </CardFrame>
     )
 }

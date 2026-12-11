@@ -24,17 +24,14 @@ type CreateTemplateDialogProps = {
     onCreate: (title: string) => Promise<string | null>
     captureActions: (key: string) => CaptureActions
     onDone: (key: string) => void
-    description?: string
+    description: string
 }
 
 // Creating and capturing are one dialog but two writes: the draft lands as soon as the title is in,
 // because the slug it produces is what addresses both the row and the archives the capture uploads.
 // Leaving after the title therefore keeps the draft, exactly as it did before the capture existed.
-//
-// The expert panel and the admin console mount the same wizard: what a template is addressed by (an
-// id there, a slug here) only ever reaches this component through `captureActions`.
+// What a template is addressed by only ever reaches this component through `captureActions`.
 export function CreateTemplateDialog({ open, onOpenChange, onCreate, captureActions, onDone, description }: CreateTemplateDialogProps) {
-    const t = useTranslations('dialogs.createTemplate')
     const [createdKey, setCreatedKey] = useState<string | null>(null)
     // Held here rather than in the flow because the progress panel is passed as `aside` and reads
     // the step too.
@@ -61,7 +58,7 @@ export function CreateTemplateDialog({ open, onOpenChange, onCreate, captureActi
                     onCreate={onCreate}
                     captureActions={captureActions}
                     onClose={close}
-                    description={description ?? t('defaultDescription')}
+                    description={description}
                 />
             </SplitDialogContent>
         </Dialog>

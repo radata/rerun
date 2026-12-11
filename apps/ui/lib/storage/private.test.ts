@@ -70,7 +70,7 @@ describe('downloadPrivateFile', () => {
 
         expect(error).toBeInstanceOf(Error)
         expect((error as Error).message).toBe(STORAGE_BUSY_ERROR)
-        expect(STORAGE_BUSY_ERROR).not.toMatch(/database|connection/i)
+        expect(STORAGE_BUSY_ERROR).not.toMatch(/database|connection|rerun/i)
         expect(fetchMock).toHaveBeenCalledTimes(4)
         expect((error as Error).cause).toMatchObject({ status: 429, message: 'Too many connections issued to the database' })
         expect(warn).toHaveBeenCalledOnce()

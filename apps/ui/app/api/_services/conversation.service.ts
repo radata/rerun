@@ -7,291 +7,51 @@ import { EMPTY_SESSION_SNAPSHOT, type SessionSnapshot, type TranscriptPage, type
 import { openSkillProposal, PEEK_STATUSES, pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { recordTranscriptEnd } from '@/app/api/_services/session-preview.service'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
+import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { getBrand } from '@/lib/brand/server'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
+import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { cancelRun, deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
 import { refusal } from '@/lib/i18n/action-error'
-import type { EngineConnection, EngineSession, SessionSource } from '@/lib/engine/types'
+import type { EngineConnection, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
-import { routineFilter, sourcesOf, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
-import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type GeneralThreadPage, type SessionKind, type SessionOutcome, type SessionStatus, sourcesOfThreadOrigin, type ThreadOrigin, type ToHandleList, reportBestEffortFailure, type RoutineRef } from '@rerun/contracts'
+import { historyEntryById, listAgentSessions, NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
+import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, needsHuman, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 
-export type SessionHistoryEntry = {
-    id: string | null
-    agentId: string
-    engineSessionId: string
-    title: string
-    status: SessionStatus
-    updatedAt: string
-    source: SessionSource
-    originAgentId: string | null
-    originAgentName: string | null
-    automationName: string | null
-    outcome: SessionOutcome | null
-    kind: SessionKind
-    createdAt: string
-    firstMessage: string | null
-    // Absent on an entry drawn before archiving existed, which reads as a thread in use.
-    archivedAt?: string | null
-    // A conversation started from Slack, which answers there too.
-    fromSlack?: boolean
-    // When its run, paused on a spent plan, carries on by itself.
-    limitResumesAt?: string | null
-}
-
-const HISTORY_COLUMNS = ['id', 'title', 'status', 'updated_at', 'created_at', 'engine_session_id', 'origin_agent_id', 'source', 'automation_name', 'outcome', 'kind', 'first_message', 'archived_at', 'channel', 'limit_resumes_at'] as const
-
-export const NOT_ARCHIVED = { archived_at: { isNull: true } } as const
-
-// PostgREST caps a select at 1000 rows, and a busy coworker runs thousands of routines: the history
-// is read a page of the newest threads of the filter at a time.
-export const SESSION_HISTORY_LIMIT = 200
-
-// `before` reads the next page: the threads updated at or before it, the one on the edge coming back
-// on both pages. Null once there is nothing older.
-export type SessionHistoryPage = { entries: SessionHistoryEntry[]; before: string | null }
-
-// The conversations of a coworker a caller reads: all of them, or for a coworker whose
-// conversations are each member's own, the caller's alone (none for a caller who is no member).
-export function ownerFilterOf(agent: { kind: AgentKind }, caller: Actor): { filter: { owner_user_id?: string } } | null {
-    if (agentKindPolicy(agent.kind).conversations === 'shared') return { filter: {} }
-    return caller.kind === 'user' ? { filter: { owner_user_id: caller.userId } } : null
-}
-
-// Session history for an agent: Supabase-mirrored sessions merged with
-// engine-only sessions that were initiated by another agent (call_agent),
-// so those show up in the history like regular ones until adopted.
-// `routine` keeps the runs of one routine, `query` the threads whose title, routine or first message holds it.
-export async function listAgentSessions(agentId: string, actor?: Actor, filter: SessionHistoryFilter = 'all', before?: string, options: HistoryOptions = {}): Promise<SessionHistoryPage> {
-    const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
-    const owner = ownerFilterOf(agent, caller)
-    if (!owner) return { entries: [], before: null }
-    // The engine's unmirrored sessions belong to whoever started them: a coworker whose conversations
-    // are each member's own lists none of them.
-    const perMember = owner.filter.owner_user_id !== undefined
-
-    const supabase = createServiceRoleClient()
-    const sources = sourcesOf(filter)
-    // Only `call_agent` opens a session on the engine alone, always with the source `agent`: a filter
-    // that leaves it out has nothing to ask the Box for.
-    const readsEngine = !options.routine && (!sources || sources.includes('agent'))
-    const needle = options.query ? sanitizeIlike(options.query) : ''
-    const searched = needle ? { or: { title: { ilike: `%${needle}%` }, automation_name: { ilike: `%${needle}%` }, first_message: { ilike: `%${needle}%` } } } : {}
-
-    const [threads, general, target] = await Promise.all([
-        selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'thread', ...NOT_ARCHIVED, source: sources, updated_at: before ? { lte: before } : undefined, ...routineFilter(options.routine), ...searched }, { column: 'updated_at', ascending: false }, SESSION_HISTORY_LIMIT),
-        filter === 'all' && !before && !needle ? selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'general' }) : { data: [], error: null },
-        readsEngine && !perMember ? resolveAgentTarget(agentId, 'use', caller).catch(() => null) : null,
-    ])
-    if (threads.error) throw threads.error
-    const threadRows = threads.data ?? []
-    const supabaseRows = [...(general.data ?? []), ...threadRows]
-
-    const engineSessions = (target ? await listSessions(target.conn, target.engineAgentId).catch(() => []) : []).filter(s => !needle || s.title.toLowerCase().includes(needle.toLowerCase()))
-    const unmirrored = await engineOnlySessions(supabase, agent.id, engineSessions, threadRows, sources, before)
-
-    const engineOriginIds = [...new Set(unmirrored.map(s => s.originAgentId).filter((v): v is string => !!v))]
-    const supabaseOriginIds = [...new Set(supabaseRows.map(r => r.origin_agent_id).filter((v): v is string => !!v))]
-
-    const byEngineId = new Map<string, { id: string; name: string }>()
-    if (engineOriginIds.length > 0) {
-        const { data } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'name'] as const, { workspace_id: caller.workspaceId, engine_agent_id: { in: engineOriginIds } })
-        for (const a of data ?? []) if (a.engine_agent_id) byEngineId.set(a.engine_agent_id, { id: a.id, name: a.name })
-    }
-
-    const namesById = await originNames(supabase, supabaseOriginIds)
-
-    const entries: SessionHistoryEntry[] = [
-        ...supabaseRows.map(r => historyEntryOf(r, agentId, namesById)),
-        ...unmirrored.map(s => ({
-            id: null,
-            agentId,
-            engineSessionId: s.id,
-            title: s.title,
-            // The engine's own status only says the session exists ('open'); nothing runs on it
-            // from the hub's point of view until it is adopted.
-            status: sessionStatusSchema.catch('idle').parse(s.status),
-            updatedAt: s.updatedAt,
-            source: s.source,
-            originAgentId: s.originAgentId ? (byEngineId.get(s.originAgentId)?.id ?? null) : null,
-            originAgentName: s.originAgentId ? (byEngineId.get(s.originAgentId)?.name ?? 'another coworker') : null,
-            automationName: null,
-            outcome: null,
-            kind: 'thread' as const,
-            createdAt: s.createdAt,
-            firstMessage: null,
-            archivedAt: null,
-            fromSlack: false,
-            limitResumesAt: null,
-        })),
-    ]
-
-    const byNewest = (a: SessionHistoryEntry, b: SessionHistoryEntry) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-    const allThreads = entries.filter(entry => entry.kind !== 'general').sort(byNewest)
-    const newestThreads = allThreads.slice(0, SESSION_HISTORY_LIMIT)
-    // What the cut leaves out is older than the last thread kept, so the next page brings it back.
-    const hasOlder = threadRows.length === SESSION_HISTORY_LIMIT || allThreads.length > SESSION_HISTORY_LIMIT
-    return {
-        entries: [...entries.filter(entry => entry.kind === 'general'), ...newestThreads].sort(byNewest),
-        before: hasOlder ? (newestThreads.at(-1)?.updatedAt ?? null) : null,
-    }
-}
-
-type HistoryRow = { id: string; engine_session_id: string; title: string; status: SessionStatus; updated_at: string; source: SessionSource | null; origin_agent_id: string | null; automation_name: string | null; outcome: SessionOutcome | null; kind: SessionKind; created_at: string; first_message: string | null; archived_at: string | null; channel: string | null; limit_resumes_at: string | null }
-
-function historyEntryOf(r: HistoryRow, agentId: string, namesById: Map<string, string>): SessionHistoryEntry {
-    return {
-        id: r.id,
-        agentId,
-        engineSessionId: r.engine_session_id,
-        title: r.title,
-        status: r.status,
-        updatedAt: r.updated_at,
-        source: (r.source ?? 'dashboard') as SessionSource,
-        originAgentId: r.origin_agent_id,
-        originAgentName: r.origin_agent_id ? (namesById.get(r.origin_agent_id) ?? 'another coworker') : null,
-        automationName: r.automation_name,
-        outcome: r.outcome,
-        kind: r.kind,
-        createdAt: r.created_at,
-        firstMessage: r.first_message,
-        archivedAt: r.archived_at,
-        fromSlack: !!r.channel?.startsWith('slack:'),
-        limitResumesAt: r.limit_resumes_at,
-    }
-}
-
-async function originNames(supabase: SupabaseClient<Database>, originIds: string[]): Promise<Map<string, string>> {
-    const namesById = new Map<string, string>()
-    if (originIds.length === 0) return namesById
-    const { data } = await selectMany(supabase, 'agents', ['id', 'name'] as const, { id: { in: originIds } })
-    for (const a of data ?? []) namesById.set(a.id, a.name)
-    return namesById
-}
-
-// The engine's sessions another coworker opened on this one that have no row yet, within the page:
-// not newer than `before`, and not older than its oldest row when the page is full (the next one
-// reads those). The page leaves the archived rows out, so the candidates are always checked against
-// the table rather than against the page: an archived one would otherwise come back as unmirrored.
-async function engineOnlySessions(supabase: SupabaseClient<Database>, agentId: string, engineSessions: EngineSession[], page: { engine_session_id: string; updated_at: string }[], sources: SessionSource[] | undefined, before: string | undefined): Promise<EngineSession[]> {
-    const onPage = new Set(page.map(row => row.engine_session_id))
-    const newest = before ? new Date(before).getTime() : Infinity
-    const candidates = engineSessions.filter(s => s.originAgentId && s.status !== ENGINE_SESSION_ARCHIVED && !onPage.has(s.id) && (!sources || sources.includes(s.source)) && new Date(s.updatedAt).getTime() <= newest)
-    const pageFull = page.length === SESSION_HISTORY_LIMIT
-    if (candidates.length === 0) return candidates
-
-    const oldest = pageFull ? Math.min(...page.map(row => new Date(row.updated_at).getTime())) : -Infinity
-    const inWindow = candidates
-        .filter(s => new Date(s.updatedAt).getTime() >= oldest)
-        .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-        .slice(0, SESSION_HISTORY_LIMIT)
-    if (inWindow.length === 0) return []
-    const { data, error } = await selectMany(supabase, 'sessions', ['engine_session_id'] as const, { agent_id: agentId, engine_session_id: inWindow.map(s => s.id) })
-    if (error) throw error
-    const mirrored = new Set((data ?? []).map(row => row.engine_session_id))
-    return inWindow.filter(s => !mirrored.has(s.id))
-}
-
-// The archived threads of a coworker, newest first, for the folded section at the bottom of its list,
-// with how many there are in all.
-export async function listArchivedAgentSessions(agentId: string, actor?: Actor): Promise<{ entries: SessionHistoryEntry[]; total: number }> {
-    const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
-    const owner = ownerFilterOf(agent, caller)
-    if (!owner) return { entries: [], total: 0 }
-    const supabase = createServiceRoleClient()
-    const archived = { agent_id: agent.id, ...owner.filter, kind: 'thread', archived_at: { notNull: true } } as const
-    const [rows, counted] = await Promise.all([selectMany(supabase, 'sessions', HISTORY_COLUMNS, archived, { column: 'updated_at', ascending: false }, SESSION_HISTORY_LIMIT), selectCount(supabase, 'sessions', archived)])
-    if (rows.error) throw rows.error
-    if (counted.error) throw counted.error
-    const data = rows.data ?? []
-    const namesById = await originNames(supabase, [...new Set(data.map(r => r.origin_agent_id).filter((v): v is string => !!v))])
-    return { entries: data.map(r => historyEntryOf(r, agentId, namesById)), total: counted.data ?? data.length }
-}
-
-export type ThreadRow = {
-    id: string
-    title: string
-    status: SessionStatus
-    source: SessionSource
-    createdAt: string
-    updatedAt: string
-    originAgentId: string | null
-    automationName: string | null
-    outcome: SessionOutcome | null
-    // What the thread opened with, when a person typed it in the app; null for a run the engine
-    // started and for threads older than the column.
-    firstMessage: string | null
-}
-
-const THREAD_COLUMNS = ['id', 'title', 'status', 'source', 'created_at', 'updated_at', 'origin_agent_id', 'automation_name', 'outcome', 'first_message'] as const
-
-// General reads its threads a page at a time, newest first, the way it reads its turns: a coworker
-// that a webhook wakes all day opens hundreds of them.
-export const THREAD_PAGE_SIZE = 30
-
-// `before` reads the next page: the threads opened at or before it, the one on the edge coming back
-// on both pages. Null once there is nothing older.
-export type ThreadPage = { threads: ThreadRow[]; before: string | null }
-
-// The threads General hangs under its messages, newest first. Read from Supabase alone: the engine
-// mirrors every conversation it opens on its own (`agent.session.created`), and the live state
-// comes from the board store, so there is nothing to ask the Box for here.
-export async function listAgentThreads(agentId: string, actor?: Actor, before?: string, origin?: ThreadOrigin, routine?: RoutineRef): Promise<ThreadPage> {
-    const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
-    const owner = ownerFilterOf(agent, caller)
-    if (!owner) return { threads: [], before: null }
-    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', THREAD_COLUMNS, { agent_id: agent.id, kind: 'thread', ...NOT_ARCHIVED, ...owner.filter, source: origin ? sourcesOfThreadOrigin(origin) : undefined, created_at: before ? { lte: before } : undefined, ...routineFilter(routine) }, { column: 'created_at', ascending: false }, THREAD_PAGE_SIZE)
-    if (error) throw error
-    const rows = data ?? []
-    const threads = rows.map(row => ({
-        id: row.id,
-        title: row.title,
-        status: row.status,
-        source: (row.source ?? 'dashboard') as SessionSource,
-        createdAt: row.created_at,
-        updatedAt: row.updated_at,
-        originAgentId: row.origin_agent_id,
-        automationName: row.automation_name,
-        outcome: row.outcome,
-        firstMessage: row.first_message,
-    }))
-    return { threads, before: rows.length === THREAD_PAGE_SIZE ? rows[rows.length - 1].created_at : null }
-}
-
-// The threads of General as the app reads them, a page at a time, each with the name of the
-// coworker that opened it.
-export async function listGeneralThreads(ctx: WorkspaceContext, agentId: string, before?: string, origin?: ThreadOrigin, routine?: RoutineRef): Promise<GeneralThreadPage> {
-    const page = await listAgentThreads(agentId, actorFromContext(ctx), before, origin, routine)
-    const namesById = await originNames(createServiceRoleClient(), [...new Set(page.threads.map(thread => thread.originAgentId).filter((id): id is string => !!id))])
-    return { threads: page.threads.map(thread => ({ ...thread, originAgentName: thread.originAgentId ? (namesById.get(thread.originAgentId) ?? null) : null })), before: page.before }
-}
-
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
-// whether a run finished since the caller last opened it, and what a waiting one asks.
-export async function listAgentConversations(ctx: WorkspaceContext, agentId: string): Promise<Conversation[]> {
-    const { entries } = await listAgentSessions(agentId, actorFromContext(ctx))
+// whether a run finished since the caller last opened it, and what a waiting one asks. Under « Only
+// when I am needed » a finished run is not news, as on the web's tiles: none reads unseen.
+// A page of them with `limit` (`before` the oldest `updatedAt` the app holds), all of them without, as
+// the builds before paging read it.
+export async function listAgentConversations(ctx: WorkspaceContext, agentId: string, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
+    const page = await listAgentSessions(agentId, actorFromContext(ctx), 'all', before, {}, limit)
+    const onScreen = shown && !page.entries.some(entry => entry.id === shown) ? await historyEntryById(agentId, actorFromContext(ctx), shown) : null
+    const entries = onScreen ? [...page.entries, onScreen] : page.entries
     const waiting = entries.flatMap(entry => (entry.id && needsHuman(entry.status) ? [{ id: entry.id, agent_id: entry.agentId, engine_session_id: entry.engineSessionId, title: entry.title, updated_at: entry.updatedAt }] : []))
     const filter = attentionNotificationsFilter(waiting)
 
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
-    const [unseen, notifications, tErrors] = await Promise.all([
+    const [unseen, prefs, notifications, tErrors] = await Promise.all([
         asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
+        readNotificationPrefs(ctx.userId, ctx.workspace.id).catch(() => null),
         filter ? selectMany(ctx.supabase, 'notifications', ATTENTION_NOTIFICATION_COLUMNS, filter, { column: 'created_at', ascending: false }) : { data: [], error: null },
         Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
     ])
-    const unseenIds = unseen.error ? null : new Set((unseen.data ?? []).filter(run => run.agent_id === agentId).map(run => run.session_id))
+    const counted = prefs && inboxShowsFinishedRuns(prefs, agentId) ? (unseen.data ?? []) : []
+    const unseenIds = unseen.error || !prefs ? null : new Set(counted.filter(run => run.agent_id === agentId).map(run => run.session_id))
     const details = notifications.error ? {} : attentionDetailsOf(waiting, notifications.data ?? [], ctx.userId, tErrors)
 
     return entries.map(entry => ({
@@ -400,8 +160,8 @@ export async function searchConversationsAs(actor: Actor, query: string, agentId
     if (!text && !agentId) return []
 
     const supabase = createServiceRoleClient()
-    // The Chief of Staff's conversations are the caller's own: found among theirs, under the name the apps call it by.
-    const ownerId = actor.kind === 'user' ? actor.userId : null
+    // The Chief of Staff's conversations are the caller's own, under the name the apps call it by; a white label workspace has none.
+    const ownerId = actor.kind === 'user' && (await workspaceHasChiefOfStaff(actor.workspaceId)) ? actor.userId : null
     const foremanId = ownerId && (!agentId || agentId === FOREMAN_AGENT_ID) ? await ensureForemanAgentRow(supabase, actor.workspaceId) : null
     const workspaceAgentIds = agentId === FOREMAN_AGENT_ID ? [] : (await agentsReachedBy(actor, supabase)).map(a => a.id)
     const agentIds = agentId && agentId !== FOREMAN_AGENT_ID ? workspaceAgentIds.filter(id => id === agentId) : workspaceAgentIds
@@ -521,9 +281,6 @@ export async function renameSession(sessionId: string, title: string): Promise<b
     if (data?.length) await copyToShippedForemanRow(session.id)
     return !!data?.length
 }
-
-// The engine's status of an archived session, as `GET /agents/:id/sessions` lists it.
-const ENGINE_SESSION_ARCHIVED = 'archived'
 
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
 

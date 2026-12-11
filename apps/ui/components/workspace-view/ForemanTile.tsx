@@ -3,18 +3,21 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { Orb } from '@/components/foreman/Orb'
 import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
 import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
+import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
+import { showForemanConversation } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
-import { foremanOrbState, selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { foremanOrbState, useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
-import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -87,21 +90,26 @@ const ACTIONS: CoworkerMenuActions = {
 
 /** The Chief of Staff at the top of the list, in place of the orb that floats over the board: a coworker's tile, with its orb. */
 export function ForemanTile({ paused = false }: { paused?: boolean }) {
+    return useForemanVisible() ? <VisibleForemanTile paused={paused} /> : null
+}
+
+// Mounted only where the Chief of Staff shows, so a workspace without one reads none of its rows.
+function VisibleForemanTile({ paused }: { paused: boolean }) {
     const tView = useTranslations('workspaceView.foreman')
     const base = useForemanAsAgent()
-    const visible = useForemanStore(selectForemanVisible)
     const open = useForemanInCenter()
     const activity = useForemanStore(s => s.activity)
     const viewerId = useSession().user?.id ?? null
     const rowId = useForemanRowId()
     const preview = useCoworkerPreviewsStore(s => (rowId ? s.byAgent[rowId] : undefined))
-    const unseenRuns = useUnseenRunsStore(s => s.runs)
+    const unseenRuns = useCountedUnseenRuns(rowId)
     const unseenCount = rowId ? (unseenCountsByAgent(unseenRuns).get(rowId) ?? 0) : 0
+    const newestUnseen = rowId ? unseenRuns.find(run => run.agent_id === rowId) : undefined
     const threads = useForemanThreadsStatus(rowId)
+    const machine = useMachineAway()
     const status: AgentStatus = activity !== 'idle' ? 'working' : threads
     // Its line until it has said something: what it is for.
     const agent = useMemo(() => ({ ...base, description: tView('line'), status }), [base, tView, status])
-    if (!visible) return null
 
     return (
         <CoworkerTile
@@ -111,8 +119,13 @@ export function ForemanTile({ paused = false }: { paused?: boolean }) {
             selected={open}
             unseen={unseenCount > 0}
             unseenCount={unseenCount}
-            onOpen={() => useForemanStore.getState().openInCenter()}
+            onOpen={() => {
+                const foreman = useForemanStore.getState()
+                foreman.openInCenter()
+                if (newestUnseen) void showForemanConversation(newestUnseen.session_id)
+            }}
             actions={ACTIONS}
+            machine={machine}
             avatar={size => <Orb size={size - 6} state={foremanOrbState({ open, activity })} paused={paused} facing="right" />}
         />
     )

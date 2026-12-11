@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Your {year} Rewind",
+        "close": "Close",
+        "previous": "Previous",
+        "next": "Next",
+        "soundOn": "Play music",
+        "soundOff": "Mute music"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "A year of {workspace}",
+        "firstDays": "Your first {days, plural, one {# day} other {# days}} with {maker}",
+        "team": "{count, plural, one {# coworker} other {# coworkers}} on the team"
+    },
+    "hours": {
+        "kicker": "Time worked",
+        "unit": "hours",
+        "weeks": "That is {weeks, plural, one {# week} other {# weeks}} of full-time work.",
+        "people": "That is {people} people working full time, all year long.",
+        "runs": "Across {runs} runs.",
+        "legend": "One figure is one person working full time for a year"
+    },
+    "night": {
+        "kicker": "While you slept",
+        "unit": "runs between 11 pm and 7 am",
+        "share": "{percent}% of everything your team did.",
+        "midnight": "12 am",
+        "noon": "12 pm"
+    },
+    "mvp": {
+        "kicker": "Coworker of the year",
+        "runs": "{runs} runs · {hours} hours",
+        "busiest": "Busiest day: {date}, {runs} runs",
+        "rest": "The rest of the team"
+    },
+    "marathon": {
+        "kicker": "The marathon",
+        "lead": "{coworker} spent",
+        "on": "on one task"
+    },
+    "apps": {
+        "kicker": "Your stack",
+        "title": "{app} was touched {calls} times",
+        "calls": "{calls} calls"
+    },
+    "reading": {
+        "kicker": "Reading and writing",
+        "pages": "web pages read",
+        "words": "words written",
+        "books": "As long as {books, plural, one {# copy} other {# copies}} of War and Peace.",
+        "files": "{files} files delivered"
+    },
+    "memory": {
+        "kicker": "What they remember most",
+        "recalls": "Recalled {recalls} times by {coworker}"
+    },
+    "persona": {
+        "kicker": "Your team is",
+        "top": "Top {percent}% of {maker} workspaces",
+        "night-shift": {
+            "title": "The Night Shift",
+            "line": "Most of the work happens while the lights are off."
+        },
+        "lead-machine": {
+            "title": "The Lead Machine",
+            "line": "Prospects in, pipeline out, every single day."
+        },
+        "conductor": {
+            "title": "The Conductor",
+            "line": "Coworkers handing work to each other like an orchestra."
+        },
+        "researcher": {
+            "title": "The Researcher",
+            "line": "Read everything, then write it down."
+        }
+    },
+    "share": {
+        "kicker": "Share your Rewind",
+        "download": "Download",
+        "copyLink": "Copy link",
+        "share": "Share",
+        "hours": "hours worked",
+        "runs": "runs",
+        "mvp": "Coworker of the year",
+        "apps": "Top apps",
+        "made": "Made with {maker}",
+        "shareTitle": "Our {year} Rewind",
+        "copied": "Link copied",
+        "copyFailed": "The link could not be copied.",
+        "shareFailed": "The link could not be updated. Try again.",
+        "downloadFailed": "The card could not be made. Try again.",
+        "stopSharing": "Stop sharing",
+        "stopped": "The public link is off",
+        "publicTitle": "Make your Rewind public?",
+        "publicDescription": "Anyone with the link sees the story of your year: hours, runs, coworkers and apps. The memory of the year stays private. You can turn the link off at any time.",
+        "publicConfirm": "Make public"
+    },
+    "corner": {
+        "title": "Your Rewind {year} is ready",
+        "dismiss": "Hide",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace}'s {year} Rewind",
+        "description": "{hours, plural, one {# hour} other {# hours}} worked and {runs, plural, one {# run} other {# runs}}, told as a story."
+    }
+}

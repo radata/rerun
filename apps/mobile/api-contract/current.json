@@ -2972,6 +2972,30 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "in": "query",
+                        "name": "before",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "with",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -4470,6 +4494,33 @@
                                                     "required": [
                                                         "type",
                                                         "sessionId"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "afterId": {
+                                                            "format": "uuid",
+                                                            "nullable": true,
+                                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                                            "type": "string"
+                                                        },
+                                                        "sessionId": {
+                                                            "format": "uuid",
+                                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                                            "type": "string"
+                                                        },
+                                                        "type": {
+                                                            "enum": [
+                                                                "move"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "type",
+                                                        "sessionId",
+                                                        "afterId"
                                                     ],
                                                     "type": "object"
                                                 }
@@ -8962,6 +9013,35 @@
                                                     ],
                                                     "type": "string"
                                                 },
+                                                "brand": {
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "privacyUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "supportEmail": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "termsUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "supportEmail",
+                                                        "privacyUrl",
+                                                        "termsUrl"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "chiefOfStaff": {
+                                                    "type": "boolean"
+                                                },
                                                 "features": {
                                                     "properties": {
                                                         "aiProviders": {
@@ -11140,7 +11220,32 @@
         },
         "/api/v1/foreman/conversations": {
             "get": {
-                "parameters": [],
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "before",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "with",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "content": {
@@ -11613,6 +11718,35 @@
                                                 "memoryLimitGb"
                                             ],
                                             "type": "object"
+                                        },
+                                        "transition": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "kind": {
+                                                    "enum": [
+                                                        "backup",
+                                                        "updating",
+                                                        "restarting",
+                                                        "archived",
+                                                        "restoring"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "minutesLeft": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                },
+                                                "progress": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "kind",
+                                                "minutesLeft",
+                                                "progress"
+                                            ],
+                                            "type": "object"
                                         }
                                     },
                                     "required": [
@@ -11754,6 +11888,35 @@
                                                         "assigned"
                                                     ],
                                                     "type": "string"
+                                                },
+                                                "brand": {
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "privacyUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "supportEmail": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "termsUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "supportEmail",
+                                                        "privacyUrl",
+                                                        "termsUrl"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "chiefOfStaff": {
+                                                    "type": "boolean"
                                                 },
                                                 "features": {
                                                     "properties": {
@@ -13269,6 +13432,552 @@
                 "x-mobile-api": "openPublishedPage"
             }
         },
+        "/api/v1/rewind": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "brand": {
+                                            "properties": {
+                                                "chiefOfStaffImageUrl": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "color": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "iconUrl": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "organizationId": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "organizationId",
+                                                "name",
+                                                "iconUrl",
+                                                "color",
+                                                "chiefOfStaffImageUrl"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "shareUrl": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "year": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "apps": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "calls": {
+                                                                "type": "number"
+                                                            },
+                                                            "logo": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "slug": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "name",
+                                                            "logo",
+                                                            "calls"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "busiestDay": {
+                                                    "properties": {
+                                                        "date": {
+                                                            "type": "string"
+                                                        },
+                                                        "runs": {
+                                                            "type": "number"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "date",
+                                                        "runs"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "coworkers": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "hours": {
+                                                                "type": "number"
+                                                            },
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "look": {
+                                                                "nullable": true,
+                                                                "properties": {
+                                                                    "color": {
+                                                                        "pattern": "^#[0-9a-fA-F]{6}$",
+                                                                        "type": "string"
+                                                                    },
+                                                                    "eyes": {
+                                                                        "enum": [
+                                                                            "pill",
+                                                                            "round",
+                                                                            "happy",
+                                                                            "googly",
+                                                                            "visor",
+                                                                            "sleepy",
+                                                                            "wink",
+                                                                            "pixel",
+                                                                            "star",
+                                                                            "heart",
+                                                                            "dot",
+                                                                            "brows",
+                                                                            "cyclops",
+                                                                            "shades",
+                                                                            "glasses",
+                                                                            "sparkle",
+                                                                            "line"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    },
+                                                                    "image": {
+                                                                        "properties": {
+                                                                            "id": {
+                                                                                "maxLength": 64,
+                                                                                "minLength": 1,
+                                                                                "type": "string"
+                                                                            },
+                                                                            "url": {
+                                                                                "maxLength": 500,
+                                                                                "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "id",
+                                                                            "url"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    "material": {
+                                                                        "enum": [
+                                                                            "classic",
+                                                                            "fluffy",
+                                                                            "plush",
+                                                                            "felt",
+                                                                            "knit",
+                                                                            "clay",
+                                                                            "rubber",
+                                                                            "glass",
+                                                                            "chrome"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    },
+                                                                    "mouth": {
+                                                                        "enum": [
+                                                                            "none",
+                                                                            "smile",
+                                                                            "open",
+                                                                            "cat",
+                                                                            "flat"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    },
+                                                                    "sticker": {
+                                                                        "oneOf": [
+                                                                            {
+                                                                                "properties": {
+                                                                                    "icon": {
+                                                                                        "pattern": "^[A-Za-z0-9]{1,64}$",
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "kind": {
+                                                                                        "enum": [
+                                                                                            "icon"
+                                                                                        ],
+                                                                                        "type": "string"
+                                                                                    }
+                                                                                },
+                                                                                "required": [
+                                                                                    "kind",
+                                                                                    "icon"
+                                                                                ],
+                                                                                "type": "object"
+                                                                            },
+                                                                            {
+                                                                                "properties": {
+                                                                                    "emoji": {
+                                                                                        "maxLength": 32,
+                                                                                        "minLength": 1,
+                                                                                        "pattern": "^(?:\\p{Regional_Indicator}{1,2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?(?:\\u200D\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?)*[\\u{E0020}-\\u{E007E}]*\\u{E007F}?)$",
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "kind": {
+                                                                                        "enum": [
+                                                                                            "emoji"
+                                                                                        ],
+                                                                                        "type": "string"
+                                                                                    }
+                                                                                },
+                                                                                "required": [
+                                                                                    "kind",
+                                                                                    "emoji"
+                                                                                ],
+                                                                                "type": "object"
+                                                                            },
+                                                                            {
+                                                                                "properties": {
+                                                                                    "kind": {
+                                                                                        "enum": [
+                                                                                            "image"
+                                                                                        ],
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "src": {
+                                                                                        "maxLength": 24000,
+                                                                                        "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$",
+                                                                                        "type": "string"
+                                                                                    }
+                                                                                },
+                                                                                "required": [
+                                                                                    "kind",
+                                                                                    "src"
+                                                                                ],
+                                                                                "type": "object"
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "upload": {
+                                                                        "properties": {
+                                                                            "id": {
+                                                                                "maxLength": 64,
+                                                                                "minLength": 1,
+                                                                                "type": "string"
+                                                                            },
+                                                                            "url": {
+                                                                                "maxLength": 500,
+                                                                                "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "id",
+                                                                            "url"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "eyes",
+                                                                    "mouth",
+                                                                    "color"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "runs": {
+                                                                "type": "number"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name",
+                                                            "runs",
+                                                            "hours"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "filesWritten": {
+                                                    "type": "number"
+                                                },
+                                                "hourly": {
+                                                    "items": {
+                                                        "type": "number"
+                                                    },
+                                                    "maxItems": 24,
+                                                    "minItems": 24,
+                                                    "type": "array"
+                                                },
+                                                "hoursWorked": {
+                                                    "type": "number"
+                                                },
+                                                "longestRun": {
+                                                    "properties": {
+                                                        "coworker": {
+                                                            "type": "string"
+                                                        },
+                                                        "minutes": {
+                                                            "type": "number"
+                                                        },
+                                                        "title": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "title",
+                                                        "coworker",
+                                                        "minutes"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "memory": {
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "content": {
+                                                            "type": "string"
+                                                        },
+                                                        "coworker": {
+                                                            "type": "string"
+                                                        },
+                                                        "recalls": {
+                                                            "type": "number"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "content",
+                                                        "recalls",
+                                                        "coworker"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "pagesRead": {
+                                                    "type": "number"
+                                                },
+                                                "persona": {
+                                                    "enum": [
+                                                        "night-shift",
+                                                        "lead-machine",
+                                                        "conductor",
+                                                        "researcher"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "runs": {
+                                                    "type": "number"
+                                                },
+                                                "startedOn": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "topPercent": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                },
+                                                "wordsWritten": {
+                                                    "type": "number"
+                                                },
+                                                "workspaceName": {
+                                                    "type": "string"
+                                                },
+                                                "year": {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "year",
+                                                "workspaceName",
+                                                "startedOn",
+                                                "hoursWorked",
+                                                "runs",
+                                                "coworkers",
+                                                "hourly",
+                                                "busiestDay",
+                                                "longestRun",
+                                                "apps",
+                                                "pagesRead",
+                                                "wordsWritten",
+                                                "filesWritten",
+                                                "memory",
+                                                "persona",
+                                                "topPercent"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "year",
+                                        "shareUrl",
+                                        "brand"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getRewind"
+            }
+        },
+        "/api/v1/rewind/card": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "format",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "story",
+                                "og"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "format": "binary",
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getRewindCard"
+            }
+        },
+        "/api/v1/rewind/share": {
+            "delete": {
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "unshareRewind"
+            },
+            "post": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "shareUrl": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "shareUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "shareRewind"
+            }
+        },
         "/api/v1/services": {
             "get": {
                 "parameters": [
@@ -13684,6 +14393,35 @@
                                                     "assigned"
                                                 ],
                                                 "type": "string"
+                                            },
+                                            "brand": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "privacyUrl": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "supportEmail": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "termsUrl": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "supportEmail",
+                                                    "privacyUrl",
+                                                    "termsUrl"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "chiefOfStaff": {
+                                                "type": "boolean"
                                             },
                                             "features": {
                                                 "properties": {

@@ -1,8 +1,6 @@
 import { mobileApi, type DesktopSocketView, type DesktopViewMode, type TakeoverResult } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 // A fresh socket each time: its ticket is spent within a minute.
 export async function openDesktop(caller: Caller, agentId: string, mode: DesktopViewMode): Promise<DesktopSocketView> {

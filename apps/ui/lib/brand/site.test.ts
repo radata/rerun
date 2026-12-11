@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
 }))
 vi.mock('@/lib/app-url', () => ({ APP_URL: 'https://app.rerun.build' }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
-vi.mock('@rerun/cloud/organizations.server', () => ({ organizationOfHost: mocks.organizationOfHost }))
+vi.mock('@rerun/cloud/organizations.server', () => ({ organizationOfHost: mocks.organizationOfHost, organizationOfPagesHost: async () => null }))
 vi.mock('@/lib/published/gate', () => ({ loadPublished: mocks.loadPublished }))
 vi.mock('./workspace', () => ({ workspaceBrand: mocks.workspaceBrand }))
 

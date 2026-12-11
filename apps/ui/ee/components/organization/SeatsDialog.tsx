@@ -30,8 +30,8 @@ type SeatsFormProps = {
     floor: number
     // The count it opens on: one more, from a console that reached its maximum.
     initial?: number
-    // The Pro apps accounts it gives its workspaces, on the same monthly bill.
-    proAppsCents?: number
+    // The Pro apps accounts it gives its workspaces and their larger machines, on the same monthly bill.
+    addOnsCents?: number
     onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>
     onChange: (seats: number) => Promise<ConsoleResult>
 }
@@ -68,7 +68,7 @@ function useQuote(target: number, current: number, onQuote: SeatsFormProps['onQu
 
 // How many client workspaces the organization pays for. A raise is charged today, prorated; a cut
 // starts from the next invoice. Everyone pays the price the total reaches.
-function SeatsForm({ seats, floor, initial, proAppsCents = 0, onQuote, onChange, hold, onClose }: SeatsFormProps & { hold: Hold; onClose: () => void }) {
+function SeatsForm({ seats, floor, initial, addOnsCents = 0, onQuote, onChange, hold, onClose }: SeatsFormProps & { hold: Hold; onClose: () => void }) {
     const t = useTranslations('organization.seats')
     const tCommon = useTranslations('common')
     const locale = useLocale()
@@ -106,7 +106,7 @@ function SeatsForm({ seats, floor, initial, proAppsCents = 0, onQuote, onChange,
                 </Field>
                 <dl className={cn('space-y-2 p-3 text-sm', PANEL_CARD)}>
                     <Line label={t('perWorkspace')} value={money(whiteLabelWorkspaceCents(target))} />
-                    <Line label={t('monthly')} value={money(whiteLabelMonthlyCents(target) + proAppsCents)} />
+                    <Line label={t('monthly')} value={money(whiteLabelMonthlyCents(target) + addOnsCents)} />
                     {!unchanged && (
                         <div className="border-t border-border pt-2">
                             {quote ? (

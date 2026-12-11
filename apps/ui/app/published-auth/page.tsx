@@ -44,7 +44,7 @@ export default async function PublishedAuthPage({ searchParams }: { searchParams
 
     const { data: membership } = await selectMaybeSingle(createServiceRoleClient(), 'workspace_members', ['user_id'] as const, { user_id: user.id, workspace_id: entry.workspace_id })
     if (membership) {
-        redirect(memberTicketUrl(entry, user.id, { next }) ?? `/p/${slug}`)
+        redirect((await memberTicketUrl(entry, user.id, { next })) ?? `/p/${slug}`)
     }
 
     const brand = await loadWorkspaceBrand(entry.workspace_id)

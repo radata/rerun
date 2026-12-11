@@ -20,7 +20,7 @@ import { templateStatusLabel } from '@/lib/templates/status'
 import { coworkerUseCases, findUseCases, type UseCase } from '@/lib/templates/use-cases'
 
 // The statuses the library read actually returns to an admin: `archived` is never fetched.
-const LIBRARY_STATUSES: TemplateStatus[] = ['published', 'unlisted', 'in_review', 'draft']
+const LIBRARY_STATUSES: TemplateStatus[] = ['published', 'unlisted', 'draft']
 
 // The library's browsing side: the rail on the left, the page it points at on the right. It knows
 // nothing of the dialog or of the detail panel, which is what lets the render lab mount it alone.
@@ -163,11 +163,12 @@ export function TemplateLibraryBrowser({
                             <TemplateLibraryGrid
                                 templates={listedCoworkers}
                                 selectedSlug={selectedSlug}
-                                showStatus={t => isAdmin || t.isMine}
+                                showStatus={() => isAdmin}
                                 onSelectTemplate={onSelectTemplate}
                                 empty={listedCoworkers.length === 0}
                                 filtered={isFiltered}
                                 revealKey={revealKey}
+                                searching={searching}
                                 onScratch={onScratch}
                             />
                         )}

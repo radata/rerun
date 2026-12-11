@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { MAX_MEMORY_CHARS } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import type { RecalledMemory } from '../memory/store.js'
@@ -56,5 +57,13 @@ describe('curatorPrompt', () => {
         const existing: RecalledMemory[] = [{ id: 'mem-1', content: 'Il poste le samedi', kind: 'learned', tags: [], createdAt: '2026-09-15T00:00:00Z', strength: 1 }]
         const prompt = curatorPrompt({ ...exchange, existing, skills: [] })
         expect(prompt).toContain('- [mem-1] (learned) Il poste le samedi')
+    })
+
+    // A memory written before the cap (5 MB pasted in Knowledge) made every curation fail at the provider (RER-980).
+    it('clips an existing memory longer than the cap', () => {
+        const existing: RecalledMemory[] = [{ id: 'mem-1', content: 'a'.repeat(5_000_000), kind: 'note', tags: [], createdAt: '2026-09-15T00:00:00Z', strength: 1 }]
+        const prompt = curatorPrompt({ ...exchange, existing, skills: [] })
+        expect(prompt.length).toBeLessThan(2 * MAX_MEMORY_CHARS)
+        expect(prompt).toContain(`… [${5_000_000 - MAX_MEMORY_CHARS} more characters not shown]`)
     })
 })

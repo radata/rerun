@@ -9,24 +9,32 @@ import { useLocale, useTranslations } from 'next-intl'
 import { createContext, useContext, useMemo, type ComponentType, type ReactNode } from 'react'
 
 import type { UsageCoworker, UsagePerson } from '@/app/api/_services/usage.service'
+import { useBrand } from '@/components/brand/BrandProvider'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { AlertTriangleIcon, BellIcon, CalendarClockIcon, KeyIcon, MonitorIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { NOT_RECORDED, UNKNOWN_MODEL, readableModelId, splitModelKey, type Granularity, type UsageRow } from './usage-model'
+import { NOT_RECORDED, UNKNOWN_MODEL, readableModelId, splitModelKey, splitTokens, type Granularity, type TokenCounts, type UsageRow } from './usage-model'
 
 export function useUsageFormat() {
     const locale = useLocale()
     const t = useTranslations('usage')
     return useMemo(() => {
         const money = (dollars: number) => formatNumber(dollars, locale, { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        const tokens = (n: number) => formatNumber(n, locale, { notation: 'compact', maximumFractionDigits: 1 })
         return {
             usd: (micros: number) => {
                 if (micros === 0) return money(0)
                 if (micros < 10_000) return t('lessThan', { amount: money(0.01) })
                 return money(micros / 1_000_000)
             },
-            tokens: (n: number) => formatNumber(n, locale, { notation: 'compact', maximumFractionDigits: 1 }),
+            tokens,
+            tokenSplit: (counts: TokenCounts) => {
+                const split = splitTokens(counts, tokens)
+                if (!split) return null
+                const { input, cached, output } = split
+                return cached ? t('runs.inCachedOut', { input, cached, output }) : t('runs.inOut', { input, output })
+            },
             count: (n: number) => formatNumber(n, locale),
             ago: (ms: number, now: number) => shortRelativeTime(new Date(ms).toISOString(), locale, new Date(now)),
             bucket: (start: number, granularity: Granularity) => formatDate(start, locale, granularity === 'hour' ? { hour: 'numeric' } : { month: 'short', day: 'numeric' }),
@@ -110,6 +118,7 @@ export type Labelled = { label: string; sub?: string; leading: ReactNode; leadin
 export function useUsageLabels() {
     const { coworkers, people } = useContext(DirectoryContext)
     const t = useTranslations('usage')
+    const brandName = useBrand().name
 
     return useMemo(() => {
         const coworkerName = (id: string) => coworkers.get(id)?.name ?? t('coworker.gone')
@@ -145,7 +154,7 @@ export function useUsageLabels() {
         const modelName = (key: string) => {
             const { model, subscription } = splitModelKey(key)
             if (model === UNKNOWN_MODEL) return t('model.unknown')
-            const label = modelLabel(model)
+            const label = modelLabel(model, brandName)
             const name = label === model ? readableModelId(model) : label
             return subscription ? t('model.subscription', { model: name }) : name
         }
@@ -155,7 +164,7 @@ export function useUsageLabels() {
         }
 
         return { coworker, coworkerFace, coworkerName, starter, model, modelName, coworkerIds: [...coworkers.keys()] }
-    }, [coworkers, people, t])
+    }, [brandName, coworkers, people, t])
 }
 
 export type UsageLabels = ReturnType<typeof useUsageLabels>

@@ -5,8 +5,8 @@
         "lead": "白标 <keep>AI <chip>智能体</chip></keep>",
         "tail": "平台，专为代理机构打造。",
         "first": "让每位客户都拥有自己的 AI 智能体，使用带有您品牌和域名的应用。",
-        "sound": "开启声音观看",
-        "mute": "静音",
+        "video": "以您自己的品牌提供白标 AI 智能体，Rerun Academy #3",
+        "play": "播放视频",
         "productHuntAlt": "Rerun White Label - Sell AI coworkers to your clients, under your own brand | Product Hunt",
         "sources": {
             "lead": "可搭配您已订阅的 AI 服务，或您客户的订阅",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "我自己的域名如何运作？",
-                "answer": "您的组织自带一个以 rerun.work 结尾的地址。您最多可添加 10 个自己的地址，每个都是子域名，例如 app.youragency.com，只需配置控制台提供的两条 DNS 记录。HTTPS 由 Rerun 负责。"
+                "answer": "您的组织自带一个以 teamhq.cloud 结尾的地址，这是一个从不提及 Rerun 的中立域名。您最多可添加 10 个自己的地址，每个都是子域名，例如 app.youragency.com，只需配置控制台提供的两条 DNS 记录。HTTPS 由 Rerun 负责。"
             },
             "visible": {
                 "question": "Rerun 这个名称会在哪里出现吗？",
-                "answer": "您的名称、图标、颜色、链接（支持、帮助中心、条款、隐私、支付）、智能体的头像以及其电脑的背景全都属于您。Rerun 仍会出现在三个地方：移动应用、您起步时使用的 rerun.work 地址，以及您设置自己的发信域名之前发出的邮件。"
+                "answer": "您的名称、图标、颜色、链接（支持、帮助中心、条款、隐私、支付）、智能体的头像以及其电脑的背景全都属于您。Rerun 只会出现在一个地方：移动应用。您起步时使用的地址、您的客户发布的页面，以及您设置自己的发信域名之前发出的邮件，都使用中立域名，应用也通过从不提及 Rerun 的界面完成连接。"
             },
             "theme": {
                 "question": "外观可以定制到什么程度？",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "发给客户的邮件来自哪个地址？",
-                "answer": "用三条 DNS 记录验证一个发信子域名后，登录验证码和邀请邮件会以您的名义，从该域名的 hey@ 发出。在设置完成前，它们从 rerun.work 的共享地址发出。"
+                "answer": "用三条 DNS 记录验证一个发信子域名后，登录验证码和邀请邮件会以您的名义，从该域名的 hey@ 发出。在设置完成前，它们从 teamhq.cloud 的共享地址发出。"
             },
             "mobile": {
                 "question": "我的客户有移动应用吗？",

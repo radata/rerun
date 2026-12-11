@@ -84,7 +84,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const [surface, setSurface] = useState<SurfaceState>(kept?.surface ?? 'loading')
     const [greetOwed, setGreetOwed] = useState(false)
     const [attempt, setAttempt] = useState(0)
-    const list = useForemanConversations()
+    const list = useForemanConversations(sessionId)
     // What the search asked is sent by the pane it opened: mounted again on a General the list names
     // meanwhile, it would ask twice. That send lands in the same General, read once it ends.
     const pages = useConversationPages(list, { agentId: FOREMAN_AGENT_ID, sessionId, holdGeneralPane: Boolean(ask) })

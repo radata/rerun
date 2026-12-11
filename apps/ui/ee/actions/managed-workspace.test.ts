@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { fakeSupabase } from '@/test/supabase-fake'
 
-const MANAGED = { id: 7, name: 'Acme', plan: 'organization', subscription_status: 'active', organization_id: 'org-nordlys', is_sandbox: false, stripe_customer_id: 'cus_left_over' }
+const MANAGED = { id: 7, name: 'Acme', plan: 'organization', subscription_status: 'active', organization_id: 'org-nordlys', stripe_customer_id: 'cus_left_over' }
 const OWN = { ...MANAGED, plan: 'base', organization_id: null }
 
 const mocks = vi.hoisted(() => ({ workspace: null as unknown, stripeTouched: vi.fn(), db: null as unknown }))
@@ -32,7 +32,6 @@ vi.mock('@rerun/cloud/apps.server', async importOriginal => ({ ...(await importO
 const billing = await import('./billing.actions')
 const referral = await import('./referral.actions')
 const apps = await import('@/app/api/_actions/apps.actions')
-const { startTemplateCheckoutAction } = await import('./template-purchase.actions')
 const { createWorkspaceAction } = await import('@/app/api/_actions/workspace.actions')
 const { listChangelogAction } = await import('@/app/api/_actions/changelog.actions')
 const { startAppTrial } = await import('@/app/api/v1/onboarding/_lib/start-trial')
@@ -43,8 +42,12 @@ const actionsOf = (module: object, except: string[] = []) => Object.entries(modu
 
 // Reading where the credit went and pausing it stay the workspace's own.
 const BILLING = actionsOf(billing, ['getCreditUsageAction', 'setRerunCreditPausedAction'])
-const APPS = actionsOf(apps).map(([name, action]) => [name, (...rest: unknown[]) => (name === 'connectLinkedinAction' || name === 'connectWhatsappAction' ? action(...rest) : action('linkedin', ...rest))] as [string, Action])
-const REFUSED = [...BILLING, ...actionsOf(referral), ...APPS, ['startTemplateCheckoutAction', startTemplateCheckoutAction as Action] as [string, Action], ['createWorkspaceAction', createWorkspaceAction as Action] as [string, Action]]
+// A client workspace uses the apps its organization gives it slots of: it only never buys a slot.
+const BUYING_SLOTS = ['addAppSlotAction', 'removeAppSlotAction', 'settleSlotsCheckoutAction']
+const APPS = actionsOf(apps)
+    .filter(([name]) => BUYING_SLOTS.includes(name))
+    .map(([name, action]) => [name, (...rest: unknown[]) => action('linkedin', ...rest)] as [string, Action])
+const REFUSED = [...BILLING, ...actionsOf(referral), ...APPS, ['createWorkspaceAction', createWorkspaceAction as Action] as [string, Action]]
 
 let db: ReturnType<typeof fakeSupabase>
 
@@ -59,7 +62,7 @@ beforeEach(() => {
 describe('a workspace an organization runs', () => {
     it('covers every action of the billing dialogs, the referrals and the paid apps', () => {
         expect(BILLING.length).toBeGreaterThan(25)
-        expect(APPS.length).toBeGreaterThan(10)
+        expect(APPS.map(([name]) => name).sort()).toEqual([...BUYING_SLOTS].sort())
         expect(actionsOf(referral)).toHaveLength(2)
     })
 

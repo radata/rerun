@@ -3,8 +3,7 @@
 import { organizationTemplateReachSchema, templateDescriptionSchema, templateNameSchema, type OrganizationTemplateReach } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { requireOrganizationTemplateAuthor } from '@/app/api/_auth/expert'
-import { requireActiveOrganization, requireOrganizationContext, requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
+import { requireActiveOrganization, requireOrganizationContext, requireOrganizationTemplateAuthor, requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { createOrganizationTemplate, deleteOrganizationTemplate, installOrganizationTemplates, loadConsoleTemplates, recaptureOrganizationTemplate, updateOrganizationTemplate, type OrganizationTemplates } from '@/ee/services/organization-templates.service'
 import { AppError, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { captureSetupSchema, listCaptureSources, planCapture, type AgentCapturePlan, type CaptureSourceSpace } from '@/lib/templates/capture'

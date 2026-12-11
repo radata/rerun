@@ -7,14 +7,10 @@ import { listWorkspaceShares, revokeAgentShare } from '@/lib/agents/share-read'
 import { requireAgreement, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { dispatchTemplateTool } from './mcp-templates.service'
 
-// The sharing half of the account MCP server (app/api/mcp/account/route.ts). It sits between the
-// agent half and the template half for a reason: `runTemplateTool` resolves an expert sandbox
-// author before its own switch, so anything routed through it pays that gate. Sharing has no gate
-// of its own — a link is a transfer to one person behind an unguessable, revocable token, not a
-// page anyone installs from — so it has to be reached first, and it resolves nothing before its
-// switch either.
+// The sharing half of the account MCP server (app/api/mcp/account/route.ts), the last one it reaches.
+// A link is a transfer to one person behind an unguessable, revocable token, not a page anyone
+// installs from.
 //
 // Every handler runs as the caller: the workspace for an API key, the member a foreman turn speaks
 // for. A link exports a coworker's whole setup, so each one takes `manage` on its Box, the rule the
@@ -100,6 +96,6 @@ export async function dispatchShareTool(actor: Actor, name: string, args: Record
         }
 
         default:
-            return await dispatchTemplateTool(workspaceId, name, args)
+            throw new Error(`Unknown tool: ${name}`)
     }
 }

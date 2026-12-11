@@ -1,7 +1,6 @@
 'use client'
 
 import { getSharedTemplateAction, installTemplateAction } from '@/app/api/_actions/template.actions'
-import { startTemplateCheckoutAction } from '@rerun/cloud/marketplace.client'
 import { claimSpaceAction } from '@/app/api/_actions/space.actions'
 import { useErrorText } from '@/hooks/useErrorText'
 import { rebaseOffset, resolveTargetSpace } from '@/lib/onboarding/target-space'
@@ -31,29 +30,14 @@ export function useStartPendingTemplate() {
         if (!parked) return false
 
         // Parked from a card: nothing has been placed yet, so resume the ladder instead of
-        // installing. The plan has just been acquired, what remains is the purchase door then the
-        // placement, which the user does on the board.
+        // installing. The plan has just been acquired, what remains is the placement, which the user
+        // does on the board.
         if (parked.needsPlacement) {
             const template = await getSharedTemplateAction(parked.slug)
             if (!template) {
                 toast.error(t('noLongerAvailable', { title: parked.title }))
                 useOnboardingStore.getState().clearPendingTemplate()
                 return false
-            }
-
-            if (!template.owned) {
-                const result = await startTemplateCheckoutAction(parked.slug)
-                if (!result.ok) {
-                    toast.error(t('buyFailed', { title: parked.title }), { description: errorText(result) })
-                    throw new Error(result.error)
-                }
-                // The checkout returns to `?template=<slug>&purchase=success`, where the success
-                // card resumes the placement: the parked entry has nothing left to carry.
-                if (result.outcome.kind === 'checkout') {
-                    useOnboardingStore.getState().clearPendingTemplate()
-                    window.location.href = result.outcome.url
-                    return true
-                }
             }
 
             useOnboardingStore.getState().clearPendingTemplate()

@@ -25,7 +25,7 @@
         "faq": {
             "1": {
                 "question": "Bu özelliklerin hepsi tek bir planda mı?",
-                "answer": "Evet. Pro, bu sayfadaki tüm özellikleri sınırsız Coworker, sınırsız kullanıcı ve ayda {monthlyCredits} Rerun kredisiyle sunar. Yalnızca LinkedIn Pro, WhatsApp Pro, ek krediler ve kendi fiyatı olan şablonlar ayrıca faturalandırılır."
+                "answer": "Evet. Pro, bu sayfadaki tüm özellikleri sınırsız Coworker, sınırsız kullanıcı ve ayda {monthlyCredits} Rerun kredisiyle sunar. Yalnızca LinkedIn Pro, WhatsApp Pro ve ek krediler ayrıca faturalandırılır."
             },
             "2": {
                 "question": "Ödemeden önce deneyebilir miyim?",

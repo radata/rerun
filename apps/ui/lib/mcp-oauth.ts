@@ -26,6 +26,7 @@ import type { HostReturn } from '@/lib/oauth/host-sign-in'
 import { requestOrigin } from '@/lib/request-host'
 import { RERUN_BRAND } from '@rerun/contracts'
 import { isIP } from 'node:net'
+import { discardBody } from '@/lib/net/discard-body'
 
 const trimSlash = (s: string) => s.replace(/\/+$/, '')
 
@@ -157,7 +158,7 @@ async function initializeWithoutToken(mcpUrl: string): Promise<Response> {
             params: { protocolVersion: DEFAULT_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'Rerun', version: '1.0.0' } },
         }),
     })
-    await res.body?.cancel()
+    discardBody(res)
     return res
 }
 

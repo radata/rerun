@@ -14,7 +14,6 @@
             "accessEnds": "存取結束",
             "amount": "金額",
             "archivedOn": "封存日期",
-            "archivedSince": "封存起始",
             "coworker": "同事",
             "coworkers": "同事",
             "coworkersSaved": "已保留的同事",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "您的 {brand} 試用已結束，工作區將於 2 小時後暫停",
         "paymentFailed": "付款遭拒：您的工作區將於 {days, plural, other {# 天}}後暫停",
         "subscriptionEnding": "{daysLeft, plural, =1 {您的 {brand} 訂閱將於明天結束} other {您的 {brand} 訂閱將於 # 天後結束}}",
-        "archiveExpiring": "{kind, select, sandbox {您已封存的 {brand} 沙盒將於 {date} 刪除} other {您已暫停的 {brand} 工作區將於 {date} 刪除}}",
-        "sandboxIdle": "除非您開啟，否則您的 {brand} 沙盒將於 {date} 封存",
+        "archiveExpiring": "您已暫停的 {brand} 工作區將於 {date} 刪除",
         "renewalReminder": "{daysLeft, plural, =1 {您的 {brand} 方案將於明天續訂} other {您的 {brand} 方案將於 # 天後續訂}}",
-        "creatorPitch": "販售您在 Rerun 上建立的同事",
         "organizationCreditOut": "{workspaceName} 的點數已用完",
         "organizationBillingWelcome": "{organization} 已在 {brand} 上準備就緒",
         "organizationBillingPaymentFailed": "{organization} 的付款被拒",
@@ -214,39 +211,13 @@
         "footnote": "當您進入工作區時，這些問題會自動再次出現。"
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {您已封存的 {brand} 沙盒將於 {date} 刪除} other {您已暫停的 {brand} 工作區將於 {date} 刪除}}",
-        "heading": "{kind, select, sandbox {您已封存的沙盒將於 {date} 刪除} other {您已暫停的工作區將於 {date} 刪除}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong> 自 <strong>{pausedOn}</strong> 起已封存。它的同事和他們所知道的一切仍保留著，而這是保留的最後一週。} other {<strong>{workspaceName}</strong> 自 <strong>{pausedOn}</strong> 起已暫停。它的同事和他們所知道的一切仍保留著，而這是保留的最後一週。}}",
-        "statusUnnamed": "{kind, select, sandbox {您的工作區自 <strong>{pausedOn}</strong> 起已封存。它的同事和他們所知道的一切仍保留著，而這是保留的最後一週。} other {您的工作區自 <strong>{pausedOn}</strong> 起已暫停。它的同事和他們所知道的一切仍保留著，而這是保留的最後一週。}}",
-        "deletion": "{kind, select, sandbox {<strong>{date}</strong> 當天，保留的副本將永久刪除且無法復原。請在那之前開啟您的沙盒並申請重新啟用，即可完全恢復成您離開時的樣子。} other {<strong>{date}</strong> 當天，保留的副本將永久刪除且無法復原。請在那之前訂閱，您的工作區就會完全恢復成您離開時的樣子。}}",
-        "button": "{kind, select, sandbox {開啟我的沙盒} other {恢復我的工作區}}",
-        "footnote": "{kind, select, sandbox {這是關於此沙盒的最後一封郵件。} other {這是關於此工作區的最後一封郵件。}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "根據您公開的作品建立。領取您的個人檔案和沙盒。",
-        "previewApplication": "您已獲選。領取您的沙盒，開始建立範本。",
-        "headingOutreach": "恭喜您，{firstName}",
-        "headingApplication": "{firstName}，您已獲選",
-        "introOutreach": "您的個人檔案剛被加入我們的專業人士名錄，這些專業人士負責設計並部署 AI 同事。我們已根據您公開的作品預先填寫了您的介紹。",
-        "introApplication": "我們已審核您申請加入 Rerun Creator 計畫，非常歡迎您加入。",
-        "cardAlt": "{firstName} 的 Rerun Expert 名片",
-        "sandbox": "下方連結會建立您的創作者帳號並提供一個沙盒：一個不受限制的工作區，讓您建立同事、將他們儲存為範本，並發布到市集。創作者可保留每個付費範本的營收。",
-        "button": "領取我的 Box",
-        "conditions": "沙盒開啟前，系統會請您接受計畫條款，只需要一分鐘。您的公開介紹隨時都可以在應用程式中自行編輯。",
-        "fallbackLink": "如果按鈕無法使用，請將此連結貼到瀏覽器：<link>{url}</link>",
-        "signoff": "Rerun 團隊",
-        "unsubscribe": "移除我的個人檔案"
-    },
-    "creatorPitch": {
-        "preview": "販售您在 Rerun 上建立的同事",
-        "headingNamed": "{firstName}，販售您打造的作品",
-        "heading": "販售您打造的作品",
-        "bodyWithAgent": "您在 Rerun 中建立了 <strong>{agentName}</strong>。如果它也能解決其他人的問題，您可以將它包裝成範本，讓他們一鍵安裝。",
-        "bodyWithoutAgent": "您在 Rerun 中建立了能正常運作的同事。如果其中一位也能解決其他人的問題，您可以將它包裝成範本，讓他們一鍵安裝。",
-        "creator": "身為 Rerun Creator，您自訂價格，我們處理結帳和付款，買家拿到的是已經可以運作的設定。",
-        "button": "成為 Creator",
-        "footnoteWithAgent": "從 {agentName} 開始，或從零開始為市集打造新作品。",
-        "footnoteWithoutAgent": "從您現有的同事開始，或從零開始為市集打造新作品。"
+        "preview": "您已暫停的 {brand} 工作區將於 {date} 刪除",
+        "heading": "您已暫停的工作區將於 {date} 刪除",
+        "statusNamed": "<strong>{workspaceName}</strong> 自 <strong>{pausedOn}</strong> 起已暫停。它的同事和他們所知道的一切仍保留著，而這是保留的最後一週。",
+        "statusUnnamed": "您的工作區自 <strong>{pausedOn}</strong> 起已暫停。它的同事和他們所知道的一切仍保留著，而這是保留的最後一週。",
+        "deletion": "<strong>{date}</strong> 當天，保留的副本將永久刪除且無法復原。請在那之前訂閱，您的工作區就會完全恢復成您離開時的樣子。",
+        "button": "恢復我的工作區",
+        "footnote": "這是關於此工作區的最後一封郵件。"
     },
     "paymentFailed": {
         "heading": "您的付款遭到拒絕",
@@ -266,13 +237,6 @@
         "body": "您要求我們在 <strong>{workspace}</strong> 的方案續訂前提醒您。方案將於 <strong>{date}</strong> 續訂，屆時會向已登記的信用卡收費。在那之前，您的同事會照常執行。",
         "button": "檢視我的方案",
         "footnote": "想要取消嗎？請在 {date} 前從工作區選單的「帳單」取消，就不會再向您的信用卡收費。"
-    },
-    "sandboxIdle": {
-        "preview": "除非您開啟，否則您的 {brand} 沙盒將於 {date} 封存",
-        "heading": "您的沙盒將於 {date} 封存",
-        "unused": "您的 {brand} 沙盒自 <strong>{lastActive}</strong> 起就沒有開啟過。沙盒會為您保持一台機器運作，因此閒置 30 天的沙盒會被封存以釋出資源。",
-        "openBefore": "請在 <strong>{date}</strong> 前開啟您的沙盒，一切都不會改變。在那之後，它的同事和資料都會保留，但要恢復就必須請我們重新啟用。",
-        "button": "開啟我的沙盒"
     },
     "subscriptionEnding": {
         "preview": "您的 {brand} 訂閱將於 {date} 結束",

@@ -10,7 +10,7 @@
         },
         "program": {
             "title": "Rerun uzmanı olun",
-            "description": "Rerun Uzman Programı'na katılın: dizinde yer alın, ücretsiz sandbox'ta ajanlar kurun, şablon satışlarının %95'ini alın ve %20 yinelenen gelir kazanın."
+            "description": "Rerun Uzman Programı'na katılın: dizinde yer alın, müşterilerle eşleşin ve getirdiğiniz her müşteriden %20 yinelenen gelir kazanın."
         }
     },
     "jsonLd": {
@@ -134,8 +134,6 @@
             "title": "<mark></mark>Rerun Uzman Programı'na katılın",
             "promises": {
                 "listed": "Uzman dizininde yer alın ve müşterilerle eşleşin",
-                "workspace": "İstediğiniz her şeyi kurmak için ücretsiz bir çalışma alanı alın",
-                "templates": "Coworker'lar oluşturun veya içe aktarın, şablon olarak satın ve her satışın %95'ini alın",
                 "revenue": "Getirdiğiniz her müşteri planından %20 yinelenen gelir kazanın"
             },
             "findExpert": "Uzman bulun",
@@ -151,7 +149,7 @@
         "cta": {
             "label": "Uzman programı",
             "title": "Rerun uzmanı olun",
-            "subtitle": "Bir kez başvurun. Her başvuruyu elle inceliyor ve sonraki adımla e-postayla yanıt veriyoruz."
+            "subtitle": "Bir kez başvurun. Her başvuruyu elle inceliyoruz ve uygun bir profil uzman dizininde yayınlanır."
         },
         "valueProps": {
             "badge": "Neden Rerun",
@@ -179,7 +177,7 @@
                     "desc": "Coworker'lar müşterinin kendi makinesinde, bir zamanlamayla veya bir tetikleyiciyle 7/24 çalışır. Bekçilik yok, gece 2'de acil arama yok."
                 },
                 "improving": {
-                    "title": "Sattığınız coworker gelişmeye devam eder",
+                    "title": "Teslim ettiğiniz coworker gelişmeye devam eder",
                     "desc": "Müşteri hakkında öğrendiklerini not eder, böylece teslim ettiğiniz iş eskimek yerine kendiliğinden keskinleşir."
                 }
             }
@@ -187,19 +185,11 @@
         "benefits": {
             "badge": "Neler kazanırsınız",
             "title": "Rerun uzmanı olarak daha hızlı büyüyün.",
-            "subtitle": "Tek başvuru, zaten yaptığınız iş için dört farklı kazanç yolu.",
+            "subtitle": "Tek başvuru, zaten yaptığınız iş için ödeme almanın iki yolu.",
             "items": {
                 "listed": {
                     "title": "Uzman dizininde yer alın",
                     "desc": "Müşterilerin göz attığı, beceri ve bütçeye göre filtrelediği ve tek tıkla iletişime geçtiği herkese açık bir profil. Gelen her talep doğrudan gelen kutunuza düşer."
-                },
-                "sandbox": {
-                    "title": "Sandbox'ınızda ücretsiz geliştirin",
-                    "desc": "Uzman hesapları coworker sınırı ve fatura olmayan bir sandbox alır. Prototip yapın, demo gösterin, sonra bitmiş coworker'ı müşteriye teslim edin."
-                },
-                "templates": {
-                    "title": "Şablon satışlarınızın %95'ini alın",
-                    "desc": "Bir coworker'ı şablon olarak paketleyin, pazar yerinde yayımlayın ve biri onu her yüklediğinde kazanın. Fiyatı siz belirlersiniz, her satışın %95'i sizin, ödemeyi biz hallederiz."
                 },
                 "revenue": {
                     "title": "Getirdiğiniz her müşteriden %20 kazanın",
@@ -230,16 +220,6 @@
                     "regular": "Müşteri adaylarınızı kendiniz ararsınız",
                     "expert": "Gelen talepler beceri ve bütçeye göre size yönlendirilir"
                 },
-                "sandbox": {
-                    "label": "Sandbox",
-                    "regular": "Coworker sınırları ve her çalışma alanında fatura",
-                    "expert": "Müşteri coworker'larını kurmak ve göstermek için sınırsız ve ücretsiz"
-                },
-                "marketplace": {
-                    "label": "Şablon pazar yeri",
-                    "regular": "Şablonlara göz atın ve yükleyin",
-                    "expert": "Coworker'larınızı yayımlayın ve her satışın %95'ini alın"
-                },
                 "revenue": {
                     "label": "Gelir paylaşımı",
                     "regular": "Yok",
@@ -266,11 +246,11 @@
             "button": "Uzman olarak başvurun",
             "sent": {
                 "title": "Başvuru alındı",
-                "description": "Her başvuruyu elle inceliyoruz. Uygun olursa üretici hesabınızı ve sandbox'ınızı almanız için bağlantı içeren bir e-posta alırsınız.",
+                "description": "Her başvuruyu elle inceliyoruz. Uygun olursa profiliniz uzman dizininde yayınlanır.",
                 "close": "Kapat"
             },
             "title": "Uzman Programı'na başvurun",
-            "description": "Bize kendinizi anlatın. Sonraki adımla e-postayla yanıt veriyoruz.",
+            "description": "Bize kim olduğunuzu anlatın. Her başvuruyu elle inceliyoruz.",
             "fields": {
                 "name": "Ad veya stüdyo",
                 "namePlaceholder": "Ada Lovelace",

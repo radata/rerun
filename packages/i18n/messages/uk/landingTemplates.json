@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "Безкоштовно",
-        "monthly": "{amount}/міс.",
-        "useForFree": "Використати безкоштовно",
-        "hire": "{count, plural, one {Найняти # колегу · {price}} few {Найняти # колег · {price}} many {Найняти # колег · {price}} other {Найняти # колеги · {price}}}",
-        "hireCard": "Найняти · {price}"
+        "useForFree": "Використати безкоштовно"
     },
     "categories": {
         "agencies": "Агенції",

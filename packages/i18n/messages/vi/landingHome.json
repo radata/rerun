@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, other {# tác vụ}}",
             "noApps": "Không cần ứng dụng",
             "apps": "Ứng dụng: {list}",
-            "run": "Chạy coworker",
-            "priceMonthly": "{price}/tháng"
+            "run": "Chạy coworker"
         }
     },
     "coworker": {

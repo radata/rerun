@@ -61,7 +61,7 @@ beforeEach(() => {
     incidents = []
     stored = []
     tables = {
-        workspaces: [{ id: WORKSPACE_ID, name: 'Acme', is_sandbox: false }],
+        workspaces: [{ id: WORKSPACE_ID, name: 'Acme' }],
         workspace_members: [member('ada'), member('bob'), member('carl', 'member')],
         users: ['ada', 'bob', 'carl'].map(id => ({ id, email_notification_prefs: { version: 2, email: false }, locale: null })),
         agents: [
@@ -118,14 +118,6 @@ describe('alertLostVaultEntry', () => {
 
         expect(sentTo()).toEqual(['bob@acme.io'])
         expect(stored[0]?.recipients).toEqual({ ada: 'workspace', bob: 'workspace' })
-    })
-
-    it('never emails from a sandbox workspace', async () => {
-        tables.workspaces = [{ id: WORKSPACE_ID, name: 'Acme', is_sandbox: true }]
-        await alertLostVaultEntry(WORKSPACE_ID, 'item-1')
-
-        expect(sendAccountSignedOutEmail).not.toHaveBeenCalled()
-        expect(stored).toHaveLength(1)
     })
 
     it('says nothing about an entry deleted since, and never throws', async () => {

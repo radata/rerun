@@ -9,14 +9,12 @@ const mocks = vi.hoisted(() => ({
     planAgentShare: vi.fn(),
     listWorkspaceShares: vi.fn(),
     revokeAgentShare: vi.fn(),
-    dispatchTemplateTool: vi.fn(),
 }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/agents/share-create', () => ({ createAgentShare: mocks.createAgentShare, planAgentShare: mocks.planAgentShare }))
 vi.mock('@/lib/agents/share-read', () => ({ listWorkspaceShares: mocks.listWorkspaceShares, revokeAgentShare: mocks.revokeAgentShare }))
-vi.mock('./mcp-templates.service', () => ({ dispatchTemplateTool: mocks.dispatchTemplateTool }))
 
 const { dispatchShareTool } = await import('./mcp-shares.service')
 

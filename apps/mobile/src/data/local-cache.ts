@@ -1,4 +1,4 @@
-import { agentConversationsOverviewSchema, lastEngineUserId, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type NotificationPrefs, type RoutineView, type WorkspaceSummary } from '@rerun/contracts'
+import { agentConversationsOverviewSchema, lastEngineUserId, lastTurns, MESSAGE_PAGE_TURNS, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type NotificationPrefs, type RoutineView, type WorkspaceSummary } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Directory, File, Paths } from 'expo-file-system'
 
@@ -233,10 +233,13 @@ export function readTranscript(workspaceId: number, sessionId: string): KeptTran
 
 type TranscriptVersion = { etag?: string | null; updatedAt: string | null; olderLeft?: boolean | null }
 
-// Cut to its last messages, a transcript is no longer the one its ETag names, and has turns above it.
+// A conversation opens again on what a page holds, however far back it was read: its last turns, and
+// no more than `MESSAGE_LIMIT` messages for a turn that never ends. Cut, a transcript is no longer
+// the one its ETag names, and has turns above it.
 export function saveTranscript(workspaceId: number, sessionId: string, messages: UIMessage[], version: TranscriptVersion = { etag: null, updatedAt: null }) {
-    const cut = messages.length > MESSAGE_LIMIT
-    write(transcriptKey(workspaceId, sessionId), { messages: messages.slice(-MESSAGE_LIMIT), etag: cut ? null : (version.etag ?? null), updatedAt: version.updatedAt, olderLeft: cut ? true : (version.olderLeft ?? null) })
+    const kept = lastTurns(messages, MESSAGE_PAGE_TURNS).slice(-MESSAGE_LIMIT)
+    const cut = kept.length < messages.length
+    write(transcriptKey(workspaceId, sessionId), { messages: kept, etag: cut ? null : (version.etag ?? null), updatedAt: version.updatedAt, olderLeft: cut ? true : (version.olderLeft ?? null) })
 }
 
 // `replaced`: the read started the conversation over (its last turns), rather than going on from what

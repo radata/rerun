@@ -15,6 +15,7 @@ import { cookies } from 'next/headers'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GET } from './route'
 
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ organizationId: null, name: 'Rerun' })) }))
 vi.mock('next/headers', () => ({ cookies: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ requireAgentWorkspaceId: vi.fn(async () => 7), workspaceActor: (workspaceId: number) => ({ kind: 'workspace', workspaceId }) }))
@@ -89,7 +90,7 @@ describe('GET /api/oauth/composio/callback', () => {
         const res = await callback({ state: STATE, status: 'success' })
 
         expect(await res.text()).toContain('composio-oauth-success')
-        expect(getConnectedAccount).toHaveBeenCalledWith('ca_1')
+        expect(getConnectedAccount).toHaveBeenCalledWith('rerun', 'ca_1')
         expect(markComposioAuthorized).toHaveBeenCalledWith('agent-1', 'gmail', 'ca_1', undefined, { kind: 'workspace', workspaceId: 7 })
         expect(deletesStateCookie(res)).toBe(true)
     })
@@ -153,7 +154,7 @@ describe('GET /api/oauth/composio/callback', () => {
         const res = await callback({ state: STATE, status: 'success' })
 
         expect(await res.text()).toContain('tick every box')
-        expect(deleteConnectedAccount).toHaveBeenCalledWith('ca_1')
+        expect(deleteConnectedAccount).toHaveBeenCalledWith('rerun', 'ca_1')
         expect(markComposioAuthorized).not.toHaveBeenCalled()
         expect(parkSignIn).not.toHaveBeenCalled()
     })
@@ -250,7 +251,7 @@ describe('GET /api/oauth/composio/callback', () => {
         const res = await callback({ state: STATE, status: 'success' })
 
         expect(await res.text()).toContain('Connection is not active yet (INITIALIZING). Please retry.')
-        expect(getConnectedAccount).toHaveBeenCalledTimes(5)
+        expect(getConnectedAccount).toHaveBeenCalledTimes(6)
         expect(markComposioAuthorized).not.toHaveBeenCalled()
         expect(deletesStateCookie(res)).toBe(true)
     })
@@ -262,7 +263,7 @@ describe('GET /api/oauth/composio/callback', () => {
         const res = await callback({ state: STATE, status: 'success' })
 
         expect(await res.text()).toContain('Connection is not active yet (FAILED)')
-        expect(getConnectedAccount).toHaveBeenCalledOnce()
+        expect(getConnectedAccount).toHaveBeenCalledTimes(2)
         expect(markComposioAuthorized).not.toHaveBeenCalled()
     })
 

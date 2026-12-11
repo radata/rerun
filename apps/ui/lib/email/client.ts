@@ -1,6 +1,6 @@
 // Deliberately no 'server-only' import: this module is pulled in both by email.service.ts (Next
-// server) and by the Trigger.dev tasks that send scheduled expert invites, which are bundled
-// outside the Next.js RSC pipeline and would crash on the server-only marker.
+// server) and by the Trigger.dev tasks that send emails, which are bundled outside the Next.js RSC
+// pipeline and would crash on the server-only marker.
 import { Resend } from 'resend'
 
 import { DEFAULT_SENDERS } from '@rerun/cloud/senders'
@@ -10,9 +10,6 @@ export { APP_URL, notificationUrl } from '@/lib/app-url'
 // The fallback has to be an address on a Resend-verified sending domain: a root domain without SPF
 // nor a DKIM key 403s, and would land unauthenticated if it ever went out.
 export const TRANSACTIONAL_FROM = process.env.RESEND_FROM ?? DEFAULT_SENDERS.transactional
-// Expert invites ship from their own verified domain so cold outreach never touches the
-// reputation of the transactional sender.
-export const EXPERTS_FROM = process.env.RESEND_EXPERTS_FROM ?? DEFAULT_SENDERS.experts
 // Re-engagement mail gets its own domain too. Nobody asked for a nudge, so it is where the
 // complaints and the unsubscribes come from, and a complaint must never land on the domain that
 // carries sign-in links, run failures and billing.

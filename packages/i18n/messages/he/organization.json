@@ -168,7 +168,36 @@
             "confirm": "להפעיל מחדש"
         },
         "restarting": "המכונה מופעלת מחדש",
-        "summary": "{state}, דיסק {percent}%"
+        "summary": "{state}, דיסק {percent}%",
+        "size": {
+            "title": "גודל המכונה",
+            "description": "המכונה של {name}: זיכרון, מעבדים ודיסק.",
+            "rows": {
+                "organization": "הארגון שלך משלם",
+                "machine": "המכונה"
+            },
+            "cost": {
+                "more": "{amount} יותר בחודש, החל מהיום",
+                "less": "{amount} פחות בחודש, החל מהחשבונית הבאה"
+            },
+            "grows": "מופעלת מחדש פעם אחת, בפחות מדקה",
+            "shrinks": "עוברת למכונה חדשה, כמה דקות במצב לא מקוון",
+            "keeps": "הקבצים, העמיתים והצ׳אטים נשארים.",
+            "move": "לעבור למכונה {size}",
+            "tooFull": "התוכן תופס {used} GB, יותר מדי בשביל {disk} GB.",
+            "resizing": "בשינוי גודל, מוכנה בעוד כמה דקות",
+            "changeSize": "לשנות גודל"
+        },
+        "perf": {
+            "title": "מכונה",
+            "now": "כרגע",
+            "day": "24 השעות האחרונות",
+            "overloaded": "עומס יתר במשך {duration} ב־24 השעות האחרונות{count, plural, =0 {} one { · משימה אחת נכשלה} two { · שתי משימות נכשלו} other { · # משימות נכשלו}}",
+            "calm": "אין עומס יתר ב־24 השעות האחרונות",
+            "notRunning": "הנתונים יוצגו כשהמכונה תפעל",
+            "ago": "לפני 24 שעות",
+            "nowTick": "עכשיו"
+        }
     },
     "danger": {
         "archive": "לארכב",
@@ -335,13 +364,6 @@
             "name": "שם התמונה",
             "namePlaceholder": "שם",
             "remove": "להסיר את {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "מוצג בכל סביבת עבודה שאתם מפעילים.",
-            "chiefOfStaffInitials": "בלי תמונה, יוצגו ראשי התיבות שלו.",
-            "upload": "להעלות",
-            "replace": "להחליף",
-            "useInitials": "להשתמש בראשי תיבות",
             "problems": {
                 "type": "{name} אינו קובץ תמונה מסוג PNG, JPEG או WebP.",
                 "tooLarge": "{name} גדול מ-{max}MB."
@@ -401,6 +423,22 @@
             "records": "יש להוסיף את הרשומות האלה במקום שבו קנית את הדומיין",
             "seen": "אנחנו רואים שהוא מצביע לכאן",
             "https": "הוא נפתח ב-HTTPS"
+        },
+        "pages": {
+            "title": "דפים שפורסמו",
+            "add": "שימוש בדומיין שלך",
+            "address": "your-page.{hostname}",
+            "shared": "דומיין משותף",
+            "own": "הדומיין שלך",
+            "removeDescription": "הדפים חוזרים לדומיין המשותף. הקישורים שלהם תחת הדומיין שלך יפסיקו לעבוד.",
+            "dialog": {
+                "title": "פרסום דפים תחת הדומיין שלך",
+                "description": "כל דף שהלקוחות שלך מפרסמים מקבל כתובת משלו תחת הדומיין הזה.",
+                "domain": "דומיין",
+                "invalid": "יש להזין דומיין שמתחיל ב-pages., כמו pages.acme.com",
+                "apex": "יש להשתמש בתת-דומיין, כמו pages.{hostname}",
+                "submit": "הוספת דומיין"
+            }
         },
         "email": {
             "title": "אימיילים",
@@ -567,7 +605,6 @@
         "admin": "מנהל",
         "search": "חיפוש",
         "inbox": "תיבת דואר",
-        "chief": "Chief of Staff",
         "credits": "קרדיטים",
         "creditsLeft": "נשארו {amount}",
         "tier": "מאוזן",
@@ -581,7 +618,6 @@
         "optionSmall": "38 הצוותים הקטנים",
         "optionHiring": "7 הסוכנויות שמגייסות",
         "lines": {
-            "chief": "עדכון הבוקר הושלם.",
             "nova": "הטיוטה מוכנה: 900 מילים, שלושה חלקים.",
             "ledger": "חשבוניות אוקטובר",
             "pulse": "לאשר את הלידים מליון",
@@ -731,6 +767,8 @@
         "monthly": "{amount} לחודש",
         "perWorkspace": "{amount} לכל סביבת עבודה, לא כולל מסים",
         "perWorkspaceAndApps": "{workspace} לכל סביבת עבודה ו־{apps} לאפליקציות Pro, לא כולל מסים",
+        "perWorkspaceAndMachines": "{workspace} לכל סביבת עבודה ו־{machines} למכונות גדולות יותר, לא כולל מסים",
+        "perWorkspaceAppsAndMachines": "{workspace} לכל סביבת עבודה, {apps} לאפליקציות Pro ו־{machines} למכונות גדולות יותר, לא כולל מסים",
         "renews": "מתחדש ב-{date}",
         "pastDue": "התשלום האחרון שלך נכשל",
         "endsOn": "מסתיים ב-{date}",
@@ -1196,11 +1234,17 @@
         "discard": "לבטל",
         "fewer": "חשבון אחד פחות עבור {app}",
         "more": "חשבון אחד נוסף עבור {app}",
+        "fewerCoworker": "עמית אחד פחות עבור {app}",
+        "moreCoworker": "עמית אחד נוסף עבור {app}",
         "workspace": {
             "connected": "{accounts} מתוך {slots, plural, one {חשבון אחד} two {2 חשבונות} other {# חשבונות}} מחוברים",
             "none": "עדיין אין חשבון מחובר",
-            "hint": "{price} לחשבון לחודש, נוסף לחשבונית ה-White label שלכם. הלקוח שלכם מחבר עד מספר החשבונות הזה, תחת המותג שלכם.",
-            "hintManual": "{price} לחשבון לחודש, נוסף לחשבונית החוזה שלכם. הלקוח שלכם מחבר עד מספר החשבונות הזה, תחת המותג שלכם."
+            "coworkers": "{coworkers} מתוך {slots, plural, one {עמית אחד} two {2 עמיתים} other {# עמיתים}} ב-Slack",
+            "noCoworker": "עדיין אין עמית ב-Slack",
+            "price": "{price} לחשבון לחודש",
+            "pricePerCoworker": "{price} לעמית לחודש",
+            "hint": "נוסף לחשבונית ה-White label שלכם בכל חודש. הלקוח שלכם משתמש עד הכמות שאתם נותנים, תחת המותג שלכם.",
+            "hintManual": "נוסף לחשבונית החוזה שלכם בכל חודש. הלקוח שלכם משתמש עד הכמות שאתם נותנים, תחת המותג שלכם."
         }
     }
 }

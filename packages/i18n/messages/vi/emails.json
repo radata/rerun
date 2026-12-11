@@ -14,7 +14,6 @@
             "accessEnds": "Quyền truy cập kết thúc",
             "amount": "Số tiền",
             "archivedOn": "Lưu trữ ngày",
-            "archivedSince": "Lưu trữ từ",
             "coworker": "Coworker",
             "coworkers": "Coworker",
             "coworkersSaved": "Coworker được giữ lại",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "Bản dùng thử {brand} của bạn đã kết thúc, workspace sẽ bị tạm dừng sau 2 giờ",
         "paymentFailed": "Thanh toán bị từ chối: workspace của bạn sẽ tạm dừng sau {days, plural, =1 {một ngày} other {# ngày}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {Gói đăng ký {brand} của bạn kết thúc vào ngày mai} other {Gói đăng ký {brand} của bạn kết thúc sau # ngày}}",
-        "archiveExpiring": "{kind, select, sandbox {Sandbox {brand} đã lưu trữ của bạn sẽ bị xóa vào {date}} other {Workspace {brand} đang tạm dừng của bạn sẽ bị xóa vào {date}}}",
-        "sandboxIdle": "Sandbox {brand} của bạn sẽ được lưu trữ vào {date} nếu bạn không mở nó",
+        "archiveExpiring": "Workspace {brand} đang tạm dừng của bạn sẽ bị xóa vào {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Gói {brand} của bạn gia hạn vào ngày mai} other {Gói {brand} của bạn gia hạn sau # ngày}}",
-        "creatorPitch": "Bán các coworker bạn tạo trên Rerun",
         "organizationCreditOut": "{workspaceName} đã hết credit",
         "organizationBillingWelcome": "{organization} đã sẵn sàng trên {brand}",
         "organizationBillingPaymentFailed": "Thanh toán của {organization} bị từ chối",
@@ -214,39 +211,13 @@
         "footnote": "Các câu hỏi sẽ tự mở lại khi bạn vào workspace."
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {Sandbox {brand} đã lưu trữ của bạn sẽ bị xóa vào {date}} other {Workspace {brand} đã tạm dừng của bạn sẽ bị xóa vào {date}}}",
-        "heading": "{kind, select, sandbox {Sandbox đã lưu trữ của bạn sẽ bị xóa vào {date}} other {Workspace đã tạm dừng của bạn sẽ bị xóa vào {date}}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong> đã được lưu trữ từ <strong>{pausedOn}</strong>. Các coworker và mọi thứ chúng biết vẫn được giữ lại, và đây là tuần cuối cùng chúng được giữ.} other {<strong>{workspaceName}</strong> đã tạm dừng từ <strong>{pausedOn}</strong>. Các coworker và mọi thứ chúng biết vẫn được giữ lại, và đây là tuần cuối cùng chúng được giữ.}}",
-        "statusUnnamed": "{kind, select, sandbox {Workspace của bạn đã được lưu trữ từ <strong>{pausedOn}</strong>. Các coworker và mọi thứ chúng biết vẫn được giữ lại, và đây là tuần cuối cùng chúng được giữ.} other {Workspace của bạn đã tạm dừng từ <strong>{pausedOn}</strong>. Các coworker và mọi thứ chúng biết vẫn được giữ lại, và đây là tuần cuối cùng chúng được giữ.}}",
-        "deletion": "{kind, select, sandbox {Vào <strong>{date}</strong>, bản đã lưu sẽ bị xóa vĩnh viễn và không thể khôi phục. Hãy mở sandbox và yêu cầu kích hoạt lại trước thời điểm đó để lấy lại đúng như lúc bạn rời đi.} other {Vào <strong>{date}</strong>, bản đã lưu sẽ bị xóa vĩnh viễn và không thể khôi phục. Hãy đăng ký gói trước thời điểm đó và workspace sẽ quay lại đúng như lúc bạn rời đi.}}",
-        "button": "{kind, select, sandbox {Mở sandbox của tôi} other {Khôi phục workspace của tôi}}",
-        "footnote": "{kind, select, sandbox {Đây là email cuối cùng về sandbox này.} other {Đây là email cuối cùng về workspace này.}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "Được tạo từ công việc công khai của bạn. Hãy nhận hồ sơ và sandbox của bạn.",
-        "previewApplication": "Bạn đã được nhận. Hãy nhận sandbox và bắt đầu tạo mẫu.",
-        "headingOutreach": "Chúc mừng {firstName}",
-        "headingApplication": "Bạn đã được nhận, {firstName}",
-        "introOutreach": "Hồ sơ của bạn vừa được thêm vào danh bạ các chuyên gia thiết kế và triển khai coworker AI của chúng tôi. Chúng tôi đã điền sẵn trang giới thiệu của bạn từ công việc công khai.",
-        "introApplication": "Chúng tôi đã xem đơn đăng ký chương trình Rerun Creator của bạn và rất mong được đón bạn tham gia.",
-        "cardAlt": "Thẻ Rerun Expert của {firstName}",
-        "sandbox": "Liên kết bên dưới tạo tài khoản creator của bạn và cấp cho bạn một sandbox: workspace không giới hạn, nơi bạn xây dựng coworker, đóng gói chúng thành mẫu và đăng lên marketplace. Creator giữ toàn bộ doanh thu từ mỗi mẫu trả phí mà họ phát hành.",
-        "button": "Nhận Box của tôi",
-        "conditions": "Bạn sẽ được yêu cầu chấp nhận điều khoản chương trình trước khi sandbox mở. Chỉ mất một phút. Trang giới thiệu công khai vẫn do bạn chỉnh sửa trong ứng dụng bất cứ lúc nào.",
-        "fallbackLink": "Nếu nút không hoạt động, hãy dán liên kết này vào trình duyệt: <link>{url}</link>",
-        "signoff": "Đội ngũ Rerun",
-        "unsubscribe": "Xóa hồ sơ của tôi"
-    },
-    "creatorPitch": {
-        "preview": "Bán các coworker bạn xây dựng trên Rerun",
-        "headingNamed": "{firstName}, hãy bán thứ bạn đã xây dựng",
-        "heading": "Hãy bán thứ bạn đã xây dựng",
-        "bodyWithAgent": "Bạn đã xây dựng <strong>{agentName}</strong> trong Rerun. Nếu nó giải quyết vấn đề mà nhiều người khác cũng gặp, bạn có thể đóng gói thành một mẫu để họ cài đặt chỉ với một cú nhấp.",
-        "bodyWithoutAgent": "Bạn đã xây dựng các coworker hoạt động tốt trong Rerun. Nếu một trong số đó giải quyết vấn đề mà nhiều người khác cũng gặp, bạn có thể đóng gói thành một mẫu để họ cài đặt chỉ với một cú nhấp.",
-        "creator": "Là Rerun Creator, bạn tự đặt giá, chúng tôi lo thanh toán và chi trả, còn người mua nhận ngay một thiết lập đã chạy được.",
-        "button": "Trở thành Creator",
-        "footnoteWithAgent": "Bắt đầu với {agentName}, hoặc tạo một thứ mới cho marketplace từ đầu.",
-        "footnoteWithoutAgent": "Bắt đầu từ một coworker bạn đã có, hoặc tạo một thứ mới cho marketplace từ đầu."
+        "preview": "Workspace {brand} đã tạm dừng của bạn sẽ bị xóa vào {date}",
+        "heading": "Workspace đã tạm dừng của bạn sẽ bị xóa vào {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> đã tạm dừng từ <strong>{pausedOn}</strong>. Các coworker và mọi thứ chúng biết vẫn được giữ lại, và đây là tuần cuối cùng chúng được giữ.",
+        "statusUnnamed": "Workspace của bạn đã tạm dừng từ <strong>{pausedOn}</strong>. Các coworker và mọi thứ chúng biết vẫn được giữ lại, và đây là tuần cuối cùng chúng được giữ.",
+        "deletion": "Vào <strong>{date}</strong>, bản đã lưu sẽ bị xóa vĩnh viễn và không thể khôi phục. Hãy đăng ký gói trước thời điểm đó và workspace sẽ quay lại đúng như lúc bạn rời đi.",
+        "button": "Khôi phục workspace của tôi",
+        "footnote": "Đây là email cuối cùng về workspace này."
     },
     "paymentFailed": {
         "heading": "Thanh toán của bạn bị từ chối",
@@ -266,13 +237,6 @@
         "body": "Bạn đã nhờ chúng tôi nhắc trước khi gói của <strong>{workspace}</strong> gia hạn. Gói sẽ gia hạn vào <strong>{date}</strong>, và thẻ đã lưu sẽ bị trừ tiền vào lúc đó. Cho đến ngày đó, các coworker của bạn vẫn chạy như bình thường.",
         "button": "Xem lại gói của tôi",
         "footnote": "Muốn hủy? Hãy hủy trước {date} trong mục Thanh toán, ở menu workspace, và thẻ của bạn sẽ không bị trừ tiền nữa."
-    },
-    "sandboxIdle": {
-        "preview": "Sandbox {brand} của bạn sẽ được lưu trữ vào {date} nếu bạn không mở",
-        "heading": "Sandbox của bạn sẽ được lưu trữ vào {date}",
-        "unused": "Sandbox {brand} của bạn chưa được mở kể từ <strong>{lastActive}</strong>. Sandbox giữ một máy chạy cho bạn, nên sandbox không dùng trong 30 ngày sẽ được lưu trữ để giải phóng máy.",
-        "openBefore": "Hãy mở sandbox trước <strong>{date}</strong> và mọi thứ vẫn như cũ. Sau ngày đó, các coworker và dữ liệu của chúng vẫn được lưu, nhưng muốn lấy lại bạn cần nhờ chúng tôi kích hoạt lại.",
-        "button": "Mở sandbox của tôi"
     },
     "subscriptionEnding": {
         "preview": "Gói đăng ký {brand} của bạn kết thúc vào {date}",

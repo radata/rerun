@@ -3,7 +3,7 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+import type { ThreadRow } from '@rerun/contracts'
 
 // A server action whose request never reaches the server (a laptop waking up before its network,
 // one going back to sleep mid-request) rejects with the browser's own TypeError. The threads are

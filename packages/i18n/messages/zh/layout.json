@@ -1,7 +1,6 @@
 {
     "loading": "加载中...",
     "signIn": "登录",
-    "purchaseCancelled": "购买已取消",
     "help": {
         "label": "帮助",
         "contactSupport": "联系支持"
@@ -47,30 +46,14 @@
         "resize": "调整面板大小"
     },
     "paused": {
-        "title": "工作区已暂停。",
         "paymentFailed": "付款失败，工作区已暂停。",
-        "saved": "您的同事及其数据已保存。",
         "savedUntil": "您的同事及其数据将保存至 {date}。",
-        "updatePayment": "更新付款方式",
-        "subscribe": "订阅以恢复"
-    },
-    "sandboxArchived": {
-        "title": "沙盒闲置 30 天后已归档。",
-        "requested": "已申请重新激活。",
-        "declined": "重新激活被拒绝。",
-        "declinedHint": "如果您认为这是误判，请联系我们。",
-        "savedUntil": "您的同事及其数据将保存至 {date}。",
-        "expired": "已保存的数据已过期，重新激活将从空沙盒开始。",
-        "requestedReason": "我们正在审核您的申请",
-        "request": "申请重新激活"
+        "updatePayment": "更新付款方式"
     },
     "restoring": {
-        "title": "正在恢复您的工作区…",
-        "waitingApproved": "重新激活已获批准，您排在第一位。",
         "waitingPaid": "已收到付款，您排在第一位。",
         "waitingHint": "几分钟内会自动恢复。",
         "failed": "您的恢复需要我们这边检查一下。",
-        "failedApproved": "我们已收到提醒，正在手动恢复您的沙盒。",
         "failedPaid": "已收到付款。我们已收到提醒，正在手动恢复您的工作区。",
         "steps": {
             "machine": "已分配机器",
@@ -83,7 +66,6 @@
         "defaultName": "工作区",
         "rename": "重命名工作区",
         "summary": {
-            "sandbox": "专家沙盒",
             "seats": "{count, plural, other {# 个席位}}",
             "unlimitedSeats": "不限席位",
             "limits": "{agents} 位同事 · {seats}",
@@ -112,13 +94,6 @@
         "inviteFriends": "邀请好友",
         "freeMonth": "免费一个月",
         "newWorkspace": "新建工作区",
-        "templates": "模板",
-        "myTemplates": "我的模板",
-        "newTemplate": "新建模板",
-        "expert": "专家",
-        "sandbox": "沙盒",
-        "preparingSandbox": "正在准备沙盒…",
-        "publicProfile": "公开主页",
         "admin": "管理",
         "adminPanel": "管理后台",
         "account": "账号",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "控制中心",
         "description": "{named, select, yes {跳转到智能体、设置或对话，或询问 {name}。} other {跳转到智能体、设置或对话，或询问您的 Chief of Staff。}}",
+        "descriptionWithoutAssistant": "跳转到同事、设置或对话。",
         "back": "返回",
         "askRerun": "{named, select, yes {询问 {name}} other {询问您的 Chief of Staff}}",
         "quotedQuery": "“{query}”",
@@ -383,5 +359,44 @@
             "display": "显示",
             "desktop": "桌面应用"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "正在进行夜间备份",
+            "description": "备份数据时，你的同事在休眠。"
+        },
+        "updating": {
+            "title": "正在更新你的机器",
+            "description": "你的同事将获得最新引擎。"
+        },
+        "restarting": {
+            "title": "正在重启你的机器",
+            "description": "你的同事稍后就会醒来。"
+        },
+        "archived": {
+            "title": "你的机器已归档",
+            "description": "你的同事和他们的数据都安全保存。重新激活即可唤醒他们。"
+        },
+        "restoring": {
+            "title": "正在重新激活你的机器",
+            "description": "数据恢复后，你的同事就会醒来。"
+        },
+        "back": {
+            "title": "你的机器已恢复",
+            "description": "你的同事已重新醒来。"
+        },
+        "eta": "约 {minutes, plural, other {# 分钟}}后恢复",
+        "etaSoon": "稍后恢复",
+        "etaUnknown": "几分钟内恢复",
+        "reactivate": "重新激活",
+        "tile": {
+            "backup": "备份期间休眠",
+            "updating": "更新期间休眠",
+            "restarting": "重启后正在醒来",
+            "archived": "随机器一起归档",
+            "restoring": "正在醒来"
+        },
+        "modelWaiting": "正在等待机器",
+        "composer": "机器恢复后，你就可以发送消息了。"
     }
 }

@@ -11,6 +11,7 @@ import { refreshForemanSurface } from '@/components/foreman/useForemanSurface'
 import { getRunAction } from '@/app/api/_actions/agent.actions'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import { reReadAgentsChangedBy } from '@/hooks/useAgentContext'
+import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
 import { useEngineConversation, type EngineConversationTransport, type RefusedSend } from '@/hooks/useEngineConversation'
 import { tailQuery, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
@@ -51,11 +52,12 @@ async function fetchForemanPage(sessionId: string, before: string): Promise<Tran
 }
 
 // What the column does with a send the engine refused because the conversation still holds a run.
-type ForemanChatOptions = { onRefused?: (refused: RefusedSend) => void }
+// `simpleView`: the column sits in the middle of the Simple view, so its card opens in the column beside it.
+type ForemanChatOptions = { onRefused?: (refused: RefusedSend) => void; simpleView?: boolean }
 
 const isBusy = (status: string) => status === 'submitted' || status === 'streaming'
 
-export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
+export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOptions = {}) {
     const sessionId = useForemanStore(state => state.sessionId)
     const surface = useForemanStore(state => state.surface)
     const setActivity = useForemanStore(state => state.setActivity)
@@ -68,10 +70,10 @@ export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
     // A client tool that opens a locked panel has to know it is locked, and the session is a React
     // context. Kept in a ref rather than read in the closure below: the chat holds on to the options
     // it was given, and a workspace read there would be the one of the first render forever.
-    const gates = useRef<ForemanClientGates>({ apiEntitled: false, isSandbox: false, isAdmin: false, vaultOpen: false, features })
+    const gates = useRef<ForemanClientGates>({ apiEntitled: false, isAdmin: false, vaultOpen: false, features })
     useEffect(() => {
-        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isSandbox: !!workspace?.is_sandbox, isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features }
-    }, [workspace, isAdmin, features])
+        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features, simpleView }
+    }, [workspace, isAdmin, features, simpleView])
 
     // The run the engine is streaming, so Stop can end it there and not only close the stream, and a
     // stream that drops can be picked up again. Kept in the store: the transport reads it when it
@@ -133,6 +135,7 @@ export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
                     const transcript = await readHistoryOrNothing()
                     const turn = transcript.slice(transcript.findLastIndex(message => message.role === 'user') + 1)
                     reReadAgentsChangedBy(turn.flatMap(message => message.parts))
+                    invalidateAgentSkillSummaries(FOREMAN_AGENT_ID)
                     return stillOnScreen(conversationId) ? transcript : []
                 },
                 onSettled: ({ errorText }) => {
@@ -154,6 +157,7 @@ export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
         onFinish: ({ message, isAbort, isDisconnect, isError }) => {
             if (!isDisconnect && !isError) void refreshWorkspaceConnections()
             reReadAgentsChangedBy(message.parts)
+            invalidateAgentSkillSummaries(FOREMAN_AGENT_ID)
             if (isAbort || isDisconnect || isError) return
             // It just took the name they gave it: every label that names it follows.
             if (message.parts.some(part => isToolPart(part) && toolNameOf(part) === 'set_name' && part.state === 'output-available')) void refreshForemanSurface()
@@ -356,7 +360,8 @@ export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
     // A stream being chased is not a failure yet: the error only shows once the chase gave up.
     const error = reconnecting ? undefined : chat.error
 
-    const older = useMemo(() => ({ olderLeft: conversationWindow.olderLeft, loading: conversationWindow.loadingOlder, failed: conversationWindow.olderFailed, onLoad: conversationWindow.loadOlder, onRetry: conversationWindow.retryOlder }), [conversationWindow.olderLeft, conversationWindow.loadingOlder, conversationWindow.olderFailed, conversationWindow.loadOlder, conversationWindow.retryOlder])
+    const { olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder } = conversationWindow
+    const messageFeed = useMemo(() => ({ olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder }), [olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder])
 
-    return { messages, setMessages, status, clearError, older, readHistory, applyHistory, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
+    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
 }

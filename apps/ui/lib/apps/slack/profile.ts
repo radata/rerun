@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
-import { workspaceBrand } from '@/lib/brand/workspace'
+import { workspaceBrand, workspaceStableUrl } from '@/lib/brand/workspace'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { updateApp } from './client'
 import { SLACK_APP_SLUG, freshConfigToken } from './config-token'
@@ -9,6 +9,13 @@ import { coworkerManifest, hubPublicUrl } from './manifest'
 
 type Client = SupabaseClient<Database>
 type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update']
+
+// Where Slack calls a coworker's app and sends back who allowed it: for an agency's client, the agency's
+// default address, the one whose domain never comes and goes. The admin of the client's Slack reads it
+// in the app's settings.
+export async function slackHubUrl(workspaceId: number): Promise<string> {
+    return (await workspaceStableUrl(workspaceId)) ?? hubPublicUrl()
+}
 
 async function slackApps(supabase: Client, agentId: string) {
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agentId, app_slug: SLACK_APP_SLUG })
@@ -33,7 +40,7 @@ export async function followCoworkerInSlack(supabase: Client, agentId: string, c
     if (!coworker) return
     for (const app of apps) {
         const brandName = (await workspaceBrand(app.workspace_id)).name
-        await updateApp(await freshConfigToken(supabase, app.workspace_id), app.provider_account_id as string, coworkerManifest({ connectionId: app.id, name: coworker.name, role: coworker.description, brandName, hubUrl: hubPublicUrl() }))
+        await updateApp(await freshConfigToken(supabase, app.workspace_id), app.provider_account_id as string, coworkerManifest({ connectionId: app.id, name: coworker.name, role: coworker.description, brandName, hubUrl: await slackHubUrl(app.workspace_id) }))
         const { error } = await supabase.from('app_connections').update<ConnectionUpdate>({ label: coworker.name, updated_at: new Date().toISOString() }).eq('id', app.id)
         if (error) throw new Error(error.message)
     }

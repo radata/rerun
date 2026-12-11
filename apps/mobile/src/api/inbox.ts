@@ -1,8 +1,6 @@
 import { mobileApi, type Inbox, type InboxMention } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export async function fetchInbox(caller: Caller): Promise<Inbox> {
     return hub(mobileApi.getInbox, caller)

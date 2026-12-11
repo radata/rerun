@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Seu Rewind {year}",
+        "close": "Fechar",
+        "previous": "Anterior",
+        "next": "Próximo",
+        "soundOn": "Tocar música",
+        "soundOff": "Silenciar música"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Um ano de {workspace}",
+        "firstDays": "Seus primeiros {days, plural, one {# dia} other {# dias}} com a {maker}",
+        "team": "{count, plural, one {# coworker} other {# coworkers}} no time"
+    },
+    "hours": {
+        "kicker": "Tempo trabalhado",
+        "unit": "horas",
+        "weeks": "Isso dá {weeks, plural, one {# semana} other {# semanas}} de trabalho em tempo integral.",
+        "people": "Isso dá {people} pessoas em tempo integral, o ano inteiro.",
+        "runs": "Em {runs} execuções.",
+        "legend": "Uma figura é uma pessoa em tempo integral durante um ano"
+    },
+    "night": {
+        "kicker": "Enquanto você dormia",
+        "unit": "execuções entre 23h e 7h",
+        "share": "{percent}% de tudo que seu time fez.",
+        "midnight": "0h",
+        "noon": "12h"
+    },
+    "mvp": {
+        "kicker": "Coworker do ano",
+        "runs": "{runs} execuções · {hours} horas",
+        "busiest": "Dia mais movimentado: {date}, {runs} execuções",
+        "rest": "O resto do time"
+    },
+    "marathon": {
+        "kicker": "A maratona",
+        "lead": "{coworker} dedicou",
+        "on": "a uma única tarefa"
+    },
+    "apps": {
+        "kicker": "Seu stack",
+        "title": "{app} foi acionado {calls} vezes",
+        "calls": "{calls} chamadas"
+    },
+    "reading": {
+        "kicker": "Leitura e escrita",
+        "pages": "páginas web lidas",
+        "words": "palavras escritas",
+        "books": "Tão longo quanto {books, plural, one {# exemplar} other {# exemplares}} de Guerra e Paz.",
+        "files": "{files} arquivos entregues"
+    },
+    "memory": {
+        "kicker": "Do que mais se lembram",
+        "recalls": "Lembrado {recalls} vezes por {coworker}"
+    },
+    "persona": {
+        "kicker": "Seu time é",
+        "top": "Top {percent}% dos workspaces da {maker}",
+        "night-shift": {
+            "title": "O Turno da Noite",
+            "line": "A maior parte do trabalho acontece com as luzes apagadas."
+        },
+        "lead-machine": {
+            "title": "A Máquina de Leads",
+            "line": "Entram prospects, sai pipeline, todos os dias."
+        },
+        "conductor": {
+            "title": "O Maestro",
+            "line": "Coworkers passando o trabalho de um para o outro como numa orquestra."
+        },
+        "researcher": {
+            "title": "O Pesquisador",
+            "line": "Ler tudo e depois escrever."
+        }
+    },
+    "share": {
+        "kicker": "Compartilhe seu Rewind",
+        "download": "Baixar",
+        "copyLink": "Copiar link",
+        "share": "Compartilhar",
+        "hours": "horas trabalhadas",
+        "runs": "execuções",
+        "mvp": "Coworker do ano",
+        "apps": "Principais apps",
+        "made": "Feito com {maker}",
+        "shareTitle": "Nosso Rewind {year}",
+        "copied": "Link copiado",
+        "copyFailed": "Não foi possível copiar o link.",
+        "shareFailed": "Não foi possível atualizar o link. Tente novamente.",
+        "downloadFailed": "Não foi possível criar o cartão. Tente novamente.",
+        "stopSharing": "Parar de compartilhar",
+        "stopped": "O link público está desativado",
+        "publicTitle": "Tornar seu Rewind público?",
+        "publicDescription": "Qualquer pessoa com o link vê a história do seu ano: horas, execuções, coworkers e apps. A memória do ano continua privada. Você pode desativar o link quando quiser.",
+        "publicConfirm": "Tornar público"
+    },
+    "corner": {
+        "title": "Seu Rewind {year} está pronto",
+        "dismiss": "Ocultar",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year} de {workspace}",
+        "description": "{hours, plural, one {# hora trabalhada} other {# horas trabalhadas}} e {runs, plural, one {# execução} other {# execuções}}, contadas como uma história."
+    }
+}

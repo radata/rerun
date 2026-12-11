@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "下で返信するか、",
-        "typeOnWeb": "このチャットではなく、Web版のRerunから入力してください。",
+        "typeOnWeb": "このチャットではなく、Web版の{brand}から入力してください。",
         "needsYou": "{name}があなたの対応を待っています"
     },
     "steps": {

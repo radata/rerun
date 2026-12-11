@@ -12,7 +12,7 @@ const ask = (token?: string) => GET(new Request('https://app.example/api/engines
 
 describe('GET /api/engines/brand', () => {
     beforeEach(() => {
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'box-key' ? { workspaceId: 7, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'box-key' ? { workspaceId: 7 } : null))
         vi.mocked(workspaceBrand).mockResolvedValue(RERUN_BRAND)
     })
 

@@ -3,7 +3,7 @@ import { act, createElement, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+import type { ThreadRow } from '@rerun/contracts'
 import type { InboxPeek, PeekAnswerOutcome } from '@/hooks/useInboxPeek'
 
 vi.mock('next-intl', async () => {

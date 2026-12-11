@@ -7,7 +7,8 @@ import { useForemanName } from '@/hooks/useForemanName'
 import { useMemberProfiles } from '@/hooks/useMemberProfiles'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
-import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
+import { useForemanStore } from '@/stores/foreman.store'
 import { useAttentionSessions, type AttentionSession } from '@/hooks/useAttentionSessions'
 import { useUnseenGroups } from '@/hooks/useUnseenGroups'
 import type { SessionStatus } from '@/lib/board/types'
@@ -28,7 +29,8 @@ export function useInboxItems(): { items: InboxItem[]; sessions: AttentionSessio
     const { prefs } = useNotificationPrefs()
     // The Chief of Staff's conversations are the reader's own, and wait on nobody else.
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())
-    const foremanOnEngine = useForemanStore(s => selectForemanVisible(s) && s.surface === 'engine')
+    const foremanVisible = useForemanVisible()
+    const foremanOnEngine = useForemanStore(s => s.surface === 'engine') && foremanVisible
     const { entries: foremanEntries, sessionIds: foremanSessionIds } = useForemanThreads(foremanOnEngine)
     const mentions = useMentionsStore(s => s.mentions)
     const tMention = useTranslations('notifications.inbox.mention')

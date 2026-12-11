@@ -16,7 +16,7 @@ vi.mock('@/lib/engine/client', () => ({
     updateAgentKeys: vi.fn(),
     updateSkill: vi.fn(),
 }))
-vi.mock('@/lib/composio/client', () => ({ deleteConnectedAccount: vi.fn() }))
+vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), deleteConnectedAccount: vi.fn() }))
 vi.mock('./registry', async importOriginal => {
     const actual = await importOriginal<typeof import('./registry')>()
     return { ...actual, upsertRegistryEntry: vi.fn(), readRegistry: vi.fn(async () => ({ services: {} })), registryFootprint: vi.fn(actual.registryFootprint) }

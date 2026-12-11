@@ -218,6 +218,33 @@ describe('the first iOS build of OpenCode', () => {
     })
 })
 
+describe('the builds whose model chip crashes on plan usage', () => {
+    const windows = [
+        { name: 'Session', usedPercent: 42, reset: 'resets in 2h', kind: 'session' as const },
+        { name: 'Weekly', usedPercent: 81, reset: null, kind: 'weekly' as const },
+    ]
+    const withUsage: AgentModels = {
+        ...models,
+        groups: [
+            { connectionId: 'rerun', label: 'Rerun', provider: 'rerun', models: [{ id: 'rerun-max', label: 'Rerun' }], defaultModel: 'rerun-max', planWindows: [{ name: 'Credit', usedPercent: 10, reset: null }] },
+            { connectionId: 'cnx-claude', label: 'Claude', provider: 'claude', models: [{ id: 'opus', label: 'Opus' }], defaultModel: 'opus', planWindows: windows },
+        ],
+        resolved: { connectionId: 'cnx-claude', model: 'opus' },
+        boxDefault: { connectionId: 'cnx-claude', model: 'opus' },
+    }
+
+    it.each(['ios/1.0.5 (78)', 'ios/1.0.5 (79)', 'android/1.0.5 (42)', 'android/1.0.5 (43)'])('answers %s without any plan window, and the rest as it was', client => {
+        const answer = agentModelsForClient(request(client), withUsage)
+        expect(answer.groups.every(group => !('planWindows' in group))).toBe(true)
+        expect(answer.groups.map(({ connectionId, models }) => ({ connectionId, models }))).toEqual(withUsage.groups.map(({ connectionId, models }) => ({ connectionId, models })))
+        expect(answer).toMatchObject({ resolved: withUsage.resolved, boxDefault: withUsage.boxDefault })
+    })
+
+    it.each(['ios/1.0.5 (77)', 'ios/1.0.6 (80)', 'android/1.0.5 (41)', 'android/1.0.6 (44)', undefined])('hands %s its plan windows', client => {
+        expect(agentModelsForClient(request(client), withUsage).groups.map(group => group.planWindows)).toEqual([withUsage.groups[0].planWindows, windows])
+    })
+})
+
 describe('clientReadsForemanRuns', () => {
     it('holds for no build until the first one that reads on screen is named', () => {
         expect(clientReadsForemanRuns(request('ios/1.0.4 (46)'))).toBe(false)

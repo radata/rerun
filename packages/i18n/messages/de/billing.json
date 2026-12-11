@@ -213,20 +213,6 @@
             "finalizing": "Abo wird abgeschlossen"
         }
     },
-    "templatePurchase": {
-        "title": "Danke für deinen Kauf",
-        "waiting": "Dein Kauf wird abgeschlossen, das dauert nur einen Moment.",
-        "timeout": "Deine Zahlung ist durch. Es dauert länger als üblich, bis sie erscheint, lade gleich neu.",
-        "fallbackTitle": "dein Template",
-        "readyOne": "\"{title}\" gehört dir. Bereit, seinen Coworker zu platzieren?",
-        "readyMany": "\"{title}\" gehört dir. Bereit, seine {count} Coworker zu platzieren?",
-        "needsPlan": "\"{title}\" gehört dir. Zum Installieren brauchst du einen aktiven {brand}-Tarif.",
-        "finalizing": "Kauf wird abgeschlossen",
-        "close": "Schließen",
-        "placeOne": "Seinen Coworker platzieren",
-        "placeMany": "{count} Coworker platzieren",
-        "subscribe": "Abonnieren"
-    },
     "checkout": {
         "trialEndFallback": "dem Ende deiner Testphase",
         "badge": {

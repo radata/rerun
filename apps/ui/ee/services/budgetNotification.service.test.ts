@@ -25,7 +25,7 @@ let db: FakeSupabase
 beforeEach(() => {
     vi.clearAllMocks()
     usage = 3
-    tables = { workspaces: [{ id: 7, name: 'Acme', is_sandbox: false, subscription_status: 'active' }], workspace_members: [{ workspace_id: 7, user_id: 'ada' }], notifications: [] }
+    tables = { workspaces: [{ id: 7, name: 'Acme', subscription_status: 'active' }], workspace_members: [{ workspace_id: 7, user_id: 'ada' }], notifications: [] }
     const read = tableResolver(new Proxy({}, { get: (_, table: string) => tables[table] ?? [] }))
     db = fakeSupabase((table, calls) => (table === 'rerun_usage_events' && !writeMethodOf(calls) ? { count: usage } : read(table, calls)))
     withServiceRole(db)
@@ -88,10 +88,7 @@ describe('notifyBudgetExhausted', () => {
         expect(alertedKey()).toBe('workspace:7:credits:once:0')
     })
 
-    it.each([
-        ['a sandbox', { is_sandbox: true }],
-        ['a workspace whose access ended', { subscription_status: 'canceled' }],
-    ])('never emails %s', async (_what, row) => {
+    it.each([['a workspace whose access ended', { subscription_status: 'canceled' }]])('never emails %s', async (_what, row) => {
         Object.assign(tables.workspaces[0], row)
         await notifyBudgetExhausted(7)
 

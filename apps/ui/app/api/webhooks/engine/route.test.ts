@@ -36,7 +36,6 @@ vi.mock('@/lib/engine/client', () => ({ listConnections: vi.fn(), listSchedules:
 const BOX_KEY = 'box-key-of-workspace-7'
 const WORKSPACE_ID = 7
 const OTHER_WORKSPACE_ID = 99
-let sandbox = true
 
 type AgentRow = { id: string; name: string; space_id: string | null; kind: 'coworker' | 'foreman'; workspace_id: number; engine_agent_id: string }
 
@@ -68,7 +67,7 @@ let blockedDomain = false
 function resolve(table: string, calls: readonly SupabaseCall[]) {
     if (table === 'engine_pool') {
         if (eqValue(calls, 'engine_api_key') !== BOX_KEY) return { data: null }
-        return { data: { claimed_by_workspace_id: WORKSPACE_ID, workspace: { id: WORKSPACE_ID, is_sandbox: sandbox } } }
+        return { data: { claimed_by_workspace_id: WORKSPACE_ID, workspace: { id: WORKSPACE_ID } } }
     }
     if (table === 'agents') {
         // A coworker by its engine id in its workspace, the Chief of Staff by its kind there, or any row by its id.
@@ -123,7 +122,6 @@ describe('POST /api/webhooks/engine', () => {
         vi.clearAllMocks()
         // The workspace an engine key names is kept for a moment: each test starts without it.
         forgetMachine(WORKSPACE_ID)
-        sandbox = true
         session = null
         participants = []
         prefsOf = Object.fromEntries(MEMBERS.map(id => [id, { version: 2, email: true }]))
@@ -208,13 +206,7 @@ describe('POST /api/webhooks/engine', () => {
             expect(db.writes('notifications')).toEqual([])
         })
 
-        it('tells the admins once the machine has its answer, never in a sandbox', async () => {
-            await POST(request({ event: 'box.vault.signed_out', kind: 'connector', agentId: null, message: 'Linear', metadata: { itemId: 'item-1' } }))
-            await afterResponse()
-            expect(alertLostVaultEntry).not.toHaveBeenCalled()
-
-            sandbox = false
-            forgetMachine(WORKSPACE_ID)
+        it('tells the admins once the machine has its answer', async () => {
             await POST(request({ event: 'box.vault.signed_out', kind: 'connector', agentId: null, message: 'Linear', metadata: { itemId: 'item-1' } }))
             await afterResponse()
 
@@ -313,7 +305,6 @@ describe('POST /api/webhooks/engine', () => {
 
         // A workspace of several members used to credit every run to its owner.
         it('credits a finished chat run to the member who sent the message', async () => {
-            sandbox = false
             vi.mocked(resolveWorkspaceMemberEmail).mockResolvedValueOnce('member@rerun.test')
 
             await POST(request(notification({ event: 'agent.message.completed', kind: 'done', metadata: { authorId: 'user-2' } })))
@@ -323,7 +314,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('falls back to the owner when the engine names no author', async () => {
-            sandbox = false
             vi.mocked(resolveWorkspaceOwner).mockResolvedValueOnce({ userId: 'user-1', email: 'owner@rerun.test' })
 
             await POST(request(notification({ event: 'agent.message.completed', kind: 'done', metadata: {} })))
@@ -342,7 +332,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('hands a scheduled task nobody follows to the owner, who keeps it', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'schedule' }
             vi.mocked(resolveWorkspaceOwner).mockResolvedValue({ userId: 'user-1', email: 'owner@rerun.test' })
 
@@ -354,7 +343,6 @@ describe('POST /api/webhooks/engine', () => {
 
         // A failed read must neither send the account's settings in place of this workspace's, nor write them over its settings there.
         it('keeps the notification and writes no settings when the members\' settings cannot be read', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'schedule' }
             vi.mocked(resolveWorkspaceOwner).mockResolvedValue({ userId: 'user-1', email: 'owner@rerun.test' })
             memberPrefsReadFails = true
@@ -368,7 +356,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('emails a member who is away once per incident, saying why', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
 
@@ -382,7 +369,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('drops the incident when its email never left, so the next failure can try again', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
             vi.mocked(sendNotificationEmail).mockResolvedValue({ ok: false, error: 'boom' })
@@ -396,7 +382,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('keeps the incident open once its email left', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
 
@@ -407,7 +392,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('emails nobody who has the app open', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
             vi.mocked(loadPresence).mockResolvedValueOnce([{ user_id: 'user-2', last_seen_at: new Date().toISOString() }])
@@ -467,7 +451,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('closes the incidents of a schedule that works again, and emails nobody about it', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'schedule' }
             resolvedUsers = ['user-1']
 
@@ -479,7 +462,6 @@ describe('POST /api/webhooks/engine', () => {
 
         // RER-939: the settings chosen in another workspace used to decide for this one.
         it('follows the settings the member chose in this workspace, not the account’s', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
             prefsOf['user-2'] = { version: 2, email: true, scope: 'everything' }
@@ -492,7 +474,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('emails nobody who did not turn Email on', async () => {
-            sandbox = false
             prefsOf = { 'user-1': null, 'user-2': { version: 2, scope: 'mine' } }
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
@@ -505,7 +486,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('stops at three emails a day for one person, and leaves the incident open to another day', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
             sentToday = 4
@@ -518,7 +498,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('sends the third email of the day', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
             sentToday = 3
@@ -534,7 +513,6 @@ describe('POST /api/webhooks/engine', () => {
             ['a banned account', { banned_until: '2999-01-01T00:00:00Z' }],
             ['an address that can receive nothing', { email: 'someone@example.com' }],
         ])('never writes to %s', async (_who, user) => {
-            sandbox = false
             authUser = user
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
@@ -545,7 +523,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('never writes to an address on a domain blocked for abuse', async () => {
-            sandbox = false
             blockedDomain = true
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
@@ -556,7 +533,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('keeps a proposed skill out of the mailbox: it holds no run', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
 
@@ -566,7 +542,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('names the app a coworker waits for, and says why in its own words', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'dashboard' }
             participants = ['user-2']
 
@@ -576,7 +551,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('tells a broken run in the words of the inbox', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'schedule' }
             prefsOf['user-2'] = { version: 2, email: true, coworkers: { 'agent-own': { mode: 'default', follow: true } } }
 
@@ -587,7 +561,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('leaves a run its account turned away to the alert of the account', async () => {
-            sandbox = false
             session = { id: 'session-1', source: 'schedule' }
             prefsOf['user-2'] = { version: 2, email: true, coworkers: { 'agent-own': { mode: 'default', follow: true } } }
 
@@ -598,10 +571,7 @@ describe('POST /api/webhooks/engine', () => {
             expect(alertSignedOutAccounts).toHaveBeenCalledWith(WORKSPACE_ID, 'claude')
         })
 
-        it('alerts about no account for a run that broke on something else, nor in a sandbox', async () => {
-            await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', metadata: { scheduleSlug: 'weekly', errorCode: 'provider_unauthorized' } })))
-            sandbox = false
-            forgetMachine(WORKSPACE_ID)
+        it('alerts about no account for a run that broke on something else', async () => {
             await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', metadata: { scheduleSlug: 'weekly', errorCode: 'provider_overloaded' } })))
             await afterResponse()
 
@@ -609,7 +579,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('closes the alert of the account a run went through on', async () => {
-            sandbox = false
             await POST(request(notification({ event: 'agent.message.completed', kind: 'done', metadata: { provider: 'claude' } })))
             await afterResponse()
 
@@ -623,15 +592,7 @@ describe('POST /api/webhooks/engine', () => {
             ['that broke', { event: 'agent.message.completed', kind: 'error', metadata: { provider: 'claude' } }],
             ['that asks a question', { kind: 'question', metadata: { provider: 'claude' } }],
         ])('closes no alert for a run %s', async (_, overrides) => {
-            sandbox = false
             await POST(request(notification(overrides)))
-            await afterResponse()
-
-            expect(closeReconnectedAccounts).not.toHaveBeenCalled()
-        })
-
-        it('closes no alert in a sandbox', async () => {
-            await POST(request(notification({ event: 'agent.message.completed', kind: 'done', metadata: { provider: 'claude' } })))
             await afterResponse()
 
             expect(closeReconnectedAccounts).not.toHaveBeenCalled()
@@ -652,7 +613,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('stores a heads-up of the Chief of Staff for the member whose thread it ran in, and pushes it under its name', async () => {
-            sandbox = false
             session = { id: 'thread-1', source: 'dashboard', owner_user_id: 'user-2' }
 
             const response = await POST(request(notification({ agentId: FOREMAN_AGENT_ID, message: 'Your weekly digest is ready' })))
@@ -664,7 +624,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('tells only the member who holds the thread that the Chief of Staff is waiting on them, with buttons', async () => {
-            sandbox = false
             session = { id: 'thread-1', source: 'dashboard', owner_user_id: 'user-2' }
             participants = ['user-1']
 
@@ -676,7 +635,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('tells nobody about a run of the Chief of Staff whose thread the hub does not know', async () => {
-            sandbox = false
             session = null
 
             await POST(request(notification({ agentId: FOREMAN_AGENT_ID, kind: 'error' })))
@@ -687,7 +645,6 @@ describe('POST /api/webhooks/engine', () => {
         })
 
         it('marks the thread of a finished run of the Chief of Staff, and never counts it as a run of the team', async () => {
-            sandbox = false
             session = { id: 'thread-1', source: 'dashboard', owner_user_id: 'user-2' }
 
             const response = await POST(request(notification({ agentId: FOREMAN_AGENT_ID, event: 'agent.message.completed', kind: 'done', metadata: { authorId: 'user-2' } })))
@@ -703,7 +660,6 @@ describe('POST /api/webhooks/engine', () => {
         const paused = { event: 'agent.message.completed', kind: 'error', message: 'Message failed: You have hit your usage limit', metadata: { status: 'paused', errorCode: 'provider_usage_limit', resumesAt: '2026-12-04T16:40:00.000Z', provider: 'codex' } }
 
         it('leaves the conversation idle until the hour it carries on at, and tells nobody of a failure', async () => {
-            sandbox = false
 
             const response = await POST(request(notification(paused)))
             await afterResponse()

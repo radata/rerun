@@ -4,7 +4,7 @@ import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 
 export { TRIAL_ACTIVE_AGENTS }
 
-// null = unlimited (sandbox workspaces). 0 = no plan, nothing may run.
+// null = unlimited. 0 = no plan, nothing may run.
 //
 // The entitlement is read first so that a workspace without a subscription keeps collapsing to
 // zero whatever its snapshotted columns say. A trial reads the column like any plan: the webhook

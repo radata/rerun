@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { extractPublishedSlug, isValidSlugLabel, publishedRawFileUrl, publishedSiteOrigin, rendersAsPage, suffixedSlug } from './host'
+import { extractPublishedSlug, isValidSlugLabel, publishedRawFileUrl, publishedSiteOrigin, rendersAsPage, splitPagesHost, suffixedSlug } from './host'
 
 describe('publish host', () => {
     beforeEach(() => vi.stubEnv('PUBLISH_HOST', 'rerun.site'))
@@ -88,5 +88,41 @@ describe('suffixedSlug', () => {
         expect(() => suffixedSlug('-demo', token)).toThrow('Invalid slug')
         expect(() => suffixedSlug('---', token)).toThrow('Invalid slug')
         expect(() => suffixedSlug('xn--abc', token)).toThrow('Invalid slug')
+    })
+})
+
+describe('the white label publish host', () => {
+    beforeEach(() => {
+        vi.stubEnv('PUBLISH_HOST', 'rerun.site')
+        vi.stubEnv('WHITE_LABEL_PUBLISH_HOST', 'sharedpage.space')
+    })
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('reads a page under either shared host', async () => {
+        expect(extractPublishedSlug('q1-k3m9xqw7pt.sharedpage.space')).toBe('q1-k3m9xqw7pt')
+        expect(extractPublishedSlug('q1-k3m9xqw7pt.rerun.site')).toBe('q1-k3m9xqw7pt')
+    })
+
+    it('gives a white label workspace its own host, everyone else Rerun’s', async () => {
+        const { defaultPublishHost } = await import('./host')
+        expect(defaultPublishHost(true)).toBe('sharedpage.space')
+        expect(defaultPublishHost(false)).toBe('rerun.site')
+        expect(publishedSiteOrigin('q1-k3m9xqw7pt', 'pages.acme.com')).toBe('https://q1-k3m9xqw7pt.pages.acme.com')
+    })
+
+    it('falls back to Rerun’s host when white label pages have none of their own', async () => {
+        vi.stubEnv('WHITE_LABEL_PUBLISH_HOST', '')
+        const { defaultPublishHost } = await import('./host')
+        expect(defaultPublishHost(true)).toBe('rerun.site')
+    })
+})
+
+describe('a page under a pages domain', () => {
+    it('reads the page and the pages domain off the host, nothing else', () => {
+        expect(splitPagesHost('q1-report-k3m9.pages.acme-sites.com')).toEqual({ slug: 'q1-report-k3m9', parent: 'pages.acme-sites.com' })
+        expect(splitPagesHost('Q1-Report-k3m9.Pages.Acme-Sites.com:443')).toEqual({ slug: 'q1-report-k3m9', parent: 'pages.acme-sites.com' })
+        expect(splitPagesHost('pages.acme-sites.com')).toBeNull()
+        expect(splitPagesHost('q1-report-k3m9.docs.acme-sites.com')).toBeNull()
+        expect(splitPagesHost('a.pages.acme-sites.com')).toBeNull()
     })
 })

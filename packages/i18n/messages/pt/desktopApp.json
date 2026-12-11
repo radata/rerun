@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "Não foi possível acessar o Rerun",
+        "title": "Não foi possível acessar o {brand}",
         "body": "Verifique sua conexão. O app se reconecta a {host} sozinho.",
         "unavailable": "{host} não está respondendo agora. O app tenta de novo sozinho.",
         "retry": "Tentar de novo"
     },
     "incompatible": {
-        "title": "Atualize o Rerun para continuar",
+        "title": "Atualize o {brand} para continuar",
         "body": "Esta versão do app é antiga demais para {host}.",
         "download": "Baixar a versão mais recente",
         "downloading": "Baixando a atualização… {percent}%",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "Você está atualizado",
-        "upToDateDetail": "O Rerun {version} é a versão mais recente.",
+        "upToDateDetail": "O {brand} {version} é a versão mais recente.",
         "failed": "Não foi possível buscar atualizações",
-        "readyToInstall": "O Rerun {version} está pronto para instalar",
+        "readyToInstall": "O {brand} {version} está pronto para instalar",
         "readyDetail": "O app reinicia para concluir a atualização.",
         "restartNow": "Reiniciar agora",
         "later": "Depois"
@@ -122,7 +122,7 @@
         "pause": "Pausar os coworkers neste computador",
         "resume": "Retomar os coworkers neste computador",
         "quitWithJobs": "{count, plural, one {Uma tarefa de coworker está rodando neste computador} other {# tarefas de coworkers estão rodando neste computador}}",
-        "quitWithJobsDetail": "Sair do Rerun interrompe a tarefa. Feche a janela para deixá-la rodando.",
+        "quitWithJobsDetail": "Sair do {brand} interrompe a tarefa. Feche a janela para deixá-la rodando.",
         "quitAnyway": "Sair mesmo assim",
         "keepRunning": "Continuar rodando"
     },

@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, other {#件のタスク}}",
             "noApps": "アプリは不要",
             "apps": "アプリ：{list}",
-            "run": "コワーカーを実行",
-            "priceMonthly": "{price}/月"
+            "run": "コワーカーを実行"
         }
     },
     "coworker": {

@@ -26,7 +26,7 @@ Every operation is served twice, from one declaration:
 https://app.rerun.build/api/organization/v1
 ```
 
-The same paths also answer at the address of your organization (`<address>.rerun.work`) and at a domain of your own, such as `https://app.acme.com/api/organization/v1`. Prefer `app.rerun.build` in your code: while your organization is suspended, your own address answers every call with `403` and `{"error":"Unavailable"}`, where `app.rerun.build` still lets you read.
+The same paths also answer at the address of your organization (`<address>.teamhq.cloud`, and its former `<address>.rerun.work`, which redirects there) and at a domain of your own, such as `https://app.acme.com/api/organization/v1`. Prefer `app.rerun.build` in your code: while your organization is suspended, your own address answers every call with `403` and `{"error":"Unavailable"}`, where `app.rerun.build` still lets you read.
 
 The OpenAPI 3.1 document of the API is [`openapi.json`](https://github.com/rerun-build/rerun/blob/master/apps/docs/api/organization/openapi.json), generated from the code. Import it into Postman, Insomnia or a client generator.
 
@@ -41,7 +41,7 @@ curl https://app.rerun.build/api/organization/v1/organization \
 
 A key of an organization starts with `rko_`. A workspace key (`rk_`) opens nothing here, and an organization key opens nothing on the MCP server of a workspace.
 
-On `app.rerun.build`, any key of any organization works. On the address of an organization, its `rerun.work` address or a domain of its own, only the keys of that organization do: any other key answers `401`.
+On `app.rerun.build`, any key of any organization works. On the address of an organization, its `teamhq.cloud` address or a domain of its own, only the keys of that organization do: any other key answers `401`.
 
 ### Create a key
 
@@ -175,8 +175,8 @@ Events are delivered, retried and signed as for a workspace, with the secret `PO
 
 | Group | Operations |
 | --- | --- |
-| Organization | [Get organization](/api/organization/reference/organization/get-organization), [Update organization brand](/api/organization/reference/organization/update-organization-brand), [list coworker images](/api/organization/reference/organization/list-coworker-images), [add](/api/organization/reference/organization/add-coworker-image), [rename](/api/organization/reference/organization/rename-coworker-image), [remove](/api/organization/reference/organization/remove-coworker-image), [set the Chief of Staff image](/api/organization/reference/organization/set-chief-of-staff-image) |
-| Workspaces | [List](/api/organization/reference/workspaces/list-workspaces), [create](/api/organization/reference/workspaces/create-workspace), [get](/api/organization/reference/workspaces/get-workspace), [update](/api/organization/reference/workspaces/update-workspace), [archive](/api/organization/reference/workspaces/archive-workspace), [restore](/api/organization/reference/workspaces/restore-workspace), [delete](/api/organization/reference/workspaces/delete-workspace) |
+| Organization | [Get organization](/api/organization/reference/organization/get-organization), [Update organization brand](/api/organization/reference/organization/update-organization-brand), [list coworker images](/api/organization/reference/organization/list-coworker-images), [add](/api/organization/reference/organization/add-coworker-image), [rename](/api/organization/reference/organization/rename-coworker-image), [remove](/api/organization/reference/organization/remove-coworker-image), [set the Chief of Staff image](/api/organization/reference/organization/set-chief-of-staff-image) (deprecated, does nothing) |
+| Workspaces | [List](/api/organization/reference/workspaces/list-workspaces), [create](/api/organization/reference/workspaces/create-workspace), [get](/api/organization/reference/workspaces/get-workspace), [update](/api/organization/reference/workspaces/update-workspace), [archive](/api/organization/reference/workspaces/archive-workspace), [restore](/api/organization/reference/workspaces/restore-workspace), [resize](/api/organization/reference/workspaces/resize-workspace), [delete](/api/organization/reference/workspaces/delete-workspace) |
 | Members | [List](/api/organization/reference/members/list-workspace-members), [add](/api/organization/reference/members/add-workspace-member), [update](/api/organization/reference/members/update-workspace-member), [remove](/api/organization/reference/members/remove-workspace-member), [resend an invitation](/api/organization/reference/members/resend-workspace-invitation), [revoke an invitation](/api/organization/reference/members/revoke-workspace-invitation) |
 | Boxes | [List](/api/organization/reference/boxes/list-boxes), [create](/api/organization/reference/boxes/create-boxes), [rename](/api/organization/reference/boxes/rename-box), [delete](/api/organization/reference/boxes/delete-box), [list access](/api/organization/reference/boxes/list-box-members), [set access](/api/organization/reference/boxes/set-box-member-access) |
 | Coworkers | [List](/api/organization/reference/coworkers/list-coworkers), [get](/api/organization/reference/coworkers/get-coworker), [create](/api/organization/reference/coworkers/create-coworker), [update](/api/organization/reference/coworkers/update-coworker), [delete](/api/organization/reference/coworkers/delete-coworker) |

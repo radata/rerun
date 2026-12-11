@@ -9,13 +9,12 @@ import type { OrganizationContext } from '@/ee/services/organization-context.ser
 import { ACCOUNT_TOOL_DEFS } from '@/lib/mcp/account-tools'
 import { scopeRefusal, TOOL_ACCESS, withoutCredentialUrls } from '@/lib/mcp/key-access'
 import { LIBRARY_TOOL_DEFS } from '@/lib/mcp/library-tools'
-import { TEMPLATE_TOOL_DEFS } from '@/lib/mcp/template-tools'
 import { OrganizationApiFailure } from './errors'
 
 // The tools of a workspace's own MCP server that the organization reaches in its clients' workspaces.
-// Those of Rerun's template library and of its authors stay out: the organization has templates of its
+// Those of Rerun's template library stay out: the organization has templates of its
 // own, served by its operations (listTemplates, installTemplates…).
-const TEMPLATE_TOOLS = new Set<string>([...TEMPLATE_TOOL_DEFS, ...LIBRARY_TOOL_DEFS].map(def => def.name))
+const TEMPLATE_TOOLS = new Set<string>(LIBRARY_TOOL_DEFS.map(def => def.name))
 
 type AccountToolDef = (typeof ACCOUNT_TOOL_DEFS)[number]
 

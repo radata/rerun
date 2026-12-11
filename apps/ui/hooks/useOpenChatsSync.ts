@@ -1,6 +1,6 @@
 'use client'
 
-import { arrive, type ArrivalKind, type OpenChatChange, type ResumeChat } from '@rerun/contracts'
+import { arrive, movesBetween, type ArrivalKind, type OpenChatChange, type ResumeChat } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { isGeneralTab, type SessionTab, type SessionTabs } from '@/hooks/useSessionTabs'
@@ -58,8 +58,13 @@ export function useOpenChatsSync({ agentId, storageKey, tabs: { tabs, activeInde
         if (view.activeId !== undefined) lastActive.current = view.activeId
         if (!sync || before.sync !== sync || before.hubRevision !== hubRevision) return
         const closed = before.view.openIds.filter(id => !view.openIds.includes(id)).map((sessionId): OpenChatChange => ({ type: 'close', sessionId }))
+        const moved = movesBetween(before.view.openIds, view.openIds)
         const picked = view.activeId !== undefined && view.activeId !== activeBefore && (view.activeId !== null || generalPickedByTab)
-        sync.record(...closed, ...(picked ? [{ type: 'select' as const, sessionId: view.activeId ?? null }] : []))
+        // A draft the hub now holds opens at the end there: one dragged elsewhere follows to its place.
+        const placed = view.openIds.flatMap((sessionId, i): OpenChatChange[] =>
+            before.view.openIds.includes(sessionId) || i === view.openIds.length - 1 ? [] : [{ type: 'move', sessionId, afterId: view.openIds[i - 1] ?? null }]
+        )
+        sync.record(...closed, ...moved, ...(picked ? [{ type: 'select' as const, sessionId: view.activeId ?? null }] : []), ...placed)
         setResume(current => (current && (view.activeId !== before.view.activeId || closed.some(change => change.sessionId === current.sessionId)) ? null : current))
     }, [view, hubRevision, sync, generalPickedByTab])
 

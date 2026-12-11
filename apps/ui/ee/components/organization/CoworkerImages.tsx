@@ -1,12 +1,12 @@
 'use client'
 
-import { CoworkerPortrait, PortraitFace, initialsOf, type PortraitArt } from '@rerun/ui/inbox'
+import { PortraitFace, initialsOf, type PortraitArt } from '@rerun/ui/inbox'
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
-import { ImagesIcon, PlusIcon, Trash2Icon, UploadIcon } from '@/lib/icons'
+import { ImagesIcon, PlusIcon, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { BRAND_ICON_ACCEPT } from './input'
@@ -17,24 +17,17 @@ export type CoworkerImage = PortraitArt & { id: string; name: string }
 
 type CoworkerImagesProps = {
     images: CoworkerImage[]
-    chiefOfStaffImageUrl: string | null
     disabled?: boolean
     // Why the last files dropped were not added.
     problem?: string | null
     onAdd: (files: File[]) => void
     onRename: (id: string, name: string) => void
     onRemove: (id: string) => void
-    onChiefOfStaffImage: (file: File | null) => void
 }
 
-// The images an organization offers its clients' coworkers, and the one of its Chief of Staff.
+// The images an organization offers its clients' coworkers.
 export function CoworkerImages(props: CoworkerImagesProps) {
-    return (
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <Library {...props} />
-            <ChiefOfStaffImage {...props} />
-        </div>
-    )
+    return <Library {...props} />
 }
 
 function AddButton({ disabled, onAdd }: Pick<CoworkerImagesProps, 'disabled' | 'onAdd'>) {
@@ -114,39 +107,6 @@ function Library({ images, disabled, problem, onAdd, onRename, onRemove }: Cowor
                     </ul>
                 </FileDropzone>
             )}
-        </Section>
-    )
-}
-
-function ChiefOfStaffImage({ chiefOfStaffImageUrl, disabled, onChiefOfStaffImage }: CoworkerImagesProps) {
-    const t = useTranslations('organization.brand.images')
-    return (
-        <Section title={t('chiefOfStaff')}>
-            <FileDropzone onFiles={files => onChiefOfStaffImage(files[0])} accept={BRAND_ICON_ACCEPT} disabled={disabled} overlayLabel="">
-                {({ inputId }) => (
-                    <div className="flex items-center gap-4 pt-4">
-                        <label htmlFor={inputId} className={cn('shrink-0 rounded-full', !disabled && 'cursor-pointer')}>
-                            <CoworkerPortrait name={t('chiefOfStaffName')} imageUrl={chiefOfStaffImageUrl} size={72} />
-                        </label>
-                        <div className="flex min-w-0 flex-col items-start gap-2">
-                            <p className="text-sm text-muted-foreground">{chiefOfStaffImageUrl ? t('chiefOfStaffHint') : t('chiefOfStaffInitials')}</p>
-                            <div className="flex flex-wrap gap-2">
-                                <Button asChild variant="outline" size="sm" disabled={disabled}>
-                                    <label htmlFor={inputId} className={cn(!disabled && 'cursor-pointer')}>
-                                        <UploadIcon />
-                                        {chiefOfStaffImageUrl ? t('replace') : t('upload')}
-                                    </label>
-                                </Button>
-                                {chiefOfStaffImageUrl && (
-                                    <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => onChiefOfStaffImage(null)}>
-                                        {t('useInitials')}
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                )}
-            </FileDropzone>
         </Section>
     )
 }

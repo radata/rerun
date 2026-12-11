@@ -15,7 +15,7 @@ export async function subscriptionStillCharges(_subscriptionId: string): Promise
     return false
 }
 
-export async function stopWorkspaceCharges(_admin: Client, _workspace: { id: number; name: string; isSandbox: boolean; stripeCustomerId: string | null }): Promise<void> {}
+export async function stopWorkspaceCharges(_admin: Client, _workspace: { id: number; name: string; stripeCustomerId: string | null }): Promise<void> {}
 
 // The server of a self-hosted install is its operator's: it stays, without the coworkers of the
 // workspace that goes, and its row goes, or it could never be paired or claimed again (its key is

@@ -27,15 +27,19 @@ vi.mock('./workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(), get
 vi.mock('./agent.service', () => ({ changeAgentHandle: vi.fn(), createAgent: vi.fn(), deleteAgent: vi.fn(), moveAgentToBox: vi.fn(), renameAgent: vi.fn() }))
 vi.mock('./agent-setup.service', () => ({ declareService: vi.fn(), installServiceSlugs: vi.fn() }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn(), resolveAgentTarget: vi.fn() }))
-vi.mock('./services.service', () => ({
-    allocateServiceInstance: vi.fn(),
-    listCatalogServices: vi.fn(),
-    listInstalledServices: vi.fn(),
-    loadManifest: vi.fn(),
-    searchCatalogServices: vi.fn(),
-    toAuthMethodSummaries: vi.fn(() => []),
-    uninstallService: vi.fn(),
-}))
+vi.mock('./services.service', () => {
+    const loadManifest = vi.fn()
+    return {
+        allocateServiceInstance: vi.fn(),
+        listCatalogServices: vi.fn(),
+        listInstalledServices: vi.fn(),
+        loadManifest,
+        loadWorkspaceManifest: (slug: string) => loadManifest(slug),
+        searchCatalogServices: vi.fn(),
+        toAuthMethodSummaries: vi.fn(() => []),
+        uninstallService: vi.fn(),
+    }
+})
 vi.mock('./mcp-knowledge.service', () => ({ dispatchKnowledgeTool: vi.fn() }))
 vi.mock('./box.service', () => ({ deleteBox: vi.fn(), renameBox: vi.fn() }))
 vi.mock('@/lib/foreman/box-tools', () => ({ dispatchBoxTool: vi.fn() }))
@@ -460,7 +464,7 @@ describe('dispatchAccountTool', () => {
 
         it('names a part get_agent could not read instead of passing it off as empty', async () => {
             vi.mocked(getAgent).mockResolvedValue({ config: { name: 'scout', displayName: 'Scout', setup: { required: false, completedAt: null }, mcpServers: [] }, soul: 'You are Scout.' } as never)
-            vi.mocked(listConnections).mockResolvedValue({ connections: [] } as never)
+            vi.mocked(listConnections).mockResolvedValue({ connections: [], backups: { backups: [], rerunCreditLastResort: false } } as never)
             vi.mocked(listSkills).mockResolvedValue([])
             vi.mocked(listTriggers).mockResolvedValue([])
             vi.mocked(listInstalledServices).mockResolvedValue({ services: [] } as never)

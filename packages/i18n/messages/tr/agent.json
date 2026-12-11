@@ -30,10 +30,6 @@
         "title": "Konular",
         "newThread": "Yeni konu",
         "close": "Kapat",
-        "filters": {
-            "all": "Tümü",
-            "needs": "Sizi bekliyor"
-        },
         "places": {
             "needsYou": "Sizi bekliyor",
             "chats": "Sohbetler",
@@ -51,6 +47,7 @@
         "emptyChats": "Henüz sohbet yok.",
         "emptyThreads": "Henüz konu yok.",
         "running": "Çalışıyor",
+        "notOpened": "Henüz açılmadı",
         "startedBy": "Başlatan: {name}",
         "moreFor": "Diğer işlemler: {title}",
         "loadOlderFailed": "Eski konular yüklenemedi. Tekrar dene",
@@ -105,16 +102,15 @@
             "monitoring": "İzleme",
             "logs": "Kayıtlar",
             "settings": "Genel",
-            "tools": "Yetenekler",
-            "setup": "Kurulum"
+            "tools": "Yetenekler"
         }
     },
     "openChatsTabs": {
         "closeTab": "Kapat: {title}",
         "closeTabMenu": "Sekmeyi kapat",
+        "closeOtherTabs": "Diğer sekmeleri kapat",
         "newThread": "Yeni konu",
-        "general": "Genel",
-        "moreTabs": "{count, plural, one {# açık konu daha} other {# açık konu daha}}"
+        "general": "Genel"
     },
     "resumeChat": {
         "continue": "<verb>Devam et</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "Kayıtlar",
             "description": "Etkinlik ve çalıştırma kayıtları"
         },
-        "setup": {
-            "label": "Kurulum",
-            "description": "Biri bu coworker'ı ilk kez kurduğunda yaptıkları"
-        },
         "settings": {
             "label": "Ayarlar",
             "description": "Bu coworker'ı yapılandırın"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "Ödeme bilgilerinizi güncelleyin, {name} tam kaldığı yerden devam etsin.",
             "updatePayment": "Ödemeyi güncelle",
             "subscribe": "Geri getirmek için abone ol"
-        },
-        "sandboxArchived": {
-            "title": "{name}, sandbox'ınızla birlikte arşivlendi",
-            "requestReactivation": "Panodan yeniden etkinleştirme isteyin, {name} tam kaldığı yerden devam etsin."
         },
         "restoring": {
             "title": "{name} geri dönüyor",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "Bu coworker henüz kurulmadı",
         "setUp": "Kur"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Bu coworker'ın engine'ine erişilemedi.",
-        "saveFailed": "Kaydedilemedi",
-        "intro": "Bu coworker'ın bir kopyası başka birinin hesabına kimlik bilgisi olmadan ve hiçbir şey bağlı olmadan gelir. Bu talimatlar, o kişi onu ilk kez açtığında kendi başına çalıştırdığı şeydir.",
-        "saved": "Kaydedildi",
-        "saving": "Kaydediliyor...",
-        "save": "Kaydet"
     },
     "agentPanelSettings": {
         "unreachable": "Bu coworker'ın engine'ine erişilemedi.",
@@ -1219,7 +1199,7 @@
             "description": "Coworker'ınızın her çalıştırması burada kaydedilir; böylece ne yaptığını ve nedenini adım adım inceleyebilirsiniz."
         },
         "tokens": "{total} token",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "{total} önbelleğe yazıldı",
         "stepCount": "{count, plural, one {# adım} other {# adım}}",
         "step": "Adım {number}",
         "noSteps": "Bu çalıştırma için kaydedilmiş adım yok.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "Kullanıcı kısa yanıtları tercih ediyor.",
             "kindPlaceholder": "tür (ör. tercih)",
             "tagsPlaceholder": "etiketler, virgülle",
-            "save": "Anıyı kaydet"
+            "save": "Anıyı kaydet",
+            "tooLong": "{count, number} / {max, number} karakter. Bu metni birkaç hafızaya bölün."
         },
         "empty": {
             "noMatches": "Eşleşme yok",

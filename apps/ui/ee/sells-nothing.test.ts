@@ -8,7 +8,6 @@ import { startAppTrial } from '@/app/api/v1/onboarding/_lib/start-trial'
 import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
 import { changeOrganizationSeatsAction, renewOrganizationAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { buyOrganizationCreditAction } from '@/ee/actions/organization.actions'
-import { startTemplateCheckoutAction } from '@/ee/actions/template-purchase.actions'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getAuthUser, getServerSession, getSessionIdentity } from '@/supabase/session/getServerSession'
@@ -18,7 +17,6 @@ const mocks = vi.hoisted(() => ({ stripeTouched: vi.fn() }))
 // The self-hosted side of every switch, with or without cloud/ in the checkout.
 vi.mock('@rerun/cloud/billing', () => vi.importActual('@/cloud-oss/billing'))
 vi.mock('@rerun/cloud/organizations', () => vi.importActual('@/cloud-oss/organizations'))
-vi.mock('@rerun/cloud/marketplace', () => vi.importActual('@/cloud-oss/marketplace'))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({
     ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()),
     stripe: new Proxy(
@@ -44,7 +42,6 @@ const SALES: [string, () => Promise<unknown>][] = [
     ['a trial', () => startTrialAction()],
     ['a pack of Rerun credit', () => buyCreditAction(1)],
     ['a machine size of a lifetime workspace', () => changeLifetimeMachineAction({ machineSize: 'medium', storagePacks: 0 }, REQUEST_ID)],
-    ['a template', () => startTemplateCheckoutAction('lead-hunter')],
     ['an organization', () => startOrganizationAction({ name: 'Nordlys', slug: 'nordlys', workspaces: 3 })],
     ['the renewal of an organization', () => renewOrganizationAction(3)],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],
@@ -80,7 +77,7 @@ describe('a self-hosted install', () => {
     })
 
     it('turns a workspace on from the app without starting a trial on Stripe', async () => {
-        const ctx = { workspace: { id: 7, subscription_status: null, organization_id: null, is_sandbox: false } } as never
+        const ctx = { workspace: { id: 7, subscription_status: null, organization_id: null } } as never
         expect(await startAppTrial({ req: new Request('https://app.rerun.test', { headers: { 'x-rerun-client': 'ios/200' } }), ctx })).toEqual({ entitled: true })
         expect(mocks.stripeTouched).not.toHaveBeenCalled()
     })

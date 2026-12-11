@@ -168,7 +168,36 @@
             "confirm": "Redémarrer"
         },
         "restarting": "La machine redémarre",
-        "summary": "{state}, disque à {percent} %"
+        "summary": "{state}, disque à {percent} %",
+        "size": {
+            "title": "Taille de la machine",
+            "description": "Ce sur quoi tourne {name} : mémoire, processeurs et disque.",
+            "rows": {
+                "organization": "Votre organisation paie",
+                "machine": "La machine"
+            },
+            "cost": {
+                "more": "{amount} de plus par mois, dès aujourd’hui",
+                "less": "{amount} de moins par mois, dès la prochaine facture"
+            },
+            "grows": "Redémarre une fois, en moins d’une minute",
+            "shrinks": "Passe sur une nouvelle machine, quelques minutes hors ligne",
+            "keeps": "Les fichiers, les coworkers et les conversations restent.",
+            "move": "Passer à la taille {size}",
+            "tooFull": "Elle contient {used} Go, trop pour {disk} Go.",
+            "resizing": "Redimensionnement en cours, prête dans quelques minutes",
+            "changeSize": "Changer de taille"
+        },
+        "perf": {
+            "title": "Machine",
+            "now": "En ce moment",
+            "day": "Dernières 24 heures",
+            "overloaded": "Saturée pendant {duration} sur les dernières 24 heures{count, plural, =0 {} one { · # tâche a échoué} other { · # tâches ont échoué}}",
+            "calm": "Aucune saturation sur les dernières 24 heures",
+            "notRunning": "Les chiffres s’affichent une fois la machine en marche",
+            "ago": "Il y a 24 h",
+            "nowTick": "Maintenant"
+        }
     },
     "danger": {
         "archive": "Archiver",
@@ -335,13 +364,6 @@
             "name": "Nom de l’image",
             "namePlaceholder": "Nom",
             "remove": "Retirer {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Affiché dans chaque workspace que vous gérez.",
-            "chiefOfStaffInitials": "Sans image, il affiche ses initiales.",
-            "upload": "Importer",
-            "replace": "Remplacer",
-            "useInitials": "Utiliser les initiales",
             "problems": {
                 "type": "{name} n’est pas une image PNG, JPEG ou WebP.",
                 "tooLarge": "{name} dépasse {max} Mo."
@@ -401,6 +423,22 @@
             "records": "Ajoutez ces enregistrements là où vous avez acheté le domaine",
             "seen": "Nous le voyons pointer ici",
             "https": "Il s’ouvre en HTTPS"
+        },
+        "pages": {
+            "title": "Pages publiées",
+            "add": "Utiliser votre domaine",
+            "address": "votre-page.{hostname}",
+            "shared": "Domaine partagé",
+            "own": "Votre domaine",
+            "removeDescription": "Les pages reviennent au domaine partagé. Leurs liens sous votre domaine cessent de fonctionner.",
+            "dialog": {
+                "title": "Publier les pages sous votre domaine",
+                "description": "Chaque page publiée par vos clients reçoit sa propre adresse sous ce domaine.",
+                "domain": "Domaine",
+                "invalid": "Saisissez un domaine qui commence par pages., comme pages.acme.com",
+                "apex": "Utilisez un sous-domaine, comme pages.{hostname}",
+                "submit": "Ajouter le domaine"
+            }
         },
         "email": {
             "title": "Emails",
@@ -567,7 +605,6 @@
         "admin": "Admin",
         "search": "Rechercher",
         "inbox": "Boîte de réception",
-        "chief": "Chief of Staff",
         "credits": "Crédits",
         "creditsLeft": "{amount} restants",
         "tier": "Équilibré",
@@ -581,7 +618,6 @@
         "optionSmall": "Les 38 petites équipes",
         "optionHiring": "Les 7 qui recrutent",
         "lines": {
-            "chief": "Check-in du matin terminé.",
             "nova": "Le brouillon est prêt : 900 mots, trois sections.",
             "ledger": "Factures d’octobre",
             "pulse": "Valider les prospects de Lyon",
@@ -731,6 +767,8 @@
         "monthly": "{amount} par mois",
         "perWorkspace": "{amount} par workspace, hors taxes",
         "perWorkspaceAndApps": "{workspace} par workspace et {apps} pour les Apps Pro, hors taxes",
+        "perWorkspaceAndMachines": "{workspace} par workspace et {machines} pour les machines plus grandes, hors taxes",
+        "perWorkspaceAppsAndMachines": "{workspace} par workspace, {apps} pour les Apps Pro et {machines} pour les machines plus grandes, hors taxes",
         "renews": "Renouvelé le {date}",
         "pastDue": "Votre dernier paiement a échoué",
         "endsOn": "Se termine le {date}",
@@ -1196,11 +1234,17 @@
         "discard": "Annuler",
         "fewer": "Un compte de moins pour {app}",
         "more": "Un compte de plus pour {app}",
+        "fewerCoworker": "Un coworker de moins pour {app}",
+        "moreCoworker": "Un coworker de plus pour {app}",
         "workspace": {
             "connected": "{accounts} sur {slots, plural, one {# compte} other {# comptes}} connectés",
             "none": "Aucun compte connecté pour l'instant",
-            "hint": "{price} par compte et par mois, ajoutés à votre facture white label. Votre client connecte jusqu'à ce nombre de comptes, sous votre marque.",
-            "hintManual": "{price} par compte et par mois, ajoutés à la facture de votre contrat. Votre client connecte jusqu'à ce nombre de comptes, sous votre marque."
+            "coworkers": "{coworkers} sur {slots, plural, one {# coworker} other {# coworkers}} dans Slack",
+            "noCoworker": "Aucun coworker dans Slack pour l'instant",
+            "price": "{price} par compte et par mois",
+            "pricePerCoworker": "{price} par coworker et par mois",
+            "hint": "Ajouté chaque mois à votre facture white label. Votre client utilise au maximum ce que vous lui donnez, sous votre marque.",
+            "hintManual": "Ajouté chaque mois à la facture de votre contrat. Votre client utilise au maximum ce que vous lui donnez, sous votre marque."
         }
     }
 }

@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "Răspundeți mai jos sau",
-        "typeOnWeb": "Introduceți-l din Rerun pe web, niciodată în acest chat.",
+        "typeOnWeb": "Introduceți-l din {brand} pe web, niciodată în acest chat.",
         "needsYou": "{name} vă așteaptă"
     },
     "steps": {

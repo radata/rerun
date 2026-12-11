@@ -63,10 +63,3 @@ export type ProposalHeadlineCopy = (key: 'headlineCreate' | 'headlineEdit', valu
 export const proposalHeadline = (proposal: BrainProposal, t: ProposalHeadlineCopy) => proposal.headline ?? t(proposal.mode === 'create' ? 'headlineCreate' : 'headlineEdit', { title: proposal.title })
 
 export const humanAgentName = (name: string) => name.replace(/_/g, ' ').replace(/^\w/, letter => letter.toUpperCase())
-
-// A stable angle per seed, so every beam catches the light somewhere else without moving between renders.
-export function beamAngle(seed: string) {
-    let hash = 0
-    for (const char of seed) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
-    return hash % 360
-}

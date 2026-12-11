@@ -15,6 +15,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { packageOf, type ParsedMcpServer } from '@/lib/engine/parse-mcp-config'
 import { VAULT_ENV_KEY_RE } from '@rerun/contracts'
 
+import { keyedTarget, NO_AUTH } from './McpServerAuth'
 import { EMPTY_HEADER, useVaultMcpTest, VaultMcpFields, whereOf, type VaultMcpForm } from './VaultMcpFields'
 
 // A variable name as people type it: "stripe key" becomes STRIPE_KEY.
@@ -80,7 +81,7 @@ export function VaultAddSecret({ onAdded }: { onAdded: (itemId: string) => Promi
     )
 }
 
-const EMPTY_FORM: VaultMcpForm = { name: '', target: '', headers: [EMPTY_HEADER], env: [] }
+const EMPTY_FORM: VaultMcpForm = { name: '', target: '', headers: [EMPTY_HEADER], env: [], auth: NO_AUTH }
 
 const pairsOf = (record: Record<string, string>): Pair[] => Object.entries(record).map(([name, value]) => ({ name, value }))
 
@@ -93,6 +94,7 @@ function formOfPasted(server: ParsedMcpServer): VaultMcpForm {
         headers: headers.length > 0 ? headers : [EMPTY_HEADER],
         env: pairsOf(server.env),
         pasted: { text, url: server.url, transport: server.transport, command: server.command, args: server.args },
+        auth: headers.some(pair => pair.value) ? { ...NO_AUTH, mode: 'headers' } : NO_AUTH,
     }
 }
 
@@ -114,7 +116,13 @@ function secretsOf(form: VaultMcpForm): { headers: Pair[]; env: Pair[] } {
 
 function inputOf(form: VaultMcpForm) {
     const where = whereOf(form)
-    return { name: form.name.trim(), ...where, ...secretsOf(form), ...('command' in where && form.runsOn ? { runsOn: form.runsOn } : {}) }
+    const secrets = secretsOf(form)
+    const { auth } = form
+    if ('url' in where && auth && auth.mode !== 'headers') {
+        const keyed = keyedTarget(auth)
+        return { name: form.name.trim(), ...where, headers: keyed?.headers ?? [], query: keyed?.query ?? [], env: secrets.env }
+    }
+    return { name: form.name.trim(), ...where, ...secrets, ...('command' in where && form.runsOn ? { runsOn: form.runsOn } : {}) }
 }
 
 // A custom MCP server: an address (or a command the box starts) and, when it takes a key, the header
@@ -128,6 +136,7 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
     const paste = useMcpJsonPaste(EMPTY_FORM, formOfPasted)
     const { form, forms, updateForm } = paste
     const check = useVaultMcpTest()
+    const auth = form.auth ?? NO_AUTH
     // The entry kept after an outage.
     const keptAfterOutage = useRef<string | null>(null)
 
@@ -194,6 +203,13 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
                 onSecrets={editSecrets}
                 onRunsOn={runsOn => updateForm({ runsOn })}
                 onFieldPaste={paste.onFieldPaste}
+                auth={{
+                    value: auth,
+                    onChange: patch => {
+                        check.clearVerdict()
+                        updateForm({ auth: { ...auth, ...patch } })
+                    },
+                }}
                 belowTarget={<McpJsonPasteSlot paste={paste} idleLabel={tPaste('linkVault')} />}
             />
             {check.outage ? (

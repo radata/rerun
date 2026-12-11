@@ -44,7 +44,7 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
     const t = useTranslations('workspace.settings')
     const { workspace, refreshWorkspace } = useSession()
     const isAdmin = useIsWorkspaceAdmin()
-    const policy = usePublishPolicyDraft(!!workspace && !workspace.is_sandbox)
+    const policy = usePublishPolicyDraft(!!workspace)
     if (!workspace) return null
 
     const save = async (formData: FormData): Promise<ActionResult> => {
@@ -64,7 +64,7 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
     const extra = (
         <>
             {policyField}
-            {!workspace.is_sandbox && <DeleteWorkspaceField workspaceName={workspace.name} onOpenBilling={onClose} />}
+            <DeleteWorkspaceField workspaceName={workspace.name} onOpenBilling={onClose} />
         </>
     )
 

@@ -14,7 +14,7 @@
         "agentsFallBack": "{agents} will fall back to the workspace default model.",
         "automationsFallBack": "{count, plural, one {1 automation} other {# automations}} will fall back to the workspace default model.",
         "agentsAndAutomationsFallBack": "{agents} and {count, plural, one {1 automation} other {# automations}} will fall back to the workspace default model.",
-        "holdsDefault": "It holds the workspace default model, which is cleared: every coworker that picked none falls back to Rerun.",
+        "holdsDefault": "It holds the workspace default model, which is cleared: every coworker that picked none falls back to {brand}.",
         "nothingRuns": "The credential is removed. Nothing runs on it."
     },
     "list": {
@@ -29,8 +29,8 @@
         "apiKeysPitch": "Pay your provider directly, per token.",
         "addApiKey": "Add API key",
         "via": "Via {name}",
-        "creditsUsedUpPickModel": "Rerun credits are used up until they are back {backOn}, so coworkers with no model of their own are paused. Pick another model to keep them going.",
-        "creditsUsedUpAddSource": "Rerun credits are used up until they are back {backOn}, so coworkers with no model of their own are paused. Add a plan or an API key to keep them going.",
+        "creditsUsedUpPickModel": "{brand} credits are used up until they are back {backOn}, so coworkers with no model of their own are paused. Pick another model to keep them going.",
+        "creditsUsedUpAddSource": "{brand} credits are used up until they are back {backOn}, so coworkers with no model of their own are paused. Add a plan or an API key to keep them going.",
         "defaultBroken": "Coworkers with no model of their own are stopped. Fix {name} or pick another model.",
         "signInAgain": "Sign in again",
         "addKey": "Add key"
@@ -60,8 +60,8 @@
     "credit": {
         "title": "This month's credits",
         "percent": "{percent}%",
-        "usedUp": "Coworkers running on Rerun are paused until the credits are back {backOn}. Pick another default model to keep them going.",
-        "included": "Comes with your Rerun plan. No key, nothing to set up."
+        "usedUp": "Coworkers running on {brand} are paused until the credits are back {backOn}. Pick another default model to keep them going.",
+        "included": "Comes with your {brand} plan. No key, nothing to set up."
     },
     "reconnect": {
         "signInRejected": "This sign-in was rejected. Coworkers using it are stopped until you sign in again.",
@@ -139,7 +139,7 @@
     "claude": {
         "claudeTokenIsApiKey": "This is an Anthropic API key. Add it as an Anthropic (API) connection instead.",
         "claudeTokenIsCode": "That's the code from Claude. Click Get token first, then paste the code here.",
-        "approve": "Approve Rerun on Claude",
+        "approve": "Approve {brand} on Claude",
         "open": "Open Claude",
         "openAgain": "Open Claude again",
         "pasteStep": "Paste the code",
@@ -158,7 +158,7 @@
         "enterStep": "Enter the code on OpenAI",
         "copied": "Copied",
         "copyAdminMessage": "Copy a message for them",
-        "adminMessage": "Hi! Could you turn on \"Device code authorization for Codex\" in our ChatGPT workspace settings? I need it to connect my ChatGPT plan to Rerun.",
+        "adminMessage": "Hi! Could you turn on \"Device code authorization for Codex\" in our ChatGPT workspace settings? I need it to connect my ChatGPT plan to {brand}.",
         "copyCode": "Copy code",
         "openOpenAI": "Open OpenAI",
         "enterHint": "Enter it on OpenAI's page and approve. This screen picks it up on its own.",

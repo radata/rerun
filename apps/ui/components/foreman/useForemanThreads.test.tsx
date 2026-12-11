@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
-import type { Conversation } from '@rerun/contracts'
+import { THREAD_PAGE_SIZE, type Conversation } from '@rerun/contracts'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
+import { listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import type { SessionHistoryEntry } from '@rerun/contracts'
 import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
@@ -14,12 +16,15 @@ const account = vi.hoisted(() => ({ userId: 'ada' }))
 vi.mock('@/supabase/useRealtimeSubscription', () => ({ useRealtimeSubscription: vi.fn() }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ user: { id: account.userId }, workspace: { id: 7 } }) }))
 vi.mock('@/app/api/_actions/foreman-conversation.actions', () => ({ listForemanConversationsAction: vi.fn() }))
+vi.mock('@/app/api/_actions/session.actions', () => ({ listArchivedAgentSessionsAction: vi.fn(), listAgentThreadsAction: vi.fn(async () => null) }))
+vi.mock('@/hooks/useAgentThreads', () => ({ useAgentThreads: () => ({ feed: { threads: [], olderLeft: false, loadingOlder: false, olderFailed: false, loadOlder: async () => {}, retryOlder: () => {} }, refresh: () => {}, patch: () => {} }) }))
 
 function conversation(id: string, extra: Partial<Conversation> = {}): Conversation {
     return { id, agentId: 'foreman', engineSessionId: `engine-${id}`, title: id, status: 'idle', source: 'web', updatedAt: '2026-12-06T09:00:00Z', originAgentName: null, kind: 'thread', ...extra } as Conversation
 }
 
-const SHOWN = [conversation('general', { kind: 'general' }), conversation('thread-open'), conversation('thread-archived', { archivedAt: '2026-12-05T09:00:00Z' })]
+const SHOWN = [conversation('general', { kind: 'general' }), conversation('thread-open')]
+const ARCHIVED = { entries: [{ id: 'thread-archived', engineSessionId: 'engine-thread-archived', kind: 'thread', archivedAt: '2026-12-05T09:00:00Z' } as SessionHistoryEntry], total: 1 }
 const STORE = useForemanThreadsStore.getState()
 
 let root: Root | null = null
@@ -52,6 +57,7 @@ beforeEach(() => {
     useForemanThreadsStore.setState(STORE, true)
     vi.mocked(useRealtimeSubscription).mockClear()
     vi.mocked(listForemanConversationsAction).mockReset().mockResolvedValue(SHOWN)
+    vi.mocked(listArchivedAgentSessionsAction).mockReset().mockResolvedValue(ARCHIVED)
 })
 afterEach(() => {
     act(() => root?.unmount())
@@ -107,15 +113,46 @@ describe("a deleted session and the Chief of Staff's list", () => {
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(1)
     })
 
-    it('reads the list again when one of its threads goes', async () => {
+    it('reads the list again when one of its threads goes, and no longer shows it', async () => {
         await mount({ inbox: true })
         deleted('thread-open')
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(2)
+        // A page read before the deletion may still hold it.
+        expect(seen.inbox.threads).toEqual([])
     })
 
     it('reads the list again when one of its archived threads goes', async () => {
         await mount({ inbox: true })
         deleted('thread-archived')
         expect(listForemanConversationsAction).toHaveBeenCalledTimes(2)
+    })
+})
+
+describe("the Chief of Staff's list, its newest page", () => {
+    const minute = (m: number) => new Date(Date.UTC(2026, 11, 6, 9, m)).toISOString()
+    const page = (from: number, count: number) => Array.from({ length: count }, (_, i) => conversation(`t${from + i}`, { updatedAt: minute(59 - from - i) }))
+
+    it('reads the thread on screen with the newest page, and keeps it when the page is read again', async () => {
+        await mount({ column: true })
+        const first = page(0, THREAD_PAGE_SIZE)
+        const onScreen = conversation('far-back', { updatedAt: minute(1) })
+        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce([...first, onScreen])
+        act(() => useForemanThreadsStore.getState().show('far-back'))
+        await act(async () => vi.advanceTimersByTime(600))
+
+        expect(listForemanConversationsAction).toHaveBeenLastCalledWith(undefined, 'far-back')
+        expect(seen.column.threads.map(thread => thread.id)).toContain('far-back')
+
+        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce(first)
+        act(() => subscription().onUpdate?.())
+        await act(async () => vi.advanceTimersByTime(600))
+        expect(seen.column.threads.map(thread => thread.id)).toContain('far-back')
+    })
+
+    it('hides a thread of an older page once it is archived', async () => {
+        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce([...SHOWN, conversation('thread-archived', { updatedAt: '2026-12-01T09:00:00Z' })])
+        await mount({ column: true })
+        expect(seen.column.threads.map(thread => thread.id)).toEqual(['thread-open'])
+        expect(seen.column.archived.map(entry => entry.id)).toEqual(['thread-archived'])
     })
 })

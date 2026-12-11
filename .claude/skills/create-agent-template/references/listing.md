@@ -1,6 +1,6 @@
-# The template page (private draft)
+# The template page (draft in the admin editor)
 
-All in English. The page sells **a result**, and only promises what the captured agent really carries (declared apps, skill, schedule). Limits: `packages/contracts/src/template.ts` and `template-display.ts`.
+All in English, written in the admin editor (`/admin/templates`). The page sells **a result**, and only promises what the captured agent really carries (declared apps, skill, schedule). Limits: `packages/contracts/src/template.ts` and `template-display.ts`.
 
 ## `title` (≤ 50 characters, sets the slug forever)
 
@@ -9,7 +9,7 @@ Verb + object, 3 to 6 words, in Title Case. Literal test: "This agent will {titl
 - Good: `Create TikTok Carousels`, `Find Qualified B2B Leads`, `Copy Winning Competitor Ads`, `Triage Incoming Email`.
 - Bad: `Carousel Studio` (the agent's name), `TikTok Assistant`, `Lead Gen Copilot`, `Ad Monitor` (labels with no verb).
 
-The title is **independent of the agent's display name**. I have it validated in the brief, before `create_template`, because the slug can no longer be changed.
+The title is **independent of the agent's display name**. I have it validated in the brief, before **New template**, because the slug is derived from it.
 
 ## `tagline` (~160 characters, the card's subtitle)
 
@@ -65,18 +65,14 @@ The questions as people type them into Google, answers of 1 to 3 sentences, true
 - "How much does it cost to run?" Answer: runs consume Rerun credit; paid data, if on, consumes credit too: the agent says what each spend cost, and in chat it asks for approval before a large spend. I don't quote an amount and I never promise that every spend is approved.
 - "Can I use it for Instagram or LinkedIn too?" Shows the agent's openness.
 
-## `metaDescription` (120 to 155 characters, required at submission)
+## `metaDescription` (120 to 155 characters, required to publish)
 
 One SEO sentence with the main keyword at the start. I count the characters before sending.
 
-## Price
+## What I leave to the human
 
-`pricingModel: "free"`, `priceAmountCents: 0` unless the author explicitly asks (paid: 500 to 200,000 cents, `one_time` or `recurring`, Stripe to be set up by the author).
-
-## What the MCP cannot write
-
-`story`, `slug`, `status`, `featured`, `leadMagnet`, visibility, `ogImageUrl`. The lead magnet flag is set by an admin after publication; the story is done with `template-story <slug>` once the agents are captured.
+`status`, `featured`, `leadMagnet`, visibility, `ogImageUrl`. The lead magnet flag is set after publication; the story is done with `template-story <slug>` once the agents are captured.
 
 ## Image
 
-I don't generate one here. Submission does not require an image (the cards draw the board of the captured agents), but a cover sells better: I list it in `humanFollowUp` as recommended and I propose `rerun-image-from-agent-task` (prompt) then `add_template_image` (https URL, `cover: true`).
+I don't generate one here. Publishing does not require an image (the cards draw the board of the captured agents), but a cover sells better: I list it in `humanFollowUp` as recommended and I propose `rerun-image-from-agent-task` (prompt), then the image in the **Media** section of the admin editor (the first one is the cover).

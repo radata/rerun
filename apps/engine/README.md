@@ -42,7 +42,7 @@ plan.json                   the workspace plan the app last pushed
 brand.json                  the brand the machine runs under (name, color, icon), as the app last answered (Rerun until then)
 engine.key, hub.json        a paired server's own API key and the app it paired with
 update.log                  output of the self-updater
-config.env                  environment file of the systemd unit (release layout)
+config.env                  a link to /etc/rerun/config.env, the environment file of the systemd unit (release layout)
 agents/<id>/                one folder per coworker (below); agents/foreman/ is the Chief of Staff
 connections/<id>/           an AI provider credential: connection.json, .env (0600), .codex/
 connections/default.json    the connection and model a coworker with no pin of its own runs on
@@ -183,7 +183,10 @@ rerun update --artifact <url> --sha256 <hex> --commit <sha>
                                 Install a prebuilt release, migrate and restart the service
 rerun rollback                  Go back to the previous release and restart the service (kept
                                 for 5 minutes after an update, then removed)
-rerun install-layout            Write the launcher and the systemd units for the release layout
+rerun install-layout            Set the release layout as root: releases owned by root, config in /etc,
+                                launcher and systemd units
+rerun release <action>          What an update does as root to the releases: place, switch, prune,
+                                rollback, drop-previous, sweep-legacy
 rerun install-browser           Install Chromium for the browser tool
 rerun install-desktop           Install the window manager and VNC server behind the screen
 rerun install-pip               Install pip, so the coworkers can add the Python libraries they need
@@ -321,6 +324,19 @@ on start.
 
 The app attaches it to a workspace: the first one gets the engine of `docker-compose.yml`, any
 other is paired from Servers, in the workspace menu (see https://docs.rerun.build/self-host/servers).
+
+### What a coworker cannot break without sudo
+
+Under the release layout, everything the engine runs from belongs to root: `/opt/rerun` (`releases/`,
+`current`, `previous`) and its config, `/etc/rerun/config.env` (`root:rerun`, 0640, a link to it stays
+at `<data-dir>/config.env`). The service user writes only its data-dir and the empty-or-taken
+`/opt/rerun/reserve`. A coworker's `rm -rf /*` without sudo then loses the data-dir, but the engine
+starts again on its key and its address, and a backup can be restored onto it. The unit also sets
+`TMPDIR=/tmp`: unset, a `rm -rf $TMPDIR/*` is `rm -rf /*`. An update downloads as the service user
+into `/var/tmp`, then runs `rerun release place|switch|prune` through sudo; `rerun install-layout`
+runs itself through sudo and moves an older box to this layout at its first update onto it. Going back
+to a release from before this layout (the automatic rollback, `rerun rollback`, an older artifact) gives
+`/opt/rerun` back to the service user, whose updater writes it; the next update gives it to root again.
 
 ### The engine and what its coworkers start
 

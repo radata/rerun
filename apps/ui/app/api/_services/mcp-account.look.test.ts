@@ -5,7 +5,10 @@ import { patchAgent } from '@/lib/engine/client'
 
 import { AppError } from '@/lib/i18n/action-error'
 
-import { readAgentLook, renameAgent, setAgentLook, setAgentPicture } from './agent.service'
+import { fakeSupabase } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
+
+import { createAgent, readAgentLook, renameAgent, setAgentLook, setAgentPicture } from './agent.service'
 import { libraryImageOf } from './coworker-picture.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
@@ -154,5 +157,34 @@ describe('update_agent, the picture of a coworker of a white label workspace', (
     it('leaves the Chief of Staff’s picture to its agency', async () => {
         await expect(dispatchAccountTool(ACTOR, 'update_agent', { agentId: 'chief', imageId: TEAL.id })).rejects.toThrow(/white label/)
         expect(setAgentPicture).not.toHaveBeenCalled()
+    })
+})
+
+describe('create_agent, the picture of the new coworker', () => {
+    const TEAL = { id: 'base-contrast-teal', url: '/coworker-images/contrast/teal.webp' }
+
+    beforeEach(() => {
+        vi.clearAllMocks()
+        withServiceRole(fakeSupabase(table => (table === 'spaces' ? { data: [{ id: 'box-own', name: 'Sales' }] } : undefined)))
+        vi.mocked(createAgent).mockResolvedValue({ id: 'agent-new', name: 'Scout', handle: 'scout', disabled_at: null } as never)
+    })
+
+    // A strict model (OpenAI) has to fill every property, and its only "no image" is "" (RER-968).
+    it('creates it when a strict model sends imageId as an empty string', async () => {
+        vi.mocked(libraryImageOf).mockRejectedValue(new AppError('coworkerImagesWhiteLabelOnly'))
+
+        await expect(dispatchAccountTool(ACTOR, 'create_agent', { name: 'Scout', spaceId: 'box-own', imageId: '' })).resolves.toMatchObject({ agentId: 'agent-new' })
+
+        expect(libraryImageOf).not.toHaveBeenCalled()
+        expect(setAgentPicture).not.toHaveBeenCalled()
+    })
+
+    it('dresses it in an image of the library', async () => {
+        vi.mocked(libraryImageOf).mockResolvedValue(TEAL)
+
+        await dispatchAccountTool(ACTOR, 'create_agent', { name: 'Scout', spaceId: 'box-own', imageId: TEAL.id })
+
+        expect(libraryImageOf).toHaveBeenCalledWith(7, TEAL.id)
+        expect(setAgentPicture).toHaveBeenCalledWith('agent-new', { image: TEAL })
     })
 })

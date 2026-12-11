@@ -5,11 +5,10 @@ export const BUDGET_NOTICE_WINDOW_MS = 24 * 60 * 60_000
 
 export type BudgetNoticeDecision = { insert: boolean; email: boolean }
 
-// One notice per workspace per window, and a sandbox never gets the email side: its in-app row is
-// enough for the expert working in it.
-export function decideBudgetNotice({ recentNoticeExists, isSandbox }: { recentNoticeExists: boolean; isSandbox: boolean }): BudgetNoticeDecision {
+// One notice per workspace per window, sent by email with it.
+export function decideBudgetNotice({ recentNoticeExists }: { recentNoticeExists: boolean }): BudgetNoticeDecision {
     const insert = !recentNoticeExists
-    return { insert, email: insert && !isSandbox }
+    return { insert, email: insert }
 }
 
 // The first failing run that arms the engine's budget latch (and each probe after it) still arrives

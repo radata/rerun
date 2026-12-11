@@ -25,7 +25,7 @@
         "faq": {
             "1": {
                 "question": "Toutes ces fonctionnalités sont-elles dans une seule offre ?",
-                "answer": "Oui. Pro inclut chaque fonctionnalité de cette page, avec des Coworkers et des places illimités et {monthlyCredits} crédits Rerun par mois. Seuls LinkedIn Pro, WhatsApp Pro, les crédits supplémentaires et les templates à prix propre se facturent à part."
+                "answer": "Oui. Pro inclut chaque fonctionnalité de cette page, avec des Coworkers et des places illimités et {monthlyCredits} crédits Rerun par mois. Seuls LinkedIn Pro, WhatsApp Pro et les crédits supplémentaires se facturent à part."
             },
             "2": {
                 "question": "Puis-je les essayer avant de payer ?",

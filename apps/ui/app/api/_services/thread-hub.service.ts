@@ -5,7 +5,8 @@ import { asString, requireString } from '@/lib/mcp/args'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { resolveAgentTarget } from './chat.service'
-import { adoptEngineSession, archiveConversation, listAgentSessions } from './conversation.service'
+import { adoptEngineSession, archiveConversation } from './conversation.service'
+import { listAgentSessions } from './session-history.service'
 
 const THREAD_TOOLS = new Set(['list_threads', 'archive_thread'])
 

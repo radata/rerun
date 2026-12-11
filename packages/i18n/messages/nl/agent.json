@@ -30,10 +30,6 @@
         "title": "Threads",
         "newThread": "Nieuwe thread",
         "close": "Sluiten",
-        "filters": {
-            "all": "Alle",
-            "needs": "Wacht op jou"
-        },
         "places": {
             "needsYou": "Wacht op jou",
             "chats": "Chats",
@@ -51,6 +47,7 @@
         "emptyChats": "Nog geen chat.",
         "emptyThreads": "Nog geen thread.",
         "running": "Bezig",
+        "notOpened": "Nog niet geopend",
         "startedBy": "Gestart door {name}",
         "moreFor": "Meer voor {title}",
         "loadOlderFailed": "Oudere threads laden mislukt. Probeer het opnieuw",
@@ -105,16 +102,15 @@
             "monitoring": "Monitoring",
             "logs": "Logs",
             "settings": "Algemeen",
-            "tools": "Mogelijkheden",
-            "setup": "Installatie"
+            "tools": "Mogelijkheden"
         }
     },
     "openChatsTabs": {
         "closeTab": "{title} sluiten",
         "closeTabMenu": "Tabblad sluiten",
+        "closeOtherTabs": "Andere tabbladen sluiten",
         "newThread": "Nieuwe thread",
-        "general": "Algemeen",
-        "moreTabs": "{count, plural, one {# andere open thread} other {# andere open threads}}"
+        "general": "Algemeen"
     },
     "resumeChat": {
         "continue": "<verb>Verder met</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "Logs",
             "description": "Activiteit en logs van runs"
         },
-        "setup": {
-            "label": "Installatie",
-            "description": "Wat deze coworker doet als iemand hem voor het eerst installeert"
-        },
         "settings": {
             "label": "Instellingen",
             "description": "Deze coworker instellen"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "Werk je betaling bij en {name} gaat precies verder waar hij stopte.",
             "updatePayment": "Betaling bijwerken",
             "subscribe": "Abonneren om te herstellen"
-        },
-        "sandboxArchived": {
-            "title": "{name} is gearchiveerd met je sandbox",
-            "requestReactivation": "Vraag een heractivering aan vanaf het bord en {name} gaat precies verder waar hij stopte."
         },
         "restoring": {
             "title": "{name} is onderweg terug",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "Deze coworker is nog niet ingesteld",
         "setUp": "Instellen"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Kon de engine van deze coworker niet bereiken.",
-        "saveFailed": "Opslaan mislukt",
-        "intro": "Een kopie van deze agent komt aan op het account van iemand anders, zonder inloggegevens en zonder koppelingen. Deze instructies voert hij zelf uit, de eerste keer dat die persoon hem opent.",
-        "saved": "Opgeslagen",
-        "saving": "Opslaan...",
-        "save": "Opslaan"
     },
     "agentPanelSettings": {
         "unreachable": "Kon de engine van deze coworker niet bereiken.",
@@ -1219,7 +1199,7 @@
             "description": "Elke run van je coworker wordt hier vastgelegd, zodat je stap voor stap kunt zien wat hij deed en waarom."
         },
         "tokens": "{total} tokens",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "{total} naar cache geschreven",
         "stepCount": "{count, plural, one {# stap} other {# stappen}}",
         "step": "Stap {number}",
         "noSteps": "Geen stappen vastgelegd voor deze run.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "De gebruiker wil beknopte antwoorden.",
             "kindPlaceholder": "soort (bijv. voorkeur)",
             "tagsPlaceholder": "tags, komma,gescheiden",
-            "save": "Herinnering opslaan"
+            "save": "Herinnering opslaan",
+            "tooLong": "{count, number} / {max, number} tekens. Verdeel deze tekst over meerdere herinneringen."
         },
         "empty": {
             "noMatches": "Geen resultaten",

@@ -1,7 +1,6 @@
 {
     "loading": "Đang tải...",
     "signIn": "Đăng nhập",
-    "purchaseCancelled": "Đã hủy giao dịch mua",
     "help": {
         "label": "Trợ giúp",
         "contactSupport": "Liên hệ hỗ trợ"
@@ -47,30 +46,14 @@
         "resize": "Đổi kích thước bảng"
     },
     "paused": {
-        "title": "Workspace đã tạm dừng.",
         "paymentFailed": "Thanh toán thất bại, workspace đã tạm dừng.",
-        "saved": "Các coworker và dữ liệu của bạn đã được lưu.",
         "savedUntil": "Các coworker và dữ liệu của bạn được lưu đến {date}.",
-        "updatePayment": "Cập nhật thanh toán",
-        "subscribe": "Đăng ký để khôi phục"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox đã được lưu trữ sau 30 ngày không dùng.",
-        "requested": "Đã yêu cầu kích hoạt lại.",
-        "declined": "Yêu cầu kích hoạt lại bị từ chối.",
-        "declinedHint": "Hãy liên hệ chúng tôi nếu bạn cho rằng đây là nhầm lẫn.",
-        "savedUntil": "Các coworker và dữ liệu của bạn được lưu đến {date}.",
-        "expired": "Dữ liệu đã lưu đã hết hạn, việc kích hoạt lại sẽ bắt đầu từ một sandbox trống.",
-        "requestedReason": "Chúng tôi đang xem xét yêu cầu của bạn",
-        "request": "Yêu cầu kích hoạt lại"
+        "updatePayment": "Cập nhật thanh toán"
     },
     "restoring": {
-        "title": "Đang khôi phục workspace của bạn…",
-        "waitingApproved": "Đã duyệt kích hoạt lại, bạn đang đứng đầu hàng chờ.",
         "waitingPaid": "Đã nhận thanh toán, bạn đang đứng đầu hàng chờ.",
         "waitingHint": "Nó sẽ tự quay lại trong vài phút.",
         "failed": "Việc khôi phục của bạn cần chúng tôi kiểm tra.",
-        "failedApproved": "Chúng tôi đã được báo và đang khôi phục sandbox của bạn thủ công.",
         "failedPaid": "Đã nhận thanh toán. Chúng tôi đã được báo và đang khôi phục workspace của bạn thủ công.",
         "steps": {
             "machine": "Đã gán máy",
@@ -83,7 +66,6 @@
         "defaultName": "Workspace",
         "rename": "Đổi tên workspace",
         "summary": {
-            "sandbox": "Sandbox chuyên gia",
             "seats": "{count, plural, other {# chỗ}}",
             "unlimitedSeats": "không giới hạn chỗ",
             "limits": "{agents} coworker · {seats}",
@@ -113,13 +95,6 @@
         "inviteFriends": "Mời bạn bè",
         "freeMonth": "Tháng miễn phí",
         "newWorkspace": "Workspace mới",
-        "templates": "Mẫu",
-        "myTemplates": "Mẫu của tôi",
-        "newTemplate": "Mẫu mới",
-        "expert": "Chuyên gia",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Đang chuẩn bị sandbox…",
-        "publicProfile": "Hồ sơ công khai",
         "admin": "Quản trị",
         "adminPanel": "Bảng quản trị",
         "account": "Tài khoản",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "Trung tâm điều khiển",
         "description": "{named, select, yes {Chuyển nhanh đến một coworker, một cài đặt hoặc một cuộc trò chuyện, hoặc hỏi {name}.} other {Chuyển nhanh đến một coworker, một cài đặt hoặc một cuộc trò chuyện, hoặc hỏi Chief of Staff của bạn.}}",
+        "descriptionWithoutAssistant": "Chuyển đến một coworker, một cài đặt hoặc một cuộc trò chuyện.",
         "back": "Quay lại",
         "askRerun": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff của bạn}}",
         "quotedQuery": "“{query}”",
@@ -383,5 +359,44 @@
             "display": "Hiển thị",
             "desktop": "Ứng dụng máy tính"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Đang sao lưu hằng đêm",
+            "description": "Các coworker đang ngủ trong lúc dữ liệu được lưu."
+        },
+        "updating": {
+            "title": "Đang cập nhật máy của bạn",
+            "description": "Các coworker nhận engine mới nhất."
+        },
+        "restarting": {
+            "title": "Đang khởi động lại máy của bạn",
+            "description": "Các coworker sẽ thức dậy ngay."
+        },
+        "archived": {
+            "title": "Máy của bạn đã được lưu trữ",
+            "description": "Các coworker và dữ liệu của họ vẫn an toàn. Kích hoạt lại máy để đánh thức họ."
+        },
+        "restoring": {
+            "title": "Đang kích hoạt lại máy của bạn",
+            "description": "Dữ liệu quay lại, rồi các coworker thức dậy."
+        },
+        "back": {
+            "title": "Máy của bạn đã hoạt động lại",
+            "description": "Các coworker đã thức dậy."
+        },
+        "eta": "Sẽ hoạt động lại sau khoảng {minutes, plural, other {# phút}}",
+        "etaSoon": "Sắp hoạt động lại",
+        "etaUnknown": "Sẽ hoạt động lại trong vài phút",
+        "reactivate": "Kích hoạt lại",
+        "tile": {
+            "backup": "Đang ngủ khi sao lưu",
+            "updating": "Đang ngủ khi cập nhật",
+            "restarting": "Đang thức dậy sau khi khởi động lại",
+            "archived": "Được lưu trữ cùng máy",
+            "restoring": "Đang thức dậy"
+        },
+        "modelWaiting": "Đang chờ máy",
+        "composer": "Bạn có thể gửi tin nhắn khi máy hoạt động lại."
     }
 }

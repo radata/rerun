@@ -25,6 +25,15 @@ export async function organizationOfHost(_address: { kind: 'organization'; slug:
     return null
 }
 
+// Nobody has a pages domain of their own: every page goes under the instance's publish host.
+export async function pagesHostOfWorkspace(_workspaceId: number): Promise<string | null> {
+    return null
+}
+
+export async function organizationOfPagesHost(_hostname: string): Promise<{ organizationId: string; slug: string } | null> {
+    return null
+}
+
 // Whether the edge may get a certificate for a name.
 export async function isServedHostname(_hostname: string): Promise<boolean> {
     return false

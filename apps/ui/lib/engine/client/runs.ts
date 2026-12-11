@@ -1,4 +1,14 @@
-import { auditEventsResponseSchema, usageRunsResponseSchema, type AuditEventInput, type AuditEventsResponse, type UsageRunsQuery, type UsageRunsResponse } from '@rerun/contracts'
+import {
+    auditEventsResponseSchema,
+    engineRewindSchema,
+    usageRunsResponseSchema,
+    type AuditEventInput,
+    type AuditEventsResponse,
+    type EngineRewind,
+    type EngineRewindQuery,
+    type UsageRunsQuery,
+    type UsageRunsResponse,
+} from '@rerun/contracts'
 
 import {
     engineRunDetailSchema,
@@ -64,6 +74,15 @@ export async function getAgentUsage(conn: EngineConnection, agentId: string, ran
 export async function listUsageRuns(conn: EngineConnection, query: UsageRunsQuery, engineAgentIds?: string[]): Promise<UsageRunsResponse> {
     const qs = new URLSearchParams({ from: query.from, to: query.to, ...(query.since ? { since: query.since } : {}), ...(engineAgentIds ? { agents: engineAgentIds.join(',') } : {}) })
     return request(conn, `/usage/runs?${qs}`, { method: 'GET' }, d => usageRunsResponseSchema.parse(d))
+}
+
+// A year of a busy machine is a lot of rows to add up: the Rewind waits longer than a usual call.
+const REWIND_TIMEOUT_MS = 45_000
+
+// What every coworker of the machine did in a window, for the yearly Rewind.
+export async function readEngineRewind(conn: EngineConnection, query: EngineRewindQuery): Promise<EngineRewind> {
+    const qs = new URLSearchParams({ from: query.from, to: query.to })
+    return request(conn, `/rewind?${qs}`, { method: 'GET', signal: AbortSignal.timeout(REWIND_TIMEOUT_MS) }, d => engineRewindSchema.parse(d))
 }
 
 // One line of the workspace's audit log, written where the action happened.

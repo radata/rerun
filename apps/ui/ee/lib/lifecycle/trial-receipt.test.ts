@@ -14,7 +14,7 @@ type Tables = { workspaces?: SupabaseResult; workspace_members?: SupabaseResult;
 
 function database(overrides: Tables = {}) {
     const tables: Tables = {
-        workspaces: { data: { id: 1, name: 'Acme', is_sandbox: false } },
+        workspaces: { data: { id: 1, name: 'Acme' } },
         workspace_members: { data: [{ user_id: 'owner' }] },
         users: { data: { id: 'owner', email_notification_prefs: null } },
         lifecycle_emails: {},
@@ -69,17 +69,9 @@ describe('sendTrialStartedReceipt', () => {
         expect(sendTrialStartedEmail).not.toHaveBeenCalled()
     })
 
-    it('skips a sandbox', async () => {
-        const db = database({ workspaces: { data: { id: 1, name: 'Sandbox', is_sandbox: true } } })
-
-        await receipt(db)
-
-        expect(db.writes('lifecycle_emails')).toEqual([])
-        expect(sendTrialStartedEmail).not.toHaveBeenCalled()
-    })
 
     it('skips a workspace an organization runs', async () => {
-        await receipt(database({ workspaces: { data: { id: 1, name: 'Acme', is_sandbox: false, organization_id: 'org-nordlys' } } }))
+        await receipt(database({ workspaces: { data: { id: 1, name: 'Acme', organization_id: 'org-nordlys' } } }))
         expect(sendTrialStartedEmail).not.toHaveBeenCalled()
     })
 

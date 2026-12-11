@@ -1,6 +1,7 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
+import { useBrand } from '@/components/brand/BrandProvider'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, hasChiefOfStaff, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
@@ -90,18 +91,7 @@ export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChang
                     busy={busy}
                 />
 
-                {entry.envKeys.length > 0 && (
-                    <Group title={t('detail.variables')}>
-                        <div className="flex flex-wrap gap-1.5">
-                            {entry.envKeys.map(key => (
-                                <code key={key} className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
-                                    {key}
-                                </code>
-                            ))}
-                        </div>
-                    </Group>
-                )}
-
+                {entry.envKeys.length > 0 && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
             </PanelScroller>
             <div className="flex shrink-0 justify-end border-t px-4 py-3">
                 <DeleteEntry entry={entry} isAdmin={listing.isAdmin} onDeleted={deleted} />
@@ -254,9 +244,10 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
     const t = useTranslations('vault')
     const errorText = useErrorText()
 
-    // The one coworker that uses the entry, or else the Chief of Staff, picks the app up in its browser.
+    // The one coworker that uses the entry, or else the Chief of Staff where there is one, picks the app up in its browser.
     const coworkers = entry.coworkers.filter(coworker => coworker.id !== FOREMAN_AGENT_ID)
     const helper = coworkers.length === 1 ? coworkers[0] : null
+    const chiefOfStaff = hasChiefOfStaff(useBrand())
     const askHelper = async (prompt: string) => {
         if (!helper) {
             useWorkspaceSettingsStore.getState().setPanel(null)
@@ -311,7 +302,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                         agentId=""
                         vaultItemId={entry.id}
                         serverName={entry.oauth.serverName}
-                        askCoworker={{ app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) }}
+                        askCoworker={helper || chiefOfStaff ? { app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) } : undefined}
                         onAuthorized={async () => {
                             await markVaultEntryAuthorizedAction(entry.id)
                             onSignIn(null)
@@ -344,7 +335,59 @@ function BrokeredSignIn({ entry, popup, onSignIn, onChanged }: { entry: VaultEnt
     return entry.managed ? <ManagedConnect {...connect} provider={entry.managed.provider} serverName={entry.managed.serverName} /> : <ComposioConnect {...connect} />
 }
 
-// The install form of the entry's app, filled in again: its sign-in methods come from the catalog.
+// A catalog app connected with a key: nothing signs it in again, so its form typed anew is how a
+// wrong or expired key is changed, for every coworker using it, the entry and its variables kept.
+const changesCredentials = (entry: VaultEntryView) => entry.kind === 'service' && !!entry.slug && entry.status === 'active' && !entry.oauth && !entry.managed && !entry.composio && !entry.app
+
+function VariablesGroup({ entry, onChanged, onTestChange }: { entry: VaultEntryView; onChanged: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }) {
+    const t = useTranslations('vault')
+    const tCommon = useTranslations('common')
+    const [editing, setEditing] = useState(false)
+    const [testing, setTesting] = useState(false)
+    const reason = changeReason(entry, t)
+    // Whatever was sent may already have changed the entry: closing reads it again.
+    const cancel = async () => {
+        setEditing(false)
+        onTestChange(null)
+        await onChanged()
+    }
+    const change = changesCredentials(entry) && (
+        <TooltipDisabledReason reason={reason} className="shrink-0">
+            <Button size="xs" variant="outline" disabled={!!reason || testing} onClick={editing ? () => void cancel() : () => setEditing(true)}>
+                {editing ? tCommon('cancel') : t('detail.changeCredentials')}
+            </Button>
+        </TooltipDisabledReason>
+    )
+    // A key the app refuses is not kept: the hub empties the entry, which then shows as not set up.
+    const report = (state: ConnectionTestState | null) => {
+        setTesting(state?.phase === 'testing')
+        onTestChange(state)
+        if (state?.phase === 'done' && state.problem && state.problem !== 'outage') void onChanged()
+    }
+    const done = async () => {
+        setEditing(false)
+        await onChanged()
+    }
+    return (
+        <Group title={t('detail.variables')} addMenu={change || undefined}>
+            <div className="flex flex-wrap gap-1.5">
+                {entry.envKeys.map(key => (
+                    <code key={key} className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
+                        {key}
+                    </code>
+                ))}
+            </div>
+            {editing && (
+                <div className="pt-2">
+                    <SetupForm entry={entry} onDone={done} onTestChange={report} />
+                </div>
+            )}
+        </Group>
+    )
+}
+
+// The install form of the entry's app, filled in again with what the entry kept of it: its sign-in
+// methods come from the catalog.
 function SetupForm({ entry, onDone, onTestChange }: { entry: VaultEntryView; onDone: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }) {
     const [methods, setMethods] = useState<AuthMethodSummary[] | null>(null)
     const driver = useMemo(() => vaultSetupDriver({ itemId: entry.id, agentIds: [], onItem: () => {} }, entry.name), [entry.id, entry.name])
@@ -362,7 +405,7 @@ function SetupForm({ entry, onDone, onTestChange }: { entry: VaultEntryView; onD
     if (!methods || methods.length === 0) return null
     return (
         <ServiceSetupDriverProvider value={driver}>
-            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} authMethods={methods} initialMethodId={entry.authMethodId} onTestChange={onTestChange} onInstalled={() => void onDone()} />
+            <ServiceConfigForm vault agentId="" slug={entry.slug ?? ''} instanceKey={entry.id} name={entry.name} authMethods={methods} initialMethodId={entry.authMethodId} initialValues={entry.config} onTestChange={onTestChange} onInstalled={() => void onDone()} />
         </ServiceSetupDriverProvider>
     )
 }

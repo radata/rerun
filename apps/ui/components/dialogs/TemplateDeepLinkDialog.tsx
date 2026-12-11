@@ -48,7 +48,7 @@ export function TemplateDeepLinkDialog({ slug }: { slug: string }) {
                         <DialogTitle>{template ? t('titleNamed', { title: template.title }) : t('title')}</DialogTitle>
                         <DialogDescription>{t('description')}</DialogDescription>
                     </DialogHeader>
-                    {template ? <TemplateDetailPanel template={template} showStatus={isAdmin || template.isMine} onImported={closeLink} /> : <TemplateDetailSkeleton />}
+                    {template ? <TemplateDetailPanel template={template} showStatus={isAdmin} onImported={closeLink} /> : <TemplateDetailSkeleton />}
                 </div>
             </DialogContent>
         </Dialog>
@@ -68,7 +68,7 @@ function TemplateDetailSkeleton() {
                         <Skeleton className="h-3 w-full" />
                     </div>
                     <div className="flex flex-col gap-2.5 rounded-lg border border-border/60 bg-muted/30 p-3">
-                        {['price', 'agents', 'connectors', 'setup', 'category'].map(row => (
+                        {['agents', 'connectors', 'setup', 'category'].map(row => (
                             <div key={row} className="flex items-center justify-between gap-4">
                                 <Skeleton className="h-3 w-16" />
                                 <Skeleton className="h-3 w-10" />

@@ -152,6 +152,11 @@ describe('classifyProviderError', () => {
         expect(classifyProviderError('google', apiError({ statusCode: 400, message: 'Invalid API key' }))).toBe(RUN_ERROR_CODES.unauthorized)
     })
 
+    // Codex's app-server refuses a turn over 1,048,576 characters, here a 5 MB memory recalled into it (RER-983).
+    it('reads Codex refusing an oversized turn as a full context', () => {
+        expect(classifyProviderError('codex', new Error('JSON-RPC error -32602: Input exceeds the maximum length of 1048576 characters.'))).toBe(RUN_ERROR_CODES.contextWindow)
+    })
+
     it('reads an error event of the OpenAI Responses stream', () => {
         expect(classifyProviderError('openai', openAiStreamError('model_not_found', MODEL_NOT_FOUND))).toBe(RUN_ERROR_CODES.modelNotInPlan)
     })

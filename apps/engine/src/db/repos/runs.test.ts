@@ -57,6 +57,13 @@ describe('run lifecycle', () => {
         expect(JSON.parse(run!.usageJson!)).toEqual(usage)
     })
 
+    it('keeps what the run wrote into the prompt cache beside what it read from it', async () => {
+        await startRun('life', 's1', 'r-cache')
+        await finishRun('life', 'r-cache', { inputTokens: 138_000, outputTokens: 900, cachedInputTokens: 118_000, inputTokenDetails: { cacheWriteTokens: 4_200 } }, 5)
+
+        expect(await getRun('life', 'r-cache')).toMatchObject({ inputTokens: 138_000, cachedInputTokens: 118_000, cacheWriteTokens: 4_200 })
+    })
+
     it('folds the context occupancy into the usage json', async () => {
         await startRun('life', 's1', 'r-ctx')
         const context = { usedTokens: 5000, windowTokens: 200000 }

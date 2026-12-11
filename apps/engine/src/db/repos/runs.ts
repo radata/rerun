@@ -94,6 +94,7 @@ export async function startRun(agentId: string, sessionId: string, id: string = 
         cachedInputTokens: null,
         reasoningTokens: null,
         totalTokens: null,
+        cacheWriteTokens: null,
         starterKind: null,
         starterId: null,
         startedAt: nowIso(),
@@ -145,7 +146,7 @@ export async function bumpRunStep(agentId: string, id: string, stepCount: number
     await db.update(runs).set({ stepCount }).where(eq(runs.id, id))
 }
 
-type UsageTokens = { inputTokens?: number; outputTokens?: number; totalTokens?: number; reasoningTokens?: number; cachedInputTokens?: number }
+type UsageTokens = { inputTokens?: number; outputTokens?: number; totalTokens?: number; reasoningTokens?: number; cachedInputTokens?: number; inputTokenDetails?: { cacheWriteTokens?: number } }
 
 export async function finishRun(agentId: string, id: string, usage: UsageTokens | null | undefined, stepCount: number, costMicros: number | null = null, context?: ContextOccupancy): Promise<void> {
     const { db } = await getSystemDb(agentId)
@@ -160,6 +161,7 @@ export async function finishRun(agentId: string, id: string, usage: UsageTokens 
         cachedInputTokens: usage?.cachedInputTokens ?? null,
         reasoningTokens: usage?.reasoningTokens ?? null,
         totalTokens: usage?.totalTokens ?? null,
+        cacheWriteTokens: usage?.inputTokenDetails?.cacheWriteTokens ?? null,
     }).where(eq(runs.id, id))
 }
 

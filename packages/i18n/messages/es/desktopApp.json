@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "No se puede conectar con Rerun",
+        "title": "No se puede conectar con {brand}",
         "body": "Revisa tu conexión. La app vuelve a conectarse a {host} sola.",
         "unavailable": "{host} no responde en este momento. La app lo vuelve a intentar sola.",
         "retry": "Reintentar"
     },
     "incompatible": {
-        "title": "Actualiza Rerun para continuar",
+        "title": "Actualiza {brand} para continuar",
         "body": "Esta versión de la app es demasiado antigua para {host}.",
         "download": "Descargar la última versión",
         "downloading": "Descargando la actualización… {percent} %",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "Estás al día",
-        "upToDateDetail": "Rerun {version} es la última versión.",
+        "upToDateDetail": "{brand} {version} es la última versión.",
         "failed": "No se pudieron buscar actualizaciones",
-        "readyToInstall": "Rerun {version} está listo para instalarse",
+        "readyToInstall": "{brand} {version} está listo para instalarse",
         "readyDetail": "La app se reinicia para terminar la actualización.",
         "restartNow": "Reiniciar ahora",
         "later": "Más tarde"
@@ -122,7 +122,7 @@
         "pause": "Pausar los coworkers en esta computadora",
         "resume": "Reanudar los coworkers en esta computadora",
         "quitWithJobs": "{count, plural, one {Un trabajo de un coworker se está ejecutando en esta computadora} other {# trabajos de coworkers se están ejecutando en esta computadora}}",
-        "quitWithJobsDetail": "Salir de Rerun lo detiene. Cierra la ventana para que siga.",
+        "quitWithJobsDetail": "Salir de {brand} lo detiene. Cierra la ventana para que siga.",
         "quitAnyway": "Salir de todos modos",
         "keepRunning": "Seguir ejecutando"
     },

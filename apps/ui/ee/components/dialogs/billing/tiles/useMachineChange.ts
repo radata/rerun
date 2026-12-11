@@ -7,7 +7,7 @@ import { runPlanChange } from '@/ee/lib/billing/plan-payment'
 import { MACHINE_SIZES, MAX_STORAGE_PACKS, compareMachineSizes, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useBillingStore } from '@/stores/billing.store'
-import { fitsOnDisk, type MachineReading } from '@rerun/contracts'
+import { fitsOnDisk, isMachineResizing, type MachineReading } from '@rerun/contracts'
 
 import { usePlanQuote } from '../usePlanQuote'
 import { planBillCents } from './account'
@@ -75,7 +75,7 @@ export function useMachineChange({ state, onDone, draft, onDraft }: Pick<PanelPr
     const shrinks = sizeChange < 0 || targetDisk < heldDisk
     const startsPro = trial && changed
     const pending = state.pendingDowngrade.machine_size !== undefined || state.pendingDowngrade.storage_packs !== undefined
-    const resizing = !pending && !!machine && (machine.size !== held.machineSize || machine.diskGib < heldDisk)
+    const resizing = !pending && isMachineResizing(machine, held.machineSize, heldDisk)
     const needsCard = !state.hasPaymentMethod
 
     // A trial's charge is the whole new plan, so its list price stands in while the preview is out; a

@@ -1,9 +1,9 @@
-import type { Conversation, GeneralThreadPage, SessionSource } from '@rerun/contracts'
+import { THREAD_PAGE_SIZE, type Conversation, type GeneralThreadPage, type SessionSource } from '@rerun/contracts'
 import { act, renderHook, waitFor } from '@testing-library/react-native'
 
 import { fetchGeneralThreads } from '@/api/chat'
 
-import { GENERAL_THREAD_PAGE, type ThreadFilter } from './general-threads'
+import type { ThreadFilter } from './general-threads'
 import { useGeneralThreads } from './useGeneralThreads'
 
 jest.mock('@/api/chat', () => ({ fetchGeneralThreads: jest.fn() }))
@@ -18,10 +18,10 @@ const conversation = (id: string, minute: number, source: SessionSource): Conver
 
 const hubThread = (id: string, minute: number, source: SessionSource): GeneralThreadPage['threads'][number] => ({ id, title: id, status: 'idle', source, createdAt: at(minute), updatedAt: at(minute), originAgentId: null, originAgentName: null, automationName: null, outcome: null, firstMessage: null })
 
-// More threads than a page: webhooks fill the list the screen holds, the older chats are on the hub only.
-const BUSY = Array.from({ length: GENERAL_THREAD_PAGE + 1 }, (_, index) => conversation(`w${index}`, 30 + index, 'trigger'))
+// A full page: webhooks fill the list the screen holds, the older chats are on the hub only.
+const BUSY = Array.from({ length: THREAD_PAGE_SIZE }, (_, index) => conversation(`w${index}`, 30 + index, 'trigger'))
 
-const renderFeed = (conversations: Conversation[], filter: ThreadFilter) => renderHook(({ filter }: { filter: ThreadFilter }) => useGeneralThreads(CALLER, 'a', conversations, filter), { initialProps: { filter } })
+const renderFeed = (conversations: Conversation[], filter: ThreadFilter) => renderHook(({ filter }: { filter: ThreadFilter }) => useGeneralThreads(CALLER, 'a', conversations, conversations.length < THREAD_PAGE_SIZE, filter), { initialProps: { filter } })
 
 describe('the threads of one place', () => {
     beforeEach(() => fetchPage.mockReset())
@@ -38,7 +38,7 @@ describe('the threads of one place', () => {
         fetchPage.mockResolvedValueOnce({ threads: [hubThread('c2', 2, 'dashboard'), hubThread('c1', 1, 'dashboard')], before: null })
         const { result } = await renderFeed(BUSY, { origin: 'chat' })
         await waitFor(() => expect(result.current.settled).toBe(true))
-        expect(fetchPage).toHaveBeenCalledWith(CALLER, 'a', at(30), 'chat', undefined)
+        expect(fetchPage).toHaveBeenCalledWith(CALLER, 'a', undefined, 'chat', undefined)
         expect(result.current.threads.map(thread => thread.id)).toEqual(['c2', 'c1'])
         expect(result.current.olderLeft).toBe(false)
     })
@@ -62,23 +62,64 @@ describe('the threads of one place', () => {
         await rerender({ filter: { routine: { name: 'Weekly leads', byTitle: false } } })
         await act(async () => answerChats({ threads: [hubThread('c1', 2, 'dashboard')], before: null }))
         await waitFor(() => expect(result.current.threads.map(thread => thread.id)).toEqual(['r1']))
-        expect(fetchPage).toHaveBeenLastCalledWith(CALLER, 'a', at(30), undefined, { name: 'Weekly leads', byTitle: false })
+        expect(fetchPage).toHaveBeenLastCalledWith(CALLER, 'a', undefined, undefined, { name: 'Weekly leads', byTitle: false })
     })
 
-    it('leave General as it was: its newest page, the older ones on demand, no origin asked', async () => {
-        const { result } = await renderFeed(BUSY, {})
-        expect(result.current.threads).toHaveLength(GENERAL_THREAD_PAGE)
-        expect(result.current.olderLeft).toBe(true)
-        expect(fetchPage).not.toHaveBeenCalled()
-    })
-
-    it('read the older runs of a routine from the oldest conversation the list holds, not through the ones it shows', async () => {
-        const runs = Array.from({ length: GENERAL_THREAD_PAGE + 1 }, (_, index) => ({ ...conversation(`r${index}`, 30 + index, 'schedule'), automationName: 'Weekly leads' }))
+    it('are, for a routine, its runs the list holds over the newest page the hub reads of them', async () => {
+        const runs = Array.from({ length: THREAD_PAGE_SIZE }, (_, index) => ({ ...conversation(`r${index}`, 30 + index, 'schedule'), automationName: 'Weekly leads' }))
         fetchPage.mockResolvedValueOnce({ threads: [{ ...hubThread('r-old', 2, 'schedule'), automationName: 'Weekly leads' }], before: null })
         const { result } = await renderFeed(runs, { routine: { name: 'Weekly leads', byTitle: false } })
         await waitFor(() => expect(result.current.settled).toBe(true))
-        expect(fetchPage).toHaveBeenCalledWith(CALLER, 'a', at(30), undefined, { name: 'Weekly leads', byTitle: false })
-        expect(result.current.threads.map(thread => thread.id)).toHaveLength(GENERAL_THREAD_PAGE + 2)
+        expect(fetchPage).toHaveBeenCalledWith(CALLER, 'a', undefined, undefined, { name: 'Weekly leads', byTitle: false })
+        expect(result.current.threads).toHaveLength(THREAD_PAGE_SIZE + 1)
         expect(result.current.threads.at(-1)?.id).toBe('r-old')
+    })
+
+    it('are, for General, its newest page by the time they were opened, with what the list knows of them over it', async () => {
+        const answered = { ...hubThread('w29', 59, 'trigger'), status: 'idle' as const }
+        fetchPage.mockResolvedValueOnce({ threads: [answered, hubThread('c1', 1, 'dashboard')], before: at(1) })
+        const busy = BUSY.map(item => (item.id === 'w29' ? { ...item, status: 'working' as const } : item))
+        const { result } = await renderFeed(busy, {})
+        await waitFor(() => expect(fetchPage).toHaveBeenCalledWith(CALLER, 'a', undefined, undefined, undefined))
+        await waitFor(() => expect(result.current.threads.at(-1)?.id).toBe('c1'))
+        expect(result.current.threads.find(thread => thread.id === 'w29')?.status).toBe('working')
+        expect(result.current.threads).toHaveLength(THREAD_PAGE_SIZE + 1)
+        expect(result.current.olderLeft).toBe(true)
+    })
+
+    it('are, for General, taken from the list alone when it holds every thread', async () => {
+        const { result } = await renderFeed([conversation('c1', 1, 'dashboard'), conversation('w1', 2, 'trigger')], {})
+        expect(result.current.threads.map(thread => thread.id)).toEqual(['w1', 'c1'])
+        expect(result.current.olderLeft).toBe(false)
+        expect(fetchPage).not.toHaveBeenCalled()
+    })
+})
+
+describe("the hub's pages of General", () => {
+    beforeEach(() => fetchPage.mockReset())
+
+    const renderList = (conversations: Conversation[]) => renderHook(({ conversations }: { conversations: Conversation[] }) => useGeneralThreads(CALLER, 'a', conversations, false), { initialProps: { conversations } })
+    const ids = (threads: { id: string }[]) => threads.map(thread => thread.id)
+
+    it('are read again from the newest when the list is: a thread gone since leaves', async () => {
+        fetchPage.mockResolvedValueOnce({ threads: [hubThread('gone', 20, 'dashboard'), hubThread('c10', 10, 'dashboard')], before: at(10) })
+        const { result, rerender } = await renderList(BUSY)
+        await waitFor(() => expect(ids(result.current.threads)).toContain('gone'))
+
+        fetchPage.mockResolvedValueOnce({ threads: [hubThread('c10', 10, 'dashboard')], before: at(10) })
+        await act(async () => rerender({ conversations: [...BUSY] }))
+        await waitFor(() => expect(ids(result.current.threads)).not.toContain('gone'))
+        expect(fetchPage).toHaveBeenLastCalledWith(CALLER, 'a', undefined, undefined, undefined)
+        expect(ids(result.current.threads)).toContain('c10')
+        expect(result.current.olderLeft).toBe(true)
+    })
+
+    it('let go of a thread archived from its own page', async () => {
+        fetchPage.mockResolvedValueOnce({ threads: [hubThread('c10', 10, 'dashboard')], before: at(10) })
+        const { result } = await renderList(BUSY)
+        await waitFor(() => expect(ids(result.current.threads)).toContain('c10'))
+
+        await act(async () => result.current.forget('c10'))
+        expect(ids(result.current.threads)).not.toContain('c10')
     })
 })

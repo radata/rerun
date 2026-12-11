@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "Responda abaixo ou",
-        "typeOnWeb": "Digite-a no Rerun na web, nunca neste chat.",
+        "typeOnWeb": "Digite-a no {brand} na web, nunca neste chat.",
         "needsYou": "{name} precisa de você"
     },
     "steps": {

@@ -2,11 +2,10 @@ import { FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { randomUUID } from 'expo-crypto'
 
+import type { Caller } from '@/api/client'
 import { fetchActiveRun, fetchConversationPage, fetchMessages, stopConversation, type PageQuery } from '@/api/chat'
 import type { FileOwner } from '@/api/files'
 import { stopForeman } from '@/api/foreman'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 // The transcript, or null `messages` when it is still the one named by the `etag` sent.
 export type TranscriptRead = { messages: UIMessage[] | null; etag: string | null; updatedAt: string | null }

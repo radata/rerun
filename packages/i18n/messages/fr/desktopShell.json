@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} est prêt",
+        "ready": "{brand} {version} est prêt",
         "description": "Redémarrez l’app pour utiliser la nouvelle version.",
         "restart": "Redémarrer"
     },
@@ -34,18 +34,18 @@
             "expired": "Ce code a expiré. Recommencez.",
             "invalid": "Ce code n’est pas valide. Recommencez.",
             "state-mismatch": "Cette connexion a été lancée depuis une autre fenêtre. Recommencez.",
-            "network": "Impossible de joindre Rerun. Vérifiez votre connexion.",
+            "network": "Impossible de joindre {brand}. Vérifiez votre connexion.",
             "cancelled": "La connexion a été annulée."
         }
     },
     "settings": {
         "openAtLogin": "Ouvrir à la connexion",
-        "openAtLoginMac": "Rerun démarre avec votre Mac, dans la barre des menus.",
-        "openAtLoginOther": "Rerun démarre avec votre ordinateur, dans la zone de notification.",
+        "openAtLoginMac": "{app} démarre avec votre Mac, dans la barre des menus.",
+        "openAtLoginOther": "{app} démarre avec votre ordinateur, dans la zone de notification.",
         "closeToTray": "Continuer après la fermeture",
-        "closeToTrayHint": "Fermer la fenêtre laisse Rerun dans la zone de notification, les notifications continuent d’arriver.",
+        "closeToTrayHint": "Fermer la fenêtre laisse {app} dans la zone de notification, les notifications continuent d’arriver.",
         "updates": "Mises à jour",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Recherche de mises à jour…",
         "downloading": "Téléchargement de la mise à jour… {percent} %",
         "updateFailed": "Impossible de rechercher les mises à jour.",
@@ -65,7 +65,7 @@
             "needsModifier": "Ajoutez une touche de modification, comme {key}",
             "reserved": "{keys} est utilisé par {owner, select, spotlight {Spotlight} finder {la recherche du Finder} inputSources {les sources de saisie} appSwitcher {le sélecteur d’apps} screenshot {les captures d’écran} windowMenu {le menu de la fenêtre} system {le système} other {toutes les apps}}",
             "taken": "{keys} est utilisé par une autre app",
-            "permission": "Autorisez Rerun dans Réglages Système, Confidentialité et sécurité, Accessibilité, puis tapez à nouveau deux fois sur {key}"
+            "permission": "Autorisez {app} dans Réglages Système, Confidentialité et sécurité, Accessibilité, puis tapez à nouveau deux fois sur {key}"
         },
         "quickAskVoice": "Question rapide vocale",
         "quickAskVoiceOn": "Parlez à votre Chief of Staff depuis n’importe quelle app.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "Vos coworkers au bord de l’écran, au-dessus de toutes les apps.",
         "links": "Ouvrir les liens",
         "linksHint": "Où s’ouvre un lien d’un chat. La connexion à une app passe toujours par votre navigateur.",
-        "linksInApp": "Dans Rerun",
+        "linksInApp": "Dans {brand}",
         "linksInBrowser": "Dans votre navigateur"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Envoyé à votre Chief of Staff",
         "nothingHeard": "Rien entendu. Maintenez Espace et parlez.",
         "transcriptionFailed": "Impossible de transcrire. Réessayez, ou tapez votre question.",
-        "micDeniedTitle": "Rerun ne vous entend pas",
-        "micDeniedBody": "Autorisez le micro pour Rerun dans les réglages du système.",
+        "micDeniedTitle": "{app} ne vous entend pas",
+        "micDeniedBody": "Autorisez le micro pour {app} dans les réglages du système.",
         "openSettings": "Ouvrir les réglages",
         "typeInstead": "Écrire plutôt",
         "toggleHint": "Entrée pour envoyer, Échap pour annuler",
-        "cancel": "Annuler"
+        "cancel": "Annuler",
+        "unavailable": "La question rapide n'est pas disponible dans ce workspace."
     },
     "server": {
         "otherServer": "Utiliser un autre serveur Rerun"
@@ -117,7 +118,7 @@
         "allNotifications": "Toutes les notifications",
         "allCoworkers": "Tous les coworkers",
         "nothingWaiting": "Rien ne vous attend.",
-        "openInRerun": "Ouvrir dans Rerun",
+        "openInRerun": "Ouvrir dans {brand}",
         "replyTo": "Répondre à {name}",
         "send": "Envoyer",
         "markRead": "Marquer comme lu",

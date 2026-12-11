@@ -168,7 +168,36 @@
             "confirm": "Reporniți"
         },
         "restarting": "Mașina repornește",
-        "summary": "{state}, disc {percent}%"
+        "summary": "{state}, disc {percent}%",
+        "size": {
+            "title": "Dimensiunea mașinii",
+            "description": "Pe ce rulează {name}: memorie, procesoare și disc.",
+            "rows": {
+                "organization": "Organizația dvs. plătește",
+                "machine": "Mașina"
+            },
+            "cost": {
+                "more": "{amount} în plus pe lună, de azi",
+                "less": "{amount} în minus pe lună, de la următoarea factură"
+            },
+            "grows": "Repornește o dată, în mai puțin de un minut",
+            "shrinks": "Se mută pe o mașină nouă, câteva minute indisponibilă",
+            "keeps": "Fișierele, coworkerii și conversațiile rămân.",
+            "move": "Treceți la {size}",
+            "tooFull": "Conține {used} GB, prea mult pentru {disk} GB.",
+            "resizing": "Se redimensionează, gata în câteva minute",
+            "changeSize": "Schimbați dimensiunea"
+        },
+        "perf": {
+            "title": "Mașină",
+            "now": "Acum",
+            "day": "Ultimele 24 de ore",
+            "overloaded": "Supraîncărcată {duration} în ultimele 24 de ore{count, plural, =0 {} one { · # sarcină eșuată} few { · # sarcini eșuate} other { · # de sarcini eșuate}}",
+            "calm": "Nicio supraîncărcare în ultimele 24 de ore",
+            "notRunning": "Cifrele apar după ce mașina pornește",
+            "ago": "Acum 24 h",
+            "nowTick": "Acum"
+        }
     },
     "danger": {
         "archive": "Arhivați",
@@ -335,13 +364,6 @@
             "name": "Numele imaginii",
             "namePlaceholder": "Nume",
             "remove": "Eliminați {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Afișat în fiecare spațiu de lucru pe care îl administrați.",
-            "chiefOfStaffInitials": "Fără imagine, afișează inițialele.",
-            "upload": "Încărcați",
-            "replace": "Înlocuiți",
-            "useInitials": "Folosiți inițialele",
             "problems": {
                 "type": "{name} nu este o imagine PNG, JPEG sau WebP.",
                 "tooLarge": "{name} depășește {max} MB."
@@ -401,6 +423,22 @@
             "records": "Adăugați aceste înregistrări acolo unde ați cumpărat domeniul",
             "seen": "Vedem că indică aici",
             "https": "Se deschide prin HTTPS"
+        },
+        "pages": {
+            "title": "Pagini publicate",
+            "add": "Folosiți domeniul dvs.",
+            "address": "pagina-dvs.{hostname}",
+            "shared": "Domeniu comun",
+            "own": "Domeniul dvs.",
+            "removeDescription": "Paginile revin la domeniul comun. Linkurile lor de pe domeniul dvs. nu vor mai funcționa.",
+            "dialog": {
+                "title": "Publicați paginile pe domeniul dvs.",
+                "description": "Fiecare pagină publicată de clienții dvs. primește propria adresă pe acest domeniu.",
+                "domain": "Domeniu",
+                "invalid": "Introduceți un domeniu care începe cu pages., de exemplu pages.acme.com",
+                "apex": "Folosiți un subdomeniu, de exemplu pages.{hostname}",
+                "submit": "Adăugați domeniul"
+            }
         },
         "email": {
             "title": "E-mailuri",
@@ -567,7 +605,6 @@
         "admin": "Administrator",
         "search": "Căutare",
         "inbox": "Inbox",
-        "chief": "Chief of Staff",
         "credits": "Credite",
         "creditsLeft": "Rămas: {amount}",
         "tier": "Echilibrat",
@@ -581,7 +618,6 @@
         "optionSmall": "Celor 38 de echipe mici",
         "optionHiring": "Celor 7 care angajează",
         "lines": {
-            "chief": "Verificarea de dimineață este gata.",
             "nova": "Ciorna este gata: 900 de cuvinte, trei secțiuni.",
             "ledger": "Facturile din octombrie",
             "pulse": "Aprobați prospecții din Cluj",
@@ -731,6 +767,8 @@
         "monthly": "{amount} pe lună",
         "perWorkspace": "{amount} per spațiu de lucru, fără taxe",
         "perWorkspaceAndApps": "{workspace} per spațiu de lucru și {apps} pentru Aplicații Pro, fără taxe",
+        "perWorkspaceAndMachines": "{workspace} per spațiu de lucru și {machines} pentru mașini mai mari, fără taxe",
+        "perWorkspaceAppsAndMachines": "{workspace} per spațiu de lucru, {apps} pentru Aplicații Pro și {machines} pentru mașini mai mari, fără taxe",
         "renews": "Se reînnoiește pe {date}",
         "pastDue": "Ultima plată a eșuat",
         "endsOn": "Se încheie pe {date}",
@@ -1196,11 +1234,17 @@
         "discard": "Renunțați",
         "fewer": "Un cont în minus pentru {app}",
         "more": "Un cont în plus pentru {app}",
+        "fewerCoworker": "Un coworker în minus pentru {app}",
+        "moreCoworker": "Un coworker în plus pentru {app}",
         "workspace": {
             "connected": "{accounts} din {slots, plural, one {# cont conectat} few {# conturi conectate} other {# de conturi conectate}}",
             "none": "Niciun cont conectat încă",
-            "hint": "{price} pe cont pe lună, adăugat la factura white label. Clientul dvs. conectează până la acest număr de conturi, sub marca dvs.",
-            "hintManual": "{price} pe cont pe lună, adăugat la factura contractului dvs. Clientul dvs. conectează până la acest număr de conturi, sub marca dvs."
+            "coworkers": "{coworkers} din {slots, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} în Slack",
+            "noCoworker": "Niciun coworker în Slack încă",
+            "price": "{price} pe cont pe lună",
+            "pricePerCoworker": "{price} pe coworker pe lună",
+            "hint": "Adăugat lunar la factura white label. Clientul dvs. folosește cel mult ce îi oferiți, sub marca dvs.",
+            "hintManual": "Adăugat lunar la factura contractului dvs. Clientul dvs. folosește cel mult ce îi oferiți, sub marca dvs."
         }
     }
 }

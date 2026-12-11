@@ -3,7 +3,6 @@
     "contactShort": "Liên hệ",
     "pay": "Thanh toán",
     "removeAsk": "Nhờ {manager} xóa một người",
-    "templateUnavailable": "Không có sẵn trong workspace này",
     "paused": {
         "title": "Workspace này đang bị tạm dừng.",
         "body": "Hãy liên hệ {manager} để khôi phục.",

@@ -44,9 +44,9 @@ for (const [i, message] of spec.turns.entries()) {
     sessionId = turn.sessionId ?? sessionId
     const calls = PROVIDER === 'openrouter' ? turn.requests.map(callOf) : await recordedCalls(agentId, turn.runId)
     for (const check of spec.checks.filter(c => c.turn === i)) checks.push({ turn: i, name: check.name, pass: check.pass({ workspace: resolve(agentDir(agentId), 'workspace'), text: turn.text }) })
-    turns.push({ i, message, status: turn.status, steps: turn.steps, tools: turn.toolNames, compactions: turn.compactions, seconds: turn.seconds, text: turn.text, calls, totals: totalsOf(calls) })
+    turns.push({ i, message, status: turn.status, steps: turn.steps, tools: turn.toolNames, compactions: turn.compactions, context: turn.context, seconds: turn.seconds, text: turn.text, calls, totals: totalsOf(calls) })
     const t = totalsOf(calls)
-    console.log(`[${SCENARIO}/${PROVIDER}/${LABEL}] turn ${i} ${turn.status} steps=${turn.steps} compactions=${turn.compactions} calls=${t.calls} max=${t.maxPrompt} uncached=${t.uncached} billed=$${t.billed} eq=$${t.equivalent} tools=${turn.toolNames.join(',')}`)
+    console.log(`[${SCENARIO}/${PROVIDER}/${LABEL}] turn ${i} ${turn.status} steps=${turn.steps} compactions=${turn.compactions} context=${turn.context ?? '-'} calls=${t.calls} max=${t.maxPrompt} uncached=${t.uncached} billed=$${t.billed} eq=$${t.equivalent} tools=${turn.toolNames.join(',')}`)
 }
 
 const calls = PROVIDER === 'openrouter' ? captured.map(callOf) : await cliCalls()

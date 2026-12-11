@@ -30,10 +30,6 @@
         "title": "Cuộc trò chuyện",
         "newThread": "Cuộc trò chuyện mới",
         "close": "Đóng",
-        "filters": {
-            "all": "Tất cả",
-            "needs": "Cần bạn"
-        },
         "places": {
             "needsYou": "Cần bạn",
             "chats": "Chat",
@@ -51,6 +47,7 @@
         "emptyChats": "Chưa có chat nào.",
         "emptyThreads": "Chưa có cuộc trò chuyện nào.",
         "running": "Đang chạy",
+        "notOpened": "Chưa mở",
         "startedBy": "Bắt đầu bởi {name}",
         "moreFor": "Thêm tùy chọn cho {title}",
         "loadOlderFailed": "Không tải được các cuộc trò chuyện cũ hơn. Hãy thử lại",
@@ -105,16 +102,15 @@
             "monitoring": "Giám sát",
             "logs": "Nhật ký",
             "settings": "Chung",
-            "tools": "Khả năng",
-            "setup": "Cài đặt"
+            "tools": "Khả năng"
         }
     },
     "openChatsTabs": {
         "closeTab": "Đóng {title}",
         "closeTabMenu": "Đóng tab",
+        "closeOtherTabs": "Đóng các tab khác",
         "newThread": "Cuộc trò chuyện mới",
-        "general": "Chung",
-        "moreTabs": "{count, plural, other {Còn # cuộc trò chuyện đang mở}}"
+        "general": "Chung"
     },
     "resumeChat": {
         "continue": "<verb>Tiếp tục</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "Nhật ký",
             "description": "Nhật ký hoạt động và lượt chạy"
         },
-        "setup": {
-            "label": "Cài đặt ban đầu",
-            "description": "Việc coworker này làm lần đầu tiên khi có người cài đặt"
-        },
         "settings": {
             "label": "Cài đặt",
             "description": "Cấu hình coworker này"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "Cập nhật thanh toán và {name} sẽ tiếp tục đúng chỗ đã dừng.",
             "updatePayment": "Cập nhật thanh toán",
             "subscribe": "Đăng ký để khôi phục"
-        },
-        "sandboxArchived": {
-            "title": "{name} đã được lưu trữ cùng sandbox của bạn",
-            "requestReactivation": "Hãy yêu cầu kích hoạt lại từ board và {name} sẽ tiếp tục đúng chỗ đã dừng."
         },
         "restoring": {
             "title": "{name} sắp quay lại",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "Coworker này chưa được thiết lập",
         "setUp": "Thiết lập"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Không thể kết nối với engine của coworker này.",
-        "saveFailed": "Lưu không thành công",
-        "intro": "Bản sao của coworker này sẽ đến tài khoản của người khác mà không có thông tin xác thực và chưa kết nối gì. Các hướng dẫn này là những gì nó tự chạy trong lần đầu họ mở nó.",
-        "saved": "Đã lưu",
-        "saving": "Đang lưu...",
-        "save": "Lưu"
     },
     "agentPanelSettings": {
         "unreachable": "Không thể kết nối với engine của coworker này.",
@@ -1219,7 +1199,7 @@
             "description": "Mọi lượt chạy của coworker đều được ghi lại ở đây, để bạn xem từng bước nó đã làm gì và vì sao."
         },
         "tokens": "{total} token",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "{total} đã ghi vào bộ đệm",
         "stepCount": "{count, plural, other {# bước}}",
         "step": "Bước {number}",
         "noSteps": "Lượt chạy này không có bước nào được ghi lại.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "Người dùng thích câu trả lời ngắn gọn.",
             "kindPlaceholder": "loại (vd: sở thích)",
             "tagsPlaceholder": "thẻ, cách nhau, bằng dấu phẩy",
-            "save": "Lưu bộ nhớ"
+            "save": "Lưu bộ nhớ",
+            "tooLong": "{count, number} / {max, number} ký tự. Hãy chia văn bản này thành nhiều bộ nhớ."
         },
         "empty": {
             "noMatches": "Không có kết quả",

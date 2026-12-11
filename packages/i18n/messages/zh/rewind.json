@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "您的 {year} Rewind",
+        "close": "关闭",
+        "previous": "上一页",
+        "next": "下一页",
+        "soundOn": "播放音乐",
+        "soundOff": "静音"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "{workspace} 的一年",
+        "firstDays": "您与 {maker} 的前 {days, plural, other {# 天}}",
+        "team": "团队共有 {count, plural, other {# 位同事}}"
+    },
+    "hours": {
+        "kicker": "工作时长",
+        "unit": "小时",
+        "weeks": "相当于 {weeks, plural, other {# 周}}的全职工作。",
+        "people": "相当于 {people} 个人全年全职工作。",
+        "runs": "共 {runs} 次运行。",
+        "legend": "每个小人代表一个人全职工作一整年"
+    },
+    "night": {
+        "kicker": "在您睡觉时",
+        "unit": "次运行发生在晚上 11 点到早上 7 点之间",
+        "share": "占团队全部工作的 {percent}%。",
+        "midnight": "0 点",
+        "noon": "12 点"
+    },
+    "mvp": {
+        "kicker": "年度同事",
+        "runs": "{runs} 次运行 · {hours} 小时",
+        "busiest": "最忙的一天：{date}，{runs} 次运行",
+        "rest": "团队其他成员"
+    },
+    "marathon": {
+        "kicker": "马拉松",
+        "lead": "{coworker} 花了",
+        "on": "在同一项任务上"
+    },
+    "apps": {
+        "kicker": "您的工具",
+        "title": "{app} 被使用了 {calls} 次",
+        "calls": "{calls} 次调用"
+    },
+    "reading": {
+        "kicker": "阅读与写作",
+        "pages": "个网页已阅读",
+        "words": "个字已写下",
+        "books": "相当于 {books, plural, other {# 本}}《战争与和平》的篇幅。",
+        "files": "已交付 {files} 个文件"
+    },
+    "memory": {
+        "kicker": "最难忘的内容",
+        "recalls": "{coworker} 回忆了 {recalls} 次"
+    },
+    "persona": {
+        "kicker": "您的团队是",
+        "top": "位列 {maker} 工作区前 {percent}%",
+        "night-shift": {
+            "title": "夜班团队",
+            "line": "大部分工作都在熄灯后完成。"
+        },
+        "lead-machine": {
+            "title": "线索机器",
+            "line": "潜在客户进来，销售管道出去，天天如此。"
+        },
+        "conductor": {
+            "title": "总指挥",
+            "line": "同事之间交接工作，像一支乐团。"
+        },
+        "researcher": {
+            "title": "研究员",
+            "line": "什么都读，然后都记下来。"
+        }
+    },
+    "share": {
+        "kicker": "分享您的 Rewind",
+        "download": "下载",
+        "copyLink": "复制链接",
+        "share": "分享",
+        "hours": "工作小时",
+        "runs": "次运行",
+        "mvp": "年度同事",
+        "apps": "常用应用",
+        "made": "由 {maker} 制作",
+        "shareTitle": "我们的 {year} Rewind",
+        "copied": "链接已复制",
+        "copyFailed": "无法复制链接。",
+        "shareFailed": "无法更新链接，请重试。",
+        "downloadFailed": "无法生成卡片，请重试。",
+        "stopSharing": "停止分享",
+        "stopped": "公开链接已关闭",
+        "publicTitle": "公开您的 Rewind？",
+        "publicDescription": "任何拿到链接的人都能看到您这一年的故事：工作时长、运行次数、同事和应用。年度记忆仍保持私密。您可以随时关闭链接。",
+        "publicConfirm": "公开"
+    },
+    "corner": {
+        "title": "您的 {year} Rewind 已准备好",
+        "dismiss": "隐藏",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace} 的 {year} Rewind",
+        "description": "工作 {hours, plural, other {# 小时}}，共 {runs, plural, other {# 次运行}}，以故事呈现。"
+    }
+}

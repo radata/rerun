@@ -1,8 +1,6 @@
-import { TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type AgentView, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
+import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
 
-import { hub, hubConditional } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, hubConditional, type Caller } from '@/api/client'
 
 export async function fetchAgentView(caller: Caller, agentId: string): Promise<AgentView> {
     return hub(mobileApi.getAgent, { ...caller, params: { id: agentId } })
@@ -18,8 +16,9 @@ export async function fetchThreadPlaces(caller: Caller, agentId: string): Promis
     return hub(mobileApi.listThreadPlaces, { ...caller, params: { id: agentId } })
 }
 
-export async function fetchAgentConversations(caller: Caller, agentId: string): Promise<Conversation[]> {
-    return hub(mobileApi.listAgentConversations, { ...caller, params: { id: agentId } })
+// A page of them, the latest updated first.
+export async function fetchAgentConversations(caller: Caller, agentId: string, page: ConversationListPage): Promise<Conversation[]> {
+    return hub(mobileApi.listAgentConversations, { ...caller, params: { id: agentId }, query: conversationListQueryOf(page) })
 }
 
 // The transcript, unless it is still the one named `etag`: `messages` is then null. `updatedAt` is the

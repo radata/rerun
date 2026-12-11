@@ -32,7 +32,7 @@
 ## Accuracy
 
 - Every default, bound and limit quoted in a page comes from the code, never from memory. Read the source before writing a number
-- Tool parameters mirror `apps/ui/lib/mcp/account-tools.ts` and `apps/ui/lib/mcp/template-tools.ts`
+- Tool parameters mirror the tool files of `apps/ui/lib/mcp/` (`account-tools.ts`, `library-tools.ts`…)
 - Prices and plan contents mirror `packages/contracts/src/billing.ts` and `packages/contracts/src/template.ts`
 
 ## Media

@@ -30,6 +30,7 @@ import {
     writeNamespace,
 } from './i18n/catalog.mjs'
 import { mkdirSync } from 'node:fs'
+import { glossaryInstructions, LANGUAGE_NAMES } from '../packages/i18n/src/glossary.ts'
 import path from 'node:path'
 
 const MODEL = 'claude-sonnet-5-5'
@@ -38,7 +39,6 @@ const OUTPUT_USD_PER_TOKEN = 10 / 1_000_000
 const BATCH_SIZE = 60
 // Pack files translated at once: a new language is ~160 calls, too long one after the other.
 const CONCURRENT_JOBS = 6
-const LANGUAGE_NAMES = { fr: 'French', es: 'Spanish', de: 'German', it: 'Italian', pt: 'Brazilian Portuguese', nl: 'Dutch', tr: 'Turkish', ar: 'Modern Standard Arabic', zh: 'Simplified Chinese (Mainland China)', 'zh-TW': 'Traditional Chinese (Taiwan)', he: 'Hebrew', ko: 'Korean', ro: 'Romanian', uk: 'Ukrainian', vi: 'Vietnamese', ja: 'Japanese' }
 
 function readArgs(argv) {
     const args = { locales: [], namespaces: [], accept: false, dryRun: false, maxUsd: 20 }
@@ -85,20 +85,11 @@ function pendingWork() {
 }
 
 function systemPrompt(locale) {
-    const language = LANGUAGE_NAMES[locale] ?? locale
-    const imposed = Object.entries(glossary.translations ?? {})
-        .map(([term, byLocale]) => (byLocale[locale] ? `- "${term}" → "${byLocale[locale]}"` : null))
-        .filter(Boolean)
     return [
-        `You translate the user interface strings of Rerun, a SaaS product where AI coworkers do work for a team, from English to ${language}.`,
-        `Tone: ${glossary.tone?.[locale] ?? 'the usual register of SaaS products in that language.'}`,
-        `Keep these words exactly as written: ${(glossary.keep ?? []).join(', ')}.`,
-        imposed.length ? `Use these translations:\n${imposed.join('\n')}` : '',
-        `Rules:\n${(glossary.rules ?? []).map(rule => `- ${rule}`).join('\n')}`,
+        `You translate the user interface strings of Rerun, a SaaS product where AI coworkers do work for a team, from English to ${LANGUAGE_NAMES[locale] ?? locale}.`,
+        ...glossaryInstructions(glossary, locale),
         'The strings use ICU MessageFormat. Return one translation per key, with the same keys.',
-    ]
-        .filter(Boolean)
-        .join('\n\n')
+    ].join('\n\n')
 }
 
 const PAGE_TITLE_NOTE = 'The title of a page in search results. The English is in headline case; write it with the capitalization titles take in the target language, not the English capitals.'

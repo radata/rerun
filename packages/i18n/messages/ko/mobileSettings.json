@@ -14,7 +14,7 @@
         "groupByBox": "Box별",
         "openLinksIn": "링크 열기",
         "linksBrowser": "브라우저",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "언어",
         "notifications": "알림",
         "pushOff": "푸시 꺼짐",
@@ -138,7 +138,7 @@
             "deny": "거절했어요. {agent}의 작업은 진행되지 않아요.",
             "reply": "보냈어요. {agent}의 작업이 진행돼요.",
             "failed": "보내지 못함: {reason}",
-            "signedOut": "Rerun을 열어 다시 로그인하세요.",
+            "signedOut": "{brand}을 열어 다시 로그인하세요.",
             "fallbackAgent": "동료"
         }
     }

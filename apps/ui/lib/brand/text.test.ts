@@ -1,6 +1,6 @@
 import { RERUN_BRAND, engineBrandOf } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
-import { brandContact, brandDiscretion, brandText, brandTools } from './text'
+import { brandContact, brandDiscretion, brandStrings, brandText, brandTools } from './text'
 
 const NORDLYS = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', supportEmail: 'help@nordlys.example' }
 
@@ -33,5 +33,17 @@ describe('a text under a brand', () => {
         expect(brandContact({ ...NORDLYS, supportEmail: null })).not.toMatch(/rerun/i)
         expect(brandDiscretion(NORDLYS)).toContain('help@nordlys.example')
         expect(brandDiscretion({ ...NORDLYS, supportEmail: null })).toContain('whoever gave them this workspace')
+    })
+})
+
+describe('a catalog entry under a brand', () => {
+    const ENTRY = { slug: 'facebook-pages', name: 'Facebook Pages', summary: 'Rerun brokers the connection through Composio.', authMethods: [{ id: 'app-password', instructions: ['Create an app password named `Rerun`.', 'Paste it here.'] }], setup: 'needs_auth' }
+
+    it('says the organization’s name in every sentence, and keeps its identifiers', () => {
+        expect(brandStrings(ENTRY, NORDLYS)).toEqual({ ...ENTRY, summary: 'Nordlys brokers the connection through Composio.', authMethods: [{ id: 'app-password', instructions: ['Create an app password named `Nordlys`.', 'Paste it here.'] }] })
+    })
+
+    it('is the same entry for Rerun', () => {
+        expect(brandStrings(ENTRY, RERUN_BRAND)).toBe(ENTRY)
     })
 })

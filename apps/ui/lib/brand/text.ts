@@ -17,11 +17,21 @@ export function brandContact(brand: Brand): string {
 }
 
 // Every `description` inside a value Rerun wrote: a tool and its parameters, an app of the library.
-export function brandDescriptions<T>(value: T, brand: Brand): T {
+function brandDescriptions<T>(value: T, brand: Brand): T {
     if (!isWhiteLabel(brand)) return value
     if (Array.isArray(value)) return value.map(entry => brandDescriptions(entry, brand)) as T
     if (!value || typeof value !== 'object') return value
     return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, key === 'description' && typeof entry === 'string' ? brandText(entry, brand) : brandDescriptions(entry, brand)])) as T
+}
+
+// Every string inside a value Rerun wrote (a catalog entry, its summary, how to connect it), under the
+// brand. Identifiers stay as they are: `brandText` only touches the word Rerun on its own.
+export function brandStrings<T>(value: T, brand: Brand): T {
+    if (!isWhiteLabel(brand)) return value
+    if (typeof value === 'string') return brandText(value, brand) as T
+    if (Array.isArray(value)) return value.map(entry => brandStrings(entry, brand)) as T
+    if (!value || typeof value !== 'object') return value
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, brandStrings(entry, brand)])) as T
 }
 
 // The tools handed to a model, under the brand.

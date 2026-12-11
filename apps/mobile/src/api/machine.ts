@@ -1,8 +1,6 @@
 import { mobileApi, type MachineHealthView, type MachineSaturationView } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export async function fetchMachineHealth(caller: Caller): Promise<MachineHealthView> {
     return hub(mobileApi.getMachineHealth, caller)

@@ -213,20 +213,6 @@
             "finalizing": "正在完成訂閱"
         }
     },
-    "templatePurchase": {
-        "title": "感謝您的購買",
-        "waiting": "正在完成您的購買，只需片刻。",
-        "timeout": "您的付款已完成，但顯示時間比平常久，請稍後重新整理。",
-        "fallbackTitle": "您的範本",
-        "readyOne": "您已擁有「{title}」。準備好放置它的同事了嗎？",
-        "readyMany": "您已擁有「{title}」。準備好放置它的 {count} 位同事了嗎？",
-        "needsPlan": "您已擁有「{title}」。需要有效的 {brand} 方案才能安裝。",
-        "finalizing": "正在完成購買",
-        "close": "關閉",
-        "placeOne": "放置它的同事",
-        "placeMany": "放置 {count} 位同事",
-        "subscribe": "訂閱"
-    },
     "checkout": {
         "trialEndFallback": "您的試用結束時",
         "badge": {

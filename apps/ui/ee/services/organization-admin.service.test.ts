@@ -51,7 +51,6 @@ const direct = (overrides: Record<string, unknown> = {}) =>
         organization_id: null,
         plan: 'base',
         subscription_status: 'canceled',
-        is_sandbox: false,
         stripe_customer_id: 'cus_1',
         stripe_subscription_id: 'sub_old',
         stripe_addons_subscription_id: null,
@@ -225,7 +224,7 @@ describe('the list', () => {
 })
 
 describe('what can be attached', () => {
-    const base = { organization_id: null, is_sandbox: false, plan: 'base', subscription_status: null, stripe_subscription_id: null, stripe_addons_subscription_id: null }
+    const base = { organization_id: null, plan: 'base', subscription_status: null, stripe_subscription_id: null, stripe_addons_subscription_id: null }
     it.each([
         [{}, null],
         [{ subscription_status: 'canceled', stripe_subscription_id: 'sub' }, null],
@@ -235,7 +234,6 @@ describe('what can be attached', () => {
         [{ subscription_status: 'trialing', stripe_subscription_id: 'sub' }, 'subscription'],
         [{ subscription_status: 'past_due', stripe_subscription_id: 'sub' }, 'subscription'],
         [{ stripe_addons_subscription_id: 'sub' }, 'subscription'],
-        [{ is_sandbox: true, subscription_status: 'active' }, 'sandbox'],
         [{ plan: 'lifetime', subscription_status: 'active' }, 'lifetime'],
         [{ plan: 'lifetime_restricted', subscription_status: 'active' }, 'lifetime'],
         [{ organization_id: HAVRE }, 'inOrganization'],
@@ -283,7 +281,18 @@ describe('attaching a workspace', () => {
             { workspace_id: DIRECT, app_slug: 'slack', slots: 1, status: 'active' },
         )
         await attachWorkspace(await nordlys(), DIRECT)
-        expect(Object.fromEntries(world.rows('workspace_apps').map(row => [row.app_slug, row.slots]))).toEqual({ whatsapp: 0, linkedin: 0, slack: 1 })
+        expect(Object.fromEntries(world.rows('workspace_apps').map(row => [row.app_slug, row.slots]))).toEqual({ whatsapp: 0, linkedin: 0, slack: 0 })
+    })
+
+    it('puts the larger machine it brings on the bill of the organization, from the next invoice', async () => {
+        open({ workspace: direct({ machine_size: 'medium' }) })
+        Object.assign(world.rows('organizations').find(row => row.id === NORDLYS)!, { billing: 'stripe', stripe_subscription_id: 'sub_org' })
+        mocks.retrieveSubscription.mockResolvedValue({ id: 'sub_org', status: 'active', items: { data: [] } })
+
+        await attachWorkspace(await nordlys(), DIRECT)
+
+        expect(workspace(DIRECT).machine_size).toBe('medium')
+        expect(mocks.updateSubscription).toHaveBeenCalledExactlyOnceWith('sub_org', { items: [{ price: 'price_machine_medium', quantity: 1, metadata: { kind: 'organization_machine' } }], proration_behavior: 'none' }, undefined)
     })
 
     it('leaves it the credit it bought, and none of the credit it was given', async () => {
@@ -293,7 +302,6 @@ describe('attaching a workspace', () => {
     })
 
     it.each([
-        ['sandbox', { is_sandbox: true }],
         ['lifetime', { plan: 'lifetime', subscription_status: 'active', stripe_subscription_id: null }],
         ['subscription', { subscription_status: 'trialing' }],
         ['inOrganization', { organization_id: HAVRE }],

@@ -1,5 +1,6 @@
 // The pure half of `pnpm hygiene:diff`: reads a unified diff and what knip, jscpd and ESLint printed, and keeps
 // only what the change itself brought in. The debt already on the base branch is `pnpm audit:weekly`'s job.
+import path from 'node:path'
 import { fileUsedByCloud, nameUsedByCloud } from '../audit-weekly/report.mjs'
 
 const SMALL_CHANGE_LINES = 150
@@ -25,9 +26,11 @@ const CONVENTIONAL_NAMES = new Set([
 ])
 const MAX_LINES_RULES = new Set(['max-lines', 'file-size/max-lines'])
 const EXPORTED_DECLARATION = /^export\s+(?:default\s+)?(?:declare\s+)?(?:async\s+)?(?:function\*?|const|let|class|type|interface|enum)\s+([A-Za-z_$][\w$]*)/
-const LOCAL_FUNCTION = /^(?:async\s+)?function\*?\s+([A-Za-z_$][\w$]*)|^const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/
-// A file-private helper whose name more files than this declare is a common word (`list`, `report`), not a copy.
-const COMMON_NAME_FILES = 8
+const MOBILE_APP = 'apps/mobile/'
+// The workspace packages the mobile app depends on: anything else (apps/ui, packages/ui, cloud/) it cannot import.
+const MOBILE_READABLE = /^packages\/(contracts|db|i18n|analytics)\//
+const IMPORT_SPECIFIER = /^\s*(?:import|export)\b.*\bfrom\s+['"]([^'"]+)['"]/
+const SOURCE_EXTENSION = /\.(d\.ts|tsx?|mts|cts|mjs|cjs|jsx?)$/
 
 export const isSourceFile = file => SOURCE_FILE.test(file)
 const isTestFile = file => TEST_FILE.test(file)
@@ -101,48 +104,78 @@ const onAddedLine = (change, line) => Boolean(change) && overlaps(change.added, 
 
 const IDENTIFIER = /[A-Za-z_$][\w$]{3,}/g
 
-// Names the change stopped mentioning: an export that just lost its last reader shows up here.
-function removedIdentifiers(changes) {
-    const names = new Set()
-    for (const change of changes.values()) {
-        for (const text of change.removedLines) for (const [name] of text.matchAll(IDENTIFIER)) names.add(name)
+// Names the change stopped mentioning, with the lines that named them: an export that just lost its last
+// reader shows up here.
+function removedMentions(changes) {
+    const mentions = new Map()
+    for (const [file, change] of changes) {
+        for (const text of change.removedLines) {
+            for (const [name] of text.matchAll(IDENTIFIER)) {
+                if (!mentions.has(name)) mentions.set(name, [])
+                mentions.get(name).push({ file, text })
+            }
+        }
     }
-    return names
+    return mentions
 }
 
-// Top-level declarations the change writes outside tests (every export, and the file-private functions):
-// candidates for "does this already exist?".
+const withoutExtension = file => file.replace(SOURCE_EXTENSION, '').replace(/\/index$/, '')
+
+function importsModule(fromFile, specifier, moduleFile) {
+    const target = withoutExtension(moduleFile)
+    if (specifier.startsWith('.')) return withoutExtension(path.posix.join(path.posix.dirname(fromFile), specifier)) === target
+    const workspacePackage = /^@rerun\/([^/]+)/.exec(specifier)?.[1]
+    if (workspacePackage) return moduleFile.startsWith(`packages/${workspacePackage}/`)
+    const app = /^apps\/[^/]+/.exec(fromFile)?.[0]
+    if (!specifier.startsWith('@/') || !app) return false
+    const aliasRoot = app === 'apps/mobile' ? `${app}/src` : app
+    return withoutExtension(`${aliasRoot}/${specifier.slice(2)}`) === target
+}
+
+// An import line names an export only when it imports the export's own module: the `SESSION_ARCHIVED` of
+// `@rerun/contracts` says nothing about its homonym in the engine.
+function namesExportOf(mention, moduleFile) {
+    const specifier = IMPORT_SPECIFIER.exec(mention.text)?.[1]
+    return !specifier || importsModule(mention.file, specifier, moduleFile)
+}
+
+// The exports the change writes outside tests: candidates for "does this already exist?". A file-private
+// name is left to jscpd, which reports it when its body is a copy.
 export function declaredNames(changes) {
     const byName = new Map()
     for (const [file, change] of changes) {
         if (change.deleted || !isSourceFile(file) || isTestFile(file)) continue
         for (const { text } of change.addedLines) {
-            const exported = EXPORTED_DECLARATION.exec(text)?.[1]
-            const local = exported ? null : LOCAL_FUNCTION.exec(text)
-            const name = exported ?? local?.[1] ?? local?.[2]
+            const name = EXPORTED_DECLARATION.exec(text)?.[1]
             if (!name || name.length < 4 || CONVENTIONAL_NAMES.has(name)) continue
-            const entry = byName.get(name) ?? { files: new Set(), exported: false }
+            const entry = byName.get(name) ?? { files: new Set() }
             entry.files.add(file)
-            entry.exported ||= Boolean(exported)
             byName.set(name, entry)
         }
     }
     return byName
 }
 
-// The `git grep -E` line of a declaration of `name`, at the start of a statement: the `type X` of an
-// `import { type X }` or an `export type { X } from` only names it.
+// The `git grep -E` line of an exported (or ambient) declaration of `name`, at the start of a statement: the
+// `type X` of an `import { type X }`, of an `export { type X } from` or of a file-private type only names it.
 export function definitionPattern(name) {
-    const keywords = '(export[[:space:]]+(default[[:space:]]+)?)?(declare[[:space:]]+)?(async[[:space:]]+)?(function\\*?|const|let|class|type|interface|enum)'
+    const keywords = '(export[[:space:]]+(default[[:space:]]+)?(declare[[:space:]]+)?|declare[[:space:]]+)(async[[:space:]]+)?(function\\*?|const|let|class|type|interface|enum)'
     return `^[[:space:]]*${keywords}[[:space:]]+${name.replace(/\$/g, '\\$')}([^A-Za-z0-9_$]|$)`
 }
 
-// `definitions`: name -> every file that declares the name, the change's own included.
+const isMobile = file => file.startsWith(MOBILE_APP)
+const mobileCannotRead = file => !isMobile(file) && !MOBILE_READABLE.test(file)
+// `apps/mobile` cannot import the web app nor `@rerun/ui`: a homonym on the other side is a twin on purpose.
+const isMobileTwin = (file, other) => (isMobile(file) && mobileCannotRead(other)) || (isMobile(other) && mobileCannotRead(file))
+
+// `definitions`: name -> every file that exports the name, the change's own included.
 export function homonymFindings(declared, definitions) {
     const findings = []
-    for (const [name, { files, exported }] of declared) {
-        const elsewhere = [...(definitions.get(name) ?? [])].filter(file => !files.has(file) && !isTestFile(file))
-        if (!elsewhere.length || (!exported && elsewhere.length > COMMON_NAME_FILES)) continue
+    for (const [name, { files }] of declared) {
+        const elsewhere = [...(definitions.get(name) ?? [])].filter(
+            file => !files.has(file) && !isTestFile(file) && ![...files].some(own => isMobileTwin(own, file)),
+        )
+        if (!elsewhere.length) continue
         findings.push(`\`${name}\` (${[...files].join(', ')}) is also declared in ${elsewhere.slice(0, 5).join(', ')}${elsewhere.length > 5 ? ` and ${elsewhere.length - 5} more` : ''}`)
     }
     return findings.sort()
@@ -178,7 +211,7 @@ export function cloneFindings(jscpdJson, changes, root) {
 }
 
 export function deadCodeFindings(knipJson, changes, cloudUsage) {
-    const gone = removedIdentifiers(changes)
+    const gone = removedMentions(changes)
     const findings = []
     for (const row of knipJson.issues ?? []) {
         const change = changes.get(row.file)
@@ -186,7 +219,7 @@ export function deadCodeFindings(knipJson, changes, cloudUsage) {
         for (const issue of [...(row.exports ?? []), ...(row.types ?? [])]) {
             if (nameUsedByCloud(cloudUsage, issue.name)) continue
             if (onAddedLine(change, issue.line)) findings.push(`${row.file}:${issue.line}: \`${issue.name}\` is a new export nothing imports`)
-            else if (gone.has(issue.name)) findings.push(`${row.file}:${issue.line}: \`${issue.name}\` is unused, and the change removed a line that named it`)
+            else if (gone.get(issue.name)?.some(mention => namesExportOf(mention, row.file))) findings.push(`${row.file}:${issue.line}: \`${issue.name}\` is unused, and the change removed a line that named it`)
         }
     }
     return findings.sort()

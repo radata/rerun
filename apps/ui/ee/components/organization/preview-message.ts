@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 // What a preview wears of the brand being edited, of the theme when the theme editor sends one, and the
 // first coworker images of its library.
-export type BrandDraft = Pick<Brand, 'name' | 'iconUrl' | 'color' | 'supportEmail' | 'chiefOfStaffImageUrl'> & { theme?: OrganizationTheme; coworkerImageUrls?: string[] }
+export type BrandDraft = Pick<Brand, 'name' | 'iconUrl' | 'color' | 'supportEmail'> & { theme?: OrganizationTheme; coworkerImageUrls?: string[] }
 
 // A value being typed may not be valid yet: `themeCss` leaves it out, the rest of the draft still shows.
 const sideSchema = z.record(z.string(), z.string())
@@ -11,7 +11,7 @@ const themeSchema = z.object({ light: sideSchema, dark: sideSchema, fonts: z.obj
 
 const draftSchema = z.object({
     type: z.literal('organization-brand-draft'),
-    draft: z.object({ name: z.string(), iconUrl: z.string().nullable(), color: z.string().nullable(), supportEmail: z.string().nullable(), chiefOfStaffImageUrl: z.string().nullable(), theme: themeSchema.optional(), coworkerImageUrls: z.array(z.string()).optional() }),
+    draft: z.object({ name: z.string(), iconUrl: z.string().nullable(), color: z.string().nullable(), supportEmail: z.string().nullable(), theme: themeSchema.optional(), coworkerImageUrls: z.array(z.string()).optional() }),
 })
 
 export const draftMessage = (draft: BrandDraft) => ({ type: 'organization-brand-draft', draft }) as const

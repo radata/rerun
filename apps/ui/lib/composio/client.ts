@@ -1,6 +1,6 @@
 // Minimal Composio API client (v3.1). Composio brokers the third-party OAuth and holds the
-// tokens; Rerun executes tools scoped by user_id. The org-wide COMPOSIO_API_KEY can act for
-// ANY user_id, so this module is server-only and the key never reaches an engine or a manifest.
+// tokens; Rerun executes tools scoped by user_id. A project's key can act for ANY user_id, so this
+// module is server-only and no key ever reaches an engine or a manifest.
 //
 // user_id convention: `<namespace>_agent_<agents.id>` (the Supabase UUID — stable across box
 // migrations, unlike engine agent ids which are only unique per engine). Derived server-side
@@ -15,6 +15,9 @@
 
 import { createHash } from 'node:crypto'
 import { isRecord, SERVICE_INSTANCE_ID_RE } from '@rerun/contracts'
+
+import type { Edition } from '@/lib/services/editions'
+import type { Composio } from '@/lib/services/manifest'
 
 const COMPOSIO_API_BASE = 'https://backend.composio.dev/api/v3.1'
 
@@ -55,13 +58,34 @@ export function parseCoworkerComposioUserId(userId: string): { agentId: string; 
     return instanceId ? { agentId, instanceId } : { agentId }
 }
 
-export function composioConfigured(): boolean {
-    return Boolean(process.env.COMPOSIO_API_KEY)
+// Composio brands its sign-in page by project only, never by request: a white label workspace signs
+// in through a second project with no name nor logo. A connected account lives in the project that
+// made it, so every later call about it goes through that same project.
+export type ComposioProject = 'rerun' | 'white_label'
+
+const PROJECT_KEY_ENV: Record<ComposioProject, string> = { rerun: 'COMPOSIO_API_KEY', white_label: 'COMPOSIO_WHITE_LABEL_API_KEY' }
+
+function projectKey(project: ComposioProject): string | undefined {
+    return process.env[PROJECT_KEY_ENV[project]] || undefined
 }
 
-async function composioFetch<T>(path: string, init?: RequestInit): Promise<T> {
-    const key = process.env.COMPOSIO_API_KEY
-    if (!key) throw new ComposioApiError(500, 'COMPOSIO_API_KEY is not configured on this server.')
+export function composioConfigured(project: ComposioProject): boolean {
+    return Boolean(projectKey(project))
+}
+
+// Until the unbranded project has its key, a white label workspace keeps signing in through Rerun's,
+// as it did before: its connections go on working while the project is set up.
+export function signInProject(edition: Edition): ComposioProject {
+    return edition === 'white_label' && composioConfigured('white_label') ? 'white_label' : 'rerun'
+}
+
+export function authConfigIdFor(composio: Composio, project: ComposioProject): string | undefined {
+    return project === 'white_label' ? composio.whiteLabelAuthConfigId : composio.authConfigId
+}
+
+async function composioFetch<T>(project: ComposioProject, path: string, init?: RequestInit): Promise<T> {
+    const key = projectKey(project)
+    if (!key) throw new ComposioApiError(500, `${PROJECT_KEY_ENV[project]} is not configured on this server.`)
     const res = await fetch(`${COMPOSIO_API_BASE}${path}`, {
         ...init,
         headers: { 'x-api-key': key, 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
@@ -75,8 +99,8 @@ async function composioFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 export type ComposioConnectRequest = { connectedAccountId: string; redirectUrl: string }
 
-export async function initiateConnectedAccount(userId: string, authConfigId: string, callbackUrl: string): Promise<ComposioConnectRequest> {
-    const data = await composioFetch<{ connected_account_id?: string; redirect_url?: string }>('/connected_accounts/link', {
+export async function initiateConnectedAccount(project: ComposioProject, userId: string, authConfigId: string, callbackUrl: string): Promise<ComposioConnectRequest> {
+    const data = await composioFetch<{ connected_account_id?: string; redirect_url?: string }>(project, '/connected_accounts/link', {
         method: 'POST',
         body: JSON.stringify({ auth_config_id: authConfigId, user_id: userId, callback_url: callbackUrl }),
     })
@@ -101,26 +125,32 @@ function scopeList(value: unknown): string[] | undefined {
     return undefined
 }
 
-export async function getConnectedAccount(id: string): Promise<ComposioConnectedAccount> {
-    const data = await composioFetch<{ id: string; user_id: string; status: string; auth_config?: { id?: string }; toolkit?: { slug?: string }; state?: { val?: { scope?: unknown } } }>(`/connected_accounts/${encodeURIComponent(id)}`)
+export async function getConnectedAccount(project: ComposioProject, id: string): Promise<ComposioConnectedAccount> {
+    const data = await composioFetch<{ id: string; user_id: string; status: string; auth_config?: { id?: string }; toolkit?: { slug?: string }; state?: { val?: { scope?: unknown } } }>(project, `/connected_accounts/${encodeURIComponent(id)}`)
     const grantedScopes = scopeList(data.state?.val?.scope)
     return { id: data.id, userId: data.user_id, authConfigId: data.auth_config?.id ?? '', status: data.status, toolkit: data.toolkit?.slug ?? '', ...(grantedScopes ? { grantedScopes } : {}) }
+}
+
+export async function hasActiveAccount(project: ComposioProject, userId: string, toolkit: string): Promise<boolean> {
+    const params = new URLSearchParams({ user_ids: userId, toolkit_slugs: toolkit, statuses: 'ACTIVE', limit: '1' })
+    const data = await composioFetch<{ items?: unknown[] }>(project, `/connected_accounts?${params.toString()}`)
+    return (data.items?.length ?? 0) > 0
 }
 
 const AUTH_CONFIG_CACHE_TTL_MS = 10 * 60 * 1000
 const authConfigScopesCache = new Map<string, { scopes: string[]; fetchedAt: number }>()
 
-export async function getAuthConfigScopes(authConfigId: string): Promise<string[]> {
+export async function getAuthConfigScopes(project: ComposioProject, authConfigId: string): Promise<string[]> {
     const cached = authConfigScopesCache.get(authConfigId)
     if (cached && Date.now() - cached.fetchedAt < AUTH_CONFIG_CACHE_TTL_MS) return cached.scopes
-    const data = await composioFetch<{ credentials?: { scopes?: unknown; scope?: unknown } }>(`/auth_configs/${encodeURIComponent(authConfigId)}`)
+    const data = await composioFetch<{ credentials?: { scopes?: unknown; scope?: unknown } }>(project, `/auth_configs/${encodeURIComponent(authConfigId)}`)
     const scopes = scopeList(data.credentials?.scopes ?? data.credentials?.scope) ?? []
     authConfigScopesCache.set(authConfigId, { scopes, fetchedAt: Date.now() })
     return scopes
 }
 
-export async function deleteConnectedAccount(id: string): Promise<void> {
-    await composioFetch<{ success?: boolean }>(`/connected_accounts/${encodeURIComponent(id)}`, { method: 'DELETE' })
+export async function deleteConnectedAccount(project: ComposioProject, id: string): Promise<void> {
+    await composioFetch<{ success?: boolean }>(project, `/connected_accounts/${encodeURIComponent(id)}`, { method: 'DELETE' })
 }
 
 export type ComposioTool = {
@@ -136,8 +166,9 @@ const toolsCache = new Map<string, { tools: ComposioTool[]; fetchedAt: number }>
 
 // A stale list is far better than an agent session with no tools at all, so an expired cache
 // entry is served when Composio itself is the thing failing.
-export async function listToolkitTools(toolkit: string): Promise<ComposioTool[]> {
-    const cached = toolsCache.get(toolkit)
+export async function listToolkitTools(project: ComposioProject, toolkit: string): Promise<ComposioTool[]> {
+    const cacheKey = `${project}:${toolkit}`
+    const cached = toolsCache.get(cacheKey)
     if (cached && Date.now() - cached.fetchedAt < TOOLS_CACHE_TTL_MS) return cached.tools
 
     try {
@@ -146,7 +177,7 @@ export async function listToolkitTools(toolkit: string): Promise<ComposioTool[]>
         do {
             const params = new URLSearchParams({ toolkit_slug: toolkit })
             if (cursor) params.set('cursor', cursor)
-            const page: { items?: ComposioToolRow[]; next_cursor?: string | null } = await composioFetch(`/tools?${params.toString()}`)
+            const page: { items?: ComposioToolRow[]; next_cursor?: string | null } = await composioFetch(project, `/tools?${params.toString()}`)
             for (const t of page.items ?? []) {
                 if (!t.slug) continue
                 tools.push({ slug: t.slug, name: t.name ?? t.slug, description: t.description ?? '', inputParameters: t.input_parameters ?? { type: 'object', properties: {} } })
@@ -154,7 +185,7 @@ export async function listToolkitTools(toolkit: string): Promise<ComposioTool[]>
             cursor = page.next_cursor ?? null
         } while (cursor)
 
-        toolsCache.set(toolkit, { tools, fetchedAt: Date.now() })
+        toolsCache.set(cacheKey, { tools, fetchedAt: Date.now() })
         return tools
     } catch (err) {
         if (cached) {
@@ -169,8 +200,8 @@ export type ComposioFileUpload = { name: string; mimetype: string; bytes: Uint8A
 
 // A tool that takes a file reads it from Composio's own storage, by the key this returns. The
 // presigned URL is the storage's, so the PUT carries no Composio key.
-export async function uploadComposioFile(toolSlug: string, toolkit: string, file: ComposioFileUpload): Promise<string> {
-    const { key, new_presigned_url: url } = await composioFetch<{ key?: string; new_presigned_url?: string }>('/files/upload/request', {
+export async function uploadComposioFile(project: ComposioProject, toolSlug: string, toolkit: string, file: ComposioFileUpload): Promise<string> {
+    const { key, new_presigned_url: url } = await composioFetch<{ key?: string; new_presigned_url?: string }>(project, '/files/upload/request', {
         method: 'POST',
         body: JSON.stringify({ filename: file.name, mimetype: file.mimetype, md5: createHash('md5').update(file.bytes).digest('hex'), tool_slug: toolSlug, toolkit_slug: toolkit }),
     })
@@ -182,8 +213,8 @@ export async function uploadComposioFile(toolSlug: string, toolkit: string, file
 
 export type ComposioExecuteResult = { successful: boolean; data: unknown; error: string | null }
 
-export async function executeTool(toolSlug: string, userId: string, args: Record<string, unknown>): Promise<ComposioExecuteResult> {
-    const data = await composioFetch<{ successful?: boolean; data?: unknown; error?: string | null }>(`/tools/execute/${encodeURIComponent(toolSlug)}`, {
+export async function executeTool(project: ComposioProject, toolSlug: string, userId: string, args: Record<string, unknown>): Promise<ComposioExecuteResult> {
+    const data = await composioFetch<{ successful?: boolean; data?: unknown; error?: string | null }>(project, `/tools/execute/${encodeURIComponent(toolSlug)}`, {
         method: 'POST',
         body: JSON.stringify({ user_id: userId, arguments: args }),
     })
@@ -194,8 +225,8 @@ const GOOGLE_TOKENINFO_URL = 'https://www.googleapis.com/oauth2/v1/tokeninfo'
 
 // Composio never hands out an account's token, so Google is asked through its proxy, which signs the
 // request with it. Google only names the account when the connection was granted its email.
-export async function googleAccountEmail(connectedAccountId: string): Promise<string | undefined> {
-    const res = await composioFetch<{ data?: unknown }>('/tools/execute/proxy', {
+export async function googleAccountEmail(project: ComposioProject, connectedAccountId: string): Promise<string | undefined> {
+    const res = await composioFetch<{ data?: unknown }>(project, '/tools/execute/proxy', {
         method: 'POST',
         body: JSON.stringify({ connected_account_id: connectedAccountId, endpoint: GOOGLE_TOKENINFO_URL, method: 'GET' }),
     })

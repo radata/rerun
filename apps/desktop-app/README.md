@@ -44,6 +44,20 @@ Each has its own data folder, icon (`pnpm icons` draws them from the iOS icon) a
 build from the sources without `RERUN_DESKTOP_DEFAULT_URL` opens on "Connect to your server". The
 name and the icon are build parameters: a fork ships under its own (see `TRADEMARK.md`).
 
+A build under another name (an organization's own app, a fork) sets who the app is at packaging,
+each left to the channel's when unset (`build-config.ts`):
+
+| Variable | What it sets |
+|---|---|
+| `RERUN_DESKTOP_PRODUCT_NAME` | The name the computer shows: menu bar, Dock, settings, installer |
+| `RERUN_DESKTOP_APP_ID` | The bundle id, and Windows' AppUserModelID |
+| `RERUN_DESKTOP_EXECUTABLE` | The file name of the executable and of the installers |
+| `RERUN_DESKTOP_ICONS` | The folder of its `icon.png`, from `apps/desktop-app` |
+| `RERUN_DESKTOP_UPDATE_URL` | The folder its updates are published to. Unset, an app under another name gets no updates rather than Rerun's |
+
+Whatever it was built as, the menus, the tray and the dialogs name the brand the page gives them
+(`brand.set`): in a workspace an organization runs, the organization's name, and no Help menu.
+
 ## Security
 
 The window shows remote content, so: sandboxed renderer, context isolation, no Node in any page, a
@@ -124,7 +138,8 @@ follows the server the window shows, not only the configured one.
   the display and the folded state live in `settings.json`.
 - New Window (⌘⇧N): another window of the same session; each keeps its own workspace (the web
   holds it per tab).
-- Menus and tray in the language the person reads Rerun in (`locale.set`), a right-click menu
+- Menus and tray in the language the person reads the app in (`locale.set`) and under the brand of the
+  open workspace (`brand.set`), a right-click menu
   (editing, spelling, links, images).
 
 ## Release

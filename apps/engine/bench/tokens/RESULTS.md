@@ -110,11 +110,33 @@ name. Scenario `mcp`: the agenda of the day on a Microsoft 365 connector as heav
   run that goes on for many steps after its search carries the old 25,000 characters on every one of
   them, and saves more.
 
-## Tried, not kept
+## A summary starts a new Codex thread (RER-954, 10/12/2026)
 
-- A new Codex thread after a summary (the old p9): Codex compacts at 204K of its own gauge, and no run
-  reached it, even a 23-page session past 450K tokens of input: the code never ran on a real model.
-  Left out until a session shows it.
+A Codex session resumed its thread after a summary: the thread replayed its whole history and never read
+the summary. A customer's coworker paid five summaries in production while its context kept climbing to
+446K, read 3 to 10 times per message. The summary now drops the thread, and the turn starts a new one from
+the summary and the last messages. Scenario `pasted`: five parts of an order log pasted whole (40K tokens
+each), then two questions, on the Codex subscription (`gpt-5.6-terra`), before and after, the same day.
+
+| turn | before: context | after: context |
+|---|---|---|
+| 4, the last part pasted | 221.0K | 221.0K |
+| 5, summary then question | 223.6K | 22.8K |
+| 6, question | 223.6K | 22.9K |
+
+| scenario | provider | before $ (n) | after $ (n) | change | tokens read | checks before → after | verdict |
+|---|---|---|---|---|---|---|---|
+| pasted | codex:gpt-5.6-terra | 0.6647 (1) | 0.6106 (1) | -8.1 % | 1.56M → 0.96M (-39 %) | 2/2 → 2/2 | kept, see below |
+
+- Kept on one run each side, against the measurement rule: the effect is not a spread but a switch. Each
+  turn after the summary reads 23K instead of 224K (-90 %), on every turn that follows, so the saving
+  grows with the length of the conversation; this scenario stops two turns after the summary.
+- The dollar figure moves less than the tokens: it counts a cached read at a tenth, and the new thread
+  reads its prompt once without the cache (uncached 412K before, 431K after).
+- `longer` never reached the 204K Codex is summarised at (its pages go back as pointers), which is why
+  this step was left out of the stack of 07/12.
+
+## Tried, not kept
 
 - Five-minute cache on the Claude CLI (`CLAUDE_CODE_PROMPT_CACHE_TTL=5m` for the runs nobody waits
   on): routine -0.7 % (n=2). The CLI sets one lifetime for all its breakpoints, and in production 70 to

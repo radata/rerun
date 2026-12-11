@@ -14,7 +14,7 @@
         "agentsFallBack": "{agents} vor reveni la modelul implicit al spațiului de lucru.",
         "automationsFallBack": "{count, plural, one {O automatizare va reveni} few {# automatizări vor reveni} other {# de automatizări vor reveni}} la modelul implicit al spațiului de lucru.",
         "agentsAndAutomationsFallBack": "{agents} și {count, plural, one {o automatizare} few {# automatizări} other {# de automatizări}} vor reveni la modelul implicit al spațiului de lucru.",
-        "holdsDefault": "Conține modelul implicit al spațiului de lucru, care va fi eliminat: fiecare coworker care nu și-a ales niciunul revine la Rerun.",
+        "holdsDefault": "Conține modelul implicit al spațiului de lucru, care va fi eliminat: fiecare coworker care nu și-a ales niciunul revine la {brand}.",
         "nothingRuns": "Datele de acces sunt eliminate. Nimic nu rulează pe ele."
     },
     "list": {
@@ -29,8 +29,8 @@
         "apiKeysPitch": "Plătiți direct furnizorul, per token.",
         "addApiKey": "Adăugați o cheie API",
         "via": "Prin {name}",
-        "creditsUsedUpPickModel": "Creditele Rerun sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Alegeți alt model ca să continue.",
-        "creditsUsedUpAddSource": "Creditele Rerun sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Adăugați un abonament sau o cheie API ca să continue.",
+        "creditsUsedUpPickModel": "Creditele {brand} sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Alegeți alt model ca să continue.",
+        "creditsUsedUpAddSource": "Creditele {brand} sunt epuizate până la reînnoire ({backOn}), așa că coworkerii fără model propriu sunt în pauză. Adăugați un abonament sau o cheie API ca să continue.",
         "defaultBroken": "Coworkerii fără model propriu sunt opriți. Remediați {name} sau alegeți alt model.",
         "signInAgain": "Reconectați-vă",
         "addKey": "Adăugați cheia"
@@ -60,8 +60,8 @@
     "credit": {
         "title": "Creditele din această lună",
         "percent": "{percent}%",
-        "usedUp": "Coworkerii care rulează pe Rerun sunt în pauză până la reînnoirea creditelor ({backOn}). Alegeți alt model implicit ca să continue.",
-        "included": "Inclus în abonamentul Rerun. Fără cheie, nimic de configurat."
+        "usedUp": "Coworkerii care rulează pe {brand} sunt în pauză până la reînnoirea creditelor ({backOn}). Alegeți alt model implicit ca să continue.",
+        "included": "Inclus în abonamentul {brand}. Fără cheie, nimic de configurat."
     },
     "reconnect": {
         "signInRejected": "Această conectare a fost respinsă. Coworkerii care o folosesc sunt opriți până vă reconectați.",
@@ -139,7 +139,7 @@
     "claude": {
         "claudeTokenIsApiKey": "Aceasta este o cheie API Anthropic. Adăugați-o ca o conexiune Anthropic (API).",
         "claudeTokenIsCode": "Acesta este codul de la Claude. Apăsați mai întâi pe Obțineți tokenul, apoi lipiți codul aici.",
-        "approve": "Aprobați Rerun în Claude",
+        "approve": "Aprobați {brand} în Claude",
         "open": "Deschideți Claude",
         "openAgain": "Deschideți din nou Claude",
         "pasteStep": "Lipiți codul",
@@ -158,7 +158,7 @@
         "enterStep": "Introduceți codul pe OpenAI",
         "copied": "Copiat",
         "copyAdminMessage": "Copiați un mesaj pentru administrator",
-        "adminMessage": "Bună ziua! Puteți activa „Device code authorization for Codex” în setările spațiului de lucru ChatGPT? Am nevoie de această opțiune ca să conectez abonamentul ChatGPT la Rerun.",
+        "adminMessage": "Bună ziua! Puteți activa „Device code authorization for Codex” în setările spațiului de lucru ChatGPT? Am nevoie de această opțiune ca să conectez abonamentul ChatGPT la {brand}.",
         "copyCode": "Copiați codul",
         "openOpenAI": "Deschideți OpenAI",
         "enterHint": "Introduceți-l pe pagina OpenAI și aprobați. Acest ecran îl preia singur.",

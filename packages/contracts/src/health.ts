@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { engineSecretsHealthSchema } from './engine-data-key.js'
-import { MACHINE_SIZES } from './machine.js'
+import { MACHINE_SIZES, MACHINE_TRANSITIONS } from './machine.js'
 
 // `capabilities` stays optional with an empty default: Boxes self-update on their own schedule, so
 // the UI keeps talking to engines that predate any given feature and has to detect them, not assume.
@@ -236,7 +236,34 @@ export const ENGINE_CAPABILITY_SERVICE_TARGET = 'hitl.service.target'
 export const MACHINE_ALERT_KINDS = ['saturated', 'memory', 'disk', 'cpu'] as const
 export type MachineAlertKind = (typeof MACHINE_ALERT_KINDS)[number]
 
+// The transition the app shows, with when the coworkers come back: `minutesLeft` and `progress`
+// (from 0 to 1) are null when nobody can tell.
+export const machineTransitionViewSchema = z.object({
+    kind: z.enum(MACHINE_TRANSITIONS),
+    minutesLeft: z.number().nullable(),
+    progress: z.number().nullable(),
+})
+export type MachineTransitionView = z.infer<typeof machineTransitionViewSchema>
+
+// A restart is only what is left when nothing on record explains a silent engine: one missed read is
+// not one yet. A backup or an update is on record, and shows at once.
+const RESTART_STRIKES = 2
+
+// What the app shows after a fresh read of the machine: a first unexplained silence keeps what it
+// already showed. `restartStrikes` counts the reads in a row that said `restarting`.
+export function settleMachineTransition(
+    reading: MachineTransitionView | null,
+    shown: MachineTransitionView | null,
+    restartStrikes: number
+): { transition: MachineTransitionView | null; restartStrikes: number } {
+    const strikes = reading?.kind === 'restarting' ? restartStrikes + 1 : 0
+    const unsure = reading?.kind === 'restarting' && strikes < RESTART_STRIKES
+    return { transition: unsure ? shown : reading, restartStrikes: strikes }
+}
+
 export const machineHealthViewSchema = z.object({
+    // What stopped the machine, while it is away. Optional for the builds of the hub before it.
+    transition: machineTransitionViewSchema.nullable().optional(),
     alert: z
         .object({
             kind: z.enum(MACHINE_ALERT_KINDS),

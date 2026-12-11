@@ -6,7 +6,8 @@ import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { workspaceAppUrl, workspaceBrand, workspaceStableUrl } from '@/lib/brand/workspace'
 import { isPublishedAccess, type PublishedAccess } from '@/lib/published/access'
 import { mintAccessCookie, mintAccessTicket, openAccessCookie, type AccessClaims, type AccessGrant } from '@/lib/published/access-ticket'
-import { localPublishHost, publishedSiteOrigin } from '@/lib/published/host'
+import { localPublishHost } from '@/lib/published/host'
+import { publishedOriginOf } from '@/lib/published/origin'
 import { resolveSitePath } from '@/lib/published/site-path'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -123,8 +124,8 @@ export const FRAMED_PARAM = 'frame'
 // Where a member opens a page: its host, with a one-minute ticket it trades for its cookie. `framed`:
 // the page is shown inside the app (the chat), whose site is not the page's, and its cookie has to be
 // one a frame may carry. Null where pages have no host of their own.
-export function memberTicketUrl(entry: Pick<PublishedEntry, 'slug' | 'access_version'>, userId: string, options: { next?: string; framed?: boolean } = {}): string | null {
-    const origin = publishedSiteOrigin(entry.slug)
+export async function memberTicketUrl(entry: Pick<PublishedEntry, 'slug' | 'access_version' | 'workspace_id'>, userId: string, options: { next?: string; framed?: boolean } = {}): Promise<string | null> {
+    const origin = await publishedOriginOf(entry)
     if (!origin) return null
     const params = new URLSearchParams({ ticket: mintAccessTicket({ slug: entry.slug, v: entry.access_version, grant: 'member', sub: userId }) })
     if (options.next && options.next !== '/') params.set('next', options.next)
@@ -160,11 +161,6 @@ export function siteFileExists(entry: Pick<PublishedEntry, 'kind' | 'files'>, pa
         .filter(Boolean)
         .map(segment => decodeURIComponent(segment))
     return resolveSitePath(segments, entry.files ?? []) !== null
-}
-
-export function publishedUrl(slug: string, path = '/'): string | null {
-    const origin = publishedSiteOrigin(slug)
-    return origin ? `${origin}${path}` : null
 }
 
 export type GateKind = 'password' | 'invited' | 'workspace'

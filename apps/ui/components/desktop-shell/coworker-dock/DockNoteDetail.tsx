@@ -9,7 +9,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
 import { MessageResponse } from '@/components/ai-elements/message'
-import { PeekReceipt, PeekRequest, PeekSkeleton, usePeekAnswer, type PeekPhase } from '@/components/notifications/PendingRequestPeekBody'
+import { isPeekBusy, PeekReceipt, PeekRequest, PeekSkeleton, useCloseWhenAnswered, useHeldRevision, usePeekAnswer, type PeekPhase } from '@/components/notifications/PendingRequestPeekBody'
 import { readAgentModel } from '@/hooks/useAgentModel'
 import { useInboxPeek } from '@/hooks/useInboxPeek'
 import { PEEK_STATUSES } from '@/lib/chat/pending-request-peek'
@@ -23,6 +23,8 @@ const noDecision = async () => 'stale' as const
 
 type DockNoteDetailProps = {
     note: CoworkerDockNote
+    /** The note has left the main window's inbox: its request was answered there or by a teammate. */
+    gone: boolean
     name: string
     onBack: () => void
     onClose: () => void
@@ -65,9 +67,12 @@ function NoteHeader({ note, name, onBack, onClose }: DockNoteDetailProps) {
     )
 }
 
-function RequestBody({ note, name, onBack, onOpenApp, onDone }: DockNoteDetailProps) {
-    const { peek, answer, decide } = useInboxPeek({ agentId: note.agentId, sessionId: note.sessionId, engineSessionId: note.engineSessionId })
-    const { phase, notice, attempt, submit, submitDecision } = usePeekAnswer({ answer, decide }, onDone)
+function RequestBody({ note, gone, name, onBack, onOpenApp, onDone }: DockNoteDetailProps) {
+    const [readAt, followRevision] = useHeldRevision(gone ? 'gone' : `${note.status}@${note.updatedAt}`)
+    const { peek, answer, decide } = useInboxPeek({ agentId: note.agentId, sessionId: note.sessionId, engineSessionId: note.engineSessionId }, true, readAt)
+    const { phase, notice, attempt, submit, submitDecision, rearm } = usePeekAnswer({ answer, decide }, onDone)
+    followRevision(isPeekBusy(phase))
+    useCloseWhenAnswered(peek, phase, onBack, rearm)
     const pending = peek.state === 'ready' ? peek.peek.pending : null
     return (
         <>

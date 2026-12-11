@@ -39,6 +39,11 @@ describe('a passage of the documentation under a brand', () => {
         for (const line of ['Pro costs \\$29 a month.', 'Pro costs $29 a month.', 'The free trial lasts 5 days.', '| **Plan** | See [billing](/billing#plans) |', '> On a self-hosted install, set the key.', '**Ask.** Click **Request an app**.', 'Get the iPhone app.']) expect(said(line), line).toBe('')
     })
 
+    it("says nothing of the Chief of Staff, which an organization's workspace has none of", () => {
+        expect(said('Ask the Chief of Staff to do it. Coworkers run on the machine.')).toBe('Coworkers run on the machine.')
+        expect(said('- **Chief of Staff.** It runs the workspace.\n- **Coworkers.** They do the work.')).toBe('- **Coworkers.** They do the work.')
+    })
+
     it('answers help with the support of the organization', () => {
         expect(said('Write to [help@rerun.build](mailto:help@rerun.build) and we restore it.')).toBe('Write to help@nordlys.example and we restore it.')
         expect(said('Publishing is decided by the Rerun team.')).toBe('Publishing is decided by support (help@nordlys.example).')
@@ -64,14 +69,14 @@ describe('the documentation as it is today', () => {
 
     it('leaves what Rerun sells, hosts and ships out', () => {
         const urls = shared.map(page => new URL(page.url).pathname)
-        expect(urls).toEqual(expect.arrayContaining(['/agents/apps', '/vault', '/brain', '/chief-of-staff', '/concepts', '/teams', '/templates/install', '/api/connect']))
-        expect(urls.filter(url => /billing|self-host|selling|expert|quickstart|index|desktop|iphone|computers|create$/.test(url))).toEqual([])
+        expect(urls).toEqual(expect.arrayContaining(['/agents/apps', '/vault', '/brain', '/concepts', '/teams', '/templates/install', '/api/connect']))
+        expect(urls.filter(url => /billing|self-host|selling|expert|quickstart|index|desktop|iphone|computers|chief-of-staff|create$/.test(url))).toEqual([])
     })
 
     it.each(shared.map(page => page.file))('%s says nothing of Rerun, and still says something', file => {
         const source = readFileSync(path.join(DOCS, file), 'utf8').replace(/^---[\s\S]*?^---/m, '')
         const text = said(source)
-        expect(text.replace(/nordlys\.rerun\.work/g, '').match(/.{0,40}(?:rerun|discord|\$\d).{0,40}/gi) ?? []).toEqual([])
+        expect(text.replace(/nordlys\.rerun\.work/g, '').match(/.{0,40}(?:rerun|discord|chief of staff|\$\d).{0,40}/gi) ?? []).toEqual([])
         expect(text.length).toBeGreaterThan(source.length / 3)
     })
 })

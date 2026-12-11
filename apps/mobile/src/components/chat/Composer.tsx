@@ -53,13 +53,15 @@ type ComposerProps = {
     autoFocus?: boolean
     // The web's `/btw`: from the + menu or typed at the start of the field, the composer asks on the side.
     side?: { mode: boolean; enter: () => void }
+    // The machine is away: the draft stays, nothing goes out until it is back.
+    sendDisabled?: boolean
     ref?: Ref<ComposerHandle>
 }
 
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, sendDisabled = false, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
@@ -73,10 +75,11 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     const { add, pickPhotos, takePhoto, pickFiles } = useAttachmentPicker(attachments, onAttachmentsChange)
     const recorder = useVoiceMessage(voice)
     const recording = recorder.status !== 'idle'
-    const canRecord = Boolean(voice)
+    // A recording started before the machine left keeps its sender: only a new one waits.
+    const canRecord = Boolean(voice) && !sendDisabled
     const expanded = focused || value.length > 0 || attachments.length > 0 || recording
     const hasText = value.trim().length > 0
-    const canSend = hasText || attachments.length > 0
+    const canSend = (hasText || attachments.length > 0) && !sendDisabled
     const inputText = { paddingHorizontal: expanded ? spacing.xs : canAttach ? 0 : spacing.sm, paddingVertical: (CONTROL - LINE_HEIGHT) / 2, fontFamily: fonts.regular, fontSize: 16, lineHeight: LINE_HEIGHT } as const
 
     const mention = focused && !recording ? mentionQueryAt(value, Math.min(caret, value.length), triggers) : null

@@ -1,12 +1,11 @@
-import { FULL_ACCESS, isWhiteLabel, type Brand, type CheckinReason, type ForemanBrief, type ForemanToolGroup, type ForemanToolSpec, type WorkspaceFeatures } from '@rerun/contracts'
+import { FULL_ACCESS, type CheckinReason, type ForemanBrief, type ForemanToolGroup, type ForemanToolSpec, type WorkspaceFeatures } from '@rerun/contracts'
 
-import { brandTools } from '@/lib/brand/text'
 import { toolAllowed } from '@/lib/workspace/feature-tools'
 
-import { brandOf, isMobileApp, type ForemanState } from './phase'
+import { isMobileApp, type ForemanState } from './phase'
 import { foremanCheckinInstructions } from './checkin-prompt'
 import { foremanEngineInstructions } from './prompt'
-import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, withoutBillingPanel, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
+import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
 
 // The belt of the foreman that runs on the engine. Everything the hub executes goes through
 // POST /api/hub; the board gestures only reach the browser, as transient data parts, so nothing
@@ -152,9 +151,7 @@ function toolsOnDemand(tools: ForemanToolSpec[], { serviceTarget = false }: Fore
     return FOREMAN_ON_DEMAND_GROUPS.map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
 }
 
-// Under the brand of the workspace, whose clients have no bill to open when it is an organization's.
-function spec(declared: ForemanToolDef, kind: ForemanToolSpec['kind'], brand: Brand): ForemanToolSpec {
-    const [def] = brandTools([isWhiteLabel(brand) ? withoutBillingPanel(declared) : declared], brand)
+function spec(def: ForemanToolDef, kind: ForemanToolSpec['kind']): ForemanToolSpec {
     return { name: def.name, description: def.description, inputSchema: def.inputSchema as Record<string, unknown>, kind, serial: SERIAL_TOOL_NAMES.has(def.name) }
 }
 
@@ -165,7 +162,7 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
         instructions: foremanCheckinInstructions(state, reason),
         tools: hubToolDefs(features)
             .filter(def => FOREMAN_READ_TOOL_NAMES.has(def.name))
-            .map(def => spec(def, 'hub', brandOf(state))),
+            .map(def => spec(def, 'hub')),
     }
 }
 
@@ -173,8 +170,7 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
 // refused by the hub anyway, so the Chief of Staff is not handed it to offer.
 // `planCard`: the turn is read where the plan card is drawn (drawsPlanCard), so offer_subscription is on the belt.
 export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures; planCard?: boolean } & ForemanBoxFeatures = {}): ForemanBrief {
-    const brand = brandOf(state)
     const allowed = options.allowed ?? FULL_ACCESS
-    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.planCard && def.name === 'offer_subscription') || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent', brand))]
+    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub')), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.planCard && def.name === 'offer_subscription') || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent'))]
     return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, options) }
 }

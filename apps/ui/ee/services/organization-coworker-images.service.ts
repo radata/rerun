@@ -16,7 +16,7 @@ const BUCKET = 'coworker-images'
 const SIDE = 256
 
 // Where the Brand page puts a picture before the save that names it.
-export const ORGANIZATION_IMAGE_FOLDERS = ['library', 'chief-of-staff'] as const
+export const ORGANIZATION_IMAGE_FOLDERS = ['library'] as const
 export type OrganizationImageFolder = (typeof ORGANIZATION_IMAGE_FOLDERS)[number]
 
 // A picture hosted for this organization in that folder, and nothing else: what a save may name.

@@ -761,5 +761,11 @@
         },
         "captureGone": "Captura nu mai este păstrată",
         "captureAlt": "Fereastra pe care a văzut-o coworkerul"
+    },
+    "audio": {
+        "play": "Redați {name}",
+        "pause": "Puneți pe pauză {name}",
+        "seek": "Derulați în {name}",
+        "download": "Descărcați {name}"
     }
 }

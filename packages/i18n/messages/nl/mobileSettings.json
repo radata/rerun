@@ -14,7 +14,7 @@
         "groupByBox": "Per Box",
         "openLinksIn": "Links openen in",
         "linksBrowser": "Browser",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "Taal",
         "notifications": "Meldingen",
         "pushOff": "Push uit",
@@ -138,7 +138,7 @@
             "deny": "Geweigerd. {agent} doet het niet.",
             "reply": "Verstuurd. {agent} is ermee bezig.",
             "failed": "Niet verstuurd: {reason}",
-            "signedOut": "Open Rerun om opnieuw in te loggen.",
+            "signedOut": "Open {brand} om opnieuw in te loggen.",
             "fallbackAgent": "Je coworker"
         }
     }

@@ -1,7 +1,6 @@
 {
     "loading": "جارٍ التحميل...",
     "signIn": "تسجيل الدخول",
-    "purchaseCancelled": "تم إلغاء الشراء",
     "help": {
         "label": "المساعدة",
         "contactSupport": "تواصل مع الدعم"
@@ -47,30 +46,14 @@
         "resize": "تغيير حجم اللوحة"
     },
     "paused": {
-        "title": "مساحة العمل متوقفة مؤقتًا.",
         "paymentFailed": "فشل الدفع، وتوقفت مساحة العمل مؤقتًا.",
-        "saved": "زملاؤك وبياناتهم محفوظة.",
         "savedUntil": "زملاؤك وبياناتهم محفوظة حتى {date}.",
-        "updatePayment": "تحديث وسيلة الدفع",
-        "subscribe": "اشترك للاستعادة"
-    },
-    "sandboxArchived": {
-        "title": "أُرشفت بيئة الاختبار بعد 30 يومًا دون استخدام.",
-        "requested": "تم طلب إعادة التفعيل.",
-        "declined": "رُفض طلب إعادة التفعيل.",
-        "declinedHint": "تواصل معنا إن كنت تعتقد أن هذا خطأ.",
-        "savedUntil": "زملاؤك وبياناتهم محفوظة حتى {date}.",
-        "expired": "انتهت صلاحية بياناتها المحفوظة، وستبدأ إعادة التفعيل من بيئة اختبار فارغة.",
-        "requestedReason": "نراجع طلبك",
-        "request": "طلب إعادة التفعيل"
+        "updatePayment": "تحديث وسيلة الدفع"
     },
     "restoring": {
-        "title": "جارٍ استعادة مساحة العمل…",
-        "waitingApproved": "تمت الموافقة على إعادة التفعيل، وأنت الأول في الدور.",
         "waitingPaid": "تم استلام الدفع، وأنت الأول في الدور.",
         "waitingHint": "ستعود من تلقاء نفسها خلال دقائق.",
         "failed": "تحتاج الاستعادة إلى فحص من جهتنا.",
-        "failedApproved": "تلقينا تنبيهًا ونعيد بيئة الاختبار يدويًا.",
         "failedPaid": "تم استلام الدفع. تلقينا تنبيهًا ونعيد مساحة العمل يدويًا.",
         "steps": {
             "machine": "تم تخصيص جهاز",
@@ -83,7 +66,6 @@
         "defaultName": "مساحة العمل",
         "rename": "إعادة تسمية مساحة العمل",
         "summary": {
-            "sandbox": "بيئة اختبار الخبير",
             "seats": "{count, plural, zero {لا مقاعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
             "unlimitedSeats": "مقاعد غير محدودة",
             "limits": "{agents} زملاء · {seats}",
@@ -112,13 +94,6 @@
         "inviteFriends": "ادعُ أصدقاءك",
         "freeMonth": "شهر مجاني",
         "newWorkspace": "مساحة عمل جديدة",
-        "templates": "القوالب",
-        "myTemplates": "قوالبي",
-        "newTemplate": "قالب جديد",
-        "expert": "خبير",
-        "sandbox": "بيئة الاختبار",
-        "preparingSandbox": "جارٍ تجهيز بيئة الاختبار…",
-        "publicProfile": "الملف العام",
         "admin": "الإدارة",
         "adminPanel": "لوحة الإدارة",
         "account": "الحساب",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "مركز التحكم",
         "description": "{named, select, yes {انتقل إلى وكيل أو إعداد أو محادثة، أو اسأل {name}.} other {انتقل إلى وكيل أو إعداد أو محادثة، أو اسأل الـ Chief of Staff.}}",
+        "descriptionWithoutAssistant": "انتقل إلى زميل أو إعداد أو محادثة.",
         "back": "رجوع",
         "askRerun": "{named, select, yes {اسأل {name}} other {اسأل الـ Chief of Staff}}",
         "quotedQuery": "«{query}»",
@@ -383,5 +359,44 @@
             "display": "العرض",
             "desktop": "تطبيق سطح المكتب"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "النسخ الاحتياطي الليلي قيد التنفيذ",
+            "description": "ينام زملاؤك أثناء حفظ بياناتهم."
+        },
+        "updating": {
+            "title": "جارٍ تحديث جهازك",
+            "description": "يحصل زملاؤك على أحدث إصدار من المحرك."
+        },
+        "restarting": {
+            "title": "جارٍ إعادة تشغيل جهازك",
+            "description": "سيستيقظ زملاؤك بعد قليل."
+        },
+        "archived": {
+            "title": "جهازك مؤرشف",
+            "description": "زملاؤك وبياناتهم في أمان. أعد تنشيطه لإيقاظهم."
+        },
+        "restoring": {
+            "title": "جارٍ إعادة تنشيط جهازك",
+            "description": "تعود بياناتك، ثم يستيقظ زملاؤك."
+        },
+        "back": {
+            "title": "عاد جهازك",
+            "description": "زملاؤك مستيقظون من جديد."
+        },
+        "eta": "سيعود خلال نحو {minutes, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+        "etaSoon": "سيعود بعد قليل",
+        "etaUnknown": "سيعود خلال دقائق",
+        "reactivate": "إعادة التنشيط",
+        "tile": {
+            "backup": "نائم أثناء النسخ الاحتياطي",
+            "updating": "نائم أثناء التحديث",
+            "restarting": "يستيقظ بعد إعادة التشغيل",
+            "archived": "مؤرشف مع الجهاز",
+            "restoring": "يستيقظ"
+        },
+        "modelWaiting": "في انتظار الجهاز",
+        "composer": "يمكنك إرسال رسالتك عند عودة الجهاز."
     }
 }

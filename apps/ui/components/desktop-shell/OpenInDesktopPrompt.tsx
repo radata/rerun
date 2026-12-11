@@ -1,14 +1,13 @@
 'use client'
 
 import { isDesktopShell } from '@/lib/desktop-shell/client'
-import { DESKTOP_APP_COOKIE, DESKTOP_OPEN_HOST, desktopShellScheme, isDesktopOpenPath, isDesktopShellChannel } from '@rerun/contracts'
+import { DESKTOP_APP_COOKIE, DESKTOP_OPEN_HOST, DESKTOP_SHELL_APP_NAMES, desktopShellScheme, isDesktopOpenPath, isDesktopShellChannel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
 
 const ASKED_KEY = 'rerun:open-in-desktop-asked'
-const APP_NAMES = { stable: 'Rerun', staging: 'Rerun Staging', dev: 'Rerun Dev' } as const
 
 function desktopChannel() {
     const value = document.cookie.match(new RegExp(`(?:^|; )${DESKTOP_APP_COOKIE}=([^;]*)`))?.[1]
@@ -34,7 +33,7 @@ export function OpenInDesktopPrompt() {
         const path = `${location.pathname}${location.search}`
         if (!isDesktopOpenPath(path)) return
         const link = `${desktopShellScheme(channel)}://${DESKTOP_OPEN_HOST}?path=${encodeURIComponent(path)}`
-        toast(t('title', { app: APP_NAMES[channel] }), { duration: 10_000, action: { label: t('open'), onClick: () => window.location.assign(link) } })
+        toast(t('title', { app: DESKTOP_SHELL_APP_NAMES[channel] }), { duration: 10_000, action: { label: t('open'), onClick: () => window.location.assign(link) } })
     }, [pathname, t])
 
     return null

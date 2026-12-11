@@ -78,6 +78,7 @@
         "moreScopes": "동료에게 {name}에서 허용하지 않은 {count, plural, other {권한 #개}}이(가) 필요합니다. 다시 연결해 허용하세요.",
         "notSetUp": "{name} 앱이 아직 설정되지 않았어요.",
         "reconnect": "다시 연결",
+        "changeCredentials": "자격 증명 변경",
         "everyone": "모든 동료",
         "everyoneHint": "나중에 추가되는 동료도 사용할 수 있어요.",
         "coworkers": "동료",
@@ -138,7 +139,22 @@
         "addServers": "서버 {count}개 추가",
         "incomplete": "각 서버에 이름과 주소 또는 명령을 지정하세요",
         "partlyAdded": "{count, plural, other {서버 #개를 추가했지만 다음 서버는 실패했어요: {reason}}}",
-        "addHeader": "헤더 추가"
+        "addHeader": "헤더 추가",
+        "auth": {
+            "key": "API 키",
+            "keyPlaceholder": "키를 붙여넣으세요",
+            "keyHint": "모든 호출과 함께 전송돼요. 브라우저 로그인은 필요 없어요.",
+            "emptyKeyHint": "서버가 요청하면 브라우저에서 로그인하도록 비워 두세요.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "주소에 포함",
+                "bearerShort": "Bearer",
+                "queryShort": "URL에 포함"
+            },
+            "param": "매개변수 이름",
+            "useHeaders": "대신 사용자 지정 헤더 사용",
+            "useKey": "대신 API 키 사용"
+        }
     },
     "editMcp": {
         "title": "서버",

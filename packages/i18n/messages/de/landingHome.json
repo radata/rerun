@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, one {# Aufgabe} other {# Aufgaben}}",
             "noApps": "Keine Apps nötig",
             "apps": "Apps: {list}",
-            "run": "Coworker starten",
-            "priceMonthly": "{price}/Monat"
+            "run": "Coworker starten"
         }
     },
     "coworker": {

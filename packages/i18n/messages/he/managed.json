@@ -3,7 +3,6 @@
     "contactShort": "פנייה",
     "pay": "לתשלום",
     "removeAsk": "יש לבקש מ-{manager} להסיר מישהו",
-    "templateUnavailable": "לא זמין בסביבת העבודה הזו",
     "paused": {
         "title": "סביבת העבודה הזו מושהית.",
         "body": "יש לפנות אל {manager} כדי להחזיר אותה.",

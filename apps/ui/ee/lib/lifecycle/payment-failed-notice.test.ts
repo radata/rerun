@@ -20,7 +20,7 @@ const INVOICE: DeclinedInvoice = { id: 'in_1', amountDueCents: 1762, currency: '
 
 function database(overrides: Tables = {}) {
     const tables: Tables = {
-        workspaces: { data: { id: 1, name: 'Acme', is_sandbox: false, trial_ends_at: '2026-06-30T00:00:00Z', first_paid_at: '2026-07-05T06:10:00.000Z' } },
+        workspaces: { data: { id: 1, name: 'Acme', trial_ends_at: '2026-06-30T00:00:00Z', first_paid_at: '2026-07-05T06:10:00.000Z' } },
         workspace_members: { data: [{ user_id: 'owner' }] },
         lifecycle_emails: {},
         agents: { data: [{ id: 'a1', name: 'Lead Scout' }, { id: 'a2', name: 'Inbox Assistant' }] },
@@ -102,7 +102,7 @@ describe('sendPaymentFailedNotice', () => {
     })
 
     it('emails a first charge no trial_ended email would ever follow', async () => {
-        const db = database({ workspaces: { data: { id: 1, name: 'Acme', is_sandbox: false, trial_ends_at: null } } })
+        const db = database({ workspaces: { data: { id: 1, name: 'Acme', trial_ends_at: null } } })
 
         await sendPaymentFailedNotice(db.client, 1, { ...INVOICE, firstCharge: true }, NOW)
 
@@ -124,15 +124,8 @@ describe('sendPaymentFailedNotice', () => {
         expect(db.writes('lifecycle_emails')[0].payload).toMatchObject({ status: 'failed' })
     })
 
-    it('skips a sandbox', async () => {
-        await sendPaymentFailedNotice(database({ workspaces: { data: { id: 1, name: 'Sandbox', is_sandbox: true } } }).client, 1, INVOICE, NOW)
-
-        expect(sendPaymentFailedEmail).not.toHaveBeenCalled()
-        expect(deliverWhatsApp).not.toHaveBeenCalled()
-    })
-
     it('skips a workspace an organization runs, whose card it is not', async () => {
-        const db = database({ workspaces: { data: { id: 1, name: 'Acme', is_sandbox: false, organization_id: 'org-nordlys' } } })
+        const db = database({ workspaces: { data: { id: 1, name: 'Acme', organization_id: 'org-nordlys' } } })
         await sendPaymentFailedNotice(db.client, 1, INVOICE, NOW)
         expect(sendPaymentFailedEmail).not.toHaveBeenCalled()
         expect(deliverWhatsApp).not.toHaveBeenCalled()

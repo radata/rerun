@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "「{title}」已無法使用",
-        "buyFailed": "無法購買「{title}」",
         "alreadyOnBoard": "「{title}」已在您的看板上",
         "alreadyOnBoardHint": "它的同事會在您上次離開的位置開啟。",
         "notImported": "無法匯入 {name}。",
@@ -18,17 +17,6 @@
         "settingUp": "正在設定「{title}」",
         "settingUpHint": "您的同事稍後就會出現在看板上。",
         "setUpFailed": "無法設定「{title}」"
-    },
-    "price": {
-        "free": "免費",
-        "monthly": "{amount}/月",
-        "useForFree": "免費使用",
-        "hire": "{count, plural, other {聘請 # 位同事 · {price}}}",
-        "hireCard": "聘請 · {price}",
-        "purchased": "已購買",
-        "expired": "已過期",
-        "install": "安裝",
-        "renew": "續訂"
     },
     "connectors": {
         "none": "不需要任何應用程式",
@@ -50,7 +38,6 @@
         "more": "還有 {count} 項"
     },
     "detail": {
-        "price": "價格",
         "coworkers": "同事",
         "useCases": "使用情境",
         "alsoDoes": "{coworker}也能做",
@@ -62,8 +49,7 @@
         "whatYouNeed": "您需要準備的項目",
         "carousel": "此範本中的同事",
         "securityTitle": "安全性",
-        "securityBody": "此範本已移除憑證和私人資料。應用程式匯入時為未連接狀態，請在匯入後授權。",
-        "cancelAnytime": "可隨時從帳單設定中取消。"
+        "securityBody": "此範本已移除憑證和私人資料。應用程式匯入時為未連接狀態，請在匯入後授權。"
     },
     "library": {
         "title": "範本庫",
@@ -289,206 +275,6 @@
             "done": "完成"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "同事（{count}）",
-            "empty": "還沒有擷取任何同事。請從您的沙盒擷取一位，讓其他人可以安裝這套配置。",
-            "noRole": "尚無職位",
-            "connectors": "{count, plural, other {# 個連接器}}",
-            "setup": {
-                "guided": "引導式安裝",
-                "none": "無需安裝",
-                "missing": "缺少安裝回答"
-            },
-            "removeTitle": "要移除 {name} 嗎？",
-            "removeDescription": "從其資料夾擷取的封存檔也會一併刪除。若要重新加入此同事，需要再次擷取。",
-            "removeConfirm": "移除",
-            "removeLabel": "移除 {name}",
-            "capture": "從您的沙盒擷取",
-            "removeNote": "移除同事時，也會刪除從其資料夾擷取的封存檔。若要重新加入，需要再次擷取。"
-        },
-        "list": {
-            "newTemplate": "新範本",
-            "emptyTitle": "還沒有範本",
-            "emptyDescription": "描述一次同事配置，我們會在它上架市集前進行審核。"
-        },
-        "row": {
-            "agents": "{count, plural, other {# 位同事}}"
-        },
-        "tabs": {
-            "details": "詳細資料",
-            "pricing": "定價",
-            "media": "媒體",
-            "faq": "常見問題",
-            "agents": "同事"
-        },
-        "dialog": {
-            "title": "我的範本",
-            "description": "從您的沙盒起草範本，然後提交給我們。我們會在上線前進行審核。",
-            "pickTitle": "選擇範本",
-            "pickDescription": "或建立新範本，從您的沙盒擷取同事放入其中。"
-        },
-        "toasts": {
-            "saved": "範本已儲存。",
-            "submitted": "已提交，我們會再與您聯絡。"
-        },
-        "footer": {
-            "requirements": {
-                "title": "標題",
-                "tagline": "標語",
-                "description": "說明",
-                "metaDescription": "{min} 到 {max} 個字元的中繼描述",
-                "agent": "至少一位已擷取的同事",
-                "installAnswers": "每位同事的安裝回答",
-                "payouts": "可接收款項的 Stripe 帳號"
-            },
-            "live": "此範本已在市集上架。如需變更，請聯絡 Rerun 團隊。",
-            "inReview": "我們正在審核此範本。撤回後即可繼續編輯。",
-            "withdraw": "撤回",
-            "completeChecklist": "請先完成檢查清單",
-            "saveFirst": "請先儲存您的變更",
-            "sentBack": "此範本已退回給您",
-            "deleteTitle": "要永久刪除此範本嗎？",
-            "deleteDescription": "此範本、其媒體，以及為它擷取的所有同事都會被移除。此動作無法復原。",
-            "deleteTooltip": "永久刪除此範本",
-            "deleteLabel": "刪除範本",
-            "checklistLabel": "提交檢查清單：已完成 {met}/{total}",
-            "ready": "可以提交",
-            "checklistHint": "範本在我們審核前需要具備的項目。",
-            "setUpPayouts": "設定收款",
-            "save": "儲存",
-            "submit": "提交審核"
-        }
-    },
-    "pricing": {
-        "title": "定價",
-        "models": {
-            "free": "免費",
-            "one_time": "一次性購買",
-            "recurring": "月訂閱"
-        },
-        "helpers": {
-            "free": "任何使用 Rerun 方案的人都能安裝。",
-            "one_time": "只收費一次，買家可永久保留。",
-            "recurring": "每月收費。買家取消後即無法存取。"
-        },
-        "modelHelp": "{helper}買家仍需有效的 Rerun 方案才能安裝範本。",
-        "priceLabel": "價格（美元）",
-        "priceHelp": "最低 {min}。之後變更價格只會套用到新買家。",
-        "payoutsTitle": "尚未啟用收款",
-        "payoutsBody": "您現在可以先儲存這個價格，但在啟用 Stripe 收款之前，付費範本無法提交審核。",
-        "setUpPayouts": "設定收款",
-        "payout": {
-            "yourPrice": "您的價格{recurring, select, true {（每月）} other {}}",
-            "fee": "Rerun 手續費（{fee}）",
-            "earn": "您的收入{recurring, select, true {（每月）} other {}}",
-            "vat": "加值稅會在結帳時另外加在您的價格上，由買家支付，絕不會從您的收入中扣除。無論買家身在何處，您的收入都相同。"
-        }
-    },
-    "payouts": {
-        "expired": "您的設定連結已過期，正在重新開啟 Stripe。",
-        "title": "收款",
-        "subtitle": "您付費範本的收入會匯入的地方。",
-        "yourPrice": "您的價格",
-        "yourPriceValue": "由您為每個範本設定，不含加值稅",
-        "commission": "Rerun 佣金",
-        "schedule": "撥款時程",
-        "scheduleValue": "Stripe 標準時程",
-        "planNote": "買家仍需有效的 Rerun 方案才能安裝範本，因此購買只會解鎖範本本身，不含其他項目。",
-        "states": {
-            "not_started": {
-                "headline": "透過您的範本賺取收入",
-                "body": "Rerun 會從每筆銷售中收取 {fee}。款項會透過 Stripe 匯入您的銀行帳戶。",
-                "cta": "設定收款"
-            },
-            "incomplete": {
-                "headline": "完成您的 Stripe 設定",
-                "body": "Stripe 還需要一些資料才能付款給您。",
-                "cta": "完成設定"
-            },
-            "pending_verification": {
-                "headline": "Stripe 正在驗證您的資料",
-                "body": "這通常只需要幾分鐘。在此期間，您可以繼續起草範本。",
-                "cta": "查看狀態"
-            },
-            "restricted": {
-                "headline": "收款已暫停",
-                "body": "Stripe 已限制此帳戶。您已發布的範本仍會保持上線，但在問題解決之前，沒有人能購買。",
-                "cta": "前往 Stripe 處理"
-            },
-            "ready": {
-                "headline": "您已完成收款設定",
-                "body": "為範本定價，我們審核後就會開始販售。Rerun 會從每筆銷售中收取 {fee}。",
-                "cta": "開啟 Stripe 主控台"
-            }
-        },
-        "stripeReported": "Stripe 回報：{reason}",
-        "terms": "繼續即表示您接受<link>市集創作者條款</link>，包括退款與爭議款項的處理方式。",
-        "sidebar": {
-            "payouts": "收款",
-            "revenue": "營收"
-        },
-        "stateLabels": {
-            "not_started": "尚未設定",
-            "incomplete": "需要處理",
-            "pending_verification": "審核中",
-            "restricted": "受限",
-            "ready": "已就緒"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "公司網站",
-                "mcc": "您的業務類型"
-            },
-            "external_account": "銀行帳戶",
-            "individual": {
-                "verification": {
-                    "document": "身分證明文件",
-                    "additional_document": "地址證明"
-                },
-                "id_number": "您的身分證字號",
-                "address": {
-                    "line1": "您的地址"
-                },
-                "dob": {
-                    "day": "您的出生日期"
-                }
-            },
-            "tos_acceptance": {
-                "date": "接受 Stripe 條款"
-            }
-        },
-        "saleKinds": {
-            "one_time": "一次性",
-            "recurring": "每月",
-            "refund": "退款"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 天",
-            "12m": "12 個月",
-            "all": "全部期間"
-        },
-        "noAccountTitle": "尚無收款帳戶",
-        "noAccountDescription": "設定收款即可開始販售您的範本。",
-        "setUpPayouts": "設定收款",
-        "title": "營收",
-        "openDashboard": "開啟 Stripe 主控台",
-        "youEarned": "您的收入",
-        "noSales": "此期間沒有銷售。",
-        "recentSales": "最近的銷售",
-        "date": "日期",
-        "template": "範本",
-        "type": "類型",
-        "sales": "銷售",
-        "gross": "總額",
-        "fee": "Rerun 手續費",
-        "pending": "待撥款",
-        "available": "可立即提領",
-        "subscriptions": "{count, plural, other {# 個有效訂閱}}",
-        "perMonth": "{amount}/月"
-    },
     "categories": {
         "agencies": "代理商",
         "ecommerce": "電子商務",
@@ -512,26 +298,12 @@
         "place": "{count, plural, other {放置 # 位同事}}",
         "placeCaption": "{count, plural, other {拖曳到您的看板上，即可開始執行。}}",
         "trialInstall": "開始免費試用並安裝",
-        "trialThenSubscribe": "開始免費試用，然後以 {price}/月訂閱",
-        "trialThenPay": "開始免費試用，然後支付 {price}",
         "planInstall": "以 {plan}/月訂閱並安裝",
-        "planThenSubscribe": "以 {plan}/月訂閱，然後以 {price}/月訂閱範本",
-        "planThenPay": "以 {plan}/月訂閱，然後支付 {price}",
-        "subscribe": "以 {price}/月訂閱",
-        "pay": "支付 {price}",
-        "payCaption": "此範本另外計費。",
         "useTemplate": "使用此範本",
         "nothingCaptured": "此範本尚未擷取任何同事。",
         "open": "開啟 {name}",
         "alreadyOnBoard": "已在您的看板上。",
-        "installAgain": "再次安裝",
-        "sandboxCannotBuy": "請切換到工作區以購買範本。",
-        "trialBilledSeparately": "{terms}此範本另外計費。",
-        "trialUsedBilledSeparately": "您的免費試用已使用過。今天就會收費；此範本另外計費。",
-        "resubscribe": "以 {price}/月重新訂閱",
-        "lapsed": "您的訂閱已結束。此範本安裝的同事已停用。",
-        "billedTo": "由 {workspace} 付款。您的 {brand} 方案已在使用中。",
-        "yours": "您自己的範本，不收費。"
+        "installAgain": "再次安裝"
     },
     "boardAlt": "{title} 的同事看板"
 }

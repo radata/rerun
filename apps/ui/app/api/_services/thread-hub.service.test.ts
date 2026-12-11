@@ -9,7 +9,8 @@ const mocks = vi.hoisted(() => ({
     getSession: vi.fn(),
 }))
 
-vi.mock('./conversation.service', () => ({ listAgentSessions: mocks.listAgentSessions, archiveConversation: mocks.archiveConversation, adoptEngineSession: mocks.adoptEngineSession }))
+vi.mock('./session-history.service', () => ({ listAgentSessions: mocks.listAgentSessions }))
+vi.mock('./conversation.service', () => ({ archiveConversation: mocks.archiveConversation, adoptEngineSession: mocks.adoptEngineSession }))
 vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
 vi.mock('@/lib/engine/client', () => ({ getSession: mocks.getSession }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))

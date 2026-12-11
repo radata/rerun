@@ -37,7 +37,7 @@ const AVD_DEVICE = 'pixel_9'
 const AVD_RAM_MB = 3072
 // Named after the workspace's folder, the name the cleanup of archived workspaces compares against
 // (a Conductor workspace's display name can differ from its folder).
-const WORKSPACE_PATH = process.env.CONDUCTOR_WORKSPACE_PATH || process.env.ORCA_WORKTREE_PATH || REPO_ROOT
+const WORKSPACE_PATH = process.env.CONDUCTOR_WORKSPACE_PATH || REPO_ROOT
 const avdNameOf = (folder) => `${AVD_PREFIX}${folder.replace(/[^A-Za-z0-9._-]/g, '_')}`
 const AVD_NAME = avdNameOf(basename(WORKSPACE_PATH))
 const API_PORT = Number(process.env.CONDUCTOR_PORT ?? 3050)
@@ -131,7 +131,7 @@ function avds() {
 
 // The AVDs of archived workspaces would keep their disk images (several GB each) forever.
 function deleteArchivedWorkspaceAvds() {
-    if (WORKSPACE_PATH === REPO_ROOT && !process.env.CONDUCTOR_WORKSPACE_PATH && !process.env.ORCA_WORKTREE_PATH) return
+    if (WORKSPACE_PATH === REPO_ROOT && !process.env.CONDUCTOR_WORKSPACE_PATH) return
     const workspaces = new Set(readdirSync(dirname(WORKSPACE_PATH)).map(avdNameOf))
     for (const avd of avds()) {
         if (!avd.startsWith(AVD_PREFIX) || workspaces.has(avd)) continue

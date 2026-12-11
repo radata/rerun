@@ -2,11 +2,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ANNOUNCEMENT_NEEDS_VISUAL, changelogEntrySchema, changelogLevelProblem, upsertChangelogEntry, type ChangelogEntryInput } from './entry'
 
-const { selectMaybeSingle } = vi.hoisted(() => ({ selectMaybeSingle: vi.fn() }))
+const { selectMaybeSingle, after, translateChangelogEntryInBackground } = vi.hoisted(() => ({
+    selectMaybeSingle: vi.fn(),
+    after: vi.fn((task: () => unknown) => task()),
+    translateChangelogEntryInBackground: vi.fn(async () => undefined),
+}))
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle }))
 vi.mock('@/lib/landing-revalidate', () => ({ revalidateLanding: vi.fn() }))
 vi.mock('./images', () => ({ normalizeChangelogImage: vi.fn(async (_supabase: unknown, url: string) => url) }))
+vi.mock('next/server', () => ({ after }))
+vi.mock('./translate', () => ({ translateChangelogEntryInBackground }))
 
 const input: ChangelogEntryInput = {
     slug: 'agents-read-your-drive',
@@ -21,7 +27,7 @@ const input: ChangelogEntryInput = {
 }
 
 function fakeClient() {
-    const single = vi.fn(async () => ({ data: { slug: input.slug }, error: null }))
+    const single = vi.fn(async () => ({ data: { id: 'entry-id', slug: input.slug }, error: null }))
     const upsert = vi.fn(() => ({ select: () => ({ single }) }))
     return { client: { from: vi.fn(() => ({ upsert })) }, upsert }
 }
@@ -59,6 +65,29 @@ describe('upsertChangelogEntry with draftsOnly', () => {
 
         expect(result.ok).toBe(true)
         expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ published_at: '2026-11-01T00:00:00.000Z' }), { onConflict: 'slug' })
+    })
+})
+
+describe('the translations of an entry', () => {
+    it('are made once the entry is saved, out of the answer', async () => {
+        selectMaybeSingle.mockResolvedValue({ data: null, error: null })
+        translateChangelogEntryInBackground.mockClear()
+        const { client } = fakeClient()
+
+        await upsertChangelogEntry(client as never, input)
+
+        expect(after).toHaveBeenCalled()
+        expect(translateChangelogEntryInBackground).toHaveBeenCalledWith(client, 'entry-id')
+    })
+
+    it('are not made when the entry is refused', async () => {
+        selectMaybeSingle.mockResolvedValue({ data: { id: 1, published_at: '2026-11-01T00:00:00.000Z' }, error: null })
+        translateChangelogEntryInBackground.mockClear()
+        const { client } = fakeClient()
+
+        await upsertChangelogEntry(client as never, input, { draftsOnly: true })
+
+        expect(translateChangelogEntryInBackground).not.toHaveBeenCalled()
     })
 })
 

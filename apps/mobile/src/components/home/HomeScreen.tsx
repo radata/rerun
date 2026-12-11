@@ -19,6 +19,8 @@ import { HomeBottomBar, bottomBarInset } from '@/components/home/HomeBottomBar'
 import { HomeHeader } from '@/components/home/HomeHeader'
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
 import { MachineBanner } from '@/components/home/MachineBanner'
+import { useMachineAway } from '@/data/machine-transition'
+import { RewindBanner } from '@/components/home/RewindBanner'
 import { PinnedAvatar, PinnedGrid, usePinnedCell } from '@/components/home/PinnedGrid'
 import { SectionHeader } from '@/components/home/SectionHeader'
 import { SortableGrid } from '@/components/home/SortableGrid'
@@ -39,7 +41,7 @@ import { layoutTransition as layout } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 import { WidgetSync } from '@/widgets/WidgetSync'
-import { useForemanName } from '@/data/useForemanName'
+import { useChiefOfStaff, useForemanName } from '@/data/useForemanName'
 
 // The Home has drawn and settled before anything is read in the background.
 const PRELOAD_AFTER_MS = 1500
@@ -83,11 +85,12 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
 
     const foreman = useForemanLast()
     const foremanName = useForemanName()
+    const chiefOfStaff = useChiefOfStaff()
     const pins = usePinnedAgents()
     const cell = usePinnedCell()
     const [reordering, setReordering] = useState(false)
     const foremanPinned = pins.pinned.includes(FOREMAN_AGENT_ID)
-    const { pinned, others } = withPinned(board.state === 'ready' ? board.coworkers : [], pins.pinned, board.state === 'ready' ? foremanOnBoard(foreman.running, foremanName) : undefined)
+    const { pinned, others } = withPinned(board.state === 'ready' ? board.coworkers : [], pins.pinned, board.state === 'ready' && chiefOfStaff ? foremanOnBoard(foreman.running, foremanName) : undefined)
     const sections = board.state === 'ready' && group === 'box' ? sectionsByBox(others, board.boxes, t('untitledBox')) : []
     const recent = board.state === 'ready' && group === 'recent' ? recentCoworkers(others) : []
 
@@ -115,9 +118,11 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
         loadTranscriptPage(caller.workspaceId, sessionId, query => readCoworkerPage(caller, sessionId, query)).catch(() => {})
     }
 
+    const machineAway = useMachineAway()
     const togglePin = (coworker: HomeCoworker) => (pins.pinned.includes(coworker.id) ? pins.unpin(coworker.id) : pins.pin(coworker.id))
 
-    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} line={lineOf(coworker, t)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} unread={coworker.pending > 0} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
+    // The machine is away: every coworker sleeps, and its line says why.
+    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: machineAway ? 'offline' : moodStatus(coworker) }} line={machineAway ? { text: t(`machineState.tile.${machineAway}`), tone: 'muted' } : lineOf(coworker, t)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} unread={coworker.pending > 0} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
 
     const toggle = (key: string) => setCollapsed(current => (current.includes(key) ? current.filter(entry => entry !== key) : [...current, key]))
     const headerHeight = insets.top + spacing.sm + GLASS_BUTTON_SIZE
@@ -128,6 +133,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                 {board.state === 'ready' && <WidgetSync coworkers={board.coworkers} />}
                 <ScrollView scrollEnabled={!reordering} contentContainerStyle={{ paddingTop: headerHeight + spacing.xl, paddingBottom: insets.bottom + 120, paddingLeft: pane.left, paddingRight: pane.right }} contentInsetAdjustmentBehavior="never">
                     {board.state === 'ready' && <MachineBanner />}
+                    {board.state === 'ready' && <RewindBanner />}
                     {board.state === 'loading' && <HomeSkeleton />}
 
                     {board.state === 'error' && (
@@ -164,7 +170,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                             </Animated.View>
                         )}
 
-                        {board.state === 'ready' && !foremanPinned && (
+                        {board.state === 'ready' && chiefOfStaff && !foremanPinned && (
                             <Animated.View key="foreman" layout={layout} entering={fill.playing ? fill.rowEntering(0) : FadeIn.duration(180)} exiting={FadeOut.duration(120)}>
                                 <ForemanRow last={foreman} selected={openAgentId === FOREMAN_AGENT_ID} onPress={openForeman} pin={{ pinned: false, onToggle: () => pins.pin(FOREMAN_AGENT_ID) }} />
                             </Animated.View>

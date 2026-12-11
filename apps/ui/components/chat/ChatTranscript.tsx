@@ -3,7 +3,7 @@
 import type { UIMessage } from 'ai'
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+
 import { screenCaptureAction, stopScreenControlAction } from '@/app/api/_actions/remote-computers.actions'
 import { ScreenCaptureReader } from '@/components/chat/computer/ScreenStep'
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
@@ -17,7 +17,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { generalWindowOf, isCoworkerIntroMessage, paidDataSourcesByTurn } from '@rerun/contracts'
+import { generalWindowOf, isCoworkerIntroMessage, paidDataSourcesByTurn, type ThreadRow } from '@rerun/contracts'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
 type SkillProposals = ReturnType<typeof useSkillProposals>

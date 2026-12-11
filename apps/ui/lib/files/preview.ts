@@ -1,9 +1,9 @@
 import { ArchiveIcon, AudioWaveformIcon, BinaryIcon, Code2, FilmIcon, type LucideIcon } from '@/lib/icons'
+import { fileExtension, isAudioFileName } from '@rerun/contracts'
 
 export type FilePreviewKind = 'image' | 'pdf' | 'audio' | 'video' | 'text' | 'document' | 'binary'
 
 const IMAGE_EXTS = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'avif', 'ico', 'bmp'])
-const AUDIO_EXTS = new Set(['mp3', 'wav', 'ogg', 'm4a', 'flac'])
 const VIDEO_EXTS = new Set(['mp4', 'webm', 'mov', 'm4v'])
 // Office files are zip or OLE packages: read as text they draw as `PK…[Content_Types].xml` (RER-230).
 const DOCUMENT_EXTS = new Set(['xlsx', 'xlsm', 'xlsb', 'xls', 'docx', 'docm', 'doc', 'pptx', 'pptm', 'ppt', 'odt', 'ods', 'odp', 'pages', 'numbers'])
@@ -11,15 +11,11 @@ const BINARY_EXTS = new Set(['zip', 'gz', 'tar', 'rar', '7z', 'exe', 'bin', 'dmg
 const ARCHIVE_EXTS = new Set(['zip', 'gz', 'tar', 'rar', '7z', 'dmg', 'iso', 'jar'])
 const CODE_EXTS = new Set(['ts', 'tsx', 'js', 'jsx', 'mjs', 'cjs', 'py', 'rb', 'go', 'rs', 'java', 'kt', 'c', 'h', 'cpp', 'cs', 'php', 'swift', 'sh', 'bash', 'zsh', 'sql', 'json', 'yml', 'yaml', 'toml', 'html', 'css', 'scss'])
 
-export function fileExtension(name: string): string {
-    return name.includes('.') ? name.split('.').pop()!.toLowerCase() : ''
-}
-
 export function filePreviewKind(name: string): FilePreviewKind {
     const ext = fileExtension(name)
     if (IMAGE_EXTS.has(ext)) return 'image'
     if (ext === 'pdf') return 'pdf'
-    if (AUDIO_EXTS.has(ext)) return 'audio'
+    if (isAudioFileName(name)) return 'audio'
     if (VIDEO_EXTS.has(ext)) return 'video'
     if (DOCUMENT_EXTS.has(ext)) return 'document'
     if (BINARY_EXTS.has(ext)) return 'binary'

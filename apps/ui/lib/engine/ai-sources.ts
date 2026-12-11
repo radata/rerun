@@ -353,14 +353,6 @@ export function pillUsage(group: { connectionId: string; planWindows: PlanLimitW
     return planRings(group.planWindows)
 }
 
-export type PlanLimitTone = 'brand' | 'warning' | 'destructive'
-
-export function planLimitTone(usedPercent: number): PlanLimitTone {
-    if (usedPercent >= 90) return 'destructive'
-    if (usedPercent >= 75) return 'warning'
-    return 'brand'
-}
-
 // OpenCode Go's rolling window is five hours long, and its plan says so.
 export function planWindowName(window: PlanLimitWindow, t: SourceCopy, provider?: string): string {
     if (window.kind === 'session') return provider === 'opencode' ? t('sources.windows.fiveHour') : t('sources.windows.session')

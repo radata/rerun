@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} מוכן",
+        "ready": "{brand} {version} מוכן",
         "description": "יש להפעיל מחדש את האפליקציה כדי להשתמש בגרסה החדשה.",
         "restart": "להפעיל מחדש"
     },
@@ -34,18 +34,18 @@
             "expired": "פג תוקף הקוד הזה. יש להתחיל מחדש.",
             "invalid": "הקוד הזה לא תקין. יש להתחיל מחדש.",
             "state-mismatch": "ההתחברות הזו התחילה מחלון אחר. יש להתחיל מחדש.",
-            "network": "לא ניתן להגיע ל-Rerun. כדאי לבדוק את החיבור.",
+            "network": "לא ניתן להגיע ל-{brand}. כדאי לבדוק את החיבור.",
             "cancelled": "ההתחברות בוטלה."
         }
     },
     "settings": {
         "openAtLogin": "לפתוח בהתחברות",
-        "openAtLoginMac": "Rerun מופעל עם ה-Mac שלך, בשורת התפריטים.",
-        "openAtLoginOther": "Rerun מופעל עם המחשב שלך, באזור ההתראות.",
+        "openAtLoginMac": "{app} מופעל עם ה-Mac שלך, בשורת התפריטים.",
+        "openAtLoginOther": "{app} מופעל עם המחשב שלך, באזור ההתראות.",
         "closeToTray": "להמשיך לפעול אחרי סגירה",
-        "closeToTrayHint": "סגירת החלון משאירה את Rerun באזור ההתראות, כך שההתראות ממשיכות להגיע.",
+        "closeToTrayHint": "סגירת החלון משאירה את {app} באזור ההתראות, כך שההתראות ממשיכות להגיע.",
         "updates": "עדכונים",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "בודק אם יש עדכונים…",
         "downloading": "מוריד את העדכון… {percent}%",
         "updateFailed": "לא ניתן לבדוק אם יש עדכונים.",
@@ -65,7 +65,7 @@
             "needsModifier": "יש להוסיף מקש שינוי, כמו {key}",
             "reserved": "{keys} בשימוש של {owner, select, spotlight {Spotlight} finder {החיפוש של Finder} inputSources {מקורות הקלט} appSwitcher {מחליף האפליקציות} screenshot {צילומי המסך} windowMenu {תפריט החלון} system {המערכת} other {כל האפליקציות}}",
             "taken": "{keys} בשימוש של אפליקציה אחרת",
-            "permission": "יש לאשר את Rerun בהגדרות המערכת, פרטיות ואבטחה, נגישות, ואז להקיש שוב פעמיים על {key}"
+            "permission": "יש לאשר את {app} בהגדרות המערכת, פרטיות ואבטחה, נגישות, ואז להקיש שוב פעמיים על {key}"
         },
         "quickAskVoice": "שאלה מהירה בקול",
         "quickAskVoiceOn": "לדבר עם ה-Chief of Staff שלך מכל אפליקציה.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "העמיתים שלך בקצה המסך, מעל כל האפליקציות.",
         "links": "פתיחת קישורים",
         "linksHint": "היכן נפתח קישור מצ׳אט. התחברות לאפליקציה תמיד עוברת דרך הדפדפן שלך.",
-        "linksInApp": "ב־Rerun",
+        "linksInApp": "ב־{brand}",
         "linksInBrowser": "בדפדפן שלך"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "נשלח ל-Chief of Staff שלך",
         "nothingHeard": "לא נשמע דבר. יש להחזיק רווח ולדבר.",
         "transcriptionFailed": "לא ניתן להמיר את זה לטקסט. יש לנסות שוב, או להקליד.",
-        "micDeniedTitle": "Rerun לא שומע אותך",
-        "micDeniedBody": "יש לאפשר ל-Rerun גישה למיקרופון בהגדרות המערכת.",
+        "micDeniedTitle": "{app} לא שומע אותך",
+        "micDeniedBody": "יש לאפשר ל-{app} גישה למיקרופון בהגדרות המערכת.",
         "openSettings": "לפתוח את ההגדרות",
         "typeInstead": "להקליד במקום",
         "toggleHint": "Enter לשליחה, Esc לביטול",
-        "cancel": "ביטול"
+        "cancel": "ביטול",
+        "unavailable": "שאלה מהירה לא זמינה בסביבת העבודה הזו."
     },
     "server": {
         "otherServer": "להשתמש בשרת Rerun אחר"
@@ -117,7 +118,7 @@
         "allNotifications": "כל ההתראות",
         "allCoworkers": "כל העמיתים",
         "nothingWaiting": "אין שום דבר שממתין לך.",
-        "openInRerun": "לפתוח ב-Rerun",
+        "openInRerun": "לפתוח ב-{brand}",
         "replyTo": "להשיב ל-{name}",
         "send": "לשלוח",
         "markRead": "לסמן כנקרא",

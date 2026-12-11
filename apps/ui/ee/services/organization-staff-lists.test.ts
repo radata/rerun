@@ -55,7 +55,7 @@ vi.mock('@/lib/og/board-image', () => ({ boardImageUrl: () => 'https://app.test/
 vi.mock('@/lib/templates/recommend', () => ({ loadRecommendCandidates: async () => [], recommendContext: () => ({}), shortlistTemplates: () => [] }))
 vi.mock('@/lib/ai/generate-run-title', () => ({ generateRunTitle: async () => null }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => 'agent-cos' }))
-vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: 20, isSandbox: false }), findWorkspaceEngine: async () => null, getWorkspaceConnection: async () => ({}) }))
+vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: 20 }), findWorkspaceEngine: async () => null, getWorkspaceConnection: async () => ({}) }))
 vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow: async () => 'session-1' }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: async () => {}, hasLinkedComputers: async () => true, listWorkspaceComputers: async () => ({ engine: 'ok', computers }) }))
 vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: async () => {} }))
@@ -74,7 +74,7 @@ function world(tables: MemoryTables = {}) {
     const member = memberRow(MEMBER, WORKSPACE)
     const db = memoryDatabase(
         {
-            workspaces: [workspaceRow(WORKSPACE, { name: 'Acme', is_sandbox: false, organization_id: null, subscription_cancel_at: null, trial_started_at: null, trial_ends_at: null, onboarded_at: null, first_paid_at: null })],
+            workspaces: [workspaceRow(WORKSPACE, { name: 'Acme', organization_id: null, subscription_cancel_at: null, trial_started_at: null, trial_ends_at: null, onboarded_at: null, first_paid_at: null })],
             workspace_members: [staff, member],
             users: [user(STAFF), user(MEMBER)],
             workspace_invitations: [],

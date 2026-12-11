@@ -106,7 +106,7 @@ export async function attachCustomEngine(workspaceId: number, params: { engineHo
     if (error) throw new Error(error.message)
 }
 
-export type AuthenticatedWorkspace = { workspaceId: number; isSandbox: boolean }
+export type AuthenticatedWorkspace = { workspaceId: number }
 
 // The identity an engine proves when it calls back into the hub (webhooks, Hub MCP, the LLM proxy,
 // embeddings): its RERUN_API_KEY, unique across the pool. An engine nobody claimed authenticates
@@ -120,11 +120,11 @@ export async function authenticateEngineToken(token: string): Promise<Authentica
         supabase,
         'engine_pool',
         ['claimed_by_workspace_id'] as const,
-        { workspace: { table: 'workspaces', foreignKey: 'workspaces', columns: ['id', 'is_sandbox'] } as const },
+        { workspace: { table: 'workspaces', foreignKey: 'workspaces', columns: ['id'] } as const },
         { engine_api_key: token },
     )
     if (!data?.claimed_by_workspace_id || !data.workspace) return null
-    const workspace: AuthenticatedWorkspace = { workspaceId: data.workspace.id, isSandbox: data.workspace.is_sandbox }
+    const workspace: AuthenticatedWorkspace = { workspaceId: data.workspace.id }
     keepTokenWorkspace(token, workspace)
     return workspace
 }

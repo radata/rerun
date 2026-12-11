@@ -38,7 +38,7 @@ async function anchorsInsideSpace(supabase: SupabaseClient<Database>, spaceId: s
 // imported agent still needs are the ones its own registry already declares as needing auth, and
 // the Services tab renders them with nothing new to build.
 export async function installTemplate(supabase: SupabaseClient<Database>, slug: string, target: { workspaceId: number; spaceId: string; actor: Actor; positions?: GridPosition[]; again?: boolean }): Promise<TemplateInstallOutcome> {
-    const { data: template } = await selectSingle(supabase, 'templates', ['id', 'title', 'agents', 'agent_archives'] as const, { slug })
+    const { data: template } = await selectSingle(supabase, 'templates', ['id', 'title', 'agents', 'agent_archives', 'organization_id'] as const, { slug })
     if (!template) throw new AppError('templateSlugNotFound', { slug })
 
     // A replayed install (the foreman calling twice, a retry after checkout, a second tab) would land
@@ -68,7 +68,7 @@ export async function installTemplate(supabase: SupabaseClient<Database>, slug: 
     for (const [index, archive] of archives.entries()) {
         try {
             const blob = await downloadPrivateFile(supabase, AGENT_ARCHIVE_BUCKET, archive.path)
-            // The template id rides along so a revoked purchase can name the agents it installed.
+            // The template id rides along so the agents a template installed can be named later.
             const { agent, imported: result } = await importAgent({
                 archive: blob,
                 name: names[index],
@@ -78,6 +78,8 @@ export async function installTemplate(supabase: SupabaseClient<Database>, slug: 
                 actor: target.actor,
                 position: anchors[index],
                 templateId: template.id,
+                // An organization's own template is its words; only Rerun's are said under the workspace's brand.
+                rerunTexts: template.organization_id === null,
             })
             imported += 1
             if (agent.disabled_at) inactive += 1

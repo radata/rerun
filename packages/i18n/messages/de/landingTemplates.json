@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "Kostenlos",
-        "monthly": "{amount}/Monat",
-        "useForFree": "Kostenlos nutzen",
-        "hire": "{count, plural, one {Diesen Coworker einstellen · {price}} other {Diese # Coworker einstellen · {price}}}",
-        "hireCard": "Einstellen · {price}"
+        "useForFree": "Kostenlos nutzen"
     },
     "categories": {
         "agencies": "Agenturen",

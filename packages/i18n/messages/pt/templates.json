@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" não está mais disponível",
-        "buyFailed": "Não foi possível comprar \"{title}\"",
         "alreadyOnBoard": "\"{title}\" já está no seu quadro",
         "alreadyOnBoardHint": "Os coworkers dele estão abrindo onde você os deixou.",
         "notImported": "Não foi possível importar {name}.",
@@ -18,17 +17,6 @@
         "settingUp": "Configurando \"{title}\"",
         "settingUpHint": "Seus coworkers vão aparecer no quadro em instantes.",
         "setUpFailed": "Não foi possível configurar \"{title}\""
-    },
-    "price": {
-        "free": "Grátis",
-        "monthly": "{amount}/mês",
-        "useForFree": "Usar grátis",
-        "hire": "{count, plural, one {Contratar este coworker · {price}} other {Contratar estes # coworkers · {price}}}",
-        "hireCard": "Contratar · {price}",
-        "purchased": "Comprado",
-        "expired": "Expirado",
-        "install": "Instalar",
-        "renew": "Renovar"
     },
     "connectors": {
         "none": "Nenhum app necessário",
@@ -50,7 +38,6 @@
         "more": "+{count} mais"
     },
     "detail": {
-        "price": "Preço",
         "coworkers": "Coworkers",
         "useCases": "Casos de uso",
         "alsoDoes": "{coworker} também faz",
@@ -62,8 +49,7 @@
         "whatYouNeed": "Do que você vai precisar",
         "carousel": "coworkers deste template",
         "securityTitle": "Segurança",
-        "securityBody": "Credenciais e dados privados foram removidos deste template. Os apps chegam desconectados, e você os autoriza depois da importação.",
-        "cancelAnytime": "Cancele quando quiser nas configurações de cobrança."
+        "securityBody": "Credenciais e dados privados foram removidos deste template. Os apps chegam desconectados, e você os autoriza depois da importação."
     },
     "library": {
         "title": "Biblioteca de templates",
@@ -289,206 +275,6 @@
             "done": "Concluído"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "Coworkers ({count})",
-            "empty": "Nenhum coworker capturado ainda. Capture um do seu sandbox para que as pessoas possam instalar esta configuração.",
-            "noRole": "Sem função ainda",
-            "connectors": "{count, plural, one {# conector} other {# conectores}}",
-            "setup": {
-                "guided": "Instalação guiada",
-                "none": "Sem instalação",
-                "missing": "Resposta de instalação faltando"
-            },
-            "removeTitle": "Remover {name}?",
-            "removeDescription": "O pacote capturado da pasta dele também é excluído. Para adicionar o coworker de volta, será preciso capturá-lo de novo.",
-            "removeConfirm": "Remover",
-            "removeLabel": "Remover {name}",
-            "capture": "Capturar do seu sandbox",
-            "removeNote": "Remover um coworker também exclui o pacote capturado da pasta dele. Para adicioná-lo de volta, será preciso capturá-lo de novo."
-        },
-        "list": {
-            "newTemplate": "Novo template",
-            "emptyTitle": "Nenhum template ainda",
-            "emptyDescription": "Descreva uma configuração de coworkers uma vez, e nós revisamos antes de chegar ao marketplace."
-        },
-        "row": {
-            "agents": "{count, plural, one {# agente} other {# agentes}}"
-        },
-        "tabs": {
-            "details": "Detalhes",
-            "pricing": "Preço",
-            "media": "Mídia",
-            "faq": "FAQ",
-            "agents": "Coworkers"
-        },
-        "dialog": {
-            "title": "Meus templates",
-            "description": "Crie o rascunho de um template a partir do seu sandbox e depois envie. Nós revisamos antes de entrar no ar.",
-            "pickTitle": "Escolha um template",
-            "pickDescription": "Ou comece um novo para capturar nele um coworker do seu sandbox."
-        },
-        "toasts": {
-            "saved": "Template salvo.",
-            "submitted": "Enviado. Vamos responder em breve."
-        },
-        "footer": {
-            "requirements": {
-                "title": "Um título",
-                "tagline": "Um slogan",
-                "description": "Uma descrição",
-                "metaDescription": "Uma meta description de {min} a {max} caracteres",
-                "agent": "Pelo menos um coworker capturado",
-                "installAnswers": "Uma resposta de instalação para cada coworker",
-                "payouts": "Uma conta Stripe que possa receber repasses"
-            },
-            "live": "Este template está no ar no marketplace. Fale com a equipe do Rerun para alterá-lo.",
-            "inReview": "Estamos revisando este template. Retire-o para continuar editando.",
-            "withdraw": "Retirar",
-            "completeChecklist": "Complete o checklist primeiro",
-            "saveFirst": "Salve suas alterações primeiro",
-            "sentBack": "Devolvemos este para ajustes",
-            "deleteTitle": "Excluir este template de vez?",
-            "deleteDescription": "O template, suas mídias e todos os coworkers capturados para ele são removidos. Isso não pode ser desfeito.",
-            "deleteTooltip": "Excluir este template de vez",
-            "deleteLabel": "Excluir template",
-            "checklistLabel": "Checklist de envio: {met} de {total} concluídos",
-            "ready": "Pronto para enviar",
-            "checklistHint": "O que um template precisa antes da nossa revisão.",
-            "setUpPayouts": "Configurar repasses",
-            "save": "Salvar",
-            "submit": "Enviar para revisão"
-        }
-    },
-    "pricing": {
-        "title": "Preço",
-        "models": {
-            "free": "Grátis",
-            "one_time": "Compra única",
-            "recurring": "Assinatura mensal"
-        },
-        "helpers": {
-            "free": "Qualquer pessoa com um plano Rerun pode instalar.",
-            "one_time": "Cobrado uma vez. O comprador fica com ele para sempre.",
-            "recurring": "Cobrado todo mês. O acesso termina quando o comprador cancela."
-        },
-        "modelHelp": "{helper} Os compradores ainda precisam de um plano Rerun ativo para instalar um template.",
-        "priceLabel": "Preço (USD)",
-        "priceHelp": "Mínimo {min}. Mudanças futuras só valem para novos compradores.",
-        "payoutsTitle": "Os repasses não estão ativados",
-        "payoutsBody": "Você pode salvar este preço agora, mas um template pago só pode ser enviado para revisão quando os repasses do Stripe estiverem ativados.",
-        "setUpPayouts": "Configurar repasses",
-        "payout": {
-            "yourPrice": "Seu preço{recurring, select, true { por mês} other {}}",
-            "fee": "Taxa do Rerun ({fee})",
-            "earn": "Você recebe{recurring, select, true { por mês} other {}}",
-            "vat": "O IVA é somado ao seu preço no checkout e pago pelo comprador, então nunca sai do seu lado. O que você recebe é o mesmo, onde quer que ele esteja."
-        }
-    },
-    "payouts": {
-        "expired": "Seu link de configuração expirou, reabrindo o Stripe.",
-        "title": "Repasses",
-        "subtitle": "Para onde vai o dinheiro dos seus templates pagos.",
-        "yourPrice": "Seu preço",
-        "yourPriceValue": "Você define por template, sem IVA",
-        "commission": "Comissão do Rerun",
-        "schedule": "Calendário de repasses",
-        "scheduleValue": "Padrão do Stripe",
-        "planNote": "Os compradores ainda precisam de um plano Rerun ativo para instalar um template, então uma compra libera o template e nada mais.",
-        "states": {
-            "not_started": {
-                "headline": "Receba pelos seus templates",
-                "body": "O Rerun fica com {fee} de cada venda. O resto cai na sua conta bancária pelo Stripe.",
-                "cta": "Configurar repasses"
-            },
-            "incomplete": {
-                "headline": "Conclua sua configuração do Stripe",
-                "body": "O Stripe ainda precisa de alguns dados antes de poder pagar você.",
-                "cta": "Concluir configuração"
-            },
-            "pending_verification": {
-                "headline": "O Stripe está verificando seus dados",
-                "body": "Isso costuma levar alguns minutos. Enquanto isso, você pode continuar criando templates.",
-                "cta": "Ver status"
-            },
-            "restricted": {
-                "headline": "Os repasses estão pausados",
-                "body": "O Stripe restringiu esta conta. Seus templates publicados continuam no ar, mas ninguém pode comprá-los até isso ser resolvido.",
-                "cta": "Resolver no Stripe"
-            },
-            "ready": {
-                "headline": "Você está pronto para receber repasses",
-                "body": "Defina o preço de um template e ele entra à venda depois da nossa revisão. O Rerun fica com {fee} de cada venda.",
-                "cta": "Abrir painel do Stripe"
-            }
-        },
-        "stripeReported": "O Stripe informou: {reason}",
-        "terms": "Ao continuar, você aceita os <link>Termos de Criador do Marketplace</link>, incluindo como reembolsos e estornos são resolvidos.",
-        "sidebar": {
-            "payouts": "Repasses",
-            "revenue": "Receita"
-        },
-        "stateLabels": {
-            "not_started": "Não configurado",
-            "incomplete": "Ação necessária",
-            "pending_verification": "Em análise",
-            "restricted": "Restrito",
-            "ready": "Pronto"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "Um site da empresa",
-                "mcc": "Seu ramo de atividade"
-            },
-            "external_account": "Uma conta bancária",
-            "individual": {
-                "verification": {
-                    "document": "Um documento de identidade",
-                    "additional_document": "Um comprovante de endereço"
-                },
-                "id_number": "Seu número de identidade",
-                "address": {
-                    "line1": "Seu endereço"
-                },
-                "dob": {
-                    "day": "Sua data de nascimento"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Aceitar os termos do Stripe"
-            }
-        },
-        "saleKinds": {
-            "one_time": "Única",
-            "recurring": "Mensal",
-            "refund": "Reembolso"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 dias",
-            "12m": "12 meses",
-            "all": "Desde o início"
-        },
-        "noAccountTitle": "Nenhuma conta de repasses ainda",
-        "noAccountDescription": "Configure os repasses para começar a vender seus templates.",
-        "setUpPayouts": "Configurar repasses",
-        "title": "Receita",
-        "openDashboard": "Abrir painel do Stripe",
-        "youEarned": "Você recebeu",
-        "noSales": "Nenhuma venda neste período.",
-        "recentSales": "Vendas recentes",
-        "date": "Data",
-        "template": "Template",
-        "type": "Tipo",
-        "sales": "Vendas",
-        "gross": "Bruto",
-        "fee": "Taxa do Rerun",
-        "pending": "Repasse pendente",
-        "available": "Disponível agora",
-        "subscriptions": "{count, plural, one {# assinatura ativa} other {# assinaturas ativas}}",
-        "perMonth": "{amount}/mês"
-    },
     "categories": {
         "agencies": "Agências",
         "ecommerce": "E-commerce",
@@ -512,26 +298,12 @@
         "place": "{count, plural, one {Colocar # coworker} other {Colocar # coworkers}}",
         "placeCaption": "{count, plural, one {Arraste para o seu quadro, pronto para rodar.} other {Arraste para o seu quadro, prontos para rodar.}}",
         "trialInstall": "Começar teste grátis e instalar",
-        "trialThenSubscribe": "Começar teste grátis e assinar por {price}/mês",
-        "trialThenPay": "Começar teste grátis e pagar {price}",
         "planInstall": "Assinar por {plan}/mês e instalar",
-        "planThenSubscribe": "Assinar por {plan}/mês e depois por {price}/mês",
-        "planThenPay": "Assinar por {plan}/mês e pagar {price}",
-        "subscribe": "Assinar por {price}/mês",
-        "pay": "Pagar {price}",
-        "payCaption": "Este template, cobrado à parte.",
         "useTemplate": "Usar este template",
         "nothingCaptured": "Nenhum coworker foi capturado neste template ainda.",
         "open": "Abrir {name}",
         "alreadyOnBoard": "Já está no seu quadro.",
-        "installAgain": "Instalar de novo",
-        "sandboxCannotBuy": "Mude para um workspace para comprar templates.",
-        "trialBilledSeparately": "{terms} Este template é cobrado à parte.",
-        "trialUsedBilledSeparately": "Seu teste grátis já foi usado. Cobrado hoje; este template é cobrado à parte.",
-        "resubscribe": "Assinar de novo por {price}/mês",
-        "lapsed": "Sua assinatura terminou. Os coworkers que este template instalou estão desativados.",
-        "billedTo": "Cobrado de {workspace}. Seu plano {brand} já está ativo.",
-        "yours": "Seu template, sem custo."
+        "installAgain": "Instalar de novo"
     },
     "boardAlt": "Quadro de coworkers {title}"
 }

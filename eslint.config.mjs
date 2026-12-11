@@ -29,7 +29,6 @@ export default defineConfig([
         '.claude/**',
         '.codex/**',
         '.conductor/**',
-        '.konductor/**',
         '**/dist/**',
         '**/out/**',
         '**/build/**',

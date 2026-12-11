@@ -11,5 +11,5 @@ export const dynamic = 'force-dynamic'
 export const GET = apiRoute(mobileApi.openPublishedPage, { auth: 'member' }, async ({ params, ctx }) => {
     const [reachable, entry] = await Promise.all([getPublishedAction(params.slug), loadPublished(params.slug)])
     if (!reachable || !entry || entry.workspace_id !== ctx.workspace.id) return { url: null }
-    return { url: memberTicketUrl(entry, ctx.userId) }
+    return { url: await memberTicketUrl(entry, ctx.userId) }
 })

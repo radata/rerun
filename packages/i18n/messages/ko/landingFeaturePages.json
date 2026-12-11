@@ -25,7 +25,7 @@
         "faq": {
             "1": {
                 "question": "이 기능이 모두 하나의 요금제에 포함되나요?",
-                "answer": "네. Pro에는 이 페이지의 모든 기능과 함께 동료와 좌석 무제한, 매월 Rerun 크레딧 {monthlyCredits}개가 포함돼요. LinkedIn Pro, WhatsApp Pro, 추가 크레딧, 별도 가격이 있는 템플릿만 따로 청구돼요."
+                "answer": "네. Pro에는 이 페이지의 모든 기능과 함께 동료와 좌석 무제한, 매월 Rerun 크레딧 {monthlyCredits}개가 포함돼요. LinkedIn Pro, WhatsApp Pro, 추가 크레딧만 따로 청구돼요."
             },
             "2": {
                 "question": "결제 전에 써 볼 수 있나요?",

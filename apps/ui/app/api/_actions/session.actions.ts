@@ -1,6 +1,6 @@
 'use server'
 
-import { reportBestEffortFailure, type ThreadPlaces } from '@rerun/contracts'
+import { reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
@@ -9,7 +9,9 @@ import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i1
 import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service'
-import { adoptEngineSession, archiveConversation, cancelSessionRuns, clearGeneralConversation, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, listAgentSessions, listAgentThreads, listArchivedAgentSessions, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage } from '@/app/api/_services/conversation.service'
+import { adoptEngineSession, archiveConversation, cancelSessionRuns, clearGeneralConversation, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
+import { listAgentSessions, listArchivedAgentSessions } from '@/app/api/_services/session-history.service'
+import { listAgentThreads } from '@/app/api/_services/general-threads.service'
 
 export async function finalizeSessionAction(sessionId: string, status: 'idle' | 'error', options?: { onlyWhileWorking?: boolean }): Promise<void> {
     await finalizeSession(sessionId, status, options).catch(err => reportBestEffortFailure(err, 'session not finalized', { sessionId }))
@@ -31,7 +33,7 @@ export async function runHeldMessageAction(sessionId: string): Promise<{ ok: tru
 }
 
 export async function listAgentSessionsAction(agentId: string, filter: SessionHistoryFilter = 'all', before?: string, options?: HistoryOptions): Promise<SessionHistoryPage> {
-    return listAgentSessions(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before), historyOptionsSchema.parse(options))
+    return listAgentSessions(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before), historyOptionsSchema.parse(options), THREAD_PAGE_SIZE)
 }
 
 // Null when the read failed: the places then show without their counts.

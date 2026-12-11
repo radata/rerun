@@ -2,10 +2,10 @@
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { TooltipLabeled } from '@/components/ui/tooltip'
-import { creditGatesModels, isCreditUsedUp, planLimitTone, planWindowPercent, type PlanLimitTone, type RerunCredit } from '@/lib/engine/ai-sources'
+import { creditGatesModels, isCreditUsedUp, planWindowPercent, type RerunCredit } from '@/lib/engine/ai-sources'
 import { shortRelativeTime, shortUntil } from '@/lib/time'
 import { cn } from '@/lib/utils'
-import { tightestPlanWindow, type PlanLimitWindow } from '@rerun/contracts'
+import { planLimitTone, tightestPlanWindow, type PlanLimitTone, type PlanLimitWindow } from '@rerun/contracts'
 import { shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 

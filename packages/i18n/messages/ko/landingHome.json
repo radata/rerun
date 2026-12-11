@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, other {작업 #개}}",
             "noApps": "필요한 앱 없음",
             "apps": "앱: {list}",
-            "run": "동료 실행",
-            "priceMonthly": "{price}/월"
+            "run": "동료 실행"
         }
     },
     "coworker": {

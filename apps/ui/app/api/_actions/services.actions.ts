@@ -4,6 +4,7 @@ import { assertAgentAccess, assertSpaceAccess } from '@/app/api/_auth/access'
 import { createAgentWithSetup } from '@/app/api/_services/agent-setup.service'
 import { getCatalogServicesBySlugs, getServiceAlternatives, getServiceDetails, installService, listCatalogServices, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from '@/app/api/_services/services.service'
 import { onlyOfferedPaidApps } from '@/lib/apps/catalog'
+import { hiddenSlugsOf, onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { paidAppsOffered } from '@/ee/lib/billing/paid-apps-offered'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -51,7 +52,8 @@ export async function searchServicesAction(agentId: string, query?: string, cate
 // via createAgentWithSetupAction. Free-text lookup uses searchCatalogServicesAction instead.
 export async function listCatalogServicesAction(opts?: { category?: string; limit?: number; offset?: number }): Promise<ServiceSearchResult[]> {
     try {
-        const [services, { workspace }] = await Promise.all([listCatalogServices(opts), getServerSession()])
+        const { workspace } = await getServerSession()
+        const services = await listCatalogServices({ category: opts?.category, limit: opts?.limit, offset: opts?.offset, except: await hiddenSlugsOf(workspace?.id) })
         return onlyOfferedPaidApps(services, await paidAppsOffered(createServiceRoleClient(), workspace))
     } catch {
         return []
@@ -62,7 +64,8 @@ export async function listCatalogServicesAction(opts?: { category?: string; limi
 // the finish-setup checklist whose services may lie outside the loaded browse pages).
 export async function getCatalogServicesBySlugsAction(slugs: string[]): Promise<ServiceSearchResult[]> {
     try {
-        return await getCatalogServicesBySlugs(slugs)
+        const [services, { workspace }] = await Promise.all([getCatalogServicesBySlugs(slugs), getServerSession()])
+        return await onlyServedInWorkspace(services, workspace?.id)
     } catch {
         return []
     }
@@ -70,7 +73,10 @@ export async function getCatalogServicesBySlugsAction(slugs: string[]): Promise<
 
 export async function getServiceAlternativesAction(slugs: string[]): Promise<Record<string, ServiceAlternative[]>> {
     try {
-        return await getServiceAlternatives(slugs)
+        const [alternatives, { workspace }] = await Promise.all([getServiceAlternatives(slugs), getServerSession()])
+        if (!workspace) return alternatives
+        const served = await Promise.all(Object.entries(alternatives).map(async ([slug, list]) => [slug, await onlyServedInWorkspace(list, workspace.id)] as const))
+        return Object.fromEntries(served)
     } catch {
         return {}
     }

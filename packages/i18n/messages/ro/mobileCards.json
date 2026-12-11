@@ -53,6 +53,9 @@
     },
     "file": {
         "open": "Deschideți {name}",
+        "play": "Redați {name}",
+        "pause": "Puneți pe pauză {name}",
+        "seek": "Derulați în {name}",
         "title": "{count, plural, =0 {Fișier} one {Fișier} few {# fișiere} other {# de fișiere}}",
         "size": {
             "b": "{value} B",

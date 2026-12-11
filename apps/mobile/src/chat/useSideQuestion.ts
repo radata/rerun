@@ -1,10 +1,8 @@
 import { isRecord, SIDE_QUESTION_ERRORS, sideQuestionErrorOf, type SideQuestionError } from '@rerun/contracts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { ApiError } from '@/api/client'
+import { ApiError, type Caller } from '@/api/client'
 import { askSideQuestion } from '@/api/side-question'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 export type SideQuestion = { id: number; question: string; answer: string | null; error: SideQuestionError | null }
 

@@ -7,11 +7,11 @@ import type { OrbActivity } from '../foreman/Orb'
 
 export type PortraitIdentity = { name: string; imageUrl: string | null }
 
-type Portraits = { coworkers: ReadonlyMap<string, PortraitIdentity>; chiefOfStaff: PortraitIdentity }
+type Portraits = { coworkers: ReadonlyMap<string, PortraitIdentity>; chiefOfStaff?: PortraitIdentity }
 
-// Set by a white label workspace: its coworkers and its Chief of Staff wear a picture or their
-// initials instead of Rerun's buddy and orb. Left out (Rerun's workspaces, the landing, the labs),
-// every buddy and orb stays drawn.
+// Set by a white label workspace: its coworkers wear a picture or their initials instead of Rerun's
+// buddy, and what still names a Chief of Staff its initials instead of Rerun's orb. Left out (Rerun's
+// workspaces, the landing, the labs), every buddy and orb stays drawn.
 const CoworkerPortraits = createContext<Portraits | null>(null)
 
 export function CoworkerPortraitsProvider({ coworkers, chiefOfStaff, children }: Portraits & { children: ReactNode }) {

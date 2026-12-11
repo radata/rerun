@@ -5,8 +5,8 @@
         "lead": "Platformă de <keep><chip>agenți</chip> AI</keep> white label",
         "tail": "pentru agenții.",
         "first": "Oferiți fiecărui client proprii agenți AI, într-o aplicație cu marca și domeniul dumneavoastră.",
-        "sound": "Vizionați cu sunet",
-        "mute": "Fără sunet",
+        "video": "Agenți AI white label sub propria dumneavoastră marcă, Rerun Academy #3",
+        "play": "Redați videoclipul",
         "productHuntAlt": "Rerun White Label - Vindeți coworkeri AI clienților, sub propria marcă | Product Hunt",
         "sources": {
             "lead": "Funcționează cu abonamentul AI pe care îl plătiți deja, sau cu cel al clientului:",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "Cum funcționează propriul domeniu?",
-                "answer": "Organizația dumneavoastră vine cu o adresă care se termină în rerun.work. Puteți adăuga până la 10 adrese proprii, fiecare un subdomeniu precum app.youragency.com, cu două înregistrări DNS pe care le oferă consola. HTTPS este gestionat de Rerun."
+                "answer": "Organizația dumneavoastră vine cu o adresă care se termină în teamhq.cloud, un domeniu neutru care nu menționează niciodată Rerun. Puteți adăuga până la 10 adrese proprii, fiecare un subdomeniu precum app.youragency.com, cu două înregistrări DNS pe care le oferă consola. HTTPS este gestionat de Rerun."
             },
             "visible": {
                 "question": "Apare numele Rerun undeva?",
-                "answer": "Numele, pictograma, culoarea, linkurile dumneavoastră (suport, centru de ajutor, termeni, confidențialitate, plată), imaginile agenților și fundalul computerului lor vă aparțin. Rerun apare totuși în trei locuri: aplicația mobilă, adresa rerun.work cu care începeți și e-mailurile trimise înainte să configurați propriul domeniu de trimitere."
+                "answer": "Numele, pictograma, culoarea, linkurile dumneavoastră (suport, centru de ajutor, termeni, confidențialitate, plată), imaginile agenților și fundalul computerului lor vă aparțin. Rerun apare doar într-un singur loc: aplicația mobilă. Adresa cu care începeți, paginile publicate de clienții dumneavoastră și e-mailurile trimise înainte să configurați propriul domeniu de trimitere folosesc toate domenii neutre, iar aplicațiile se conectează prin ecrane care nu menționează niciodată Rerun."
             },
             "theme": {
                 "question": "Cât de mult pot personaliza aspectul?",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "De la ce adresă pleacă e-mailurile către clienții mei?",
-                "answer": "Verificați un subdomeniu de trimitere cu trei înregistrări DNS, iar codurile de conectare și invitațiile pleacă de la hey@ acelui domeniu, sub numele dumneavoastră. Până la configurare, pleacă de la o adresă rerun.work comună."
+                "answer": "Verificați un subdomeniu de trimitere cu trei înregistrări DNS, iar codurile de conectare și invitațiile pleacă de la hey@ acelui domeniu, sub numele dumneavoastră. Până la configurare, pleacă de la o adresă teamhq.cloud comună."
             },
             "mobile": {
                 "question": "Primesc clienții mei o aplicație mobilă?",

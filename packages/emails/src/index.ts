@@ -39,12 +39,6 @@ export type { LifetimeCodeProps } from "../emails/lifetime-code";
 export { default as PartnerOffer } from "../emails/partner-offer";
 export type { PartnerOfferProps } from "../emails/partner-offer";
 
-export { default as CreatorInvite } from "../emails/creator-invite";
-export type {
-  CreatorInviteProps,
-  CreatorInviteContext,
-} from "../emails/creator-invite";
-
 export { default as OnboardingResume } from "../emails/onboarding-resume";
 export type { OnboardingResumeProps } from "../emails/onboarding-resume";
 
@@ -83,14 +77,10 @@ export type { SubscriptionEndingProps } from "../emails/subscription-ending";
 
 export { default as ArchiveExpiring } from "../emails/archive-expiring";
 export type { ArchiveExpiringProps } from "../emails/archive-expiring";
-export { default as SandboxIdle } from "../emails/sandbox-idle";
-export type { SandboxIdleProps } from "../emails/sandbox-idle";
 
 export { default as RenewalReminder } from "../emails/renewal-reminder";
 export type { RenewalReminderProps } from "../emails/renewal-reminder";
 
-export { default as CreatorPitch } from "../emails/creator-pitch";
-export type { CreatorPitchProps } from "../emails/creator-pitch";
 
 export { EMAIL_PREVIEWS, findEmailPreview } from "./previews";
 export type { EmailPreview } from "./previews";

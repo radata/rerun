@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Je Rewind van {year}",
+        "close": "Sluiten",
+        "previous": "Vorige",
+        "next": "Volgende",
+        "soundOn": "Muziek afspelen",
+        "soundOff": "Muziek dempen"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Een jaar van {workspace}",
+        "firstDays": "Je eerste {days, plural, one {# dag} other {# dagen}} met {maker}",
+        "team": "{count, plural, one {# coworker} other {# coworkers}} in het team"
+    },
+    "hours": {
+        "kicker": "Gewerkte tijd",
+        "unit": "uur",
+        "weeks": "Dat is {weeks, plural, one {# week} other {# weken}} fulltime werk.",
+        "people": "Dat zijn {people} mensen die het hele jaar fulltime werken.",
+        "runs": "Verdeeld over {runs} runs.",
+        "legend": "Eén figuurtje is één persoon die een jaar fulltime werkt"
+    },
+    "night": {
+        "kicker": "Terwijl je sliep",
+        "unit": "runs tussen 23:00 en 07:00",
+        "share": "{percent}% van alles wat je team deed.",
+        "midnight": "00:00",
+        "noon": "12:00"
+    },
+    "mvp": {
+        "kicker": "Coworker van het jaar",
+        "runs": "{runs} runs · {hours} uur",
+        "busiest": "Drukste dag: {date}, {runs} runs",
+        "rest": "De rest van het team"
+    },
+    "marathon": {
+        "kicker": "De marathon",
+        "lead": "{coworker} besteedde",
+        "on": "aan één taak"
+    },
+    "apps": {
+        "kicker": "Jouw stack",
+        "title": "{app} is {calls} keer gebruikt",
+        "calls": "{calls} aanroepen"
+    },
+    "reading": {
+        "kicker": "Lezen en schrijven",
+        "pages": "webpagina's gelezen",
+        "words": "woorden geschreven",
+        "books": "Zo lang als {books, plural, one {# exemplaar} other {# exemplaren}} van Oorlog en vrede.",
+        "files": "{files} bestanden opgeleverd"
+    },
+    "memory": {
+        "kicker": "Wat ze het best onthouden",
+        "recalls": "{recalls} keer opgehaald door {coworker}"
+    },
+    "persona": {
+        "kicker": "Jouw team is",
+        "top": "Top {percent}% van de {maker}-workspaces",
+        "night-shift": {
+            "title": "De nachtploeg",
+            "line": "Het meeste werk gebeurt als de lichten uit zijn."
+        },
+        "lead-machine": {
+            "title": "De leadmachine",
+            "line": "Prospects erin, pipeline eruit, elke dag weer."
+        },
+        "conductor": {
+            "title": "De dirigent",
+            "line": "Coworkers geven werk aan elkaar door als in een orkest."
+        },
+        "researcher": {
+            "title": "De onderzoeker",
+            "line": "Alles gelezen, en dan opgeschreven."
+        }
+    },
+    "share": {
+        "kicker": "Deel je Rewind",
+        "download": "Downloaden",
+        "copyLink": "Link kopiëren",
+        "share": "Delen",
+        "hours": "uur gewerkt",
+        "runs": "runs",
+        "mvp": "Coworker van het jaar",
+        "apps": "Topapps",
+        "made": "Gemaakt met {maker}",
+        "shareTitle": "Onze Rewind van {year}",
+        "copied": "Link gekopieerd",
+        "copyFailed": "De link kon niet worden gekopieerd.",
+        "shareFailed": "De link kon niet worden bijgewerkt. Probeer het opnieuw.",
+        "downloadFailed": "De kaart kon niet worden gemaakt. Probeer het opnieuw.",
+        "stopSharing": "Stoppen met delen",
+        "stopped": "De openbare link is uitgeschakeld",
+        "publicTitle": "Je Rewind openbaar maken?",
+        "publicDescription": "Iedereen met de link ziet het verhaal van jouw jaar: uren, runs, coworkers en apps. Het geheugen van het jaar blijft privé. Je kunt de link altijd uitzetten.",
+        "publicConfirm": "Openbaar maken"
+    },
+    "corner": {
+        "title": "Je Rewind {year} staat klaar",
+        "dismiss": "Verbergen",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "De Rewind van {workspace} voor {year}",
+        "description": "{hours, plural, one {# uur} other {# uur}} gewerkt en {runs, plural, one {# run} other {# runs}}, verteld als verhaal."
+    }
+}

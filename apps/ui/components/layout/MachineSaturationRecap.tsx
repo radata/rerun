@@ -99,7 +99,7 @@ export function MachineSaturationRecapView({ recap, upgrade, onUpgrade, onDismis
 
 // The last 24 hours, one bar per hour as tall as the minutes the machine was full, the worst hour
 // solid (the house chart grammar), an empty hour a hairline.
-function SaturationStrip({ hours, className }: { hours: number[]; className?: string }) {
+export function SaturationStrip({ hours, className }: { hours: number[]; className?: string }) {
     const worst = hours.reduce((best, minutes, index) => (minutes > hours[best] ? index : best), 0)
     return (
         <div aria-hidden className={cn('flex h-4 items-end gap-px', className)}>

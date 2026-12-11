@@ -66,16 +66,11 @@ describe('isApiEntitled', () => {
 })
 
 describe('isWorkspaceApiEntitled', () => {
-    it('opens the API to a sandbox whatever its status', () => {
-        expect(isWorkspaceApiEntitled({ subscription_status: null, is_sandbox: true })).toBe(true)
-        expect(isWorkspaceApiEntitled({ subscription_status: 'trialing', is_sandbox: true })).toBe(true)
-    })
-
     it('follows the subscription status for a regular workspace', () => {
-        expect(isWorkspaceApiEntitled({ subscription_status: 'past_due', is_sandbox: false })).toBe(true)
-        expect(isWorkspaceApiEntitled({ subscription_status: 'trialing', is_sandbox: false })).toBe(true)
-        expect(isWorkspaceApiEntitled({ subscription_status: 'canceled', is_sandbox: false })).toBe(false)
-        expect(isWorkspaceApiEntitled({ subscription_status: null, is_sandbox: false })).toBe(false)
+        expect(isWorkspaceApiEntitled({ subscription_status: 'past_due' })).toBe(true)
+        expect(isWorkspaceApiEntitled({ subscription_status: 'trialing' })).toBe(true)
+        expect(isWorkspaceApiEntitled({ subscription_status: 'canceled' })).toBe(false)
+        expect(isWorkspaceApiEntitled({ subscription_status: null })).toBe(false)
     })
 })
 

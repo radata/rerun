@@ -3,12 +3,10 @@ import { DefaultChatTransport, isTextUIPart, type HttpChatTransportInitOptions, 
 import { fetch as expoFetch } from 'expo/fetch'
 import type { RefObject } from 'react'
 
-import { clientHeader, hubHeaders } from '@/api/client'
+import { clientHeader, hubHeaders, type Caller } from '@/api/client'
 import { environment } from '@/config/environment'
 
 import type { ChatEndpoints } from './endpoints'
-
-export type ChatCaller = { accessToken: string; workspaceId: number }
 
 // Read when a send leaves, not when the transport is built: the conversation can be born from the first
 // send, and the token can be refreshed between two.
@@ -16,7 +14,7 @@ export type ChatLink = {
     endpoints: ChatEndpoints
     sessionRef: RefObject<string | null>
     runRef: RefObject<string | null>
-    callerRef: RefObject<ChatCaller | null>
+    callerRef: RefObject<Caller | null>
     onSessionRef: RefObject<(sessionId: string) => void>
     // Told the run a send started, for what waits behind the run in flight to wait behind this one.
     onRunRef?: RefObject<(runId: string) => void>

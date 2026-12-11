@@ -24,11 +24,9 @@ import { resolveAgentConnectors } from '@/lib/templates/connectors'
 import { AppError } from '@/lib/i18n/action-error'
 import { archiveWarnings, captureAgentArchive, isMissingRoute, staleExportError } from './capture-archive'
 
-// Sending an agent is not publishing one. A template is a page anyone installs in a loop, which is
-// why capturing for the marketplace is locked to the sandbox; a share is a transfer to one person
-// behind an unguessable token, revocable at any time, and the snapshot it hands over is frozen at
-// creation. That is what makes it safe to open to every workspace, and it is the reason this file
-// does not go through `requireSandboxAuthorSession`.
+// Sending an agent is not publishing one. A share is a transfer to one person behind an
+// unguessable token, revocable at any time, and the snapshot it hands over is frozen at creation.
+// That is what makes it safe to open to every workspace.
 
 export const AGENT_SHARE_BUCKET = 'agent-shares'
 export const AGENT_SHARE_TOKEN_LENGTH = 32

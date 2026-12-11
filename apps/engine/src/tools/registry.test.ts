@@ -381,6 +381,24 @@ describe('buildTools', () => {
             }
         })
 
+        it('answers a call to a tool whose family a person switched off with where to switch it back on', async () => {
+            for (const provider of ['rerun', 'claude']) {
+                const { tools, close } = await buildTools(ctxWith({ tools: { shell: false } }, { provider }))
+                await close()
+                const callTool = tools[TOOL_CALL_TOOL] as unknown as { execute: (input: unknown, options: unknown) => Promise<{ error: string }> }
+                const { error } = await callTool.execute({ tool: 'shell_exec' }, { toolCallId: 'c', messages: [] })
+                expect(error, provider).toContain('"shell_exec" belongs to shell, a capability a person switched off for you')
+            }
+        })
+
+        it('tells a delegate nothing of a capability the engine took away from it', async () => {
+            const { tools, close } = await buildTools(ctxWith({ ephemeral: true, tools: { shell: false } }))
+            await close()
+            const callTool = tools[TOOL_CALL_TOOL] as unknown as { execute: (input: unknown, options: unknown) => Promise<{ error: string }> }
+            const { error } = await callTool.execute({ tool: 'shell_exec' }, { toolCallId: 'c', messages: [] })
+            expect(error).toContain('None of your tools is named "shell_exec"')
+        })
+
         it('leaves the list of a check-in as it is', async () => {
             const { tools, heldBackTools, close } = await buildTools(ctxWith({ kind: 'foreman' }, { readOnly: true }))
             await close()

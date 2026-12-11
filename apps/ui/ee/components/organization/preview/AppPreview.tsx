@@ -2,7 +2,6 @@
 
 import { formatCredits, MICROS_PER_CREDIT, type Brand } from '@rerun/contracts'
 import { QuestionForm, ToolCallRow } from '@rerun/ui/chat'
-import { Orb } from '@rerun/ui/foreman'
 import { CoworkerPortraitsProvider, type PortraitIdentity } from '@rerun/ui/inbox'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge, ScrollFade } from '@rerun/ui/primitives'
@@ -39,12 +38,10 @@ const TEAM = [
 // The app's own pieces, in a conversation that shows every place the brand's color is worn. Its
 // coworkers wear the library's first images, as a client's do: no buddy, no orb.
 export function AppPreview({ brand, coworkerImageUrls }: { brand: Brand; coworkerImageUrls: string[] }) {
-    const t = useTranslations('organization.preview')
     const imagesKey = coworkerImageUrls.join(' ')
     const coworkers = useMemo(() => new Map<string, PortraitIdentity>(TEAM.map(({ id, name }, index) => [id, { name, imageUrl: imagesKey.split(' ').filter(Boolean)[index] ?? null }])), [imagesKey])
-    const chiefOfStaff = useMemo(() => ({ name: t('chief'), imageUrl: brand.chiefOfStaffImageUrl }), [t, brand.chiefOfStaffImageUrl])
     return (
-        <CoworkerPortraitsProvider coworkers={coworkers} chiefOfStaff={chiefOfStaff}>
+        <CoworkerPortraitsProvider coworkers={coworkers}>
             <AppScreen brand={brand} />
         </CoworkerPortraitsProvider>
     )
@@ -118,9 +115,6 @@ function Sidebar({ brand }: { brand: Brand }) {
                 </p>
             </div>
             <ul className="min-h-0 flex-1 space-y-0.5 overflow-hidden px-2">
-                <li>
-                    <CoworkerTile agent={agentOf('preview-chief', t('chief'))} preview={previewOf(2, t('lines.chief'))} viewerId="me" selected={false} unseen={false} onOpen={noop} actions={ACTIONS} avatar={size => <Orb size={size * 0.75} facing="right" />} />
-                </li>
                 {TEAM.map(({ id, name, line, minutes, status, unseen }, index) => (
                     <li key={id}>
                         <CoworkerTile agent={agentOf(id, name, status)} preview={previewOf(minutes, t(`lines.${line}`))} viewerId="me" selected={index === 0} unseen={unseen} onOpen={noop} actions={ACTIONS} />

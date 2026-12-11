@@ -1,6 +1,6 @@
 import { app, Menu, type MenuItemConstructorOptions } from 'electron'
-import { devToolsAllowed, PRODUCT_NAME } from './identity'
-import { t } from './messages'
+import { devToolsAllowed } from './identity'
+import { brandName, t, underBrand } from './messages'
 import { quickAskMenuAccelerator } from './quick-ask'
 
 export type MenuActions = {
@@ -21,7 +21,7 @@ const DOCS_URL = 'https://docs.rerun.build'
 // work at all on macOS.
 export function buildMenu(actions: MenuActions): Menu {
     const mac = process.platform === 'darwin'
-    const name = PRODUCT_NAME
+    const name = brandName()
     const appMenu: MenuItemConstructorOptions = {
         label: name,
         submenu: [
@@ -99,10 +99,10 @@ export function buildMenu(actions: MenuActions): Menu {
             { label: t('menu.help.docs'), click: () => actions.openLink(DOCS_URL) },
         ],
     }
-    return Menu.buildFromTemplate([...(mac ? [appMenu] : []), fileMenu, editMenu, viewMenu, windowMenu, helpMenu])
+    return Menu.buildFromTemplate([...(mac ? [appMenu] : []), fileMenu, editMenu, viewMenu, windowMenu, ...(underBrand() ? [] : [helpMenu])])
 }
 
 export function installMenu(actions: MenuActions): void {
     Menu.setApplicationMenu(buildMenu(actions))
-    app.setAboutPanelOptions({ applicationName: PRODUCT_NAME, applicationVersion: app.getVersion(), copyright: 'Rerun · AGPL-3.0', website: 'https://rerun.build' })
+    app.setAboutPanelOptions(underBrand() ? { applicationName: brandName(), applicationVersion: app.getVersion(), copyright: 'AGPL-3.0' } : { applicationName: brandName(), applicationVersion: app.getVersion(), copyright: 'Rerun · AGPL-3.0', website: 'https://rerun.build' })
 }

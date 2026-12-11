@@ -1,7 +1,6 @@
 {
     "loading": "Wird geladen...",
     "signIn": "Anmelden",
-    "purchaseCancelled": "Kauf abgebrochen",
     "help": {
         "label": "Hilfe",
         "contactSupport": "Support kontaktieren"
@@ -47,30 +46,14 @@
         "resize": "Panelgröße ändern"
     },
     "paused": {
-        "title": "Workspace pausiert.",
         "paymentFailed": "Zahlung fehlgeschlagen, Workspace pausiert.",
-        "saved": "Deine Coworker und ihre Daten sind gespeichert.",
         "savedUntil": "Deine Coworker und ihre Daten sind bis {date} gespeichert.",
-        "updatePayment": "Zahlung aktualisieren",
-        "subscribe": "Abo abschließen"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox nach 30 Tagen ohne Nutzung archiviert.",
-        "requested": "Reaktivierung angefragt.",
-        "declined": "Reaktivierung abgelehnt.",
-        "declinedHint": "Melde dich bei uns, wenn du das für einen Fehler hältst.",
-        "savedUntil": "Deine Coworker und ihre Daten sind bis {date} gespeichert.",
-        "expired": "Die gespeicherten Daten sind abgelaufen, eine Reaktivierung startet mit einer leeren Sandbox.",
-        "requestedReason": "Wir prüfen deine Anfrage",
-        "request": "Reaktivierung anfragen"
+        "updatePayment": "Zahlung aktualisieren"
     },
     "restoring": {
-        "title": "Workspace wird wiederhergestellt…",
-        "waitingApproved": "Reaktivierung genehmigt, du bist als Nächstes dran.",
         "waitingPaid": "Zahlung erhalten, du bist als Nächstes dran.",
         "waitingHint": "Er kommt in wenigen Minuten von selbst zurück.",
         "failed": "Deine Wiederherstellung muss von uns geprüft werden.",
-        "failedApproved": "Wir wurden benachrichtigt und holen deine Sandbox manuell zurück.",
         "failedPaid": "Zahlung erhalten. Wir wurden benachrichtigt und holen deinen Workspace manuell zurück.",
         "steps": {
             "machine": "Maschine zugewiesen",
@@ -83,7 +66,6 @@
         "defaultName": "Workspace",
         "rename": "Workspace umbenennen",
         "summary": {
-            "sandbox": "Experten-Sandbox",
             "seats": "{count, plural, one {# Platz} other {# Plätze}}",
             "unlimitedSeats": "unbegrenzte Plätze",
             "limits": "{agents} Coworker · {seats}",
@@ -110,13 +92,6 @@
         "computers": "Computer",
         "servers": "Server",
         "newWorkspace": "Neuer Workspace",
-        "templates": "Vorlagen",
-        "myTemplates": "Meine Vorlagen",
-        "newTemplate": "Neue Vorlage",
-        "expert": "Experte",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Sandbox wird vorbereitet…",
-        "publicProfile": "Öffentliches Profil",
         "admin": "Admin",
         "adminPanel": "Admin-Bereich",
         "account": "Konto",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "Kontrollzentrum",
         "description": "{named, select, yes {Spring zu einem Agenten, einer Einstellung oder einer Unterhaltung, oder frag {name}.} other {Spring zu einem Agenten, einer Einstellung oder einer Unterhaltung, oder frag deinen Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Spring zu einem Coworker, einer Einstellung oder einer Unterhaltung.",
         "back": "Zurück",
         "askRerun": "{named, select, yes {{name} fragen} other {Deinen Chief of Staff fragen}}",
         "quotedQuery": "„{query}“",
@@ -383,5 +359,44 @@
             "display": "Anzeige",
             "desktop": "Desktop-App"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nächtliches Backup läuft",
+            "description": "Deine Coworker schlafen, während ihre Daten gesichert werden."
+        },
+        "updating": {
+            "title": "Deine Maschine wird aktualisiert",
+            "description": "Deine Coworker bekommen die neueste Engine."
+        },
+        "restarting": {
+            "title": "Deine Maschine startet neu",
+            "description": "Deine Coworker wachen gleich auf."
+        },
+        "archived": {
+            "title": "Deine Maschine ist archiviert",
+            "description": "Deine Coworker und ihre Daten sind sicher aufbewahrt. Reaktiviere sie, um die Coworker aufzuwecken."
+        },
+        "restoring": {
+            "title": "Deine Maschine wird reaktiviert",
+            "description": "Deine Daten kehren zurück, dann wachen deine Coworker auf."
+        },
+        "back": {
+            "title": "Deine Maschine ist zurück",
+            "description": "Deine Coworker sind wieder wach."
+        },
+        "eta": "Wieder da in etwa {minutes, plural, one {# Minute} other {# Minuten}}",
+        "etaSoon": "Gleich wieder da",
+        "etaUnknown": "In wenigen Minuten wieder da",
+        "reactivate": "Reaktivieren",
+        "tile": {
+            "backup": "Schläft während des Backups",
+            "updating": "Schläft während des Updates",
+            "restarting": "Wacht nach dem Neustart auf",
+            "archived": "Mit der Maschine archiviert",
+            "restoring": "Wacht auf"
+        },
+        "modelWaiting": "Wartet auf die Maschine",
+        "composer": "Du kannst deine Nachricht senden, sobald die Maschine zurück ist."
     }
 }

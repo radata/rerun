@@ -1,6 +1,6 @@
 import { spaceAccessMap, type Actor } from '@/app/api/_auth/access'
-import { isMachineSaturated, type MachineResources } from '@rerun/contracts'
-import { readMachinePressure } from '@rerun/cloud/engines'
+import { isMachineSaturated, type MachineResources, type MachineTransitionView } from '@rerun/contracts'
+import { readMachinePressure, readMachineTransition } from '@rerun/cloud/engines'
 import { getMachineResources, getSession, listRuns, listSessions } from '@/lib/engine/client'
 import type { AgentLink, AgentStatus } from '@/lib/board/types'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -8,6 +8,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle, selectMany } from '@/supabase/supabase-helpers'
 import { findWorkspaceEngine } from './workspace-engine.service'
 import { sitsInABox } from '@/lib/agents/in-box'
+import { transitionView } from '@/lib/machine/machine-transition'
 
 // Result of verifying that a Space points at a real, reachable rerun-engine whose
 // RERUN_API_KEY we hold. Used at Space creation time to block invalid Spaces.
@@ -78,9 +79,10 @@ export type AgentHealthResult = {
     // The Boxes the caller reaches right now: the board drops one it still draws that is not listed,
     // its access having been taken away since it loaded.
     spaceIds: string[]
-    // What the machine has left (the engine's sample), and whether its host sees it saturated while
-    // the engine does not answer. Absent when the board has no coworker to read.
-    machine?: { resources: MachineResources | null; saturated: boolean }
+    // What the machine has left (the engine's sample), whether its host sees it saturated while the
+    // engine does not answer, and otherwise what stopped it (a backup, an update, a restart) and when
+    // it comes back. Absent when the board has no coworker to read.
+    machine?: { resources: MachineResources | null; saturated: boolean; transition: MachineTransitionView | null }
 }
 
 // For a busy agent, resolve who triggered its current run: the running run pins
@@ -134,7 +136,10 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     // The board knows its coworkers by their hub id: the heaviest are named in its terms, and one in a
     // Box the caller does not reach is left out like everything else about it.
     const resources = sample ? { ...sample, top: (sample.top ?? []).flatMap(consumer => (engineToSupabase.has(consumer.agentId) ? [{ ...consumer, agentId: engineToSupabase.get(consumer.agentId)! }] : [])) } : null
-    const machine = { resources, saturated }
+    // A saturated machine has its own banner; a silent one that is not says what it is going through.
+    const silent = engine !== null && engineStatuses === null && !saturated
+    const reading = silent ? await readMachineTransition(workspaceId).catch(() => null) : null
+    const machine = { resources, saturated, transition: reading ? transitionView(reading) : null }
     const statuses: Record<string, AgentStatus | 'unconfigured'> = {}
 
     for (const agent of agents) {

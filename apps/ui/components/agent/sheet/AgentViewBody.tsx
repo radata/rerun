@@ -9,7 +9,6 @@ import { AgentPanelMonitoring } from '@/components/agent/AgentPanelMonitoring'
 import { AgentPanelScheduled } from '@/components/agent/AgentPanelScheduled'
 import { AgentPanelServices } from '@/components/agent/AgentPanelServices'
 import { AgentPanelSettings } from '@/components/agent/AgentPanelSettings'
-import { AgentPanelSetup } from '@/components/agent/AgentPanelSetup'
 import { AgentPanelTools } from '@/components/agent/AgentPanelTools'
 import { AgentPanelTriggers } from '@/components/agent/AgentPanelTriggers'
 import { AgentPanelSkills } from '@/components/agent/skills/AgentPanelSkills'
@@ -88,7 +87,5 @@ export function AgentViewBody({ agent, tab, onOpenSession }: AgentViewBodyProps)
             return <AgentPanelSettings key={agent.id} agent={agent} />
         case 'tools':
             return <AgentPanelTools key={agent.id} agentId={agent.id} />
-        case 'setup':
-            return <AgentPanelSetup key={agent.id} agentId={agent.id} />
     }
 }

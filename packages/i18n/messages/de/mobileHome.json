@@ -175,5 +175,57 @@
         "title": "Maschine {duration} lang überlastet",
         "details": "in den letzten 24 Std.{count, plural, =0 {} one { · # Aufgabe fehlgeschlagen} other { · # Aufgaben fehlgeschlagen}}",
         "dismiss": "Ausblenden"
+    },
+    "rewind": {
+        "title": "Dein Rewind {year} ist fertig",
+        "body": "Die Geschichte des Jahres deines Teams, in etwa einer Minute.",
+        "dismiss": "Ausblenden",
+        "failed": "Wir konnten dein Rewind nicht öffnen.",
+        "publicTitle": "Rewind öffentlich machen?",
+        "publicBody": "Alle mit dem Link sehen die Geschichte deines Jahres: Stunden, Ausführungen, Coworker und Apps. Das Gedächtnis des Jahres bleibt privat. Du kannst den Link jederzeit deaktivieren.",
+        "publicConfirm": "Öffentlich machen",
+        "cancel": "Abbrechen",
+        "shareFailed": "Der Link konnte nicht aktualisiert werden. Versuche es erneut.",
+        "downloadFailed": "Die Karte konnte nicht erstellt werden. Versuche es erneut."
+    },
+    "split": {
+        "pick": "Wähle links einen Coworker aus."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nächtliches Backup läuft",
+            "description": "Deine Coworker schlafen, während ihre Daten gesichert werden."
+        },
+        "updating": {
+            "title": "Deine Maschine wird aktualisiert",
+            "description": "Deine Coworker bekommen die neueste Engine."
+        },
+        "restarting": {
+            "title": "Deine Maschine startet neu",
+            "description": "Deine Coworker wachen gleich auf."
+        },
+        "archived": {
+            "title": "Deine Maschine ist archiviert",
+            "description": "Deine Coworker und ihre Daten sind sicher aufbewahrt."
+        },
+        "restoring": {
+            "title": "Deine Maschine wird reaktiviert",
+            "description": "Deine Daten kehren zurück, dann wachen deine Coworker auf."
+        },
+        "back": {
+            "title": "Deine Maschine ist zurück",
+            "description": "Deine Coworker sind wieder wach."
+        },
+        "eta": "Wieder da in etwa {minutes, plural, one {# Minute} other {# Minuten}}",
+        "etaSoon": "Gleich wieder da",
+        "etaUnknown": "In wenigen Minuten wieder da",
+        "tile": {
+            "backup": "Schläft während des Backups",
+            "updating": "Schläft während des Updates",
+            "restarting": "Wacht nach dem Neustart auf",
+            "archived": "Mit der Maschine archiviert",
+            "restoring": "Wacht auf"
+        },
+        "composer": "Du kannst deine Nachricht senden, sobald die Maschine zurück ist."
     }
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { formatNumber, shortRelativeTime } from '@rerun/i18n/format'
-import { coworkerLine } from '@rerun/contracts'
+import { coworkerLine, type MachineTransition } from '@rerun/contracts'
 import { useCoworkerPortraits } from '@rerun/ui/inbox'
 import { AgentBuddy, type BuddyMood } from '@rerun/ui/iso-grid'
 import { StatusDot } from '@rerun/ui/primitives'
@@ -33,6 +33,8 @@ type CoworkerTileProps = {
     size?: 'compact' | 'large'
     // Who it is, when its kind is not drawn as a buddy (the Chief of Staff's orb), at the tile's size.
     avatar?: (size: number) => ReactNode
+    // The workspace's machine is away: every coworker sleeps, and the line says why.
+    machine?: MachineTransition | null
 }
 
 type TileState = 'working' | 'waiting' | 'error' | 'done' | 'asleep' | 'paused' | 'rest'
@@ -54,11 +56,12 @@ function needsYou(state: TileState): boolean {
 }
 
 /** One coworker in the Simple view's list: its buddy with a mark on its corner for where it stands, its name, when it last spoke, and one line that says it in words. */
-export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unseenCount = unseen ? 1 : 0, onOpen, actions, size = 'compact', avatar }: CoworkerTileProps) {
+export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unseenCount = unseen ? 1 : 0, onOpen, actions, size = 'compact', avatar, machine = null }: CoworkerTileProps) {
     const t = useTranslations('workspaceView')
+    const tMachine = useTranslations('layout.machineState.tile')
     const locale = useLocale()
     const paused = !!agent.disabledAt
-    const state = tileState(agent.status, paused, unseenCount > 0)
+    const state = machine ? 'asleep' : tileState(agent.status, paused, unseenCount > 0)
     const lastMessage = preview?.lastMessage ? { text: preview.lastMessage.text, mine: preview.lastMessage.from === 'user' && preview.lastMessage.authorId === viewerId } : null
     const latest = preview ? { ...preview, lastMessage } : null
     const atRest = coworkerLine({ status: 'idle', paused: false, description: agent.description, latest }, t)
@@ -66,7 +69,7 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
     const detail = preview?.title?.trim() || atRest.text
     const large = size === 'large'
 
-    const lineText = state === 'waiting' ? (detail ? t('state.waitingOn', { detail }) : t('state.waiting')) : state === 'done' ? (atRest.text ? t('state.doneWith', { message: atRest.text }) : t('state.done')) : state === 'rest' ? atRest.text : stated.text
+    const lineText = machine ? tMachine(machine) : state === 'waiting' ? (detail ? t('state.waitingOn', { detail }) : t('state.waiting')) : state === 'done' ? (atRest.text ? t('state.doneWith', { message: atRest.text }) : t('state.done')) : state === 'rest' ? atRest.text : stated.text
     const lineTone = state === 'waiting' ? 'text-attention' : state === 'error' ? 'text-destructive' : state === 'done' ? 'text-foreground' : 'text-muted-foreground'
     const bold = needsYou(state)
     const whiteLabel = useCoworkerPortraits() !== null

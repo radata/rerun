@@ -1,12 +1,14 @@
 'use client'
 
+import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSensors, type DragEndEvent, type Modifier } from '@dnd-kit/core'
+import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
 import { BorderBeam } from '@rerun/ui'
-import { useScrollFade } from '@rerun/ui/primitives'
+import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
@@ -29,13 +31,17 @@ type OpenChatsTabsProps = {
     activeIndex: number
     onSelect: (index: number) => void
     onClose: (index: number) => void
+    // Every other thread closes but the ones still working.
+    onCloseOthers?: (index: number) => void
     onCreate: () => void
+    // Without it the threads keep their places: none is dragged.
+    onMove?: (from: number, to: number) => void
     // Without it the tabs are read-only: no rename by double-click, no menu on right-click.
     rename?: SessionRename
     // Conversations that are not the board's sessions (the Chief of Staff's threads) say their own status.
     statusOf?: (tab: SessionTab) => SessionStatus | undefined
-    // Past it, the older threads fold into a menu; the active one always stays in the row.
-    maxVisible?: number
+    // The conversations its coworker's number counts: General, behind another tab, says it holds one.
+    unseenIds?: ReadonlySet<string>
 }
 
 /**
@@ -43,8 +49,9 @@ type OpenChatsTabsProps = {
  * row that scrolls, then the open threads, the active one on a muted fill, the others as plain text.
  * Too many to fit, the row scrolls and only the edge still hiding a tab fades. A thread is renamed
  * where its title stands: the tab turns into a field, and a save that failed says so under the row.
+ * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, rename, statusOf, maxVisible }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -59,8 +66,6 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
     const general = isGeneralTab(tabs[0]) ? tabs[0] : null
     const offset = general ? 1 : 0
     const threads = tabs.slice(offset)
-    const indexed = threads.map((tab, i) => ({ tab, index: i + offset }))
-    const { visible, hidden } = foldTabs(indexed, activeIndex, maxVisible)
 
     const stateOf = (tab: SessionTab): TabState => tabStateOf(statusOf ? statusOf(tab) : tab.id ? statusById.get(tab.id) : undefined)
 
@@ -72,55 +77,39 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
             <div className="flex w-full items-center gap-1 px-3">
                 {general && (
                     <>
-                        <MainChatTab active={activeIndex === 0} onSelect={() => onSelect(0)} />
+                        <MainChatTab active={activeIndex === 0} unseen={!!general.id && !!unseenIds?.has(general.id)} onSelect={() => onSelect(0)} />
                         <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />
                     </>
                 )}
                 <div ref={setScroller} className="min-w-0 overflow-x-auto [scrollbar-width:none]" style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}>
-                    <div className="flex w-max items-center gap-1">
-                        {visible.map(({ tab, index }) => {
+                    <SortableThreads uids={threads.map(tab => tab.uid)} onMove={onMove && ((from, to) => onMove(from + offset, to + offset))}>
+                        {threads.map((tab, i) => {
+                            const index = i + offset
                             const sessionId = tab.id
                             if (rename && renaming && sessionId && renaming.id === sessionId) {
-                                return <TabRenameField key={tab.uid} title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
+                                return (
+                                    <SortableThread key={tab.uid} uid={tab.uid} sortable={!!onMove} disabled>
+                                        <TabRenameField title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
+                                    </SortableThread>
+                                )
                             }
                             return (
-                                <ThreadTab
-                                    key={tab.uid}
-                                    tab={tab}
-                                    active={index === activeIndex}
-                                    state={stateOf(tab)}
-                                    onSelect={() => onSelect(index)}
-                                    onClose={() => onClose(index)}
-                                    onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
-                                    renamable={!!rename}
-                                />
+                                <SortableThread key={tab.uid} uid={tab.uid} sortable={!!onMove}>
+                                    <ThreadTab
+                                        tab={tab}
+                                        active={index === activeIndex}
+                                        state={stateOf(tab)}
+                                        onSelect={() => onSelect(index)}
+                                        onClose={() => onClose(index)}
+                                        onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
+                                        onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
+                                        renamable={!!rename}
+                                    />
+                                </SortableThread>
                             )
                         })}
-                    </div>
+                    </SortableThreads>
                 </div>
-                {hidden.length > 0 && (
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <button
-                                type="button"
-                                aria-label={t('moreTabs', { count: hidden.length })}
-                                className="flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium tabular-nums text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground data-[state=open]:bg-muted"
-                            >
-                                {hidden.some(({ tab }) => stateOf(tab) === 'needs') && <StateDot state="needs" />}+{hidden.length}
-                            </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start" className="w-64">
-                            {hidden.map(({ tab, index }) => (
-                                <DropdownMenuItem key={tab.uid} onSelect={() => onSelect(index)}>
-                                    <span className="flex size-4 shrink-0 items-center justify-center">
-                                        <StateDot state={stateOf(tab)} />
-                                    </span>
-                                    <span className="truncate">{tab.title}</span>
-                                </DropdownMenuItem>
-                            ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                )}
                 <button
                     type="button"
                     aria-label={t('newThread')}
@@ -139,16 +128,68 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
     )
 }
 
-type IndexedTab = { tab: SessionTab; index: number }
+// Left and right only, and never past the first or last thread: held against the edge, the row scrolls
+// to its end and no further.
+const alongTheRow: Modifier = ({ transform, draggingNodeRect, containerNodeRect }) => {
+    if (!draggingNodeRect || !containerNodeRect) return { ...transform, y: 0 }
+    const x = Math.min(Math.max(transform.x, containerNodeRect.left - draggingNodeRect.left), containerNodeRect.right - draggingNodeRect.right)
+    return { ...transform, x, y: 0 }
+}
 
-// The newest threads stay in the row (they open at the end), and the active one replaces the oldest
-// of them when it is among the folded ones.
-export function foldTabs(tabs: IndexedTab[], activeIndex: number, maxVisible?: number): { visible: IndexedTab[]; hidden: IndexedTab[] } {
-    if (!maxVisible || tabs.length <= maxVisible) return { visible: tabs, hidden: [] }
-    let visible = tabs.slice(-maxVisible)
-    const active = tabs.find(item => item.index === activeIndex)
-    if (active && !visible.includes(active)) visible = [active, ...visible.slice(1)]
-    return { visible, hidden: tabs.filter(item => !visible.includes(item)).reverse() }
+// A click, a double-click and the close button still answer: the mouse drags once it has moved a few
+// pixels, a finger once it has held the tab a moment, so a swipe still scrolls the row.
+function SortableThreads({ uids, onMove, children }: { uids: string[]; onMove?: (from: number, to: number) => void; children: ReactNode }) {
+    const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }), useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 } }))
+    // The same id on the server and in the browser: dnd-kit counts its own otherwise, and they differ.
+    const id = useId()
+    const row = <div className="flex w-max items-center gap-1">{children}</div>
+    if (!onMove) return row
+    const end = ({ active, over }: DragEndEvent) => {
+        if (over && active.id !== over.id) onMove(uids.indexOf(String(active.id)), uids.indexOf(String(over.id)))
+    }
+    return (
+        <DndContext id={id} sensors={sensors} collisionDetection={closestCenter} modifiers={[alongTheRow]} onDragEnd={end}>
+            <SortableContext items={uids} strategy={horizontalListSortingStrategy}>
+                {row}
+            </SortableContext>
+        </DndContext>
+    )
+}
+
+function SortableThread({ uid, sortable, disabled = false, children }: { uid: string; sortable: boolean; disabled?: boolean; children: ReactNode }) {
+    if (!sortable) return children
+    return (
+        <DraggableThread uid={uid} disabled={disabled}>
+            {children}
+        </DraggableThread>
+    )
+}
+
+// The click that ends a drag opens nothing: the tab under the pointer is no longer the one pressed.
+function DraggableThread({ uid, disabled, children }: { uid: string; disabled: boolean; children: ReactNode }) {
+    const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: uid, disabled })
+    const dragged = useRef(false)
+    useEffect(() => {
+        if (isDragging) dragged.current = true
+    }, [isDragging])
+    const swallowClick = (event: MouseEvent) => {
+        if (!dragged.current) return
+        dragged.current = false
+        event.preventDefault()
+        event.stopPropagation()
+    }
+    return (
+        <div
+            ref={setNodeRef}
+            style={{ transform: CSS.Translate.toString(transform), transition }}
+            {...listeners}
+            onMouseDownCapture={() => (dragged.current = false)}
+            onClickCapture={swallowClick}
+            className={cn('relative shrink-0', isDragging && 'z-10 cursor-grabbing [&_*]:cursor-grabbing')}
+        >
+            {children}
+        </div>
+    )
 }
 
 type ThreadTabProps = {
@@ -157,12 +198,14 @@ type ThreadTabProps = {
     state: TabState
     onSelect: () => void
     onClose: () => void
+    // Undefined when no other thread is open.
+    onCloseOthers?: () => void
     // Undefined on a tab nobody has spoken in yet: there is no conversation to rename.
     onRename?: () => void
     renamable: boolean
 }
 
-function ThreadTab({ tab, active, state, onSelect, onClose, onRename, renamable }: ThreadTabProps) {
+function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRename, renamable }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const chip = (
@@ -201,6 +244,10 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onRename, renamable 
                     <XIcon className="size-4" />
                     {t('closeTabMenu')}
                 </ContextMenuItem>
+                <ContextMenuItem disabled={!onCloseOthers} onSelect={onCloseOthers}>
+                    <XIcon className="size-4" />
+                    {t('closeOtherTabs')}
+                </ContextMenuItem>
             </ContextMenuContent>
         </ContextMenu>
     )
@@ -212,8 +259,9 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onRename, renamable 
  * and pauses where it is in the default color otherwise. Two beams fade into each other, so the
  * color changes without the ring jumping.
  */
-function MainChatTab({ active, onSelect }: { active: boolean; onSelect: () => void }) {
+function MainChatTab({ active, unseen, onSelect }: { active: boolean; unseen: boolean; onSelect: () => void }) {
     const t = useTranslations('agent.openChatsTabs')
+    const tList = useTranslations('agent.agentChatsList')
     const animationPlayState = active ? 'running' : 'paused'
     return (
         <button
@@ -227,6 +275,7 @@ function MainChatTab({ active, onSelect }: { active: boolean; onSelect: () => vo
             <BorderBeam pattern="arcs" tone="brand" animated glow className={cn('transition-opacity duration-500', !active && 'opacity-0')} style={{ animationPlayState }} />
             <MessagesSquare className={cn('size-3.5 transition-colors', active && 'text-brand-text')} />
             {t('general')}
+            {unseen && <StatusDot tone="brand" label={tList('notOpened')} />}
         </button>
     )
 }

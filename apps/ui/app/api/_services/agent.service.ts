@@ -259,16 +259,18 @@ type ImportAgentParams = {
     spaceId: string
     // Grid anchor chosen by the user while placing this agent, same contract as createAgent.
     position?: GridPosition
-    // The template this folder came from. It is what makes a revoked purchase actionable: without
-    // it there is no way to name the agents a template installed.
+    // The template this folder came from: without it there is no way to name the agents a template
+    // installed, which is how the library opens them instead of installing the template twice.
     templateId?: string
+    // Written by Rerun (one of its own templates): said under the workspace's brand once imported.
+    rerunTexts?: boolean
 }
 
 // The mirror of createAgent for a captured folder: the engine unpacks the archive instead of
 // scaffolding a new agent, and everything it needs to describe itself (soul, description) comes
 // back from the tarball rather than from the caller.
 export async function importAgent(params: ImportAgentParams) {
-    const { archive, name, handle, workspaceId, spaceId, position, templateId } = params
+    const { archive, name, handle, workspaceId, spaceId, position, templateId, rerunTexts } = params
     await assertCanCreateIn(params.actor, workspaceId, spaceId)
 
     const enabled = await hasFreeAgentSlot(workspaceId)
@@ -276,7 +278,7 @@ export async function importAgent(params: ImportAgentParams) {
     const conn = await getSpaceConnection(spaceId)
     const supabase = createServiceRoleClient()
 
-    const imported = await importAgentArchive(conn, archive, handle, name)
+    const imported = await importAgentArchive(conn, archive, handle, name, { rerunTexts })
     // The archive carries its own config, so unlike createAgent the flag has to be applied after
     // the unpack rather than passed into it.
     // The archive may carry the language and the time zone of the workspace it was captured in: this one's replace them.
@@ -379,8 +381,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
             engine_agent_id: copy.id,
             workspace_id: workspaceId,
             space_id: spaceId,
-            // Inherited on purpose: a copy of a purchased agent is still that template's, and a
-            // revoked purchase has to be able to name every agent it installed.
+            // Inherited on purpose: a copy of a template's agent is still that template's.
             template_id: source.template_id,
             col: cell ? cell.col : UNPLACED_COL,
             row: cell ? cell.row : UNPLACED_COL,

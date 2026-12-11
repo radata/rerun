@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import { addOrganizationDomainAction, checkOrganizationDomainAction, checkOrganizationEmailDomainAction, listOrganizationDomainsAction, removeOrganizationDomainAction, removeOrganizationEmailDomainAction, setOrganizationEmailDomainAction } from '@/ee/actions/organization.actions'
+import { addOrganizationDomainAction, addOrganizationPagesDomainAction, checkOrganizationDomainAction, checkOrganizationEmailDomainAction, listOrganizationDomainsAction, removeOrganizationDomainAction, removeOrganizationEmailDomainAction, setOrganizationEmailDomainAction } from '@/ee/actions/organization.actions'
 import type { OrganizationDomains } from '@/ee/services/organization-domains.service'
 
 import { addressOf } from './BrandScreenPreview'
@@ -25,13 +25,16 @@ export function DomainsScreen({ initial }: { initial: OrganizationDomains }) {
             brand={brand}
             defaultHostname={data.defaultHostname ?? addressOf(brand)}
             domains={data.domains.map(domain => consoleDomainOf(domain, problem => t(problem)))}
+            pages={data.pages && consoleDomainOf(data.pages, problem => t(problem))}
+            pagesDefaultHostname={data.pagesDefaultHostname}
             email={consoleEmailOf(data.email, problem => tEmail(problem))}
             checkingId={pending}
             block={block}
             onAdd={hostname => submit(() => addOrganizationDomainAction(hostname))}
             onCheck={({ id }) => void run(id, () => checkOrganizationDomainAction(id))}
+            onAddPages={hostname => submit(() => addOrganizationPagesDomainAction(hostname))}
             onRemove={({ id }) => {
-                const undo = expect(current => ({ ...current, domains: current.domains.filter(domain => domain.id !== id) }))
+                const undo = expect(current => ({ ...current, domains: current.domains.filter(domain => domain.id !== id), pages: current.pages?.id === id ? null : current.pages }))
                 void change(() => removeOrganizationDomainAction(id), undo)
             }}
             onSetEmail={domain => submit(() => setOrganizationEmailDomainAction(domain))}

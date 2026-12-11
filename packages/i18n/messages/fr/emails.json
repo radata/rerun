@@ -14,7 +14,6 @@
             "accessEnds": "Fin de l'accès",
             "amount": "Montant",
             "archivedOn": "Archivage le",
-            "archivedSince": "Archivée depuis",
             "coworker": "Coworker",
             "coworkers": "Coworkers",
             "coworkersSaved": "Coworkers conservés",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "Votre essai {brand} est terminé, votre workspace est mis en pause dans 2 heures",
         "paymentFailed": "Paiement refusé : votre workspace est mis en pause dans {days, plural, =1 {un jour} other {# jours}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {Votre abonnement {brand} se termine demain} other {Votre abonnement {brand} se termine dans # jours}}",
-        "archiveExpiring": "{kind, select, sandbox {Votre sandbox {brand} archivée sera supprimée le {date}} other {Votre workspace {brand} en pause sera supprimé le {date}}}",
-        "sandboxIdle": "Votre sandbox {brand} sera archivée le {date} si vous ne l'ouvrez pas",
+        "archiveExpiring": "Votre workspace {brand} en pause sera supprimé le {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Votre abonnement {brand} se renouvelle demain} other {Votre abonnement {brand} se renouvelle dans # jours}}",
-        "creatorPitch": "Vendez les coworkers que vous créez sur Rerun",
         "organizationCreditOut": "{workspaceName} n'a plus de crédits",
         "organizationBillingWelcome": "{organization} est prête sur {brand}",
         "organizationBillingPaymentFailed": "Paiement refusé pour {organization}",
@@ -214,39 +211,13 @@
         "footnote": "Les questions réapparaissent d'elles-mêmes quand vous arrivez sur votre workspace."
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {Votre sandbox {brand} archivée sera supprimée le {date}} other {Votre workspace {brand} en pause sera supprimé le {date}}}",
-        "heading": "{kind, select, sandbox {Votre sandbox archivée sera supprimée le {date}} other {Votre workspace en pause sera supprimé le {date}}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong> est archivée depuis le <strong>{pausedOn}</strong>. Ses coworkers et tout ce qu'ils savent sont toujours conservés, et c'est la dernière semaine.} other {<strong>{workspaceName}</strong> est en pause depuis le <strong>{pausedOn}</strong>. Ses coworkers et tout ce qu'ils savent sont toujours conservés, et c'est la dernière semaine.}}",
-        "statusUnnamed": "{kind, select, sandbox {Votre workspace est archivé depuis le <strong>{pausedOn}</strong>. Ses coworkers et tout ce qu'ils savent sont toujours conservés, et c'est la dernière semaine.} other {Votre workspace est en pause depuis le <strong>{pausedOn}</strong>. Ses coworkers et tout ce qu'ils savent sont toujours conservés, et c'est la dernière semaine.}}",
-        "deletion": "{kind, select, sandbox {Le <strong>{date}</strong>, la copie conservée sera supprimée définitivement et ne pourra pas être récupérée. Ouvrez votre sandbox et demandez sa réactivation d'ici là pour la retrouver exactement comme vous l'avez laissée.} other {Le <strong>{date}</strong>, la copie conservée sera supprimée définitivement et ne pourra pas être récupérée. Abonnez-vous d'ici là et votre workspace revient exactement comme vous l'avez laissé.}}",
-        "button": "{kind, select, sandbox {Ouvrir ma sandbox} other {Récupérer mon workspace}}",
-        "footnote": "{kind, select, sandbox {C'est le dernier e-mail au sujet de cette sandbox.} other {C'est le dernier e-mail au sujet de ce workspace.}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "Créé à partir de votre travail public. Récupérez votre profil et votre sandbox.",
-        "previewApplication": "Vous êtes accepté. Récupérez votre sandbox et commencez à créer des templates.",
-        "headingOutreach": "Félicitations, {firstName}",
-        "headingApplication": "Vous êtes accepté, {firstName}",
-        "introOutreach": "Votre profil vient d'être ajouté à notre annuaire de professionnels qui conçoivent et déploient des coworkers IA. Nous avons pré-rempli votre fiche à partir de votre travail public.",
-        "introApplication": "Nous avons étudié votre candidature au programme Rerun Creator et nous serions ravis de vous accueillir.",
-        "cardAlt": "Carte Rerun Expert de {firstName}",
-        "sandbox": "Le lien ci-dessous crée votre compte créateur et vous ouvre une sandbox : un workspace illimité où vous créez des coworkers, les transformez en templates et les publiez sur la marketplace. Les créateurs gardent les revenus de chaque template payant qu'ils publient.",
-        "button": "Récupérer ma box",
-        "conditions": "Il vous sera demandé d'accepter les conditions du programme avant l'ouverture de la sandbox. Cela prend une minute. Votre fiche publique reste modifiable depuis l'app, quand vous le souhaitez.",
-        "fallbackLink": "Si le bouton ne fonctionne pas, collez ceci dans votre navigateur : <link>{url}</link>",
-        "signoff": "L'équipe Rerun",
-        "unsubscribe": "Retirer mon profil"
-    },
-    "creatorPitch": {
-        "preview": "Vendez les coworkers que vous créez sur Rerun",
-        "headingNamed": "{firstName}, vendez ce que vous avez créé",
-        "heading": "Vendez ce que vous avez créé",
-        "bodyWithAgent": "Vous avez créé <strong>{agentName}</strong> dans Rerun. S'il résout un problème que d'autres ont aussi, vous pouvez le proposer comme template, installable en un clic.",
-        "bodyWithoutAgent": "Vous avez créé des coworkers qui fonctionnent dans Rerun. Si l'un d'eux résout un problème que d'autres ont aussi, vous pouvez le proposer comme template, installable en un clic.",
-        "creator": "En tant que Rerun Creator, vous fixez le prix, nous gérons le paiement et les versements, et les acheteurs arrivent sur une configuration qui tourne déjà.",
-        "button": "Devenir Creator",
-        "footnoteWithAgent": "Commencez par {agentName}, ou créez quelque chose pour la marketplace à partir de zéro.",
-        "footnoteWithoutAgent": "Partez d'un coworker que vous avez déjà, ou créez quelque chose pour la marketplace à partir de zéro."
+        "preview": "Votre workspace {brand} en pause sera supprimé le {date}",
+        "heading": "Votre workspace en pause sera supprimé le {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> est en pause depuis le <strong>{pausedOn}</strong>. Ses coworkers et tout ce qu'ils savent sont toujours conservés, et c'est la dernière semaine.",
+        "statusUnnamed": "Votre workspace est en pause depuis le <strong>{pausedOn}</strong>. Ses coworkers et tout ce qu'ils savent sont toujours conservés, et c'est la dernière semaine.",
+        "deletion": "Le <strong>{date}</strong>, la copie conservée sera supprimée définitivement et ne pourra pas être récupérée. Abonnez-vous d'ici là et votre workspace revient exactement comme vous l'avez laissé.",
+        "button": "Récupérer mon workspace",
+        "footnote": "C'est le dernier e-mail au sujet de ce workspace."
     },
     "paymentFailed": {
         "heading": "Votre paiement a été refusé",
@@ -266,13 +237,6 @@
         "body": "Vous nous avez demandé de vous prévenir avant le renouvellement de l'abonnement de <strong>{workspace}</strong>. Il se renouvelle le <strong>{date}</strong>, et la carte enregistrée sera débitée à ce moment-là. D'ici là, vos coworkers continuent de tourner comme avant.",
         "button": "Voir mon abonnement",
         "footnote": "Vous souhaitez résilier ? Faites-le avant le {date} depuis Facturation, dans le menu de votre workspace, et votre carte ne sera plus débitée."
-    },
-    "sandboxIdle": {
-        "preview": "Votre sandbox {brand} sera archivée le {date} si vous ne l'ouvrez pas",
-        "heading": "Votre sandbox sera archivée le {date}",
-        "unused": "Votre sandbox {brand} n'a pas été ouverte depuis le <strong>{lastActive}</strong>. Une sandbox garde une machine allumée pour vous, alors celle qui reste inutilisée 30 jours est archivée pour la libérer.",
-        "openBefore": "Ouvrez votre sandbox avant le <strong>{date}</strong> et rien ne change. Après cette date, ses coworkers et leurs données sont conservés, mais pour la récupérer il faudra nous demander de la réactiver.",
-        "button": "Ouvrir ma sandbox"
     },
     "subscriptionEnding": {
         "preview": "Votre abonnement {brand} se termine le {date}",

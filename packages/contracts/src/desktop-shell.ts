@@ -14,7 +14,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -28,6 +28,15 @@ export type DesktopShellIdentity = {
     version: string
     platform: DesktopShellPlatform
     channel: DesktopShellChannel
+}
+
+// The name each official app carries on the computer, for a shell that does not say its own.
+export const DESKTOP_SHELL_APP_NAMES: Record<DesktopShellChannel, string> = { stable: 'Rerun', staging: 'Rerun Staging', dev: 'Rerun Dev' }
+
+// What the computer calls the app (its menu bar, its settings, the list of its permissions): the name
+// it was built under, which a build for an organization may change.
+export function desktopShellAppName(shell: { channel: DesktopShellChannel; productName?: string }): string {
+    return shell.productName ?? DESKTOP_SHELL_APP_NAMES[shell.channel]
 }
 
 const UA_PATTERN = new RegExp(`${DESKTOP_SHELL_UA_TOKEN}/(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.]+)?) \\((mac|win|linux); (stable|staging|dev)\\)`)
@@ -262,6 +271,8 @@ export type DesktopShellApi = {
     version: string
     platform: DesktopShellPlatform
     channel: DesktopShellChannel
+    // The name the app was built under. Absent from an older shell: `desktopShellAppName`.
+    productName?: string
     capabilities: readonly DesktopShellCapability[]
     window: {
         getState(): Promise<DesktopWindowState>
@@ -309,6 +320,11 @@ export type DesktopShellApi = {
     locale: {
         // The language of the app's menus, as the person picked it in Rerun.
         set(locale: string): void
+    }
+    brand: {
+        // The name the app's menus, tray and dialogs give the product: the organization's in a workspace
+        // it runs, null for the name the app was built under.
+        set(name: string | null): void
     }
     server: {
         // Opens "Connect to your server", for a person whose Rerun is self-hosted.

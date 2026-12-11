@@ -3,7 +3,6 @@
     "contactShort": "連絡",
     "pay": "支払う",
     "removeAsk": "メンバーの削除を{manager}に依頼",
-    "templateUnavailable": "このワークスペースでは利用できません",
     "paused": {
         "title": "このワークスペースは一時停止中です。",
         "body": "再開するには{manager}にご連絡ください。",

@@ -136,7 +136,7 @@ The result, not the implementation: "Turns any idea, link or product into ready-
 
 ## Agent name
 
-Short, 1 to 3 words, a trade or workshop name that sounds human ("Carousel Studio", "Lead Scout", "Ad Spy"). Different from the marketplace title (see `listing.md`).
+Short, 1 to 3 words, a trade or workshop name that sounds human ("Carousel Studio", "Lead Scout", "Ad Spy"). Different from the template title (see `listing.md`).
 
 ## Final review (before `create_agent`)
 

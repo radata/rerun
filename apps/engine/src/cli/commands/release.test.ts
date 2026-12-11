@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir, userInfo } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
@@ -8,32 +8,42 @@ import { vi } from 'vitest'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-release-data-'))
 
 const rootCalls = vi.hoisted(() => [] as Array<{ line: string; input?: string }>)
+const rootCommands = vi.hoisted(() => [] as string[][])
 
 vi.mock('./exec.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./exec.js')>()),
     asRoot: (command: string[], input?: string) => {
         rootCalls.push({ line: command.join(' '), input })
+        rootCommands.push(command)
     },
 }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const {
     artifactArgs,
+    CLI_ENTRY,
     cleanAptCache,
+    configFile,
     currentLink,
     defaultLayoutOptions,
     downloadArtifact,
     dropPreviousRelease,
     extractArtifact,
+    handBackToOlderRelease,
     installLayout,
     layoutFiles,
+    lockReleaseTree,
+    moveConfigOutOfDataDir,
     parseArtifactArgs,
+    placeRelease,
     previousLink,
     pruneReleases,
     requireFreeSpace,
     ROLLBACK_WINDOW_SECONDS,
     rollbackRelease,
     ROOT_CACHE_DIRS,
+    ROOT_OWNED_RELEASE_MARKER,
+    runCliAsRoot,
     sweepLegacyCheckout,
     sweepRootCaches,
     switchCurrent,
@@ -65,6 +75,7 @@ const link = (path: string): string | null => (existsSync(path) ? readlinkSync(p
 
 beforeEach(() => {
     rootCalls.length = 0
+    rootCommands.length = 0
 })
 
 afterEach(() => {
@@ -156,6 +167,42 @@ describe('extractArtifact and verifyRelease', () => {
         const noBin = release(dir, 'e', { commit: COMMIT })
         rmSync(resolve(noBin, 'dist'), { recursive: true })
         expect(() => verifyRelease(noBin, ARTIFACT)).toThrow('no dist/cli/bin.js')
+    })
+})
+
+describe('placeRelease', () => {
+    function artifactFor(dir: string): { archive: string; artifact: typeof ARTIFACT } {
+        const src = resolve(dir, 'src')
+        mkdirSync(resolve(src, 'dist', 'cli'), { recursive: true })
+        writeFileSync(resolve(src, 'dist', 'cli', 'bin.js'), 'console.log(1)')
+        writeFileSync(resolve(src, 'build-info.json'), JSON.stringify({ commit: COMMIT }))
+        const archive = resolve(dir, 'engine.tar.gz')
+        execFileSync('tar', ['-czf', archive, '-C', src, '.'])
+        return { archive, artifact: { ...ARTIFACT, sha256: createHash('sha256').update(readFileSync(archive)).digest('hex') } }
+    }
+
+    it('hashes the download again, unpacks it and moves it under releases/', async () => {
+        const dir = root()
+        const { archive, artifact } = artifactFor(dir)
+        expect(await placeRelease(dir, archive, artifact)).toBe('placed')
+        expect(readFileSync(resolve(dir, 'releases', COMMIT, 'dist', 'cli', 'bin.js'), 'utf8')).toBe('console.log(1)')
+        expect(readdirSync(resolve(dir, 'releases'))).toEqual([COMMIT])
+        expect(await placeRelease(dir, archive, artifact)).toBe('already-on-disk')
+    })
+
+    it('places nothing from a tarball swapped after the download', async () => {
+        const dir = root()
+        const { archive, artifact } = artifactFor(dir)
+        writeFileSync(archive, 'something else')
+        await expect(placeRelease(dir, archive, artifact)).rejects.toThrow('checksum mismatch')
+        expect(existsSync(resolve(dir, 'releases', COMMIT))).toBe(false)
+    })
+
+    it('leaves no half-unpacked folder behind when the release does not match', async () => {
+        const dir = root()
+        const { archive, artifact } = artifactFor(dir)
+        await expect(placeRelease(dir, archive, { ...artifact, commit: 'fffffff' })).rejects.toThrow('expected fffffff')
+        expect(readdirSync(resolve(dir, 'releases'))).toEqual([])
     })
 })
 
@@ -259,10 +306,12 @@ describe('sweepLegacyCheckout', () => {
         switchCurrent(dir, resolve(dir, 'releases', 'aaaaaaa'))
         mkdirSync(resolve(home, '.local', 'share', 'pnpm', 'store', 'v3'), { recursive: true })
         mkdirSync(resolve(home, '.cache', 'node', 'corepack'), { recursive: true })
+        writeFileSync(resolve(dir, 'reserve'), '')
 
         const removed = sweepLegacyCheckout(dir, home)
         expect(removed).toEqual(expect.arrayContaining([resolve(dir, '.git'), resolve(dir, 'apps'), resolve(dir, 'pnpm-workspace.yaml'), resolve(home, '.local', 'share', 'pnpm', 'store'), resolve(home, '.cache', 'node', 'corepack')]))
-        expect(readdirSync(dir).sort()).toEqual(['current', 'releases'])
+        // RER-979: the engine can no longer create the reserve in a folder that belongs to root.
+        expect(readdirSync(dir).sort()).toEqual(['current', 'releases', 'reserve'])
         expect(existsSync(resolve(home, '.local', 'share', 'pnpm'))).toBe(true)
         expect(existsSync(resolve(home, '.local', 'share', 'pnpm', 'store'))).toBe(false)
     })
@@ -314,16 +363,16 @@ describe('defaultLayoutOptions', () => {
     it('names the account it runs as, unless the installer says which account the service runs under', () => {
         vi.stubEnv('RERUN_SERVICE_USER', undefined)
         vi.stubEnv('RERUN_SERVICE', undefined)
-        expect(defaultLayoutOptions()).toMatchObject({ service: 'rerun', user: userInfo().username, node: process.execPath, config: resolve(process.env.RERUN_DATA_DIR!, 'config.env') })
+        expect(defaultLayoutOptions()).toMatchObject({ service: 'rerun', user: userInfo().username, node: process.execPath, config: '/etc/rerun/config.env' })
         vi.stubEnv('RERUN_SERVICE_USER', 'rerun')
         vi.stubEnv('RERUN_SERVICE', 'rerun-staging')
-        expect(defaultLayoutOptions()).toMatchObject({ service: 'rerun-staging', user: 'rerun' })
+        expect(defaultLayoutOptions()).toMatchObject({ service: 'rerun-staging', user: 'rerun', config: '/etc/rerun-staging/config.env' })
         vi.unstubAllEnvs()
     })
 })
 
 describe('layoutFiles and installLayout', () => {
-    const options = { service: 'rerun', user: 'rerun', config: '/home/rerun/rerun/config.env', node: '/usr/bin/node' }
+    const options = { service: 'rerun', user: 'rerun', config: configFile('rerun'), node: '/usr/bin/node' }
 
     it('points the launcher and the unit at current, and arms a one-shot rollback', () => {
         const files = layoutFiles('/opt/rerun', options)
@@ -333,7 +382,8 @@ describe('layoutFiles and installLayout', () => {
         expect(launcher.mode).toBe('755')
         expect(unit.content).toContain('WorkingDirectory=/opt/rerun/current\n')
         expect(unit.content).toContain('ExecStart=/usr/bin/node /opt/rerun/current/dist/cli/bin.js run\n')
-        expect(unit.content).toContain('EnvironmentFile=-/home/rerun/rerun/config.env\n')
+        expect(unit.content).toContain('EnvironmentFile=-/etc/rerun/config.env\n')
+        expect(unit.content).toContain('Environment=TMPDIR=/tmp\n')
         expect(unit.content).toContain('User=rerun\n')
         expect(unit.content).toContain('OnFailure=rerun-rollback.service\n')
         expect(unit.content).toContain('StartLimitBurst=5\n')
@@ -347,20 +397,32 @@ describe('layoutFiles and installLayout', () => {
         expect(rollbackUnit.content).toContain('ExecStart=/usr/local/bin/rerun-rollback\n')
     })
 
-    function runRollback(result?: string, previous: 'good' | 'none' | 'same' = 'good'): { current: string | null; previous: string | null; commands: string[] } {
+    function rootOwnedRelease(dir: string, commit: string): string {
+        const path = release(dir, commit)
+        mkdirSync(resolve(path, ROOT_OWNED_RELEASE_MARKER, '..'), { recursive: true })
+        writeFileSync(resolve(path, ROOT_OWNED_RELEASE_MARKER), '')
+        return path
+    }
+
+    function runRollback(
+        result?: string,
+        previous: 'good' | 'none' | 'same' = 'good',
+        goodPredatesRootLayout = false,
+    ): { current: string | null; previous: string | null; commands: string[] } {
         const dir = root()
-        release(dir, 'good')
-        release(dir, 'new')
+        if (goodPredatesRootLayout) release(dir, 'good')
+        else rootOwnedRelease(dir, 'good')
+        rootOwnedRelease(dir, 'new')
         symlinkSync('releases/new', currentLink(dir))
         if (previous !== 'none') symlinkSync(previous === 'same' ? 'releases/new' : 'releases/good', previousLink(dir))
         const bin = resolve(dir, 'bin')
         const log = resolve(dir, 'commands.log')
         mkdirSync(bin)
-        for (const command of ['systemctl', 'systemd-run']) writeFileSync(resolve(bin, command), `#!/bin/sh\necho "${command} $*" >> "${log}"\n`, { mode: 0o755 })
+        for (const command of ['systemctl', 'systemd-run', 'chown']) writeFileSync(resolve(bin, command), `#!/bin/sh\necho "${command} $*" >> "${log}"\n`, { mode: 0o755 })
         const script = layoutFiles(dir, options)[1].content
         execFileSync('sh', ['-c', script], { env: { PATH: `${bin}:${process.env.PATH}`, MONITOR_SERVICE_RESULT: result }, stdio: 'ignore' })
         const commands = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : []
-        return { current: link(currentLink(dir)), previous: link(previousLink(dir)), commands }
+        return { current: link(currentLink(dir)), previous: link(previousLink(dir)), commands: commands.map(line => line.replace(dir, '<root>')) }
     }
 
     const revive = `systemd-run --on-active=${ROLLBACK_WINDOW_SECONDS} --collect --unit=rerun-revive --timer-property=PartOf=rerun.service sh -c systemctl reset-failed "$1"; systemctl start "$1" sh rerun`
@@ -372,6 +434,15 @@ describe('layoutFiles and installLayout', () => {
 
     it.skipIf(process.platform !== 'linux')('puts the previous release back once when the engine keeps crashing', () => {
         expect(runRollback('exit-code')).toEqual({ current: 'releases/good', previous: null, commands: ['systemctl reset-failed rerun', 'systemctl start rerun'] })
+    })
+
+    // RER-979: a release from before the root-owned layout writes its folders as the service user.
+    it.skipIf(process.platform !== 'linux')('gives the tree back to the service user when the release it goes back to predates the root-owned layout', () => {
+        expect(runRollback('exit-code', 'good', true)).toEqual({
+            current: 'releases/good',
+            previous: null,
+            commands: ['chown -R rerun <root>', 'systemctl reset-failed rerun', 'systemctl start rerun'],
+        })
     })
 
     it.skipIf(process.platform !== 'linux')('puts the previous release back on a systemd that does not say why it stopped', () => {
@@ -414,5 +485,116 @@ describe('layoutFiles and installLayout', () => {
         const existing = (path: string): string | null => (path === '/usr/local/bin/rerun' ? '#!/bin/sh\nexec node /opt/rerun/apps/engine/dist/cli/bin.js "$@"\n' : files.find(file => file.path === path)?.content ?? null)
         expect(installLayout('/opt/rerun', options, existing)).toEqual(['/usr/local/bin/rerun'])
         expect(rootCalls.map(call => call.line)).toEqual(['sh -c cat > "$1" && chmod "$2" "$1" sh /usr/local/bin/rerun 755', 'systemctl daemon-reload'])
+    })
+})
+
+describe('runCliAsRoot', () => {
+    it('runs this release CLI again through root, with the variables sudo would drop', () => {
+        runCliAsRoot(['release', 'prune'], { RERUN_DATA_DIR: '/home/rerun/rerun', RERUN_SERVICE_USER: 'rerun' })
+        expect(rootCalls.map(call => call.line)).toEqual([`env RERUN_DATA_DIR=/home/rerun/rerun RERUN_SERVICE_USER=rerun ${process.execPath} ${CLI_ENTRY} release prune`])
+    })
+})
+
+// The two scripts run for real, with `chown`, `chmod` and `id` written to a log instead: a test
+// is not root, and what matters is which file gets which owner.
+function runAsRootScript(command: string[], log: string): string[] {
+    const bin = resolve(log, '..', 'bin')
+    mkdirSync(bin, { recursive: true })
+    for (const name of ['chown', 'chmod']) writeFileSync(resolve(bin, name), `#!/bin/sh\necho "${name} $*" >> "${log}"\n`, { mode: 0o755 })
+    writeFileSync(resolve(bin, 'id'), '#!/bin/sh\necho rerun\n', { mode: 0o755 })
+    const [shell, ...args] = command
+    execFileSync(shell!, args, { env: { PATH: `${bin}:${process.env.PATH}` }, stdio: 'ignore' })
+    return existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : []
+}
+
+describe('moveConfigOutOfDataDir', () => {
+    function box(): { dir: string; legacy: string; config: string; log: string } {
+        const dir = root()
+        mkdirSync(resolve(dir, 'home', 'rerun'), { recursive: true })
+        return { dir, legacy: resolve(dir, 'home', 'rerun', 'config.env'), config: resolve(dir, 'etc', 'rerun', 'config.env'), log: resolve(dir, 'root.log') }
+    }
+
+    it('moves the config out of the data-dir, owned by root and readable by the service group, and leaves a link behind', () => {
+        const { legacy, config, log } = box()
+        writeFileSync(legacy, 'RERUN_API_KEY=k\nRERUN_HOST=0.0.0.0\n')
+        moveConfigOutOfDataDir(legacy, config, 'rerun')
+        expect(runAsRootScript(rootCommands[0]!, log)).toEqual([`chown root:rerun ${config}`, `chmod 640 ${config}`])
+        expect(readFileSync(config, 'utf8')).toBe('RERUN_API_KEY=k\nRERUN_HOST=0.0.0.0\n')
+        expect(readlinkSync(legacy)).toBe(config)
+    })
+
+    it('keeps the moved config when an older script copied one back into the data-dir', () => {
+        const { legacy, config, log } = box()
+        mkdirSync(resolve(config, '..'), { recursive: true })
+        writeFileSync(config, 'RERUN_API_KEY=current\n')
+        writeFileSync(legacy, 'RERUN_API_KEY=stale\n')
+        moveConfigOutOfDataDir(legacy, config, 'rerun')
+        runAsRootScript(rootCommands[0]!, log)
+        expect(readFileSync(config, 'utf8')).toBe('RERUN_API_KEY=current\n')
+        expect(readlinkSync(legacy)).toBe(config)
+    })
+
+    it('touches nothing on a machine without a config', () => {
+        const { legacy, config, log } = box()
+        moveConfigOutOfDataDir(legacy, config, 'rerun')
+        expect(runAsRootScript(rootCommands[0]!, log)).toEqual([])
+        expect(existsSync(config)).toBe(false)
+        expect(existsSync(legacy)).toBe(false)
+    })
+})
+
+describe('lockReleaseTree', () => {
+    it('gives every release to root and only the reserve to the service user', () => {
+        const dir = root()
+        const kept = release(dir, 'aaaaaaa')
+        symlinkSync('releases/aaaaaaa', currentLink(dir))
+        writeFileSync(resolve(kept, 'shared.js'), '')
+        chmodSync(resolve(kept, 'shared.js'), 0o666)
+        lockReleaseTree(dir, 'rerun')
+        const log = runAsRootScript(rootCommands[0]!, resolve(dir, 'root.log'))
+        const chowned = log.filter(line => line.startsWith('chown -h root:root ')).flatMap(line => line.slice('chown -h root:root '.length).split(' '))
+        expect(chowned).toEqual(expect.arrayContaining([currentLink(dir), resolve(dir, 'releases'), resolve(kept, 'dist', 'cli', 'bin.js'), resolve(kept, 'build-info.json')]))
+        expect(chowned).not.toContain(resolve(dir, 'reserve'))
+        expect(log).toContain(`chmod go-w ${resolve(kept, 'shared.js')}`)
+        expect(log.slice(-2)).toEqual([`chown rerun ${resolve(dir, 'reserve')}`, `chmod 600 ${resolve(dir, 'reserve')}`])
+        expect(existsSync(resolve(dir, 'reserve'))).toBe(true)
+    })
+
+    it('leaves alone a data-dir an install put under the root', () => {
+        const dir = root()
+        const kept = release(dir, 'aaaaaaa')
+        const data = resolve(dir, 'data')
+        mkdirSync(resolve(data, 'agents'), { recursive: true })
+        writeFileSync(resolve(data, 'rerun.db'), '')
+        lockReleaseTree(dir, 'rerun', data)
+        const log = runAsRootScript(rootCommands[0]!, resolve(dir, 'root.log'))
+        const touched = log.filter(line => !line.startsWith('chown rerun ') && !line.startsWith('chmod 600 ')).join('\n')
+        expect(touched).toContain(resolve(kept, 'dist', 'cli', 'bin.js'))
+        expect(touched).not.toContain(data)
+    })
+
+    it('refuses a folder that holds no releases', () => {
+        expect(() => lockReleaseTree(root(), 'rerun')).toThrow('holds no releases/')
+        expect(rootCalls).toEqual([])
+    })
+})
+
+describe('handBackToOlderRelease', () => {
+    it('gives the tree to the service user when current is a release from before the root-owned layout', () => {
+        const dir = root()
+        release(dir, 'aaaaaaa')
+        symlinkSync('releases/aaaaaaa', currentLink(dir))
+        expect(handBackToOlderRelease(dir, 'rerun')).toBe(true)
+        expect(rootCalls.map(call => call.line)).toEqual([`chown -R rerun ${dir}`])
+    })
+
+    it('keeps it with root when current carries the root-owned layout', () => {
+        const dir = root()
+        const kept = release(dir, 'bbbbbbb')
+        mkdirSync(resolve(kept, ROOT_OWNED_RELEASE_MARKER, '..'), { recursive: true })
+        writeFileSync(resolve(kept, ROOT_OWNED_RELEASE_MARKER), '')
+        symlinkSync('releases/bbbbbbb', currentLink(dir))
+        expect(handBackToOlderRelease(dir, 'rerun')).toBe(false)
+        expect(rootCalls).toEqual([])
     })
 })

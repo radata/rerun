@@ -3,7 +3,9 @@
 import { readWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actions'
 import { AttachmentLightbox, type ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import { AttachmentTile } from '@/components/chat/AttachmentTile'
+import { ChatAudioFiles } from '@/components/chat/ChatAudioPlayer'
 import { MediaAlbum, isMediaAlbum, type MediaAlbumItem } from '@/components/chat/MediaAlbum'
+import { filePreviewKind } from '@/lib/files/preview'
 import { rawUrlResolver, sharedFileRawUrl, type RawUrlFor } from '@/lib/files/raw-url'
 import type { FileCard as FileCardData, FileCardEntry } from '@rerun/contracts'
 import { useState } from 'react'
@@ -29,7 +31,8 @@ export type FileAccess = { rawUrlFor?: RawUrlFor; readFile?: ReadChatFile }
  */
 export function FileCard({ agentId, card, rawUrlFor, readFile, sharedFiles }: FileCardProps) {
     const [openIndex, setOpenIndex] = useState<number | null>(null)
-    const { files } = card
+    const audio = card.files.filter(file => filePreviewKind(file.name) === 'audio')
+    const files = card.files.filter(file => filePreviewKind(file.name) !== 'audio')
     const accessOf = (file: FileCardEntry): FileAccess =>
         file.scope === 'shared' ? (sharedFiles ?? { rawUrlFor: rawUrlFor ?? (agentId ? sharedFileRawUrl : undefined), readFile: readFile ?? readWorkspaceFileAction }) : { rawUrlFor, readFile }
     const reachable = (file: FileCardEntry) => rawUrlResolver(agentId, accessOf(file).rawUrlFor) !== null
@@ -40,10 +43,15 @@ export function FileCard({ agentId, card, rawUrlFor, readFile, sharedFiles }: Fi
           })
         : []
     const opened = openIndex === null ? null : files[openIndex]
+    const tracks = audio.map(file => {
+        const rawUrl = rawUrlResolver(agentId, accessOf(file).rawUrlFor)
+        return { path: file.path, name: file.name, size: file.size, src: rawUrl ? rawUrl(file.path) : null }
+    })
 
     return (
-        <>
-            {albumItems.length === files.length ? (
+        <div className="flex min-w-0 flex-col gap-1.5">
+            <ChatAudioFiles tracks={tracks} />
+            {files.length === 0 ? null : albumItems.length === files.length ? (
                 <MediaAlbum items={albumItems} captions onOpen={setOpenIndex} />
             ) : (
                 <div className="flex flex-wrap gap-1.5">
@@ -71,6 +79,6 @@ export function FileCard({ agentId, card, rawUrlFor, readFile, sharedFiles }: Fi
                     onClose={() => setOpenIndex(null)}
                 />
             )}
-        </>
+        </div>
     )
 }

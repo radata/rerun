@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, one {# taak} other {# taken}}",
             "noApps": "Geen apps nodig",
             "apps": "Apps: {list}",
-            "run": "Coworker starten",
-            "priceMonthly": "{price}/mnd"
+            "run": "Coworker starten"
         }
     },
     "coworker": {

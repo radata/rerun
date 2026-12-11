@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { tmpdir, userInfo } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { vi } from 'vitest'
 
@@ -31,12 +31,9 @@ const state = vi.hoisted(() => ({
     layout: null as FakeLayout | null,
     desktop: true,
     downloadFails: false,
-    verifyFails: false,
     freeSpaceFailures: 0,
-    pruneFailures: 0,
     previousTarget: null as string | null,
     pruned: [] as string[],
-    swept: [] as string[],
     layoutWritten: [] as string[],
 }))
 
@@ -108,13 +105,6 @@ vi.mock('./release.js', async importOriginal => ({
         if (state.downloadFails) throw new Error('artifact checksum mismatch')
         return 42
     },
-    extractArtifact: (tarball: string, dir: string) => {
-        state.calls.push(`<extract ${tarball} ${dir}>`)
-    },
-    verifyRelease: (dir: string) => {
-        state.calls.push(`<verify ${dir}>`)
-        if (state.verifyFails) throw new Error('artifact built for win32')
-    },
     switchCurrent: (root: string, dir: string) => {
         state.calls.push(`<switchCurrent ${root} ${dir}>`)
         return state.previousTarget
@@ -123,21 +113,15 @@ vi.mock('./release.js', async importOriginal => ({
         state.calls.push(`<installLayout ${root}>`)
         return state.layoutWritten
     },
+    moveConfigOutOfDataDir: (legacy: string, config: string, user: string) => {
+        state.calls.push(`<moveConfig ${legacy} ${config} ${user}>`)
+    },
+    lockReleaseTree: (root: string, user: string) => {
+        state.calls.push(`<lock ${root} ${user}>`)
+    },
     pruneReleases: (root: string) => {
         state.calls.push(`<prune ${root}>`)
-        if (state.pruneFailures > 0) {
-            state.pruneFailures -= 1
-            throw new Error('EACCES: permission denied')
-        }
         return state.pruned
-    },
-    sweepLegacyCheckout: (root: string) => {
-        state.calls.push(`<sweep ${root}>`)
-        return state.swept
-    },
-    rollbackRelease: (root: string) => {
-        state.calls.push(`<rollback ${root}>`)
-        return resolve(root, 'releases', 'previous-commit')
     },
 }))
 
@@ -163,8 +147,14 @@ const URL = 'https://releases.example/engine.tar.gz'
 const ARTIFACT_ARGS = ['--artifact', URL, '--sha256', SHA, '--commit', COMMIT]
 const RELEASES = resolve(RELEASE_ROOT, 'releases')
 const TARGET = resolve(RELEASES, COMMIT)
-const TMP = resolve(RELEASES, `.tmp-${COMMIT}`)
+const STAGING = resolve('/var/tmp', `rerun-update-${COMMIT}`)
+const STAGED = resolve(STAGING, 'engine.tar.gz')
 const NEW_BIN = resolve(TARGET, 'dist', 'cli', 'bin.js')
+const asRootCli = (...args: string[]): string => `sudo -n env RERUN_DATA_DIR=${process.env.RERUN_DATA_DIR} RERUN_SERVICE=rerun RERUN_SERVICE_USER=${userInfo().username} ${process.execPath} ${resolve(import.meta.dirname, '../bin.js')} ${args.join(' ')}`
+const SWEEP_LEGACY = asRootCli('release', 'sweep-legacy', '--home', FAKE_HOME)
+const PLACE = asRootCli('release', 'place', '--tarball', STAGED, '--commit', COMMIT, '--sha256', SHA)
+const SWITCH = asRootCli('release', 'switch', '--commit', COMMIT)
+const PRUNE = asRootCli('release', 'prune')
 const RELEASE_LAYOUT: FakeLayout = { kind: 'release', root: RELEASE_ROOT, packageDir: resolve(RELEASES, 'old0000') }
 
 let out = ''
@@ -184,12 +174,9 @@ beforeEach(() => {
     state.layout = null
     state.desktop = true
     state.downloadFails = false
-    state.verifyFails = false
     state.freeSpaceFailures = 0
-    state.pruneFailures = 0
     state.previousTarget = null
     state.pruned = []
-    state.swept = []
     state.layoutWritten = []
     out = ''
     rmSync(RELEASES, { recursive: true, force: true })
@@ -309,36 +296,30 @@ describe('updateCommand from a git checkout', () => {
 describe('updateCommand from an artifact', () => {
     const happyPath = [
         'sudo -n true',
-        `<sweep ${RELEASE_ROOT}>`,
-        `<requireFreeSpace ${RELEASES} default>`,
-        `<download ${URL} ${resolve(TMP, 'engine.tar.gz')} ${SHA}>`,
-        `<extract ${resolve(TMP, 'engine.tar.gz')} ${TMP}>`,
-        `<verify ${TMP}>`,
+        SWEEP_LEGACY,
+        `<requireFreeSpace ${RELEASE_ROOT} default>`,
+        `<download ${URL} ${STAGED} ${SHA}>`,
+        PLACE,
         `${process.execPath} ${NEW_BIN} migrate`,
         `${process.execPath} ${NEW_BIN} install-browser`,
         `${process.execPath} ${NEW_BIN} update-cli-tools`,
         `${process.execPath} ${NEW_BIN} install-desktop`,
         `${process.execPath} ${NEW_BIN} install-pip`,
-        `<switchCurrent ${RELEASE_ROOT} ${TARGET}>`,
+        SWITCH,
         `${process.execPath} ${NEW_BIN} install-layout`,
-        `<prune ${RELEASE_ROOT}>`,
+        PRUNE,
         'sudo -n rm -rf /root/.local/share/pnpm /root/.npm /root/.cache/node',
         'sudo -n fstrim --quiet-unsupported /',
     ]
 
-    it('downloads, verifies, migrates and installs with the new release, swaps current, then restarts', async () => {
+    it('downloads as the service user, then places, switches and prunes the release as root, migrates with the new one, then restarts', async () => {
         state.layout = RELEASE_LAYOUT
-        state.previousTarget = resolve(RELEASES, 'old0000')
-        state.pruned = ['ancient']
         await updateCommand(ARTIFACT_ARGS)
 
         expect(state.calls).toEqual([...happyPath, 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
-        expect(existsSync(TARGET)).toBe(true)
-        expect(existsSync(TMP)).toBe(false)
+        expect(existsSync(RELEASES) || existsSync(STAGING)).toBe(false)
         expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: COMMIT })
         expect(out).toContain('downloaded 42 bytes, checksum ok')
-        expect(out).toContain(`current -> releases/${COMMIT} (previous: old0000)`)
-        expect(out).toContain('removed release ancient')
         expect(state.calls).not.toContain('<prepareDataDir>')
         expect(state.calls).not.toContain(INSTALL_BROWSER)
     })
@@ -346,8 +327,8 @@ describe('updateCommand from an artifact', () => {
     it('passes the announced size to the free-space check and keeps the data-dir untouched by this process', async () => {
         state.layout = RELEASE_LAYOUT
         await updateCommand([...ARTIFACT_ARGS, '--bytes', '1000', '--no-restart'])
-        expect(state.calls).toContain(`<requireFreeSpace ${RELEASES} 1000>`)
-        expect(state.calls.slice(-3)).toEqual([`<prune ${RELEASE_ROOT}>`, 'sudo -n rm -rf /root/.local/share/pnpm /root/.npm /root/.cache/node', 'sudo -n fstrim --quiet-unsupported /'])
+        expect(state.calls).toContain(`<requireFreeSpace ${RELEASE_ROOT} 1000>`)
+        expect(state.calls.slice(-3)).toEqual([PRUNE, 'sudo -n rm -rf /root/.local/share/pnpm /root/.npm /root/.cache/node', 'sudo -n fstrim --quiet-unsupported /'])
         expect(out).toContain('skipping restart (--no-restart)')
         expect(readLastUpdate()).toMatchObject({ status: 'restarting' })
     })
@@ -367,7 +348,6 @@ describe('updateCommand from an artifact', () => {
         await updateCommand(ARTIFACT_ARGS)
 
         expect(state.calls).toEqual([...happyPath, 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
-        expect(existsSync(TARGET)).toBe(true)
         expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: COMMIT })
         expect(out).toContain('root cache sweep failed (continuing): sudo exited with 1')
         expect(out).toContain('fstrim failed (continuing): sudo exited with 1')
@@ -378,31 +358,29 @@ describe('updateCommand from an artifact', () => {
         state.layout = { kind: 'monorepo', root: RELEASE_ROOT, packageDir: resolve(RELEASE_ROOT, 'apps', 'engine') }
         writeLastUpdate({ status: 'success', commit: 'old0000' })
         await updateCommand(ARTIFACT_ARGS)
-        expect(state.calls).toContain(`<switchCurrent ${RELEASE_ROOT} ${TARGET}>`)
-        expect(state.calls).not.toContain(`<sweep ${RELEASE_ROOT}>`)
+        expect(state.calls).toContain(SWITCH)
+        expect(state.calls).not.toContain(SWEEP_LEGACY)
     })
 
     it('sweeps the legacy checkout before checking the free space once a release has served', async () => {
         state.layout = RELEASE_LAYOUT
-        state.swept = [resolve(RELEASE_ROOT, '.git')]
         writeLastUpdate({ status: 'success', commit: 'old0000' })
         await updateCommand(ARTIFACT_ARGS)
-        expect(state.calls.indexOf(`<sweep ${RELEASE_ROOT}>`)).toBeLessThan(state.calls.indexOf(`<requireFreeSpace ${RELEASES} default>`))
-        expect(out).toContain(`removed legacy ${resolve(RELEASE_ROOT, '.git')}`)
+        expect(state.calls.indexOf(SWEEP_LEGACY)).toBeLessThan(state.calls.indexOf(`<requireFreeSpace ${RELEASE_ROOT} default>`))
     })
 
     it('still sweeps after an update that failed on a release that serves, so a full disk does not lock the box', async () => {
         state.layout = RELEASE_LAYOUT
         writeLastUpdate({ status: 'error', commit: 'old0000', error: 'not enough free space' })
         await updateCommand(ARTIFACT_ARGS)
-        expect(state.calls.indexOf(`<sweep ${RELEASE_ROOT}>`)).toBeLessThan(state.calls.indexOf(`<requireFreeSpace ${RELEASES} default>`))
+        expect(state.calls.indexOf(SWEEP_LEGACY)).toBeLessThan(state.calls.indexOf(`<requireFreeSpace ${RELEASE_ROOT} default>`))
     })
 
     it.each(['restarting', 'running'] as const)('does not sweep while the last update is %s', async status => {
         state.layout = RELEASE_LAYOUT
         writeLastUpdate({ status, commit: 'old0000' })
         await updateCommand(ARTIFACT_ARGS)
-        expect(state.calls).not.toContain(`<sweep ${RELEASE_ROOT}>`)
+        expect(state.calls).not.toContain(SWEEP_LEGACY)
     })
 
     it('skips the download when the release is already on disk', async () => {
@@ -410,6 +388,7 @@ describe('updateCommand from an artifact', () => {
         mkdirSync(TARGET, { recursive: true })
         await updateCommand([...ARTIFACT_ARGS, '--no-restart'])
         expect(state.calls.some(call => call.startsWith('<download'))).toBe(false)
+        expect(state.calls).not.toContain(PLACE)
         expect(state.calls).toContain(`${process.execPath} ${NEW_BIN} migrate`)
         expect(out).toContain(`release ${COMMIT} already on disk`)
     })
@@ -426,22 +405,20 @@ describe('updateCommand from an artifact', () => {
     it('frees its stale releases and caches on a short disk, checks again, then updates', async () => {
         state.layout = RELEASE_LAYOUT
         state.freeSpaceFailures = 1
-        state.pruned = ['stale0']
         await updateCommand(ARTIFACT_ARGS)
 
         expect(state.calls.slice(0, 9)).toEqual([
             'sudo -n true',
-            `<sweep ${RELEASE_ROOT}>`,
-            `<requireFreeSpace ${RELEASES} default>`,
-            `<prune ${RELEASE_ROOT}>`,
+            SWEEP_LEGACY,
+            `<requireFreeSpace ${RELEASE_ROOT} default>`,
+            PRUNE,
             'sudo -n rm -rf /root/.local/share/pnpm /root/.npm /root/.cache/node',
             'command -v apt-get',
             'sudo -n apt-get clean',
-            `<requireFreeSpace ${RELEASES} default>`,
-            `<download ${URL} ${resolve(TMP, 'engine.tar.gz')} ${SHA}>`,
+            `<requireFreeSpace ${RELEASE_ROOT} default>`,
+            `<download ${URL} ${STAGED} ${SHA}>`,
         ])
         expect(out).toContain('not enough free space, freeing regenerable space')
-        expect(out).toContain('removed release stale0')
         expect(out).toContain('cleaned apt cache')
         expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: COMMIT })
     })
@@ -450,7 +427,7 @@ describe('updateCommand from an artifact', () => {
         state.layout = RELEASE_LAYOUT
         state.freeSpaceFailures = Infinity
         await expect(updateCommand(ARTIFACT_ARGS)).rejects.toThrow('not enough free space')
-        expect(state.calls).toContain(`<sweep ${RELEASE_ROOT}>`)
+        expect(state.calls).toContain(SWEEP_LEGACY)
         expect(state.calls.filter(call => call.startsWith('<requireFreeSpace'))).toHaveLength(2)
         expect(state.calls).toContain('sudo -n apt-get clean')
         expect(state.calls.some(call => call.startsWith('<download'))).toBe(false)
@@ -471,9 +448,9 @@ describe('updateCommand from an artifact', () => {
     it('still checks again when pruning the releases fails', async () => {
         state.layout = RELEASE_LAYOUT
         state.freeSpaceFailures = 1
-        state.pruneFailures = 1
+        state.failing = [PRUNE]
         await updateCommand([...ARTIFACT_ARGS, '--no-restart'])
-        expect(out).toContain('release prune failed (continuing): EACCES: permission denied')
+        expect(out).toContain('release prune failed (continuing): sudo exited with 1')
         expect(state.calls).toContain('sudo -n apt-get clean')
         expect(state.calls.filter(call => call.startsWith('<requireFreeSpace'))).toHaveLength(2)
         expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: COMMIT })
@@ -495,19 +472,19 @@ describe('updateCommand from an artifact', () => {
         state.layout = RELEASE_LAYOUT
         state.downloadFails = true
         await expect(updateCommand(ARTIFACT_ARGS)).rejects.toThrow('checksum mismatch')
-        expect(existsSync(TMP)).toBe(false)
-        expect(existsSync(TARGET)).toBe(false)
-        expect(state.calls.some(call => call.startsWith('<switchCurrent'))).toBe(false)
+        expect(existsSync(STAGING)).toBe(false)
+        expect(state.calls).not.toContain(PLACE)
+        expect(state.calls).not.toContain(SWITCH)
         expect(state.calls.some(call => call.includes('systemctl restart'))).toBe(false)
         expect(readLastUpdate()).toMatchObject({ status: 'error', error: 'artifact checksum mismatch' })
     })
 
-    it('swaps nothing when the unpacked release does not match', async () => {
+    it('swaps nothing when root refuses to place the release', async () => {
         state.layout = RELEASE_LAYOUT
-        state.verifyFails = true
-        await expect(updateCommand(ARTIFACT_ARGS)).rejects.toThrow('built for win32')
-        expect(existsSync(TMP)).toBe(false)
-        expect(existsSync(TARGET)).toBe(false)
+        state.failing = [PLACE]
+        await expect(updateCommand(ARTIFACT_ARGS)).rejects.toThrow('sudo exited with 1')
+        expect(existsSync(STAGING)).toBe(false)
+        expect(state.calls).not.toContain(SWITCH)
         expect(readLastUpdate()).toMatchObject({ status: 'error' })
     })
 
@@ -515,8 +492,7 @@ describe('updateCommand from an artifact', () => {
         state.layout = RELEASE_LAYOUT
         state.failing = [`${process.execPath} ${NEW_BIN} migrate`]
         await expect(updateCommand(ARTIFACT_ARGS)).rejects.toThrow('exited with 1')
-        expect(state.calls.some(call => call.startsWith('<switchCurrent'))).toBe(false)
-        expect(existsSync(TARGET)).toBe(true)
+        expect(state.calls).not.toContain(SWITCH)
         expect(readLastUpdate()).toMatchObject({ status: 'error' })
     })
 
@@ -527,7 +503,7 @@ describe('updateCommand from an artifact', () => {
         expect(out).toContain('chromium install failed (continuing)')
         expect(out).toContain('desktop install failed (continuing)')
         expect(out).toContain('pip install failed (continuing)')
-        expect(state.calls).toContain(`<switchCurrent ${RELEASE_ROOT} ${TARGET}>`)
+        expect(state.calls).toContain(SWITCH)
     })
 
     it('leaves the desktop out on a box whose desktop is switched off, and still installs pip', async () => {
@@ -552,12 +528,17 @@ describe('updateCommand from an artifact', () => {
 })
 
 describe('rollbackCommand and installLayoutCommand', () => {
-    it('rolls back to the previous release and restarts', () => {
+    it('rolls back to the previous release as root, then restarts', () => {
         state.layout = RELEASE_LAYOUT
-        rollbackCommand()
-        expect(state.calls).toEqual([`<rollback ${RELEASE_ROOT}>`, 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
-        expect(out).toContain('current -> releases/previous-commit')
-        expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: 'previous-commit' })
+        mkdirSync(resolve(RELEASES, 'previous-commit'), { recursive: true })
+        symlinkSync('releases/previous-commit', resolve(RELEASE_ROOT, 'current'))
+        try {
+            rollbackCommand()
+            expect(state.calls).toEqual([asRootCli('release', 'rollback'), 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
+            expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: 'previous-commit' })
+        } finally {
+            rmSync(resolve(RELEASE_ROOT, 'current'))
+        }
     })
 
     it('only rolls back a release layout', () => {
@@ -566,21 +547,40 @@ describe('rollbackCommand and installLayoutCommand', () => {
         expect(() => rollbackCommand()).toThrow('rollback needs a release layout')
     })
 
-    it('points current at the release it runs from when none does, then writes the layout files', () => {
+    it('runs itself again as root when the service user calls it', () => {
+        state.layout = RELEASE_LAYOUT
+        installLayoutCommand()
+        expect(state.calls).toEqual([asRootCli('install-layout')])
+    })
+
+    // RER-979: an update and an install leave the same layout a coworker's `rm` cannot break.
+    it('as root, points current at the release when none does, prunes, moves the config, locks the releases, then writes the files', () => {
+        asUser(0)
+        vi.stubEnv('RERUN_SERVICE_USER', 'rerun')
         state.layout = RELEASE_LAYOUT
         state.layoutWritten = ['/etc/systemd/system/rerun.service']
+        state.pruned = ['ancient']
         installLayoutCommand()
-        expect(state.calls).toEqual([`<switchCurrent ${RELEASE_ROOT} ${RELEASE_LAYOUT.packageDir}>`, `<installLayout ${RELEASE_ROOT}>`])
+        expect(state.calls).toEqual([
+            `<switchCurrent ${RELEASE_ROOT} ${RELEASE_LAYOUT.packageDir}>`,
+            `<prune ${RELEASE_ROOT}>`,
+            `<moveConfig ${resolve(process.env.RERUN_DATA_DIR!, 'config.env')} /etc/rerun/config.env rerun>`,
+            `<lock ${RELEASE_ROOT} rerun>`,
+            `<installLayout ${RELEASE_ROOT}>`,
+        ])
+        expect(out).toContain('removed release ancient')
         expect(out).toContain('wrote /etc/systemd/system/rerun.service')
     })
 
     it('leaves an existing current link alone', () => {
+        asUser(0)
         state.layout = RELEASE_LAYOUT
         mkdirSync(RELEASES, { recursive: true })
         symlinkSync('releases/old0000', resolve(RELEASE_ROOT, 'current'))
         try {
             installLayoutCommand()
-            expect(state.calls).toEqual([`<installLayout ${RELEASE_ROOT}>`])
+            expect(state.calls.some(call => call.startsWith('<switchCurrent'))).toBe(false)
+            expect(state.calls).toContain(`<installLayout ${RELEASE_ROOT}>`)
         } finally {
             rmSync(resolve(RELEASE_ROOT, 'current'))
         }

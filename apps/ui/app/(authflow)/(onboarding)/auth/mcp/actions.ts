@@ -41,7 +41,7 @@ export async function approveMcpAuthorization(authorization: McpAuthorization, w
         const supabase = createServiceRoleClient()
         const [{ data: membership }, { data: workspace }] = await Promise.all([
             selectMaybeSingle(supabase, 'workspace_members', ['role', 'organization_staff'] as const, { user_id: user.id, workspace_id: workspaceId }),
-            selectMaybeSingle(supabase, 'workspaces', ['id', 'subscription_status', 'is_sandbox', 'organization_id'] as const, { id: workspaceId }),
+            selectMaybeSingle(supabase, 'workspaces', ['id', 'subscription_status', 'organization_id'] as const, { id: workspaceId }),
         ])
         if (!membership || membership.role !== 'admin' || !workspace) throw new AppError('adminOnlyApiKeys')
         if (!isWorkspaceApiEntitled(workspace)) return failure(isManagedWorkspace(workspace) ? 'managedWorkspacePaused' : 'apiNeedsSubscription')

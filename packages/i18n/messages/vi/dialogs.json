@@ -348,7 +348,6 @@
         "description": "Xem mẫu này cài đặt những gì, rồi đặt các coworker của nó lên bảng của bạn."
     },
     "createTemplate": {
-        "defaultDescription": "Soạn một mẫu từ sandbox của bạn. Đội ngũ Rerun sẽ duyệt trước khi mẫu được công bố.",
         "title": "Mẫu mới",
         "doneLabel": "Mở mẫu",
         "titleField": "Tiêu đề",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · Địa chỉ công khai được tạo từ tiêu đề.",
         "titleRequired": "Vui lòng nhập tiêu đề",
         "continue": "Tiếp tục"
-    },
-    "expertProfile": {
-        "title": "Hồ sơ công khai của bạn",
-        "submit": "Lưu và công bố",
-        "submitting": "Đang lưu…",
-        "saved": "Hồ sơ công khai của bạn đã được cập nhật."
     },
     "apiKeys": {
         "title": "Khóa API",
@@ -735,33 +728,6 @@
         "subtitle": "Hôm nay có quá nhiều nhóm tham gia và mọi máy đều đã có người dùng. Bạn đang trong danh sách chờ: câu trả lời của bạn đã được lưu, và trang này sẽ tự mở ngay khi có máy trống.",
         "signedInAs": "Đã đăng nhập với <b>{email}</b>",
         "signOut": "Đăng xuất"
-    },
-    "sandboxReactivation": {
-        "title": "Yêu cầu kích hoạt lại",
-        "description": "Sandbox của bạn sẽ trở lại sau khi chúng tôi duyệt yêu cầu.",
-        "asideTitle": "Vì sao sandbox của tôi bị lưu trữ?",
-        "points": {
-            "archived": {
-                "label": "Được lưu trữ sau 30 ngày không dùng",
-                "description": "Sandbox giữ một máy luôn chạy, nên sandbox không ai mở sẽ được trả máy lại."
-            },
-            "kept": {
-                "label": "Không có gì bị xóa",
-                "description": "Các coworker, bộ nhớ và tệp của họ được lưu cùng bản lưu trữ."
-            },
-            "reviewed": {
-                "label": "Chúng tôi xem xét mọi yêu cầu",
-                "description": "Hãy cho chúng tôi biết bạn đang xây dựng gì và chúng tôi sẽ đưa sandbox của bạn trở lại."
-            },
-            "restored": {
-                "label": "Trở lại đúng như bạn để lại",
-                "description": "Sau khi được duyệt, việc khôi phục mất vài phút."
-            }
-        },
-        "noteLabel": "Bạn dự định xây dựng gì?",
-        "noteHint": "Một hai câu là đủ.",
-        "submit": "Gửi yêu cầu",
-        "failed": "Không thể gửi yêu cầu của bạn. Vui lòng thử lại."
     },
     "paidApp": {
         "slotAdded": "Đã thêm chỗ vào gói của bạn.",

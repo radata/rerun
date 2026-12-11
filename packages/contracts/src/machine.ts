@@ -67,6 +67,11 @@ export type MachineUsage = { usedMemoryGib: number; memoryGib: number; cpuShare:
 
 export type MachineReading = { size: MachineSize; diskGib: number; usedDiskGib: number | null; usage?: MachineUsage | null }
 
+// Paid for one size, still running on another or on a smaller disk: the machine is on its way there.
+export function isMachineResizing(machine: MachineReading | null, size: MachineSize, diskGib: number): boolean {
+    return !!machine && (machine.size !== size || machine.diskGib < diskGib)
+}
+
 // A smaller disk is only taken when what the machine holds today fills at most this share of it. The
 // move to a smaller machine copies everything across, and the restore onto the fresh one asks for the
 // data, a fifth more and 1 GB free: three quarters is what leaves that room on every size.
@@ -104,3 +109,21 @@ export function isMachineSaturated(pressure: MachinePressure | null, now: Date =
     if (!pressure || now.getTime() - new Date(pressure.sampledAt).getTime() > MACHINE_PRESSURE_FRESH_MS) return false
     return (pressure.cpuPressure ?? 0) >= 80 || (pressure.memoryPressure ?? 0) >= 40 || (pressure.memAvailableMb !== null && pressure.memAvailableMb < 300)
 }
+
+// What the machine of a workspace goes through while its coworkers cannot answer: the nightly
+// backup, an engine update and a restart stop the engine for a while; an archived machine waits for
+// its plan, and a restoring one comes back from its archive.
+export const MACHINE_TRANSITIONS = ['backup', 'updating', 'restarting', 'archived', 'restoring'] as const
+export type MachineTransition = (typeof MACHINE_TRANSITIONS)[number]
+
+// The ones that only stop the engine for a while: the rest of the app waits for it to answer again.
+export const ENGINE_TRANSITIONS = ['backup', 'updating', 'restarting'] as const satisfies readonly MachineTransition[]
+export type EngineTransition = (typeof ENGINE_TRANSITIONS)[number]
+
+export function isEngineTransition(transition: MachineTransition | null): transition is EngineTransition {
+    return (ENGINE_TRANSITIONS as readonly string[]).includes(transition ?? '')
+}
+
+// What Rerun Cloud knows of a machine whose engine is silent: what stopped it, since when, and how
+// long the same thing took last time. Null when it cannot tell.
+export type MachineTransitionReading = { kind: EngineTransition; startedAt: string | null; expectedMs: number | null }

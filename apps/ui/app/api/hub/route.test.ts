@@ -28,6 +28,7 @@ vi.mock('@/lib/foreman/box-tools', () => ({ dispatchBoxTool: vi.fn() }))
 vi.mock('@/lib/foreman/inbox-tools', () => ({ dispatchInboxTool: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn().mockReturnValue({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: vi.fn() }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const WORKSPACE_ID = 7
 
@@ -46,7 +47,7 @@ describe('POST /api/hub', () => {
         vi.stubEnv('FOREMAN_HUB_TOKEN_REQUIRED', '0')
         vi.spyOn(console, 'warn').mockImplementation(() => undefined)
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(dispatchAccountTool).mockResolvedValue({ agents: [] })
         vi.mocked(dispatchHubTool).mockResolvedValue({ ok: true } as never)
     })

@@ -75,7 +75,7 @@ vi.mock('@rerun/cloud/phone', () => ({ PHONE_STATUS_COLUMNS: ['user_id'], phoneS
 
 const { SessionProvider, useSession } = await import('./SessionProvider')
 
-const USER = { id: 'u1', created_at: '2026-01-01T00:00:00Z', workspace_id: 7, email_notification_prefs: null, account_role: 'user', expert_profile_id: null, signed_up_at: '2026-01-01T00:00:00Z', locale: null }
+const USER = { id: 'u1', created_at: '2026-01-01T00:00:00Z', workspace_id: 7, email_notification_prefs: null, signed_up_at: '2026-01-01T00:00:00Z', locale: null }
 const WORKSPACE = { id: 7, name: 'Acme', onboarded_at: '2026-01-02T00:00:00Z' }
 const INITIAL = { user: USER, workspace: WORKSPACE, role: 'admin', boxScope: 'all' } as never
 

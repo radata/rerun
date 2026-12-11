@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Rewind {year} الخاص بك",
+        "close": "إغلاق",
+        "previous": "السابق",
+        "next": "التالي",
+        "soundOn": "تشغيل الموسيقى",
+        "soundOff": "كتم الموسيقى"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "عام من {workspace}",
+        "firstDays": "أيامك الأولى مع {maker}: {days, plural, zero {لا أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+        "team": "{count, plural, zero {لا زملاء} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}} في الفريق"
+    },
+    "hours": {
+        "kicker": "ساعات العمل",
+        "unit": "ساعة",
+        "weeks": "يعادل {weeks, plural, zero {صفر أسبوع} one {أسبوعًا واحدًا} two {أسبوعين} few {# أسابيع} many {# أسبوعًا} other {# أسبوع}} من الدوام الكامل.",
+        "people": "يعادل عمل {people} أشخاص بدوام كامل طوال العام.",
+        "runs": "عبر {runs} عملية تشغيل.",
+        "legend": "كل رمز يمثل شخصًا يعمل بدوام كامل لمدة عام"
+    },
+    "night": {
+        "kicker": "بينما كنت نائمًا",
+        "unit": "عملية تشغيل بين 11 مساءً و7 صباحًا",
+        "share": "{percent}% من كل ما أنجزه فريقك.",
+        "midnight": "12 ص",
+        "noon": "12 م"
+    },
+    "mvp": {
+        "kicker": "زميل العام",
+        "runs": "{runs} عملية تشغيل · {hours} ساعة",
+        "busiest": "أكثر الأيام ازدحامًا: {date}، {runs} عملية تشغيل",
+        "rest": "بقية الفريق"
+    },
+    "marathon": {
+        "kicker": "الماراثون",
+        "lead": "قضى {coworker}",
+        "on": "في مهمة واحدة"
+    },
+    "apps": {
+        "kicker": "أدواتك",
+        "title": "تم استخدام {app} {calls} مرة",
+        "calls": "{calls} استدعاء"
+    },
+    "reading": {
+        "kicker": "القراءة والكتابة",
+        "pages": "صفحة ويب قُرئت",
+        "words": "كلمة كُتبت",
+        "books": "بطول {books, plural, zero {لا نسخ} one {نسخة واحدة} two {نسختين} few {# نسخ} many {# نسخة} other {# نسخة}} من «الحرب والسلام».",
+        "files": "{files} ملف تم تسليمه"
+    },
+    "memory": {
+        "kicker": "أكثر ما يتذكرونه",
+        "recalls": "استدعاه {coworker} {recalls} مرة"
+    },
+    "persona": {
+        "kicker": "فريقك هو",
+        "top": "ضمن أفضل {percent}% من مساحات عمل {maker}",
+        "night-shift": {
+            "title": "الوردية الليلية",
+            "line": "معظم العمل يتم والأضواء مطفأة."
+        },
+        "lead-machine": {
+            "title": "آلة العملاء المحتملين",
+            "line": "عملاء محتملون يدخلون، وصفقات تخرج، كل يوم."
+        },
+        "conductor": {
+            "title": "قائد الأوركسترا",
+            "line": "زملاء يسلّمون العمل لبعضهم كأنهم أوركسترا."
+        },
+        "researcher": {
+            "title": "الباحث",
+            "line": "يقرأ كل شيء، ثم يدوّنه."
+        }
+    },
+    "share": {
+        "kicker": "شارك Rewind الخاص بك",
+        "download": "تنزيل",
+        "copyLink": "نسخ الرابط",
+        "share": "مشاركة",
+        "hours": "ساعة عمل",
+        "runs": "عملية تشغيل",
+        "mvp": "زميل العام",
+        "apps": "أبرز التطبيقات",
+        "made": "صُنع بواسطة {maker}",
+        "shareTitle": "Rewind {year} الخاص بنا",
+        "copied": "تم نسخ الرابط",
+        "copyFailed": "تعذّر نسخ الرابط.",
+        "shareFailed": "تعذّر تحديث الرابط. حاول مرة أخرى.",
+        "downloadFailed": "تعذّر إنشاء البطاقة. حاول مرة أخرى.",
+        "stopSharing": "إيقاف المشاركة",
+        "stopped": "الرابط العام متوقف",
+        "publicTitle": "جعل Rewind الخاص بك عامًا؟",
+        "publicDescription": "يرى أي شخص لديه الرابط قصة عامك: الساعات وعمليات التشغيل والزملاء والتطبيقات. تبقى ذاكرة العام خاصة. يمكنك إيقاف الرابط في أي وقت.",
+        "publicConfirm": "جعله عامًا"
+    },
+    "corner": {
+        "title": "Rewind {year} الخاص بك جاهز",
+        "dismiss": "إخفاء",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year} لـ {workspace}",
+        "description": "{hours, plural, zero {صفر ساعة} one {ساعة عمل واحدة} two {ساعتا عمل} few {# ساعات عمل} many {# ساعة عمل} other {# ساعة عمل}} و{runs, plural, zero {صفر عملية تشغيل} one {عملية تشغيل واحدة} two {عمليتا تشغيل} few {# عمليات تشغيل} many {# عملية تشغيل} other {# عملية تشغيل}}، تُروى كقصة."
+    }
+}

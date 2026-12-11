@@ -36,14 +36,14 @@ Start from this map, then search: it is never complete.
 | The diff touches | Pages to read |
 | --- | --- |
 | `packages/i18n/messages/en/*.json` (a label, a screen name) | every page quoting the old words: `rg -F "<old label>" apps/docs` |
-| `apps/ui/lib/mcp/*-tools.ts`, `account-rpc.ts`, `import-scope.ts`, `mcp-*.service.ts` | `apps/docs/api/**`, the tool count in `api/introduction`, `api/connect`, `api/protocol`, `api/tools/templates` |
+| `apps/ui/lib/mcp/*-tools.ts`, `account-rpc.ts`, `import-scope.ts`, `mcp-*.service.ts` | `apps/docs/api/**`, the tool count in `api/introduction`, `api/connect`, `api/protocol` |
 | `apps/ui/lib/mcp/api-keys.ts`, `api-keys.actions.ts`, `ee/lib/billing/entitlement.ts` | `api/authentication`, `api/limits`, `snippets/paid-plan-note.mdx` |
 | `apps/ui/lib/triggers/*`, `app/api/t/**` | `api/webhooks`, `agents/automations` |
-| `packages/contracts/src/billing.ts`, `apps/ui/ee/**` | `billing`, `teams` (seats), `templates/selling` |
+| `packages/contracts/src/billing.ts`, `apps/ui/ee/**` | `billing`, `teams` (seats) |
 | `packages/contracts/src/organization-api.ts`, `apps/ui/ee/lib/organization-api/**` | `api/organization/**`, and `apps/docs/api/organization/openapi.json` written again with `pnpm build:contracts && pnpm organization:openapi` (CI fails on `--check` when it lags behind) |
 | `packages/contracts/src/agent.ts` (capabilities, providers) | `agents/configure`, `api/tools/agents`, `self-host/models` |
 | `packages/contracts/src/chat-hitl.ts`, `apps/engine/src/runtime/notify.ts` | `agents/human-in-the-loop` |
-| `packages/contracts/src/template*.ts`, `apps/ui/lib/templates/**` | `templates/**`, `api/tools/templates`, `api/limits` |
+| `packages/contracts/src/template*.ts`, `apps/ui/lib/templates/**` | `templates/**`, `api/tools/template-library`, `api/limits` |
 | `packages/contracts/src/onboarding-intake.ts`, `apps/ui/lib/foreman/**`, `apps/ui/lib/onboarding/**` | `quickstart`, `concepts` |
 | `apps/ui/lib/foreman/**`, `apps/ui/components/foreman/**`, `apps/ui/lib/onboarding/getting-started.ts`, `packages/i18n/messages/en/foreman.json` | `chief-of-staff`, `quickstart` |
 | `apps/engine/src/brain/**`, `apps/engine/src/tools/builtin/brain.ts`, `apps/ui/components/brain/**`, `KnowledgeBaseDialog.tsx`, `packages/contracts/src/brain.ts`, `packages/i18n/messages/en/brain.json` | `brain` |

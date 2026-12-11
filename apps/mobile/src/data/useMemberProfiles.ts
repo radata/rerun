@@ -1,6 +1,7 @@
 import { FORMER_MEMBER, type AuthorProfile, type MemberProfile } from '@rerun/contracts'
 import { useCallback, useEffect, useState } from 'react'
 
+import type { Caller } from '@/api/client'
 import { fetchMemberProfiles } from '@/api/members'
 import { useAuth } from '@/auth/AuthProvider'
 import { cachedMembers } from '@/data/local-cache'
@@ -21,8 +22,6 @@ const readThisLaunch = new Set<number>()
 export function forgetMemberReads() {
     readThisLaunch.clear()
 }
-
-type Caller = { accessToken: string; workspaceId: number }
 
 const directoryOf = (members: MemberProfile[]): Directory => {
     const unnamed = translatorFor('mobileHome')('teammate')

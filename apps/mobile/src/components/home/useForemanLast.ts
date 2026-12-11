@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react'
 import { fetchForemanConversation } from '@/api/foreman'
 import { useAuth } from '@/auth/AuthProvider'
 import { cachedForeman } from '@/data/local-cache'
+import { useChiefOfStaff } from '@/data/useForemanName'
 
 export type ForemanLast = { title: string | null; running: boolean }
 
@@ -13,11 +14,12 @@ export function useForemanLast(): ForemanLast {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
+    const chiefOfStaff = useChiefOfStaff()
     const [last, setLast] = useState<ForemanLast>(() => ({ title: workspaceId ? (cachedForeman(workspaceId).read()?.last?.title ?? null) : null, running: false }))
 
     useFocusEffect(
         useCallback(() => {
-            if (!accessToken || !workspaceId) return
+            if (!accessToken || !workspaceId || !chiefOfStaff) return
             let stale = false
             fetchForemanConversation({ accessToken, workspaceId })
                 .then(conversation => !stale && setLast({ title: conversation?.title ?? null, running: Boolean(conversation?.activeRunId) }))
@@ -25,7 +27,7 @@ export function useForemanLast(): ForemanLast {
             return () => {
                 stale = true
             }
-        }, [accessToken, workspaceId])
+        }, [accessToken, workspaceId, chiefOfStaff])
     )
 
     return last

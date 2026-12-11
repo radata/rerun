@@ -6,13 +6,13 @@ import type { Database } from '@/app/api/database.types'
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { getBrand } from '@/lib/brand/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { getSessionIdentity } from '@/supabase/session/getServerSession'
+import { getSessionIdentity, getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 
 export type OrganizationRole = 'owner' | 'admin'
 
-const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'color', 'chief_of_staff_image_url', 'coworker_images', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'billing', 'subscription_status', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by', 'theme'] as const
+const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'color', 'coworker_images', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'billing', 'subscription_status', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by', 'theme'] as const
 
 export type OrganizationRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof ORGANIZATION_COLUMNS)[number]>
 
@@ -74,6 +74,17 @@ export async function organizationContextFor(organizationId: string, userId: str
     return { organization, role: toOrganizationRole(membership.role), userId, userEmail: null, supabase }
 }
 
+// Authoring a template of the organization that runs the workspace open, for that organization
+// alone. A client of the workspace, who is not of the team, is refused like any other account.
+export async function requireOrganizationTemplateAuthor(): Promise<{ ctx: OrganizationContext; workspaceId: number }> {
+    const { user, workspaceRefused, membership } = await getSessionWorkspace()
+    if (workspaceRefused || !user?.id || !user.workspace_id || !membership) throw new AuthorizationError('notAuthorized')
+    const { data: workspace } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['organization_id'] as const, { id: user.workspace_id })
+    const ctx = workspace?.organization_id ? await organizationContextFor(workspace.organization_id, user.id) : null
+    if (!ctx || ctx.organization.status !== 'active') throw new AuthorizationError('notAuthorized')
+    return { ctx, workspaceId: user.workspace_id }
+}
+
 // For anything that changes something: a suspended organization reads its console and no more.
 export async function requireActiveOrganization(min: OrganizationRole = 'admin'): Promise<OrganizationContext> {
     const ctx = await requireOrganizationContext(min)
@@ -81,7 +92,7 @@ export async function requireActiveOrganization(min: OrganizationRole = 'admin')
     return ctx
 }
 
-const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'external_id', 'organization_setup'] as const
+const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'external_id', 'organization_setup', 'machine_size', 'storage_packs', 'gifted_storage_gib'] as const
 
 export type OrganizationWorkspaceRow = Pick<Database['public']['Tables']['workspaces']['Row'], (typeof WORKSPACE_COLUMNS)[number]>
 

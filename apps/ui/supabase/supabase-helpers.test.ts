@@ -55,6 +55,15 @@ describe('filters', () => {
         expect(data).toEqual([{ id: '3', name: 'Weekly' }])
     })
 
+    it('quotes a dotted value in notIn, and filters nothing for an empty list', async () => {
+        const db = fakeSupabase()
+        await selectMany(db.client, 'agents', ['id'] as const, { id: { notIn: ['a', 'b.c'] } })
+        await selectMany(db.client, 'agents', ['id'] as const, { id: { notIn: [] } })
+
+        expect(filtersOf(db.chains[0])).toEqual([['not', 'id', 'in', '(a,"b.c")']])
+        expect(filtersOf(db.chains[1])).toEqual([])
+    })
+
     it('reads a jsonb column holding a value with contains', async () => {
         const db = fakeSupabase()
         await selectMany(db.client, 'notifications', ['id'] as const, { recipients: { contains: { 'user-1': 'mentioned' } } })

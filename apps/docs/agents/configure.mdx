@@ -18,7 +18,7 @@ The card shows the coworker's name and Box, a thumbnail of its computer, and a d
 | **Database** | **Database** | Its [private database](/agents/data#databases) |
 | **Routines** | **Scheduled**, **Triggers** | Its [scheduled tasks and webhook triggers](/agents/automations) |
 | **Activity** | **Monitoring**, **Logs** | Runs, cost, tokens, errors and the detail of every tool call |
-| **Settings** | **General**, **Capabilities**, **Install** | Everything on this page. **Install** shows only to template authors, see [Create a template](/templates/create) |
+| **Settings** | **General**, **Capabilities** | Everything on this page |
 
 ## Create a coworker
 
@@ -254,7 +254,9 @@ See [Human in the loop](/agents/human-in-the-loop) for the families that pause t
 - **Run commands**, **Use its computer**, **Use linked computers**, **Access shared data**, **Schedule tasks**, **React to webhooks**, **Work with other coworkers**, **Create other coworkers**, **Delegate**, **Leads, data & media**, **Hub** and **Improve itself** are off, and stay off even if a switch says otherwise.
 - **Read & write files** and **Shared files** stay on but only read: they show **Reads only**. It cannot download a file into its folder, and it proposes changes to the Brain rather than writing them, and cannot share a skill to the Brain.
 - Of its apps, it only gets the actions that read: listing commits or fetching emails, never sending, creating or deleting. An app's own description of an action decides when it gives one, its name otherwise. An app that the machine cannot sort is left out.
-- Turning on one of the capabilities it turns off leaves **Read only**.
+- Turning on one of the capabilities it turns off leaves **Read only**: the others stay off until you switch them on.
+
+A coworker knows which capabilities you switched off: when a task needs one of them, it tells you so and points you to **Capabilities** to switch it back on.
 
 The Chief of Staff has no **Read only**: it runs the workspace, so it keeps its tools.
 
@@ -296,7 +298,7 @@ The same card lets a coworker make media on request, with no Pika or fal.ai acco
 | A music track | Lyria 3 | 30 seconds, MP3 | Per track |
 | An image | Flux Schnell | One PNG | Per image |
 
-Before it makes anything, the coworker asks what the request leaves open: the format (16:9 for a site, 9:16 for Reels and TikTok, 1:1 for a feed), the length, the sound and the style, and a photo of your product to start from. A video longer than one shot is made of several shots, joined with the music on its computer. The file lands in the coworker's `generated-media` folder and shows in the chat, where a video plays with its sound. A generation is billed only once it is made.
+Before it makes anything, the coworker asks what the request leaves open: the format (16:9 for a site, 9:16 for Reels and TikTok, 1:1 for a feed), the length, the sound and the style, and a photo of your product to start from. A video longer than one shot is made of several shots, joined with the music on its computer. The file lands in the coworker's `generated-media` folder and shows in the chat, where a video plays with its sound. An audio file a coworker shows (a music track, a voice-over, an MP3, WAV, OGG, M4A or FLAC) plays right in the message, on the web, the desktop app and the mobile app: play and pause, its length, and a bar you click or tap to move through it. A generation is billed only once it is made.
 
 A coworker with [LinkedIn Pro](/agents/apps#paid-apps) reads LinkedIn with your account first, at no credit. It buys LinkedIn data only for what your account cannot read, or offers it as the safer way once your account is past its recommended daily pace of reading, and tells you why.
 
@@ -326,7 +328,7 @@ A web app the coworker runs on its computer, such as a small tool listening on `
 
 An HTML file the coworker wrote in its workspace, such as a preview before you publish it, opens privately in its browser at `http://workspace.localhost/<path>`, with the styles, fonts and images next to it. The coworker opens it by its path, to read it and take a screenshot. You can type the same address after clicking **Take control**. Nothing is published and nothing listens on the network: the address only works in that coworker's browser, a page from the internet cannot read it, and it serves no file outside that coworker's workspace, no hidden file or folder (whose name starts with a dot) and no file over 50 MB. To share the file with a link, ask the coworker to [publish it](/agents/data#publishing-a-file).
 
-Its browser is Chromium, and takes extensions from the [Chrome Web Store](https://chromewebstore.google.com). Open its computer, click the browser in the dock at the bottom of its screen, then open the extension's page on the store and click **Add to Chrome**, then **Add extension**. Ignore the store's banner asking you to switch to Chrome. Sign in to the extension from the puzzle menu of the toolbar, where you can also pin it or remove it. The extension stays in that coworker's browser, also runs when the coworker browses on its own, and uses memory on the [machine](#what-is-its-own-what-is-shared) every coworker of the workspace shares. It does not update on its own: to get its latest version, remove it, add it again from the store, then sign in again.
+Its browser asks sites for the [language](/teams#languages) and runs in the [time zone](/teams#time-zone) of your workspace, wherever its machine runs. It is Chromium, and takes extensions from the [Chrome Web Store](https://chromewebstore.google.com). Open its computer, click the browser in the dock at the bottom of its screen, then open the extension's page on the store and click **Add to Chrome**, then **Add extension**. Ignore the store's banner asking you to switch to Chrome. Sign in to the extension from the puzzle menu of the toolbar, where you can also pin it or remove it. The extension stays in that coworker's browser, also runs when the coworker browses on its own, and uses memory on the [machine](#what-is-its-own-what-is-shared) every coworker of the workspace shares. It does not update on its own: to get its latest version, remove it, add it again from the store, then sign in again.
 
 When a coworker needs you on its screen (a sign-in, a captcha), it asks for a browser takeover: see [Human in the loop](/agents/human-in-the-loop#the-pauses).
 

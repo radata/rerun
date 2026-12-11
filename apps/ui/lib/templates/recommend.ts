@@ -29,7 +29,7 @@ const MAX_CONNECTORS = 4
 // library, so what the marketplace shows has no say here.
 const RECOMMEND_FILTERS: Filters<'templates'> = { status: ['published'], show_in_library: true, organization_id: { isNull: true } }
 
-const RECOMMEND_COLUMNS = ['slug', 'title', 'tagline', 'category', 'featured', 'published_at', 'connectors', 'agents', 'agent_archives', 'setup_minutes', 'pricing_model', 'updated_at', 'card_image_dark_url'] as const
+const RECOMMEND_COLUMNS = ['slug', 'title', 'tagline', 'category', 'featured', 'published_at', 'connectors', 'agents', 'agent_archives', 'setup_minutes', 'updated_at', 'card_image_dark_url'] as const
 
 export type TemplateCandidate = {
     slug: string
@@ -41,7 +41,6 @@ export type TemplateCandidate = {
     connectorSlugs: string[]
     connectorNames: string[]
     setupMinutes: number
-    free: boolean
     // What makes this template's captured card stale, so the email image URL changes with it.
     cardStamp: string
 }
@@ -72,13 +71,12 @@ const WEIGHTS = {
     featured: 20,
     fresh90: 8,
     fresh365: 4,
-    free: 6,
     quickSetup: 4,
     missingConnector: -4,
     missingFloor: -16,
 } as const
 
-const SOLID_SCORE = 25
+const SOLID_SCORE = 19
 const DAY = 24 * 60 * 60_000
 
 export function toCandidate(row: Record<string, unknown>): TemplateCandidate | null {
@@ -105,7 +103,6 @@ export function toCandidate(row: Record<string, unknown>): TemplateCandidate | n
         connectorSlugs: connectors.map(connector => connector.slug),
         connectorNames: connectors.map(connector => connector.name),
         setupMinutes: typeof row.setup_minutes === 'number' ? row.setup_minutes : 5,
-        free: row.pricing_model === 'free',
         cardStamp: templateCardStamp({
             updated_at: typeof row.updated_at === 'string' ? row.updated_at : null,
             card_image_dark_url: typeof row.card_image_dark_url === 'string' ? row.card_image_dark_url : null,
@@ -130,7 +127,6 @@ export function scoreCandidate(candidate: TemplateCandidate, context: RecommendC
         (context.industry && context.industry !== 'other' && candidate.category === context.industry ? WEIGHTS.category : 0) +
         (candidate.featured ? WEIGHTS.featured : 0) +
         freshness +
-        (candidate.free ? WEIGHTS.free : 0) +
         (candidate.setupMinutes <= 15 ? WEIGHTS.quickSetup : 0) +
         Math.max(WEIGHTS.missingFloor, WEIGHTS.missingConnector * (candidate.connectorSlugs.length - matched.length))
     )
@@ -224,7 +220,7 @@ function describeContext(answers: OnboardingAnswers | null, shortlist: TemplateC
     const entries = shortlist.map((candidate, index) => {
         const known = candidate.connectorSlugs.filter(slug => context.tools.includes(slug))
         const needs = candidate.connectorNames.length ? `Needs: ${candidate.connectorNames.join(', ')}${known.length ? ` (${known.length} already in their stack)` : ''}` : 'Needs: nothing to connect'
-        return [`${index + 1}. ${candidate.slug}`, `   Title: ${candidate.title}`, `   Does: ${candidate.tagline}`, `   Category: ${candidate.category}`, `   ${needs}`, `   Setup: ${candidate.setupMinutes} min, ${candidate.free ? 'free' : 'paid'}`].join('\n')
+        return [`${index + 1}. ${candidate.slug}`, `   Title: ${candidate.title}`, `   Does: ${candidate.tagline}`, `   Category: ${candidate.category}`, `   ${needs}`, `   Setup: ${candidate.setupMinutes} min`].join('\n')
     })
 
     return [

@@ -40,11 +40,8 @@ export function isApiEntitled(status: string | null | undefined): boolean {
     return isSubscriptionEntitled(status)
 }
 
-// A sandbox carries no subscription of its own: it is an expert perk sitting on a fictitious
-// `active` plan. Authoring templates goes through the MCP server, so a key is the tool the sandbox
-// exists for, not a paid extra.
-export function isWorkspaceApiEntitled(workspace: { subscription_status: string | null; is_sandbox: boolean }): boolean {
-    return workspace.is_sandbox || isApiEntitled(workspace.subscription_status)
+export function isWorkspaceApiEntitled(workspace: { subscription_status: string | null }): boolean {
+    return isApiEntitled(workspace.subscription_status)
 }
 
 // A workspace whose plan is over only gets the checkout, yet the invoices Stripe already issued it

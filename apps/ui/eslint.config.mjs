@@ -23,7 +23,6 @@ const EE_IMPORTERS = [
   'app/api/_actions/machine.actions.ts',
   'app/api/_actions/services.actions.ts',
   'app/api/_actions/workspace-features.actions.ts',
-  'app/api/_auth/expert.ts',
   'app/api/_services/agent-model.service.ts',
   'app/api/_services/ai-connection.service.ts',
   'app/api/_services/ai-status-hub.service.test.ts',

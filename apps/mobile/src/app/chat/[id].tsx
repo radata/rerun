@@ -4,6 +4,7 @@ import { Redirect, useLocalSearchParams } from 'expo-router'
 import { CoworkerChat } from '@/components/chat/CoworkerChat'
 import { ForemanChat } from '@/components/chat/ForemanChat'
 import { NEW_THREAD } from '@/components/chat/threads/thread-navigation'
+import { useChiefOfStaff } from '@/data/useForemanName'
 
 // `id` is a conversation, `new`, `general` for a coworker's General, or `last` for the Foreman; `to`
 // names the coworker, the Foreman when it is left out; `general` is the coworker's General when the
@@ -11,8 +12,10 @@ import { NEW_THREAD } from '@/components/chat/threads/thread-navigation'
 // land in hub paths, so a link with anything else in them opens the home instead.
 export default function Chat() {
     const { id, to, general, message } = useLocalSearchParams<{ id: string; to?: string; general?: string; message?: string }>()
+    const chiefOfStaff = useChiefOfStaff()
     if (!ROUTE_ID_PATTERN.test(id) || [to, general, message].some(param => param !== undefined && !ROUTE_ID_PATTERN.test(param))) return <Redirect href="/" />
     const sessionId = id === NEW_THREAD ? null : id
-    if (!to || to === FOREMAN_AGENT_ID) return <ForemanChat sessionId={sessionId} />
+    // An organization's workspace has no Chief of Staff: a link to it opens the home.
+    if (!to || to === FOREMAN_AGENT_ID) return chiefOfStaff ? <ForemanChat sessionId={sessionId} /> : <Redirect href="/" />
     return <CoworkerChat key={to} agentId={to} sessionId={sessionId} knownGeneralId={general ?? null} focusMessageId={message} />
 }

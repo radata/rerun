@@ -3,6 +3,7 @@ import { transcribeAudio } from '@/lib/ai/transcribe'
 import { appUrl } from '@/lib/app-url'
 import { ATTACHMENT_PATH, ATTACHMENT_REF_KEYS, downloadAttachment, type AttachmentRef } from './linkup/client'
 import type { LinkupAttachment } from './linkup/envelope'
+import { discardBody } from '@/lib/net/discard-body'
 
 // A file somebody sent to a connected account. Linkup hands an attachment as a `download_url` on its
 // own API, behind the Rerun key, so a coworker can do nothing with it as is. This turns it into what
@@ -263,7 +264,7 @@ export async function summarizeAttachments(input: { accountId: string; connectio
                 const file = await downloadAttachment(input.accountId, ref, signal)
                 const format = audioFormatOf(file.contentType, summary.name) ?? audioFormatOf(summary.mimeType, summary.name)
                 if (!format) {
-                    await file.body.cancel().catch(() => {})
+                    discardBody(file.body)
                     return { ...summary, transcript: null, transcriptError: 'This audio format cannot be transcribed.' }
                 }
                 const result = await transcribeStream(file.body, format, signal)

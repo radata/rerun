@@ -27,7 +27,7 @@ function database(resolve: (table: string, calls: readonly SupabaseCall[]) => { 
     return db
 }
 
-function signedIn(workspace: { subscription_status: string | null; is_sandbox: boolean }) {
+function signedIn(workspace: { subscription_status: string | null }) {
     mocks.getServerSession.mockImplementation(
         sessionWithMembership({
             user: { id: 'user-1', workspace_id: WORKSPACE_ID },
@@ -40,7 +40,7 @@ function signedIn(workspace: { subscription_status: string | null; is_sandbox: b
 
 beforeEach(() => {
     vi.clearAllMocks()
-    signedIn({ subscription_status: 'active', is_sandbox: false })
+    signedIn({ subscription_status: 'active' })
 })
 
 describe('createApiKeyAction', () => {
@@ -52,7 +52,7 @@ describe('createApiKeyAction', () => {
     })
 
     it('refuses a workspace whose subscription is over', async () => {
-        signedIn({ subscription_status: 'canceled', is_sandbox: false })
+        signedIn({ subscription_status: 'canceled' })
         const db = database()
 
         const result = await createApiKeyAction('CI', READ_ONLY)
@@ -63,14 +63,7 @@ describe('createApiKeyAction', () => {
 
 
     it('lets a workspace on trial create a key', async () => {
-        signedIn({ subscription_status: 'trialing', is_sandbox: false })
-        database(() => ({ count: 0 }))
-
-        await expect(createApiKeyAction('CI', READ_ONLY)).resolves.toMatchObject({ ok: true })
-    })
-
-    it('lets a sandbox create a key without a subscription', async () => {
-        signedIn({ subscription_status: null, is_sandbox: true })
+        signedIn({ subscription_status: 'trialing' })
         database(() => ({ count: 0 }))
 
         await expect(createApiKeyAction('CI', READ_ONLY)).resolves.toMatchObject({ ok: true })
@@ -224,7 +217,7 @@ describe('createImportKeyAction', () => {
     })
 
     it('refuses a workspace whose subscription is over', async () => {
-        signedIn({ subscription_status: 'canceled', is_sandbox: false })
+        signedIn({ subscription_status: 'canceled' })
         const db = database(spaces([{ id: 'box-1' }]))
 
         await expect(createImportKeyAction('openclaw')).resolves.toMatchObject({ ok: false })

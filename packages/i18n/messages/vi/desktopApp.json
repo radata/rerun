@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "Không thể kết nối Rerun",
+        "title": "Không thể kết nối {brand}",
         "body": "Hãy kiểm tra kết nối của bạn. App sẽ tự kết nối lại với {host}.",
         "unavailable": "{host} hiện không phản hồi. App sẽ tự thử lại.",
         "retry": "Thử lại"
     },
     "incompatible": {
-        "title": "Cập nhật Rerun để tiếp tục",
+        "title": "Cập nhật {brand} để tiếp tục",
         "body": "Phiên bản app này quá cũ so với {host}.",
         "download": "Tải phiên bản mới nhất",
         "downloading": "Đang tải bản cập nhật… {percent}%",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "Bạn đang dùng bản mới nhất",
-        "upToDateDetail": "Rerun {version} là phiên bản mới nhất.",
+        "upToDateDetail": "{brand} {version} là phiên bản mới nhất.",
         "failed": "Không thể kiểm tra cập nhật",
-        "readyToInstall": "Rerun {version} đã sẵn sàng để cài đặt",
+        "readyToInstall": "{brand} {version} đã sẵn sàng để cài đặt",
         "readyDetail": "App sẽ khởi động lại để hoàn tất cập nhật.",
         "restartNow": "Khởi động lại ngay",
         "later": "Để sau"
@@ -122,7 +122,7 @@
         "pause": "Tạm dừng coworker trên máy tính này",
         "resume": "Tiếp tục coworker trên máy tính này",
         "quitWithJobs": "{count, plural, other {# tác vụ của coworker đang chạy trên máy tính này}}",
-        "quitWithJobsDetail": "Thoát Rerun sẽ dừng nó. Hãy đóng cửa sổ để nó tiếp tục chạy.",
+        "quitWithJobsDetail": "Thoát {brand} sẽ dừng nó. Hãy đóng cửa sổ để nó tiếp tục chạy.",
         "quitAnyway": "Vẫn thoát",
         "keepRunning": "Tiếp tục chạy"
     },

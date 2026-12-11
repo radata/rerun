@@ -1,17 +1,11 @@
-import { bestEffort } from '@rerun/contracts'
 import { fetchRawFile } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
+import { discardBody } from '@/lib/net/discard-body'
 
 // A file a coworker names by its path, to hand to a service on its behalf (a Gmail attachment, a
 // WhatsApp document) without ever making it public.
 
 type BoxFileLocation = { base: string; path: string }
-
-// Never awaited: Next tees the body of a fetch, and cancelling one branch of a tee only settles once
-// the other branch is cancelled too, so the await hangs the request (RER-893).
-export function discardBody(res: Response): void {
-    if (res.body) bestEffort(res.body.cancel(), 'discard an engine response body')
-}
 
 // What the coworker reads when the path leads nowhere, as opposed to a failure of the box itself.
 export class BoxFileRefusal extends Error {

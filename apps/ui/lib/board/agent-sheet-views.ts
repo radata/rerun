@@ -10,7 +10,7 @@ export const AGENT_SHEET_VIEWS = {
     data: ['data'],
     routines: ['scheduled', 'triggers'],
     activity: ['monitoring', 'logs'],
-    settings: ['settings', 'tools', 'setup'],
+    settings: ['settings', 'tools'],
 } as const satisfies Record<string, readonly AgentFocusTab[]>
 
 export type AgentSheetView = keyof typeof AGENT_SHEET_VIEWS
@@ -45,7 +45,6 @@ export const AGENT_VIEW_TAB_LABELS: Record<AgentViewTab, string> = {
     logs: 'Logs',
     settings: 'General',
     tools: 'Capabilities',
-    setup: 'Install',
 }
 
 const VIEW_OF_TAB = Object.fromEntries((Object.entries(AGENT_SHEET_VIEWS) as [AgentSheetView, readonly AgentViewTab[]][]).flatMap(([view, tabs]) => tabs.map(tab => [tab, view]))) as Record<AgentViewTab, AgentSheetView>

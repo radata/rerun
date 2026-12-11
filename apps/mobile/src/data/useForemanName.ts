@@ -51,6 +51,12 @@ export function useForemanName(): string | null {
     return snapshot.workspaceId === workspaceId ? snapshot.name : (cachedForeman(workspaceId).read()?.name ?? null)
 }
 
+// An organization's workspace has no Chief of Staff. A hub older than the field, or an account not read
+// yet, says nothing: the workspace has one.
+export function useChiefOfStaff(): boolean {
+    return useAuth().me?.workspace.chiefOfStaff !== false
+}
+
 // The arguments of every message that names it: `named` picks the wording with its name.
 export function foremanNameValues(name: string | null): { named: 'yes' | 'no'; name: string } {
     return { named: name ? 'yes' : 'no', name: name ?? '' }

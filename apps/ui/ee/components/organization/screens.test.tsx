@@ -66,7 +66,14 @@ beforeEach(() => {
     }))
     actions.loadWorkspaceProAppsAction.mockImplementation(async () => ({
         ok: true,
-        proApps: { apps: [{ slug: 'whatsapp', slots: 0, accounts: 0 }, { slug: 'linkedin', slots: 0, accounts: 0 }], slotCents: 900, manual: false },
+        proApps: {
+            apps: [
+                { slug: 'whatsapp', slots: 0, accounts: 0, slotCents: 900 },
+                { slug: 'linkedin', slots: 0, accounts: 0, slotCents: 900 },
+                { slug: 'slack', slots: 0, accounts: 0, slotCents: 300 },
+            ],
+            manual: false,
+        },
     }))
     place.pathname = '/organization'
     place.search = new URLSearchParams()
@@ -82,7 +89,7 @@ afterEach(() => {
     vi.useRealTimers()
 })
 
-const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, ...overrides })
+const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, sizing: { size: 'small', storagePacks: 0, giftedStorageGib: 0, resizing: false, reading: null, saturation: null }, ...overrides })
 const overview = (workspaces = [workspace()], reserve = 1000) => ({ workspaces, maxWorkspaces: 3, reserveMicros: reserve * MICROS_PER_CREDIT })
 const people = () => ({
     members: [
@@ -241,6 +248,16 @@ describe('WorkspaceDetailScreen', () => {
         await detail({}, { role: 'admin' })
         const more = [...document.querySelectorAll<HTMLButtonElement>('button')].find(named('One more account for WhatsApp Pro'))!
         expect(more.disabled).toBe(true)
+    })
+
+    it('prices each Pro app on its own row, Slack Pro per coworker, and totals the month as the owner raises them', async () => {
+        await detail()
+        expect(container.textContent).toContain('$9 per account per month')
+        expect(container.textContent).toContain('$3 per coworker per month')
+        const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
+        await act(async () => buttons().find(named('One more coworker for Slack Pro'))!.click())
+        await act(async () => buttons().find(named('One more account for WhatsApp Pro'))!.click())
+        expect(container.textContent).toContain('$12 per month')
     })
 
     it('gives credit once however fast it is clicked, then shows both balances', async () => {

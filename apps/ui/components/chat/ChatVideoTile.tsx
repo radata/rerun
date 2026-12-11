@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+import { announceChatMediaPlay, usePauseWhenOtherChatMediaPlays } from '@/components/chat/chat-media-play'
 import { Skeleton } from '@/components/ui/skeleton'
 import { FilmIcon, Maximize2Icon, Play } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -14,8 +15,6 @@ export type MediaTileShape = 'natural' | 'cell' | 'wide'
 export const MEDIA_CELL_ASPECT: Record<Exclude<MediaTileShape, 'natural'>, string> = { cell: 'aspect-[4/5]', wide: 'aspect-[2/1]' }
 
 type VideoMeta = { width: number; height: number; duration: number }
-
-const CHAT_VIDEO_PLAY_EVENT = 'chat-video-play'
 
 function readMeta(video: HTMLVideoElement): VideoMeta {
     return { width: video.videoWidth, height: video.videoHeight, duration: video.duration }
@@ -72,20 +71,14 @@ export function ChatVideoTile({ src, name, shape, onOpen }: ChatVideoTileProps) 
         if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) setStatus('ready')
     }, [])
 
-    useEffect(() => {
-        const pauseIfOther = (event: Event) => {
-            if ((event as CustomEvent<HTMLVideoElement>).detail !== videoRef.current) videoRef.current?.pause()
-        }
-        window.addEventListener(CHAT_VIDEO_PLAY_EVENT, pauseIfOther)
-        return () => window.removeEventListener(CHAT_VIDEO_PLAY_EVENT, pauseIfOther)
-    }, [])
+    usePauseWhenOtherChatMediaPlays(videoRef)
 
     const togglePlayback = () => {
         const video = videoRef.current
         if (!video) return
         if (!video.paused) return video.pause()
         video.muted = false
-        window.dispatchEvent(new CustomEvent(CHAT_VIDEO_PLAY_EVENT, { detail: video }))
+        announceChatMediaPlay(video)
         void video.play()
     }
 

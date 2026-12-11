@@ -78,6 +78,7 @@
         "moreScopes": "Un coworker necesita {count, plural, one {un permiso} other {# permisos}} que {name} no concedió. Vuelve a conectarlo para {count, plural, one {permitirlo} other {permitirlos}}.",
         "notSetUp": "{name} todavía no está configurada.",
         "reconnect": "Volver a conectar",
+        "changeCredentials": "Cambiar credenciales",
         "everyone": "Todos los coworkers",
         "everyoneHint": "Los coworkers que se añadan después también la tendrán.",
         "coworkers": "Coworkers",
@@ -138,7 +139,22 @@
         "addServers": "Añadir {count} servidores",
         "incomplete": "Dale a cada servidor un nombre y una dirección o un comando",
         "partlyAdded": "{count, plural, one {# servidor añadido, el siguiente falló: {reason}} other {# servidores añadidos, el siguiente falló: {reason}}}",
-        "addHeader": "Añadir una cabecera"
+        "addHeader": "Añadir una cabecera",
+        "auth": {
+            "key": "Clave de API",
+            "keyPlaceholder": "Pega la clave",
+            "keyHint": "Se envía con cada llamada. Sin inicio de sesión en el navegador.",
+            "emptyKeyHint": "Déjalo vacío para iniciar sesión desde el navegador si el servidor lo pide.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "En la dirección",
+                "bearerShort": "Bearer",
+                "queryShort": "En la URL"
+            },
+            "param": "Nombre del parámetro",
+            "useHeaders": "Usar cabeceras personalizadas",
+            "useKey": "Usar una clave API"
+        }
     },
     "editMcp": {
         "title": "Servidor",

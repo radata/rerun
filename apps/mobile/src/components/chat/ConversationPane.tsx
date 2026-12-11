@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { acknowledgeAlert, cancelSubRun } from '@/api/chat'
+import type { Caller } from '@/api/client'
 import { modelChip } from '@/api/models'
 import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
@@ -32,7 +33,7 @@ import { cachedBoard } from '@/data/local-cache'
 import { useMentionComputers } from '@/data/useMentionComputers'
 import { useCoworkerSkills } from '@/data/useCoworkerSkills'
 import { useMentionMembers } from '@/data/useMentionMembers'
-import { foremanLabel, useForemanName } from '@/data/useForemanName'
+import { foremanLabel, useChiefOfStaff, useForemanName } from '@/data/useForemanName'
 import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
@@ -45,6 +46,7 @@ import { uploadAttachments, type ComposerAttachment } from './attachments'
 import { PinnedSkillProposal } from './cards/SkillProposalRow'
 import { CHAT_HEADER_HEIGHT } from './ChatHeader'
 import { Composer, type ComposerHandle } from './Composer'
+import { useChatMachineGate } from './MachineComposerNotice'
 import { EditingBanner } from './EditingBanner'
 import { ErrorCard, errorCardActions } from './ErrorCard'
 import { LimitPauseDivider } from './LimitPauseDivider'
@@ -74,6 +76,8 @@ import type { GeneralThreadFeed } from './threads/useGeneralThreads'
 import { Transcript } from './Transcript'
 import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
+import { transcriptScrollProps } from './transcript-scroll'
+import { useReadAbove } from './useReadAbove'
 import { BLUR_ABOVE_FOOTER, useThreadScroll } from './useThreadScroll'
 
 // The Chief of Staff has no skill of its own: `/` is not one of its symbols.
@@ -183,6 +187,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     queueRef.current = queue
     const [draft, setDraft, keptDraft] = useConversationDraft(me?.workspace.id, coworker.id, chat.sessionId ?? (threadFeed ? 'general' : 'new'))
     const composer = useRef<ComposerHandle>(null)
+    const machine = useChatMachineGate()
     const [attachments, setAttachments] = useState<ComposerAttachment[]>([])
     const [uploading, setUploading] = useState(false)
     const [footerHeight, setFooterHeight] = useState(0)
@@ -221,6 +226,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const ownerKey = JSON.stringify(endpoints.fileOwner(chat.sessionId))
     const fileOwner = useMemo(() => JSON.parse(ownerKey) as FileOwner, [ownerKey])
     const transcriptWindow = useTranscriptWindow(shownMessages)
+    const above = useReadAbove(chat.sessionId, () => {
+        if (transcriptWindow.hasEarlier) transcriptWindow.showEarlier()
+        else if (chat.olderLeft || threadFeed?.olderLeft) readOlder()
+    })
     const [dismissedCallId, setDismissedCallId] = useState<string | null>(null)
     // A live call never reads `idle` (it goes `working`, then `awaiting_*`): an idle session is one whose
     // block was closed, and it stays closed across a reload, as on the web.
@@ -309,7 +318,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
 
     // Photos go to the coworker's folder first; the message then names their paths, as on the web, and
     // shows them from the phone until the transcript comes back.
-    const sendWithAttachments = async (caller: { accessToken: string; workspaceId: number }, text: string) => {
+    const sendWithAttachments = async (caller: Caller, text: string) => {
         const { paths, files } = await uploadAttachments(caller, coworker.id, attachments)
         setAttachments([])
         setQuote(null)
@@ -374,9 +383,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const mentionComputers = useMentionComputers()
     const workspaceAgents = useWorkspaceAgents()
     const boxes = me ? (cachedBoard(me.workspace.id).read()?.boxes ?? []) : []
-    const foremanName = useForemanName()
+    const [foremanName, chiefOfStaff] = [useForemanName(), useChiefOfStaff()]
     const coworkerMentions = workspaceAgents ? mentionAgentsOf(workspaceAgents, boxes, isForeman ? null : coworker.id) : null
-    const mentionAgents = coworkerMentions && !isForeman ? [foremanMention(foremanLabel(foremanName)), ...coworkerMentions] : coworkerMentions
+    const mentionAgents = coworkerMentions && !isForeman && chiefOfStaff ? [foremanMention(foremanLabel(foremanName)), ...coworkerMentions] : coworkerMentions
     const mentionMembers = useMentionMembers(isForeman ? null : coworker.id)
     const coworkerBoxId = workspaceAgents?.find(agent => agent.id === coworker.id)?.spaceId
     const selfId = me?.user.id ?? null
@@ -436,6 +445,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open, focusMessageId, focusRef: thread.focusRef }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 
+    const timeChatOpen = () => {
+        if (focused && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
+    }
+
     return (
         <QuoteReplyContext value={quoteReply}>
             <Animated.View style={[{ flex: 1, paddingBottom: LIFTS_BY_SLIDING ? insets.bottom : 0 }, lift]}>
@@ -450,28 +463,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         keyboardShouldPersistTaps="handled"
                         scrollEventThrottle={64}
                         maintainVisibleContentPosition={KEEP_PLACE_ABOVE}
-                        onScroll={({ nativeEvent }) => {
-                            thread.onScroll(nativeEvent)
-                            const { contentOffset, layoutMeasurement } = nativeEvent
-                            // A screen from the top of what is drawn, the stretch before it comes in above.
-                            // Past what the phone holds, the turns before it are read from the hub, then drawn the same way.
-                            if (contentOffset.y < layoutMeasurement.height) {
-                                if (transcriptWindow.hasEarlier) transcriptWindow.showEarlier()
-                                else if (chat.olderLeft || threadFeed?.olderLeft) readOlder()
-                            }
-                            liveScreen.onScroll(contentOffset.y, layoutMeasurement.height)
-                        }}
-                        onScrollBeginDrag={thread.onDragStart}
-                        onScrollEndDrag={({ nativeEvent: { velocity } }) => thread.onDragEnd(velocity?.y)}
-                        onMomentumScrollEnd={thread.onMomentumEnd}
-                        onLayout={event => {
-                            thread.onViewport(event.nativeEvent.layout.height)
-                            liveScreen.onViewport(event.nativeEvent.layout.height)
-                        }}
-                        onContentSizeChange={(_, height) => {
-                            if (focused && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
-                            thread.onContentHeight(height)
-                        }}
+                        {...transcriptScrollProps({ thread, above, liveScreen, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })}
                         contentContainerStyle={{ flexGrow: 1, justifyContent: empty ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: insets.top + CHAT_HEADER_HEIGHT + spacing.lg, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
                     >
                         {chat.history === 'loading' && <ConversationSkeleton />}
@@ -573,6 +565,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             </Animated.View>
                         ))}
                         {aboveComposer}
+                        {machine.notice}
                         {replies.length > 0 && !draft && !queued && <Suggestions items={replies} onPick={pickReply} />}
                         {side.current && (
                             <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
@@ -596,7 +589,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         <MentionsReadOnScreen sessionId={chat.sessionId} shown={focused && chat.history === 'ready'} />
                         {!composerReplaced && (
                             <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} />
+                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked} />
                             </Animated.View>
                         )}
                     </View>

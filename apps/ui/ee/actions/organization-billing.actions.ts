@@ -1,5 +1,6 @@
 'use server'
 
+import { MACHINE_SIZES, type MachineSize } from '@rerun/contracts'
 import { z } from 'zod'
 
 import {
@@ -14,6 +15,7 @@ import {
     type SeatsQuote,
 } from '@/ee/services/organization-billing.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
+import { resizeOrganizationWorkspace } from '@/ee/services/organization-machines.service'
 import { createOrganizationCheckout, readOrganizationCheckout, requireStartingAccount, slugAvailability, type CheckoutReturn, type SlugAvailability } from '@/ee/services/organization-signup.service'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -22,6 +24,7 @@ type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 
 const seatsSchema = z.number().int().min(1).max(1000)
 const sessionIdSchema = z.string().min(3).max(200)
+const workspaceIdSchema = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const startSchema = z.object({ name: z.string().max(200), slug: z.string().max(100), workspaces: seatsSchema })
 
 // What an agency reads is one of ours: a Stripe or a database error stays in the logs.
@@ -81,4 +84,15 @@ export async function keepOrganizationSubscriptionAction(): Promise<Result> {
 
 export async function renewOrganizationAction(workspaces: number): Promise<Result<{ url: string }>> {
     return attempt(async () => createOrganizationRenewalCheckout(await requireOrganizationContext('owner'), seatsSchema.parse(workspaces)))
+}
+
+// --- The size of a client's machine ---------------------------------------------------------------
+
+// A larger machine is billed to the organization: owners only. `requestId` is minted once per click, so a
+// retry of the same click charges once.
+export async function resizeOrganizationWorkspaceAction(workspaceId: number, size: MachineSize, requestId: string): Promise<Result> {
+    return attempt(async () => {
+        await resizeOrganizationWorkspace(await requireActiveOrganization('owner'), workspaceIdSchema.parse(workspaceId), z.enum(MACHINE_SIZES).parse(size), z.guid().parse(requestId))
+        return {}
+    }, 'resizeMachineFailed')
 }

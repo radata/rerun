@@ -4,6 +4,7 @@ import { beginVaultManaged } from '@/app/api/_services/vault-sign-in.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
 import { createPkce } from '@/lib/oauth/pkce'
+import { assertSignInOffered } from '@/lib/services/editions'
 import { setContextCookie } from '@/lib/oauth/context-cookie'
 import { getManagedProvider } from '@/lib/managed/registry'
 import { requestHostReturn, startOnRerunHost } from '@/lib/oauth/host-sign-in'
@@ -26,6 +27,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
             await assertCanAdd(vault.actor)
             const item = await readItem(vault, body.vaultItemId)
             if (item.managed?.provider !== providerId) return NextResponse.json(refusal('vaultEntryOtherServer'), { status: 400 })
+            await assertSignInOffered(vault.actor.workspaceId, { managed: true, provider: provider.label })
             const from = await requestHostReturn(req)
             if (from) return startOnRerunHost(from, { agentId: '', workspaceId: vault.actor.workspaceId, userId: signedInUserId(vault.actor) }, { flow: 'managed', provider: providerId, key: item.id, serverName: item.managed.serverName, vaultItem: item.id })
             const { url, cookie } = await beginVaultManaged(req, vault.actor.workspaceId, item)
@@ -34,6 +36,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
         const agentId = body.agentId ?? ''
         const key = body.key ?? body.slug ?? ''
         const { actor } = await assertAgentAccess(agentId, 'manage')
+        await assertSignInOffered(actor.workspaceId, { managed: true, provider: provider.label })
 
         // The token is stored under this name and the compiled server reads it back from there, so
         // the registry entry wins over whatever the page sent.

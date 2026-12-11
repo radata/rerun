@@ -3,7 +3,7 @@ import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry } from '@rerun/contracts'
 
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')

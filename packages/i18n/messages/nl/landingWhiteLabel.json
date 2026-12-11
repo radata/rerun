@@ -5,8 +5,8 @@
         "lead": "White label <keep>AI-<chip>agents</chip></keep>",
         "tail": "platform voor bureaus.",
         "first": "Geef elke klant eigen AI-agents, in een app met jouw merk en jouw domein.",
-        "sound": "Kijk met geluid",
-        "mute": "Geluid uit",
+        "video": "White-label AI-agents onder je eigen merk, Rerun Academy #3",
+        "play": "Video afspelen",
         "productHuntAlt": "Rerun White Label - Verkoop AI-coworkers aan je klanten, onder je eigen merk | Product Hunt",
         "sources": {
             "lead": "Werkt met het AI-abonnement dat je al betaalt, of dat van je klant",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "Hoe werkt mijn eigen domein?",
-                "answer": "Je organisatie komt met een adres dat eindigt op rerun.work. Je kunt tot 10 eigen adressen toevoegen, elk een subdomein zoals app.youragency.com, met twee dns-records die de console je geeft. Rerun regelt HTTPS."
+                "answer": "Je organisatie komt met een adres dat eindigt op teamhq.cloud, een neutraal domein dat Rerun nooit noemt. Je kunt tot 10 eigen adressen toevoegen, elk een subdomein zoals app.youragency.com, met twee dns-records die de console je geeft. Rerun regelt HTTPS."
             },
             "visible": {
                 "question": "Is de naam Rerun ergens te zien?",
-                "answer": "Je naam, je icoon, je kleur, je links (support, helpcentrum, voorwaarden, privacy, betaling), de afbeeldingen van de agents en de achtergrond van hun computer zijn allemaal van jou. Rerun is nog op drie plekken te zien: in de mobiele app, in het rerun.work-adres waarmee je start en in de e-mails die worden verstuurd voordat je je eigen verzenddomein hebt ingesteld."
+                "answer": "Je naam, je icoon, je kleur, je links (support, helpcentrum, voorwaarden, privacy, betaling), de afbeeldingen van de agents en de achtergrond van hun computer zijn allemaal van jou. Rerun is nog maar op één plek te zien: in de mobiele app. Het adres waarmee je start, de pagina's die je klanten publiceren en de e-mails die worden verstuurd voordat je je eigen verzenddomein hebt ingesteld gebruiken allemaal neutrale domeinen, en apps verbinden via schermen die Rerun nooit noemen."
             },
             "theme": {
                 "question": "Hoe ver kan ik de look aanpassen?",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "Van welk adres komen de e-mails aan mijn klanten?",
-                "answer": "Verifieer een verzendsubdomein met drie dns-records en inlogcodes en uitnodigingen komen van hey@ dat domein, onder jouw naam. Zolang het niet is ingesteld, komen ze van een gedeeld rerun.work-adres."
+                "answer": "Verifieer een verzendsubdomein met drie dns-records en inlogcodes en uitnodigingen komen van hey@ dat domein, onder jouw naam. Zolang het niet is ingesteld, komen ze van een gedeeld teamhq.cloud-adres."
             },
             "mobile": {
                 "question": "Krijgen mijn klanten een mobiele app?",

@@ -7,7 +7,7 @@ import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, 
 import { toast as notify } from 'sonner'
 
 import { archiveConversationAction, conversationsDeletableAction, deleteConversationAction, restoreConversationAction, type ThreadActionResult } from '@/app/api/_actions/session.actions'
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import { bestEffort, type SessionHistoryEntry } from '@rerun/contracts'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -52,33 +52,48 @@ type ThreadArchiveOptions = {
     resolveId?: (entry: SessionHistoryEntry) => Promise<string>
     // Archived or deleted: its tab closes, and the column leaves it if it is on screen.
     onGone?: (sessionId: string) => void
-    // Once the server took the change, for a list that reads it again.
-    onSettled?: () => void
+}
+
+// The lists that open together (the Chief of Staff's and its General) share one read. Nothing is kept
+// past it: the answer follows the workspace and the version of its engine.
+let readingDeletable: Promise<boolean> | null = null
+
+function readConversationsDeletable(): Promise<boolean> {
+    readingDeletable ??= conversationsDeletableAction().finally(() => {
+        readingDeletable = null
+    })
+    return readingDeletable
+}
+
+// Whether the machine of the workspace can delete a conversation: an older engine cannot.
+export function useConversationsDeletable(): boolean {
+    const [deletable, setDeletable] = useState(true)
+    useEffect(() => {
+        let alive = true
+        bestEffort(
+            readConversationsDeletable().then(can => alive && setDeletable(can)),
+            'threads: read whether the machine deletes conversations'
+        )
+        return () => {
+            alive = false
+        }
+    }, [])
+    return deletable
 }
 
 /**
  * Archive, restore and delete for one list of threads. The list moves at once and the server catches
  * up: a refusal puts the thread back where it was and says why. Undo on the toast restores it.
  */
-export function useThreadArchive({ live, archived, archivedTotal, resolveId, onGone, onSettled }: ThreadArchiveOptions) {
+export function useThreadArchive({ live, archived, archivedTotal, resolveId, onGone }: ThreadArchiveOptions) {
     const t = useTranslations('agent.agentChatsList')
     const tErrors = useTranslations('errors')
     const markSeen = useUnseenRunsStore(s => s.markSeen)
     const [overrides, setOverrides] = useState<ReadonlyMap<string, Override>>(new Map())
     const [toast, setToast] = useState<ThreadToast | null>(null)
     const [deleting, setDeleting] = useState<SessionHistoryEntry | null>(null)
-    const [deletable, setDeletable] = useState(true)
+    const deletable = useConversationsDeletable()
     const toastCount = useRef(0)
-
-    useEffect(() => {
-        let alive = true
-        conversationsDeletableAction()
-            .then(can => alive && setDeletable(can))
-            .catch(() => {})
-        return () => {
-            alive = false
-        }
-    }, [])
 
     // A change the server took and now shows the same way is the server's again: a later restore or
     // archive made elsewhere (the notice of the thread, another device) then shows.
@@ -128,7 +143,6 @@ export function useThreadArchive({ live, archived, archivedTotal, resolveId, onG
             return null
         }
         put({ ...entry, id: sessionId }, state, true)
-        onSettled?.()
         return sessionId
     }
 

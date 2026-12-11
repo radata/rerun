@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" ist nicht mehr verfügbar",
-        "buyFailed": "\"{title}\" konnte nicht gekauft werden",
         "alreadyOnBoard": "\"{title}\" ist bereits auf deinem Board",
         "alreadyOnBoardHint": "Seine Coworker öffnen sich dort, wo du sie gelassen hast.",
         "notImported": "{name} konnte nicht importiert werden.",
@@ -18,17 +17,6 @@
         "settingUp": "\"{title}\" wird eingerichtet",
         "settingUpHint": "Deine Coworker erscheinen gleich auf dem Board.",
         "setUpFailed": "\"{title}\" konnte nicht eingerichtet werden"
-    },
-    "price": {
-        "free": "Kostenlos",
-        "monthly": "{amount}/Monat",
-        "useForFree": "Kostenlos nutzen",
-        "hire": "{count, plural, one {Diesen Coworker einstellen · {price}} other {Diese # Coworker einstellen · {price}}}",
-        "hireCard": "Einstellen · {price}",
-        "purchased": "Gekauft",
-        "expired": "Abgelaufen",
-        "install": "Installieren",
-        "renew": "Verlängern"
     },
     "connectors": {
         "none": "Keine Apps nötig",
@@ -50,7 +38,6 @@
         "more": "+{count} weitere"
     },
     "detail": {
-        "price": "Preis",
         "coworkers": "Coworker",
         "useCases": "Anwendungsfälle",
         "alsoDoes": "{coworker} kann auch",
@@ -62,8 +49,7 @@
         "whatYouNeed": "Was du brauchst",
         "carousel": "Coworker in dieser Vorlage",
         "securityTitle": "Sicherheit",
-        "securityBody": "Zugangsdaten und private Daten wurden aus dieser Vorlage entfernt. Apps kommen getrennt an, du autorisierst sie nach dem Import.",
-        "cancelAnytime": "Jederzeit in deinen Abrechnungseinstellungen kündbar."
+        "securityBody": "Zugangsdaten und private Daten wurden aus dieser Vorlage entfernt. Apps kommen getrennt an, du autorisierst sie nach dem Import."
     },
     "library": {
         "title": "Vorlagenbibliothek",
@@ -289,206 +275,6 @@
             "done": "Fertig"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "Coworker ({count})",
-            "empty": "Noch kein Coworker erfasst. Erfasse einen aus deiner Sandbox, damit andere dieses Setup installieren können.",
-            "noRole": "Noch keine Rolle",
-            "connectors": "{count, plural, one {# Connector} other {# Connectors}}",
-            "setup": {
-                "guided": "Geführte Installation",
-                "none": "Keine Installation",
-                "missing": "Installationsantwort fehlt"
-            },
-            "removeTitle": "{name} entfernen?",
-            "removeDescription": "Das aus seinem Ordner erfasste Archiv wird ebenfalls gelöscht. Um den Coworker wieder hinzuzufügen, musst du ihn erneut erfassen.",
-            "removeConfirm": "Entfernen",
-            "removeLabel": "{name} entfernen",
-            "capture": "Aus deiner Sandbox erfassen",
-            "removeNote": "Wenn du einen Coworker entfernst, wird auch das aus seinem Ordner erfasste Archiv gelöscht. Um ihn wieder hinzuzufügen, musst du ihn erneut erfassen."
-        },
-        "list": {
-            "newTemplate": "Neue Vorlage",
-            "emptyTitle": "Noch keine Vorlagen",
-            "emptyDescription": "Beschreibe ein Coworker-Setup einmal, und wir prüfen es, bevor es in den Marketplace kommt."
-        },
-        "row": {
-            "agents": "{count, plural, one {# Agent} other {# Agenten}}"
-        },
-        "tabs": {
-            "details": "Details",
-            "pricing": "Preise",
-            "media": "Medien",
-            "faq": "FAQ",
-            "agents": "Coworker"
-        },
-        "dialog": {
-            "title": "Meine Vorlagen",
-            "description": "Entwirf eine Vorlage aus deiner Sandbox und reich sie dann ein. Wir prüfen sie, bevor sie live geht.",
-            "pickTitle": "Vorlage wählen",
-            "pickDescription": "Oder starte eine neue, um einen Coworker aus deiner Sandbox darin zu erfassen."
-        },
-        "toasts": {
-            "saved": "Vorlage gespeichert.",
-            "submitted": "Eingereicht. Wir melden uns bei dir."
-        },
-        "footer": {
-            "requirements": {
-                "title": "Ein Titel",
-                "tagline": "Ein Slogan",
-                "description": "Eine Beschreibung",
-                "metaDescription": "Eine Meta-Beschreibung mit {min} bis {max} Zeichen",
-                "agent": "Mindestens ein erfasster Coworker",
-                "installAnswers": "Eine Installationsantwort für jeden Coworker",
-                "payouts": "Ein Stripe-Konto, das Auszahlungen empfangen kann"
-            },
-            "live": "Diese Vorlage ist live im Marketplace. Wende dich an das Rerun-Team, um sie zu ändern.",
-            "inReview": "Wir prüfen diese Vorlage. Zieh sie zurück, um weiter zu bearbeiten.",
-            "withdraw": "Zurückziehen",
-            "completeChecklist": "Schließ zuerst die Checkliste ab",
-            "saveFirst": "Speichere zuerst deine Änderungen",
-            "sentBack": "Wir haben diese zurückgeschickt",
-            "deleteTitle": "Diese Vorlage endgültig löschen?",
-            "deleteDescription": "Die Vorlage, ihre Medien und jeder dafür erfasste Coworker werden entfernt. Das lässt sich nicht rückgängig machen.",
-            "deleteTooltip": "Diese Vorlage endgültig löschen",
-            "deleteLabel": "Vorlage löschen",
-            "checklistLabel": "Checkliste zum Einreichen: {met} von {total} erledigt",
-            "ready": "Bereit zum Einreichen",
-            "checklistHint": "Was eine Vorlage braucht, bevor wir sie prüfen.",
-            "setUpPayouts": "Auszahlungen einrichten",
-            "save": "Speichern",
-            "submit": "Zur Prüfung einreichen"
-        }
-    },
-    "pricing": {
-        "title": "Preise",
-        "models": {
-            "free": "Kostenlos",
-            "one_time": "Einmalkauf",
-            "recurring": "Monatsabo"
-        },
-        "helpers": {
-            "free": "Alle mit einem Rerun-Tarif können sie installieren.",
-            "one_time": "Einmal berechnet. Der Käufer behält sie dauerhaft.",
-            "recurring": "Jeden Monat berechnet. Der Zugriff endet, wenn der Käufer kündigt."
-        },
-        "modelHelp": "{helper} Käufer brauchen trotzdem einen aktiven Rerun-Tarif, um eine Vorlage zu installieren.",
-        "priceLabel": "Preis (USD)",
-        "priceHelp": "Mindestens {min}. Spätere Änderungen gelten nur für neue Käufer.",
-        "payoutsTitle": "Auszahlungen sind nicht aktiviert",
-        "payoutsBody": "Du kannst diesen Preis jetzt speichern, aber eine kostenpflichtige Vorlage kann erst zur Prüfung eingereicht werden, wenn Stripe-Auszahlungen aktiviert sind.",
-        "setUpPayouts": "Auszahlungen einrichten",
-        "payout": {
-            "yourPrice": "Dein Preis{recurring, select, true { pro Monat} other {}}",
-            "fee": "Rerun-Gebühr ({fee})",
-            "earn": "Du verdienst{recurring, select, true { pro Monat} other {}}",
-            "vat": "Die MwSt. kommt an der Kasse auf deinen Preis obendrauf und wird vom Käufer bezahlt, sie geht also nie von deinem Anteil ab. Was du verdienst, ist überall gleich."
-        }
-    },
-    "payouts": {
-        "expired": "Dein Einrichtungslink ist abgelaufen, Stripe wird erneut geöffnet.",
-        "title": "Auszahlungen",
-        "subtitle": "Wo das Geld aus deinen kostenpflichtigen Vorlagen landet.",
-        "yourPrice": "Dein Preis",
-        "yourPriceValue": "Du legst ihn pro Vorlage fest, ohne MwSt.",
-        "commission": "Rerun-Provision",
-        "schedule": "Auszahlungsrhythmus",
-        "scheduleValue": "Stripe-Standard",
-        "planNote": "Käufer brauchen trotzdem einen aktiven Rerun-Tarif, um eine Vorlage zu installieren, ein Kauf schaltet also nur die Vorlage frei.",
-        "states": {
-            "not_started": {
-                "headline": "Lass dich für deine Vorlagen bezahlen",
-                "body": "Rerun behält {fee} jedes Verkaufs. Der Rest landet über Stripe auf deinem Bankkonto.",
-                "cta": "Auszahlungen einrichten"
-            },
-            "incomplete": {
-                "headline": "Schließ deine Stripe-Einrichtung ab",
-                "body": "Stripe braucht noch ein paar Angaben, bevor es dich bezahlen kann.",
-                "cta": "Einrichtung abschließen"
-            },
-            "pending_verification": {
-                "headline": "Stripe prüft deine Angaben",
-                "body": "Das dauert meist ein paar Minuten. Du kannst solange weiter Vorlagen entwerfen.",
-                "cta": "Status prüfen"
-            },
-            "restricted": {
-                "headline": "Auszahlungen sind pausiert",
-                "body": "Stripe hat dieses Konto eingeschränkt. Deine veröffentlichten Vorlagen bleiben online, aber niemand kann sie kaufen, bis das geklärt ist.",
-                "cta": "Bei Stripe beheben"
-            },
-            "ready": {
-                "headline": "Du bist für Auszahlungen bereit",
-                "body": "Gib einer Vorlage einen Preis, und sie geht in den Verkauf, sobald wir sie geprüft haben. Rerun behält {fee} jedes Verkaufs.",
-                "cta": "Stripe-Dashboard öffnen"
-            }
-        },
-        "stripeReported": "Stripe meldet: {reason}",
-        "terms": "Wenn du fortfährst, akzeptierst du die <link>Marketplace Creator Terms</link>, einschließlich der Regeln für Erstattungen und Rückbuchungen.",
-        "sidebar": {
-            "payouts": "Auszahlungen",
-            "revenue": "Einnahmen"
-        },
-        "stateLabels": {
-            "not_started": "Nicht eingerichtet",
-            "incomplete": "Aktion nötig",
-            "pending_verification": "In Prüfung",
-            "restricted": "Eingeschränkt",
-            "ready": "Bereit"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "Eine Firmenwebsite",
-                "mcc": "Deine Branche"
-            },
-            "external_account": "Ein Bankkonto",
-            "individual": {
-                "verification": {
-                    "document": "Ein Ausweisdokument",
-                    "additional_document": "Ein Adressnachweis"
-                },
-                "id_number": "Deine Ausweisnummer",
-                "address": {
-                    "line1": "Deine Adresse"
-                },
-                "dob": {
-                    "day": "Dein Geburtsdatum"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Zustimmung zu den Stripe-Bedingungen"
-            }
-        },
-        "saleKinds": {
-            "one_time": "Einmalig",
-            "recurring": "Monatlich",
-            "refund": "Erstattung"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 Tage",
-            "12m": "12 Monate",
-            "all": "Gesamt"
-        },
-        "noAccountTitle": "Noch kein Auszahlungskonto",
-        "noAccountDescription": "Richte Auszahlungen ein, um deine Vorlagen zu verkaufen.",
-        "setUpPayouts": "Auszahlungen einrichten",
-        "title": "Einnahmen",
-        "openDashboard": "Stripe-Dashboard öffnen",
-        "youEarned": "Du hast verdient",
-        "noSales": "Keine Verkäufe in diesem Zeitraum.",
-        "recentSales": "Letzte Verkäufe",
-        "date": "Datum",
-        "template": "Vorlage",
-        "type": "Art",
-        "sales": "Verkäufe",
-        "gross": "Brutto",
-        "fee": "Rerun-Gebühr",
-        "pending": "Ausstehende Auszahlung",
-        "available": "Jetzt verfügbar",
-        "subscriptions": "{count, plural, one {# aktives Abo} other {# aktive Abos}}",
-        "perMonth": "{amount}/Monat"
-    },
     "categories": {
         "agencies": "Agenturen",
         "ecommerce": "E-Commerce",
@@ -512,26 +298,12 @@
         "place": "{count, plural, one {# Coworker platzieren} other {# Coworker platzieren}}",
         "placeCaption": "{count, plural, one {Zieh ihn auf dein Board, startklar.} other {Zieh sie auf dein Board, startklar.}}",
         "trialInstall": "Kostenlos testen & installieren",
-        "trialThenSubscribe": "Kostenlos testen, dann für {price}/Monat abonnieren",
-        "trialThenPay": "Kostenlos testen, dann {price} zahlen",
         "planInstall": "Für {plan}/Monat abonnieren & installieren",
-        "planThenSubscribe": "Für {plan}/Monat abonnieren, dann für {price}/Monat abonnieren",
-        "planThenPay": "Für {plan}/Monat abonnieren, dann {price} zahlen",
-        "subscribe": "Für {price}/Monat abonnieren",
-        "pay": "{price} zahlen",
-        "payCaption": "Diese Vorlage, separat abgerechnet.",
         "useTemplate": "Diese Vorlage nutzen",
         "nothingCaptured": "In dieser Vorlage wurde noch kein Coworker erfasst.",
         "open": "{name} öffnen",
         "alreadyOnBoard": "Schon auf deinem Board.",
-        "installAgain": "Erneut installieren",
-        "sandboxCannotBuy": "Wechsle in einen Workspace, um Vorlagen zu kaufen.",
-        "trialBilledSeparately": "{terms} Diese Vorlage wird separat abgerechnet.",
-        "trialUsedBilledSeparately": "Dein kostenloser Test ist schon genutzt. Heute abgerechnet; diese Vorlage wird separat abgerechnet.",
-        "resubscribe": "Für {price}/Monat erneut abonnieren",
-        "lapsed": "Dein Abo ist beendet. Die Coworker, die diese Vorlage installiert hat, sind deaktiviert.",
-        "billedTo": "Abgerechnet an {workspace}. Dein {brand}-Tarif ist bereits aktiv.",
-        "yours": "Deine Vorlage, kostenlos."
+        "installAgain": "Erneut installieren"
     },
     "boardAlt": "Coworker-Board von {title}"
 }

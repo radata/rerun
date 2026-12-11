@@ -1,3 +1,5 @@
+import { PAGES_DOMAIN_PREFIX } from '@/lib/published/host'
+
 const LABEL = '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
 const HOSTNAME = new RegExp(`^(?:${LABEL}\\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$`)
 const MAX_HOSTNAME = 253
@@ -19,4 +21,8 @@ const RERUN_NAME = /(?:^|\.)rerun\.[a-z]+$/
 // Ours (`own`), or looking like it.
 export function isReservedHostname(hostname: string, own: (string | null)[]): boolean {
     return RERUN_NAME.test(hostname) || own.some(domain => domain !== null && (hostname === domain || hostname.endsWith(`.${domain}`)))
+}
+
+export function isPagesHostname(hostname: string): boolean {
+    return hostname.startsWith(PAGES_DOMAIN_PREFIX) && hostname.split('.').length >= 3
 }

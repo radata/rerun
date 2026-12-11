@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, one {# görev} other {# görev}}",
             "noApps": "Uygulama gerekmez",
             "apps": "Uygulamalar: {list}",
-            "run": "Coworker'ı çalıştır",
-            "priceMonthly": "{price}/ay"
+            "run": "Coworker'ı çalıştır"
         }
     },
     "coworker": {

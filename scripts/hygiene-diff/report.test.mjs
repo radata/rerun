@@ -83,24 +83,28 @@ describe('declaredNames and homonymFindings', () => {
         ['apps/ui/test/agent-access-db.ts', untrackedChange('export function testSupportOnly() {}\n')],
     ])
 
-    it('keeps the exports and the file-private functions, not the values, the nested code, the tests and what only tests read, or the conventions', () => {
-        const declared = declaredNames(changes)
-        expect([...declared.keys()].sort()).toEqual(['list', 'sleepFor', 'toSlug'])
-        expect(declared.get('sleepFor').exported).toBe(true)
-        expect(declared.get('toSlug').exported).toBe(false)
+    it('keeps the exports, not the file-private names, the values, the nested code, the tests and what only tests read, or the conventions', () => {
+        expect([...declaredNames(changes).keys()]).toEqual(['sleepFor'])
     })
 
-    it('reports a name declared elsewhere, but not a private helper named with a common word', () => {
-        const declared = declaredNames(changes)
-        const crowd = Array.from({ length: 9 }, (_, index) => `apps/ui/x${index}.ts`)
-        const definitions = new Map([
-            ['sleepFor', new Set(['apps/ui/lib/a.ts', 'packages/contracts/src/time.ts', 'apps/ui/lib/time.test.ts'])],
-            ['toSlug', new Set(['apps/ui/lib/a.ts', 'apps/engine/src/slug.ts'])],
-            ['list', new Set(['apps/ui/lib/a.ts', ...crowd])],
+    it('reports an export declared elsewhere, and leaves a file-private homonym to jscpd', () => {
+        const twoPrivateFooters = new Map([
+            ['apps/ui/components/a/Dialog.tsx', untrackedChange('function Footer() {}\n')],
+            ['apps/ui/components/b/Dialog.tsx', untrackedChange('function Footer() {}\n')],
         ])
-        expect(homonymFindings(declared, definitions)).toEqual([
-            '`sleepFor` (apps/ui/lib/a.ts) is also declared in packages/contracts/src/time.ts',
-            '`toSlug` (apps/ui/lib/a.ts) is also declared in apps/engine/src/slug.ts',
+        expect(homonymFindings(declaredNames(twoPrivateFooters), new Map())).toEqual([])
+        const definitions = new Map([['sleepFor', new Set(['apps/ui/lib/a.ts', 'packages/contracts/src/time.ts', 'apps/ui/lib/time.test.ts'])]])
+        expect(homonymFindings(declaredNames(changes), definitions)).toEqual(['`sleepFor` (apps/ui/lib/a.ts) is also declared in packages/contracts/src/time.ts'])
+    })
+
+    it('leaves out the web and mobile twins, not a copy of what the mobile app can import', () => {
+        const mobile = new Map([['apps/mobile/src/components/AgentBuddy.tsx', untrackedChange('export function AgentBuddy() {}\nexport function planTone() {}\n')]])
+        const definitions = new Map([
+            ['AgentBuddy', new Set(['apps/mobile/src/components/AgentBuddy.tsx', 'apps/ui/components/agent/AgentBuddy.tsx', 'packages/ui/src/AgentBuddy.tsx'])],
+            ['planTone', new Set(['apps/mobile/src/components/AgentBuddy.tsx', 'packages/contracts/src/connection.ts'])],
+        ])
+        expect(homonymFindings(declaredNames(mobile), definitions)).toEqual([
+            '`planTone` (apps/mobile/src/components/AgentBuddy.tsx) is also declared in packages/contracts/src/connection.ts',
         ])
     })
 })
@@ -109,6 +113,8 @@ describe('definitionPattern', () => {
     const FILES = {
         'imports.ts': "import { Other, type GlassStatusSize } from 'y'\n",
         'reexports.ts': "export type { GlassStatusSize } from 'y'\n",
+        'inline-reexport.ts': "export { placeIt, type GlassStatusSize } from './slice'\n",
+        'multiline-reexport.ts': "export {\n    placeIt,\n    type GlassStatusSize,\n} from './slice'\n",
         'alias.ts': 'export type GlassStatusSize = number\n',
         'local.ts': '    type GlassStatusSize = number\n',
         'default.ts': 'export default function GlassStatusSize() {}\n',
@@ -116,14 +122,14 @@ describe('definitionPattern', () => {
         'longer.ts': 'export type GlassStatusSizes = number\n',
     }
 
-    it('finds the declarations of a name, never an import or a re-export of it', () => {
+    it('finds the exported and ambient declarations of a name, never an import, a re-export or a file-private one', () => {
         const repo = mkdtempSync(path.join(tmpdir(), 'definition-pattern-'))
         try {
             for (const [file, content] of Object.entries(FILES)) writeFileSync(path.join(repo, file), content)
             execFileSync('git', ['init', '-q'], { cwd: repo })
             execFileSync('git', ['add', '.'], { cwd: repo })
             const found = execFileSync('git', ['grep', '-l', '-E', definitionPattern('GlassStatusSize'), '--', '*.ts'], { cwd: repo, encoding: 'utf8' })
-            expect(found.split('\n').filter(Boolean).sort()).toEqual(['alias.ts', 'declared.ts', 'default.ts', 'local.ts'])
+            expect(found.split('\n').filter(Boolean).sort()).toEqual(['alias.ts', 'declared.ts', 'default.ts'])
         } finally {
             rmSync(repo, { recursive: true, force: true })
         }
@@ -189,6 +195,28 @@ describe('deadCodeFindings', () => {
             'apps/ui/lib/a.ts:4: `sleepFor` is a new export nothing imports',
             'apps/ui/lib/new-file.ts: the change writes a file nothing imports',
             'apps/ui/lib/old.ts:7: `formatOldThing` is unused, and the change removed a line that named it',
+        ])
+    })
+
+    it('ties a removed import line only to an export of the module it imports', () => {
+        const engine = parseUnifiedDiff(`diff --git a/apps/engine/src/http/routes/chat.ts b/apps/engine/src/http/routes/chat.ts
+--- a/apps/engine/src/http/routes/chat.ts
++++ b/apps/engine/src/http/routes/chat.ts
+@@ -1 +1 @@
+-import { chatRequestSchema, SESSION_ARCHIVED } from '@rerun/contracts'
++import { chatRequestSchema } from '@rerun/contracts'
+-import { isArchived, SESSION_OPEN } from '../../db/repos/sessions.js'
++import { isArchived } from '../../db/repos/sessions.js'
+`)
+        const unused = {
+            issues: [
+                { file: 'apps/engine/src/db/repos/sessions.ts', files: [], exports: [{ name: 'SESSION_ARCHIVED', line: 51 }, { name: 'SESSION_OPEN', line: 52 }], types: [] },
+                { file: 'packages/contracts/src/session.ts', files: [], exports: [{ name: 'SESSION_ARCHIVED', line: 3 }], types: [] },
+            ],
+        }
+        expect(deadCodeFindings(unused, engine, null)).toEqual([
+            'apps/engine/src/db/repos/sessions.ts:52: `SESSION_OPEN` is unused, and the change removed a line that named it',
+            'packages/contracts/src/session.ts:3: `SESSION_ARCHIVED` is unused, and the change removed a line that named it',
         ])
     })
 

@@ -11,6 +11,8 @@ import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
 import { loadForemanState } from '@/lib/foreman/state'
 import { resolveForemanSurface } from '@/lib/foreman/surface.server'
 import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
+import { workspaceBrand } from '@/lib/brand/workspace'
+import { RERUN_BRAND } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DELETE, GET, POST } from './route'
 
@@ -18,6 +20,7 @@ vi.mock('@/lib/i18n/request-locale', () => ({ requestTimeZone: vi.fn(async () =>
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
 vi.mock('@/lib/services/embed', () => ({ embedTextShared: vi.fn().mockResolvedValue(null) }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({
+    COWORKER_NOT_FOUND: 'coworkerNotFound',
     actorFromContext: vi.fn(() => ({ kind: 'user', userId: 'user-1', workspaceId: 7, role: 'member', boxScope: 'assigned' })),
     callableEngineAgentIds: vi.fn(),
     assertRunInReach: (await importOriginal<typeof import('@/app/api/_auth/access')>()).assertRunInReach,
@@ -52,6 +55,7 @@ vi.mock('@/lib/foreman/engine-brief', () => ({ foremanEngineBrief: vi.fn() }))
 vi.mock('@/lib/foreman/profile', () => ({ readAnswers: vi.fn(), writeAnswers: vi.fn() }))
 vi.mock('@/lib/foreman/state', () => ({ loadForemanState: vi.fn() }))
 vi.mock('@/lib/foreman/surface.server', () => ({ resolveForemanSurface: vi.fn() }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const URL = 'https://rerun.test/api/chat/foreman/engine'
 const post = (extra: Record<string, unknown> = {}) => new Request(URL, { method: 'POST', body: JSON.stringify({ sessionId: 'session', text: 'ship it', ...extra }) })
@@ -280,5 +284,15 @@ describe('/api/chat/foreman/engine', () => {
 
         expect(response.status).toBe(502)
         expect(cancelRun).not.toHaveBeenCalled()
+    })
+
+    it('answers as for no such coworker in a white label workspace, which has no Chief of Staff', async () => {
+        vi.mocked(workspaceBrand).mockResolvedValue({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
+        for (const response of [await POST(post()), await GET(new Request(URL)), await DELETE(new Request(`${URL}?runId=run-a`, { method: 'DELETE' }))]) {
+            expect(response.status).toBe(404)
+            expect(await response.json()).toEqual({ error: 'coworkerNotFound' })
+        }
+        expect(loadForemanState).not.toHaveBeenCalled()
+        vi.mocked(workspaceBrand).mockResolvedValue(RERUN_BRAND)
     })
 })

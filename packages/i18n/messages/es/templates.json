@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" ya no está disponible",
-        "buyFailed": "No se pudo comprar \"{title}\"",
         "alreadyOnBoard": "\"{title}\" ya está en tu tablero",
         "alreadyOnBoardHint": "Sus coworkers se abren donde los dejaste.",
         "notImported": "No se pudo importar {name}.",
@@ -18,17 +17,6 @@
         "settingUp": "Configurando \"{title}\"",
         "settingUpHint": "Tus coworkers aparecerán en el tablero en un momento.",
         "setUpFailed": "No se pudo configurar \"{title}\""
-    },
-    "price": {
-        "free": "Gratis",
-        "monthly": "{amount}/mes",
-        "useForFree": "Usar gratis",
-        "hire": "{count, plural, one {Contratar este coworker · {price}} other {Contratar estos # coworkers · {price}}}",
-        "hireCard": "Contratar · {price}",
-        "purchased": "Comprado",
-        "expired": "Caducado",
-        "install": "Instalar",
-        "renew": "Renovar"
     },
     "connectors": {
         "none": "No necesita apps",
@@ -50,7 +38,6 @@
         "more": "+{count} más"
     },
     "detail": {
-        "price": "Precio",
         "coworkers": "Coworkers",
         "useCases": "Casos de uso",
         "alsoDoes": "{coworker} también hace",
@@ -62,8 +49,7 @@
         "whatYouNeed": "Lo que necesitas",
         "carousel": "coworkers de esta plantilla",
         "securityTitle": "Seguridad",
-        "securityBody": "Se quitaron las credenciales y los datos privados de esta plantilla. Las apps llegan desconectadas y las autorizas después de importarla.",
-        "cancelAnytime": "Cancela cuando quieras desde tu configuración de facturación."
+        "securityBody": "Se quitaron las credenciales y los datos privados de esta plantilla. Las apps llegan desconectadas y las autorizas después de importarla."
     },
     "library": {
         "title": "Biblioteca de plantillas",
@@ -289,206 +275,6 @@
             "done": "Listo"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "Coworkers ({count})",
-            "empty": "Todavía no hay coworkers capturados. Captura uno desde tu sandbox para que otros puedan instalar esta configuración.",
-            "noRole": "Todavía sin rol",
-            "connectors": "{count, plural, one {# conector} other {# conectores}}",
-            "setup": {
-                "guided": "Instalación guiada",
-                "none": "Sin instalación",
-                "missing": "Falta la respuesta de instalación"
-            },
-            "removeTitle": "¿Quitar {name}?",
-            "removeDescription": "El archivo capturado de su carpeta también se elimina. Para volver a añadir el coworker habrá que capturarlo de nuevo.",
-            "removeConfirm": "Quitar",
-            "removeLabel": "Quitar {name}",
-            "capture": "Capturar desde tu sandbox",
-            "removeNote": "Quitar un coworker también elimina el archivo capturado de su carpeta. Para volver a añadirlo habrá que capturarlo de nuevo."
-        },
-        "list": {
-            "newTemplate": "Nueva plantilla",
-            "emptyTitle": "Todavía no hay plantillas",
-            "emptyDescription": "Describe una configuración de coworkers una vez y la revisamos antes de que llegue al marketplace."
-        },
-        "row": {
-            "agents": "{count, plural, one {# agente} other {# agentes}}"
-        },
-        "tabs": {
-            "details": "Detalles",
-            "pricing": "Precio",
-            "media": "Multimedia",
-            "faq": "Preguntas",
-            "agents": "Coworkers"
-        },
-        "dialog": {
-            "title": "Mis plantillas",
-            "description": "Prepara una plantilla desde tu sandbox y entréganosla. La revisamos antes de publicarla.",
-            "pickTitle": "Elige una plantilla",
-            "pickDescription": "O empieza una nueva para capturar en ella un coworker de tu sandbox."
-        },
-        "toasts": {
-            "saved": "Plantilla guardada.",
-            "submitted": "Enviada. Te responderemos pronto."
-        },
-        "footer": {
-            "requirements": {
-                "title": "Un título",
-                "tagline": "Un eslogan",
-                "description": "Una descripción",
-                "metaDescription": "Una meta descripción de {min} a {max} caracteres",
-                "agent": "Al menos un coworker capturado",
-                "installAnswers": "Una respuesta de instalación para cada coworker",
-                "payouts": "Una cuenta de Stripe que pueda recibir pagos"
-            },
-            "live": "Esta plantilla está publicada en el marketplace. Contacta con el equipo de Rerun para cambiarla.",
-            "inReview": "Estamos revisando esta plantilla. Retírala para seguir editándola.",
-            "withdraw": "Retirar",
-            "completeChecklist": "Completa primero la lista",
-            "saveFirst": "Guarda primero tus cambios",
-            "sentBack": "Te la devolvimos",
-            "deleteTitle": "¿Eliminar esta plantilla para siempre?",
-            "deleteDescription": "Se eliminan la plantilla, sus archivos multimedia y todos los coworkers capturados para ella. No se puede deshacer.",
-            "deleteTooltip": "Eliminar esta plantilla para siempre",
-            "deleteLabel": "Eliminar plantilla",
-            "checklistLabel": "Lista de envío: {met} de {total} hechos",
-            "ready": "Lista para enviar",
-            "checklistHint": "Lo que necesita una plantilla antes de que la revisemos.",
-            "setUpPayouts": "Configurar pagos",
-            "save": "Guardar",
-            "submit": "Enviar a revisión"
-        }
-    },
-    "pricing": {
-        "title": "Precio",
-        "models": {
-            "free": "Gratis",
-            "one_time": "Compra única",
-            "recurring": "Suscripción mensual"
-        },
-        "helpers": {
-            "free": "Cualquiera con un plan de Rerun puede instalarla.",
-            "one_time": "Se cobra una vez. El comprador la conserva para siempre.",
-            "recurring": "Se cobra cada mes. El acceso termina cuando el comprador cancela."
-        },
-        "modelHelp": "{helper} Los compradores igualmente necesitan un plan de Rerun activo para instalar una plantilla.",
-        "priceLabel": "Precio (USD)",
-        "priceHelp": "Mínimo {min}. Cambiarlo después solo se aplica a compradores nuevos.",
-        "payoutsTitle": "Los pagos no están activados",
-        "payoutsBody": "Puedes guardar este precio ahora, pero una plantilla de pago no se puede enviar a revisión hasta que se activen los pagos de Stripe.",
-        "setUpPayouts": "Configurar pagos",
-        "payout": {
-            "yourPrice": "Tu precio{recurring, select, true { al mes} other {}}",
-            "fee": "Comisión de Rerun ({fee})",
-            "earn": "Ganas{recurring, select, true { al mes} other {}}",
-            "vat": "El IVA se suma a tu precio al pagar y lo paga el comprador, así que nunca sale de tu parte. Lo que ganas es igual esté donde esté."
-        }
-    },
-    "payouts": {
-        "expired": "Tu enlace de configuración caducó, abriendo Stripe de nuevo.",
-        "title": "Pagos",
-        "subtitle": "Donde llega el dinero de tus plantillas de pago.",
-        "yourPrice": "Tu precio",
-        "yourPriceValue": "Lo fijas por plantilla, sin IVA",
-        "commission": "Comisión de Rerun",
-        "schedule": "Calendario de pagos",
-        "scheduleValue": "Estándar de Stripe",
-        "planNote": "Los compradores igualmente necesitan un plan de Rerun activo para instalar una plantilla, así que una compra desbloquea la plantilla y nada más.",
-        "states": {
-            "not_started": {
-                "headline": "Cobra por tus plantillas",
-                "body": "Rerun se queda con el {fee} de cada venta. El resto llega a tu cuenta bancaria a través de Stripe.",
-                "cta": "Configurar pagos"
-            },
-            "incomplete": {
-                "headline": "Termina tu configuración de Stripe",
-                "body": "Stripe todavía necesita algunos datos antes de poder pagarte.",
-                "cta": "Terminar configuración"
-            },
-            "pending_verification": {
-                "headline": "Stripe está verificando tus datos",
-                "body": "Suele tardar unos minutos. Mientras tanto puedes seguir preparando plantillas.",
-                "cta": "Ver estado"
-            },
-            "restricted": {
-                "headline": "Los pagos están en pausa",
-                "body": "Stripe restringió esta cuenta. Tus plantillas publicadas siguen en línea, pero nadie puede comprarlas hasta que se resuelva.",
-                "cta": "Resolver en Stripe"
-            },
-            "ready": {
-                "headline": "Ya puedes recibir pagos",
-                "body": "Ponle precio a una plantilla y saldrá a la venta cuando la revisemos. Rerun se queda con el {fee} de cada venta.",
-                "cta": "Abrir el panel de Stripe"
-            }
-        },
-        "stripeReported": "Stripe informa: {reason}",
-        "terms": "Al continuar aceptas los <link>Términos para creadores del marketplace</link>, incluido cómo se resuelven los reembolsos y los contracargos.",
-        "sidebar": {
-            "payouts": "Pagos",
-            "revenue": "Ingresos"
-        },
-        "stateLabels": {
-            "not_started": "Sin configurar",
-            "incomplete": "Acción necesaria",
-            "pending_verification": "En revisión",
-            "restricted": "Restringido",
-            "ready": "Listo"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "Un sitio web de la empresa",
-                "mcc": "Tu sector de actividad"
-            },
-            "external_account": "Una cuenta bancaria",
-            "individual": {
-                "verification": {
-                    "document": "Un documento de identidad",
-                    "additional_document": "Un comprobante de domicilio"
-                },
-                "id_number": "Tu número de identificación nacional",
-                "address": {
-                    "line1": "Tu dirección"
-                },
-                "dob": {
-                    "day": "Tu fecha de nacimiento"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Aceptar las condiciones de Stripe"
-            }
-        },
-        "saleKinds": {
-            "one_time": "Pago único",
-            "recurring": "Mensual",
-            "refund": "Reembolso"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 días",
-            "12m": "12 meses",
-            "all": "Todo"
-        },
-        "noAccountTitle": "Todavía no tienes cuenta de pagos",
-        "noAccountDescription": "Configura los pagos para empezar a vender tus plantillas.",
-        "setUpPayouts": "Configurar pagos",
-        "title": "Ingresos",
-        "openDashboard": "Abrir el panel de Stripe",
-        "youEarned": "Lo que ganaste",
-        "noSales": "No hay ventas en este periodo.",
-        "recentSales": "Ventas recientes",
-        "date": "Fecha",
-        "template": "Plantilla",
-        "type": "Tipo",
-        "sales": "Ventas",
-        "gross": "Bruto",
-        "fee": "Comisión de Rerun",
-        "pending": "Pago pendiente",
-        "available": "Disponible ahora",
-        "subscriptions": "{count, plural, one {# suscripción activa} other {# suscripciones activas}}",
-        "perMonth": "{amount}/mes"
-    },
     "categories": {
         "agencies": "Agencias",
         "ecommerce": "E-commerce",
@@ -512,26 +298,12 @@
         "place": "{count, plural, one {Colocar # coworker} other {Colocar # coworkers}}",
         "placeCaption": "{count, plural, one {Arrástralo a tu tablero, listo para funcionar.} other {Arrástralos a tu tablero, listos para funcionar.}}",
         "trialInstall": "Empezar la prueba e instalar",
-        "trialThenSubscribe": "Empezar la prueba y suscribirte por {price}/mes",
-        "trialThenPay": "Empezar la prueba y pagar {price}",
         "planInstall": "Suscribirte por {plan}/mes e instalar",
-        "planThenSubscribe": "Suscribirte por {plan}/mes y luego por {price}/mes",
-        "planThenPay": "Suscribirte por {plan}/mes y luego pagar {price}",
-        "subscribe": "Suscribirte por {price}/mes",
-        "pay": "Pagar {price}",
-        "payCaption": "Esta plantilla, facturada aparte.",
         "useTemplate": "Usar esta plantilla",
         "nothingCaptured": "Todavía no se ha capturado ningún coworker en esta plantilla.",
         "open": "Abrir {name}",
         "alreadyOnBoard": "Ya está en tu tablero.",
-        "installAgain": "Instalar de nuevo",
-        "sandboxCannotBuy": "Cambia a un workspace para comprar plantillas.",
-        "trialBilledSeparately": "{terms} Esta plantilla se factura aparte.",
-        "trialUsedBilledSeparately": "Ya usaste tu prueba gratis. Se factura hoy y esta plantilla se factura aparte.",
-        "resubscribe": "Volver a suscribirte por {price}/mes",
-        "lapsed": "Tu suscripción terminó. Los coworkers que instaló esta plantilla están desactivados.",
-        "billedTo": "Se factura a {workspace}. Tu plan de {brand} ya está activo.",
-        "yours": "Tu plantilla, sin coste."
+        "installAgain": "Instalar de nuevo"
     },
     "boardAlt": "Tablero de coworkers de {title}"
 }

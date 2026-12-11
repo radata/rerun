@@ -247,7 +247,10 @@
         "slots": "oferit de {organization}",
         "given": "Oferit de {organization}",
         "full": "Toate conturile sunt folosite",
+        "fullCoworkers": "Toate locurile Slack sunt ocupate",
         "askMore": "Cereți-i lui {organization} să adauge un cont",
-        "disconnectDescription": "Coworkerii lui pierd imediat uneltele {provider}. Locul rămâne liber pentru alt cont."
+        "askMoreCoworker": "Cereți-i lui {organization} încă un loc Slack",
+        "disconnectDescription": "Coworkerii lui pierd imediat uneltele {provider}. Locul rămâne liber pentru alt cont.",
+        "disconnectDescriptionCoworker": "Părăsește Slack-ul tău imediat. Locul său rămâne liber pentru alt coworker."
     }
 }

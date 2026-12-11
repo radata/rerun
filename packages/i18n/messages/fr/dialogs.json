@@ -348,7 +348,6 @@
         "description": "Voyez ce que ce template installe, puis placez ses coworkers sur votre tableau."
     },
     "createTemplate": {
-        "defaultDescription": "Préparez un template depuis votre sandbox. L’équipe Rerun le relit avant sa mise en ligne.",
         "title": "Nouveau template",
         "doneLabel": "Ouvrir le template",
         "titleField": "Titre",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · L’adresse publique découle du titre.",
         "titleRequired": "Un titre est obligatoire",
         "continue": "Continuer"
-    },
-    "expertProfile": {
-        "title": "Votre profil public",
-        "submit": "Enregistrer et publier",
-        "submitting": "Enregistrement…",
-        "saved": "Votre profil public a été mis à jour."
     },
     "apiKeys": {
         "title": "Clés API",
@@ -735,33 +728,6 @@
         "subtitle": "Trop d'équipes nous ont rejoints aujourd'hui et toutes les machines sont prises. Vous êtes sur liste d'attente : vos réponses sont enregistrées, et cette page se débloque d'elle-même dès qu'une machine se libère.",
         "signedInAs": "Connecté en tant que <b>{email}</b>",
         "signOut": "Se déconnecter"
-    },
-    "sandboxReactivation": {
-        "title": "Demander la réactivation",
-        "description": "Votre sandbox revient dès que nous avons approuvé votre demande.",
-        "asideTitle": "Pourquoi ma sandbox a-t-elle été archivée ?",
-        "points": {
-            "archived": {
-                "label": "Archivée après 30 jours sans utilisation",
-                "description": "Une sandbox garde une machine allumée : celle que personne n'ouvre la libère."
-            },
-            "kept": {
-                "label": "Rien n'a été supprimé",
-                "description": "Vos coworkers, leur mémoire et leurs fichiers sont conservés dans l'archive."
-            },
-            "reviewed": {
-                "label": "Nous examinons chaque demande",
-                "description": "Dites-nous ce que vous construisez et nous réactivons votre sandbox."
-            },
-            "restored": {
-                "label": "Exactement comme vous l'avez laissée",
-                "description": "Une fois la demande approuvée, la restauration prend quelques minutes."
-            }
-        },
-        "noteLabel": "Que comptez-vous construire ?",
-        "noteHint": "Une ou deux phrases suffisent.",
-        "submit": "Envoyer la demande",
-        "failed": "Impossible d'envoyer votre demande. Veuillez réessayer."
     },
     "paidApp": {
         "slotAdded": "Emplacement ajouté à votre forfait.",

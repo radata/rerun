@@ -54,6 +54,13 @@ describe('openForemanRoutineThread', () => {
         expect(mocks.insert).toHaveBeenCalledWith(expect.objectContaining({ owner_user_id: 'ana', status: 'awaiting_ack', kind: 'thread', engine_session_id: 'engine-3' }))
     })
 
+    // RER-1025: its title is what it found, so every check-in would be a routine of its own in the list.
+    it('files a check-in under the routine it names, keeping its own title', async () => {
+        members([{ id: 'founder' }])
+        await openForemanRoutineThread(7, 'engine-3', 'Your invoices coworker keeps failing', { userId: 'ana', status: 'awaiting_ack', routine: 'Check-in' })
+        expect(mocks.insert).toHaveBeenCalledWith(expect.objectContaining({ title: 'Your invoices coworker keeps failing', automation_name: 'Check-in', source: 'schedule' }))
+    })
+
     it('leaves a check-in nobody checked to whoever reads its routines', async () => {
         members([{ id: 'founder' }, { id: 'scheduler', follow: true }])
         expect(await openForemanRoutineThread(7, 'engine-3', 'A thing to look at', { userId: null, status: 'awaiting_ack' })).toEqual({ id: 'thread-1', userId: 'scheduler' })

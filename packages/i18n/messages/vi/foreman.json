@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "Các cuộc trò chuyện",
-        "close": "Đóng",
-        "empty": "Chưa có chủ đề nào.",
         "moreForGeneral": "Thêm tùy chọn cho Chung",
         "clear": "Xóa cuộc trò chuyện",
         "clearEmpty": "Chưa có gì để xóa",
@@ -139,7 +137,6 @@
         "tools": "Năng lực",
         "monitoring": "Giám sát",
         "logs": "Nhật ký",
-        "setup": "Cài đặt",
         "settings": "Cài đặt"
     },
     "teamPulse": {

@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "{year} Rewind",
+        "close": "닫기",
+        "previous": "이전",
+        "next": "다음",
+        "soundOn": "음악 재생",
+        "soundOff": "음악 끄기"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "{workspace}의 한 해",
+        "firstDays": "{maker}과 함께한 첫 {days, plural, other {#일}}",
+        "team": "팀 동료 {count, plural, other {#명}}"
+    },
+    "hours": {
+        "kicker": "일한 시간",
+        "unit": "시간",
+        "weeks": "풀타임으로 {weeks, plural, other {#주}} 동안 일한 양이에요.",
+        "people": "{people}명이 1년 내내 풀타임으로 일한 양이에요.",
+        "runs": "총 {runs}회 실행했어요.",
+        "legend": "아이콘 하나는 풀타임으로 1년 일하는 사람 한 명이에요"
+    },
+    "night": {
+        "kicker": "잠든 사이에",
+        "unit": "오후 11시부터 오전 7시 사이 실행",
+        "share": "팀이 한 전체 작업의 {percent}%예요.",
+        "midnight": "오전 12시",
+        "noon": "오후 12시"
+    },
+    "mvp": {
+        "kicker": "올해의 동료",
+        "runs": "실행 {runs}회 · {hours}시간",
+        "busiest": "가장 바쁜 날: {date}, 실행 {runs}회",
+        "rest": "나머지 팀"
+    },
+    "marathon": {
+        "kicker": "마라톤",
+        "lead": "{coworker}, 한 작업에",
+        "on": "투입"
+    },
+    "apps": {
+        "kicker": "나의 스택",
+        "title": "{app} 사용 {calls}회",
+        "calls": "호출 {calls}회"
+    },
+    "reading": {
+        "kicker": "읽기와 쓰기",
+        "pages": "읽은 웹 페이지",
+        "words": "쓴 단어",
+        "books": "《전쟁과 평화》 {books, plural, other {#권}}과 같은 분량이에요.",
+        "files": "전달한 파일 {files}개"
+    },
+    "memory": {
+        "kicker": "가장 많이 기억한 것",
+        "recalls": "{coworker} 동료가 {recalls}회 떠올렸어요"
+    },
+    "persona": {
+        "kicker": "우리 팀은",
+        "top": "{maker} 워크스페이스 상위 {percent}%",
+        "night-shift": {
+            "title": "야간 근무조",
+            "line": "일의 대부분이 불 꺼진 시간에 이뤄져요."
+        },
+        "lead-machine": {
+            "title": "리드 머신",
+            "line": "잠재 고객이 들어오고 파이프라인이 나가요. 매일같이요."
+        },
+        "conductor": {
+            "title": "지휘자",
+            "line": "동료들이 오케스트라처럼 서로 일을 넘겨줘요."
+        },
+        "researcher": {
+            "title": "리서처",
+            "line": "전부 읽고, 그다음 정리해요."
+        }
+    },
+    "share": {
+        "kicker": "Rewind 공유하기",
+        "download": "다운로드",
+        "copyLink": "링크 복사",
+        "share": "공유",
+        "hours": "일한 시간",
+        "runs": "실행",
+        "mvp": "올해의 동료",
+        "apps": "인기 앱",
+        "made": "{maker}로 제작",
+        "shareTitle": "우리의 {year} Rewind",
+        "copied": "링크를 복사했어요",
+        "copyFailed": "링크를 복사할 수 없습니다.",
+        "shareFailed": "링크를 업데이트하지 못했어요. 다시 시도하세요.",
+        "downloadFailed": "카드를 만들지 못했어요. 다시 시도하세요.",
+        "stopSharing": "공유 중지",
+        "stopped": "공개 링크를 껐어요",
+        "publicTitle": "Rewind를 공개할까요?",
+        "publicDescription": "링크가 있는 사람은 누구나 올해의 이야기를 볼 수 있어요. 일한 시간, 실행, 동료, 앱이 포함돼요. 올해의 메모리는 비공개로 유지돼요. 링크는 언제든 끌 수 있어요.",
+        "publicConfirm": "공개"
+    },
+    "corner": {
+        "title": "{year} Rewind가 준비됐어요",
+        "dismiss": "숨기기",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace}의 {year} Rewind",
+        "description": "{hours, plural, other {#시간}} 일하고 {runs, plural, other {#회}} 실행한 한 해를 이야기로 풀었어요."
+    }
+}

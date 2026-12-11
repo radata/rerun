@@ -74,7 +74,7 @@ async function moveEveryoneOut(supabase: Client, workspaceId: number): Promise<v
 export type WorkspaceDeletionBlocker = 'organization' | 'member' | 'only' | 'renews' | 'busy'
 export type WorkspaceDeletionStatus = { blocked: WorkspaceDeletionBlocker | null; lifetime: boolean }
 
-const DELETION_COLUMNS = ['id', 'name', 'plan', 'is_sandbox', 'organization_id', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status'] as const
+const DELETION_COLUMNS = ['id', 'name', 'plan', 'organization_id', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status'] as const
 
 async function readDeletable(supabase: Client, workspaceId: number) {
     const { data, error } = await selectMaybeSingle(supabase, 'workspaces', DELETION_COLUMNS, { id: workspaceId })
@@ -84,16 +84,12 @@ async function readDeletable(supabase: Client, workspaceId: number) {
 }
 
 // Where the person deleting it lands, their own workspaces before the ones they run for an
-// organization. The sandbox is not one: someone left with only it would have no workspace of their own.
+// organization.
 async function anotherWorkspaceOf(supabase: Client, userId: string, workspaceId: number): Promise<number | null> {
     const { data: memberships, error } = await selectMany(supabase, 'workspace_members', ['workspace_id', 'organization_staff'] as const, { user_id: userId, workspace_id: { neq: workspaceId } }, { column: 'created_at' })
     if (error) throw new Error(error.message)
     if (!memberships?.length) return null
-    const { data: others, error: othersError } = await selectAll(supabase, 'workspaces', ['id'] as const, { id: memberships.map(membership => membership.workspace_id), is_sandbox: false })
-    if (othersError) throw new Error(othersError.message)
-    const kept = new Set(others.map(other => other.id))
-    const candidates = memberships.filter(membership => kept.has(membership.workspace_id))
-    return (candidates.find(membership => !membership.organization_staff) ?? candidates[0])?.workspace_id ?? null
+    return (memberships.find(membership => !membership.organization_staff) ?? memberships[0]).workspace_id
 }
 
 async function coworkerRunning(supabase: Client, workspaceId: number): Promise<boolean> {
@@ -136,7 +132,6 @@ export async function workspaceDeletionStatus(ctx: Pick<WorkspaceContext, 'supab
 export async function deletePersonalWorkspace(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'role'> & { workspaceId: number }, confirmation: string): Promise<void> {
     const { supabase } = ctx
     const workspace = await readDeletable(supabase, ctx.workspaceId)
-    if (workspace.is_sandbox) throw new AppError('workspaceNotFound')
     const name = workspace.name ?? DEFAULT_WORKSPACE_NAME
     if (confirmation.trim() !== name.trim()) throw new AppError('typeToConfirm', { word: name })
     const blocked = await blockerOf(ctx, workspace)
@@ -147,7 +142,7 @@ export async function deletePersonalWorkspace(ctx: Pick<WorkspaceContext, 'supab
     const { error } = await supabase.from('workspaces').update<WorkspaceUpdate>({ subscription_status: 'canceled' }).eq('id', workspace.id)
     if (error) throw new Error(error.message)
     await shutDownWorkspace(supabase, workspace)
-    // Before everyone else is moved, who could otherwise land them on their sandbox.
+    // Before everyone else is moved.
     const { error: landingError } = await supabase.from('users').update<UserUpdate>({ workspace_id: landing }).eq('id', ctx.userId).eq('workspace_id', workspace.id)
     if (landingError) throw new Error(landingError.message)
     await removeWorkspaceRows(supabase, workspace.id, null)

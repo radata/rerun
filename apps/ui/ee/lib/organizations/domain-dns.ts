@@ -42,13 +42,15 @@ async function addressesOfEdge(dns: DnsResolver, edge: string): Promise<string[]
     return configured.length ? configured : dns.a(edge)
 }
 
-async function readRouting(dns: DnsResolver, hostname: string, edge: string): Promise<Routing> {
+// `edges`: the edge's name first, then the names it answered to before (a domain pointed at
+// `edge.rerun.work` is still pointed at the same machine).
+async function readRouting(dns: DnsResolver, hostname: string, edges: string[]): Promise<Routing> {
     try {
         const aliases = await dns.cname(hostname)
-        if (aliases.some(alias => plain(alias) === edge)) return 'here'
+        if (aliases.some(alias => edges.includes(plain(alias)))) return 'here'
         const addresses = await dns.a(hostname)
         if (addresses.length === 0) return aliases.length ? 'elsewhere' : 'none'
-        const ours = await addressesOfEdge(dns, edge)
+        const ours = await addressesOfEdge(dns, edges[0])
         if (ours.length === 0) return 'unknown'
         return addresses.every(address => ours.includes(address)) ? 'here' : 'elsewhere'
     } catch {
@@ -65,7 +67,25 @@ async function readOwnership(dns: DnsResolver, hostname: string, token: string):
     }
 }
 
-export async function readDomain(dns: DnsResolver, domain: { hostname: string; token: string; edge: string }): Promise<DomainReading> {
-    const [routing, ownership] = await Promise.all([readRouting(dns, domain.hostname, domain.edge), readOwnership(dns, domain.hostname, domain.token)])
-    return { routing, ownership }
+export type DomainChallenge = { name: string; target: string; formerTargets?: string[] }
+
+async function readChallenge(dns: DnsResolver, challenge: DomainChallenge): Promise<Routing> {
+    const accepted = [challenge.target, ...(challenge.formerTargets ?? [])]
+    try {
+        return (await dns.cname(challenge.name)).some(alias => accepted.includes(plain(alias))) ? 'here' : 'none'
+    } catch {
+        return 'unknown'
+    }
+}
+
+// `routed`: the name asked for the routing, one under the domain when it is a pages domain's wildcard.
+// `challenge`: the certificate challenge a pages domain delegates to us, part of what points it here.
+// `formerTargets`: the same name under a former root, which our DNS sends on to the current one.
+export async function readDomain(dns: DnsResolver, domain: { hostname: string; routed?: string; token: string; edges: string[]; challenge?: DomainChallenge }): Promise<DomainReading> {
+    const [routing, ownership, delegation] = await Promise.all([
+        readRouting(dns, domain.routed ?? domain.hostname, domain.edges),
+        readOwnership(dns, domain.hostname, domain.token),
+        domain.challenge ? readChallenge(dns, domain.challenge) : Promise.resolve<Routing>('here'),
+    ])
+    return { routing: routing === 'here' ? delegation : routing, ownership }
 }

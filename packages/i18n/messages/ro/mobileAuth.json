@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "Coworkerii lucrează cu AI",
-        "body": "Pentru a vă face sarcinile, Rerun trimite mesajele, fotografiile, mesajele vocale, fișierele și site-ul dumneavoastră către furnizori AI: OpenAI, Anthropic și Google prin OpenRouter, precum și orice furnizor pe care îl conectați singur.",
-        "noTraining": "Furnizorii Rerun nu se antrenează pe datele dumneavoastră.",
+        "body": "Pentru a vă face sarcinile, {brand} trimite mesajele, fotografiile, mesajele vocale, fișierele și site-ul dumneavoastră către furnizori AI: OpenAI, Anthropic și Google prin OpenRouter, precum și orice furnizor pe care îl conectați singur.",
+        "noTraining": "Furnizorii {brand} nu se antrenează pe datele dumneavoastră.",
         "privacy": "Politica de confidențialitate",
         "notNow": "Nu acum",
         "agree": "Acceptați și continuați"

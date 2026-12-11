@@ -65,8 +65,8 @@
         "lead": "White label <keep>AI <chip>Agents</chip></keep>",
         "tail": "platform for agencies.",
         "first": "Give every client their own AI agents, in an app with your brand and domain.",
-        "sound": "Watch with sound",
-        "mute": "Mute",
+        "video": "White label AI agents under your own brand, Rerun Academy #3",
+        "play": "Play the video",
         "productHuntAlt": "Rerun White Label - Sell AI coworkers to your clients, under your own brand | Product Hunt",
         "sources": {
             "lead": "Works with the AI subscription you already pay for, or your client's",
@@ -291,11 +291,11 @@
             },
             "domain": {
                 "question": "How does my own domain work?",
-                "answer": "Your organization comes with an address ending in rerun.work. You can add up to 10 addresses of your own, each a subdomain such as app.youragency.com, with two DNS records the console gives you. Rerun handles HTTPS."
+                "answer": "Your organization comes with an address ending in teamhq.cloud, a neutral domain that never names Rerun. You can add up to 10 addresses of your own, each a subdomain such as app.youragency.com, with two DNS records the console gives you. Rerun handles HTTPS."
             },
             "visible": {
                 "question": "Does the name Rerun show up anywhere?",
-                "answer": "Your name, your icon, your color, your links (support, help center, terms, privacy, payment), the pictures of the agents and the background of their computer are all yours. Rerun still shows in three places: the mobile app, the rerun.work address you start with, and the emails sent before you set up your own sending domain."
+                "answer": "Your name, your icon, your color, your links (support, help center, terms, privacy, payment), the pictures of the agents and the background of their computer are all yours. Rerun still shows in one place: the mobile app. The address you start with, the pages your clients publish and the emails sent before you set up your own sending domain all use neutral domains, and apps connect through screens that never name Rerun."
             },
             "theme": {
                 "question": "How far can I customize the look?",
@@ -303,7 +303,7 @@
             },
             "emails": {
                 "question": "Which address do the emails to my clients come from?",
-                "answer": "Verify a sending subdomain with three DNS records and sign-in codes and invitations leave from hey@ that domain, under your name. Until it is set up, they leave from a shared rerun.work address."
+                "answer": "Verify a sending subdomain with three DNS records and sign-in codes and invitations leave from hey@ that domain, under your name. Until it is set up, they leave from a shared teamhq.cloud address."
             },
             "mobile": {
                 "question": "Do my clients get a mobile app?",

@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "您的 {year} Rewind",
+        "close": "關閉",
+        "previous": "上一頁",
+        "next": "下一頁",
+        "soundOn": "播放音樂",
+        "soundOff": "靜音"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "{workspace} 的一年",
+        "firstDays": "您與 {maker} 的前 {days, plural, other {# 天}}",
+        "team": "團隊共有 {count, plural, other {# 位同事}}"
+    },
+    "hours": {
+        "kicker": "工作時數",
+        "unit": "小時",
+        "weeks": "相當於 {weeks, plural, other {# 週}}的全職工作。",
+        "people": "相當於 {people} 個人全年全職工作。",
+        "runs": "共 {runs} 次執行。",
+        "legend": "每個小人代表一個人全職工作一整年"
+    },
+    "night": {
+        "kicker": "在您睡覺時",
+        "unit": "次執行發生在晚上 11 點到早上 7 點之間",
+        "share": "占團隊全部工作的 {percent}%。",
+        "midnight": "0 點",
+        "noon": "12 點"
+    },
+    "mvp": {
+        "kicker": "年度同事",
+        "runs": "{runs} 次執行 · {hours} 小時",
+        "busiest": "最忙的一天：{date}，{runs} 次執行",
+        "rest": "團隊其他成員"
+    },
+    "marathon": {
+        "kicker": "馬拉松",
+        "lead": "{coworker} 花了",
+        "on": "在同一項任務上"
+    },
+    "apps": {
+        "kicker": "您的工具",
+        "title": "{app} 被使用了 {calls} 次",
+        "calls": "{calls} 次呼叫"
+    },
+    "reading": {
+        "kicker": "閱讀與寫作",
+        "pages": "個網頁已閱讀",
+        "words": "個字已寫下",
+        "books": "相當於 {books, plural, other {# 本}}《戰爭與和平》的篇幅。",
+        "files": "已交付 {files} 個檔案"
+    },
+    "memory": {
+        "kicker": "最難忘的內容",
+        "recalls": "{coworker} 回想了 {recalls} 次"
+    },
+    "persona": {
+        "kicker": "您的團隊是",
+        "top": "位列 {maker} 工作區前 {percent}%",
+        "night-shift": {
+            "title": "夜班團隊",
+            "line": "大部分工作都在熄燈後完成。"
+        },
+        "lead-machine": {
+            "title": "線索機器",
+            "line": "潛在客戶進來，銷售管道出去，天天如此。"
+        },
+        "conductor": {
+            "title": "總指揮",
+            "line": "同事之間交接工作，像一支樂團。"
+        },
+        "researcher": {
+            "title": "研究員",
+            "line": "什麼都讀，然後都記下來。"
+        }
+    },
+    "share": {
+        "kicker": "分享您的 Rewind",
+        "download": "下載",
+        "copyLink": "複製連結",
+        "share": "分享",
+        "hours": "工作小時",
+        "runs": "次執行",
+        "mvp": "年度同事",
+        "apps": "常用應用程式",
+        "made": "由 {maker} 製作",
+        "shareTitle": "我們的 {year} Rewind",
+        "copied": "連結已複製",
+        "copyFailed": "無法複製連結。",
+        "shareFailed": "無法更新連結，請再試一次。",
+        "downloadFailed": "無法產生卡片，請再試一次。",
+        "stopSharing": "停止分享",
+        "stopped": "公開連結已關閉",
+        "publicTitle": "公開您的 Rewind？",
+        "publicDescription": "任何拿到連結的人都能看到您這一年的故事：工作時數、執行次數、同事和應用程式。年度記憶仍保持私密。您可以隨時關閉連結。",
+        "publicConfirm": "公開"
+    },
+    "corner": {
+        "title": "您的 {year} Rewind 已準備好",
+        "dismiss": "隱藏",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace} 的 {year} Rewind",
+        "description": "工作 {hours, plural, other {# 小時}}，共 {runs, plural, other {# 次執行}}，以故事呈現。"
+    }
+}

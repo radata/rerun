@@ -5,8 +5,6 @@ import { ClaimSpaceDialog } from '@/components/dialogs/ClaimSpaceDialog'
 import { NewAgentDialog } from '@/components/dialogs/NewAgentDialog'
 import { ToolbarDialogs } from '@/components/layout/ToolbarActions'
 import { TemplateLibraryDialog } from '@/components/templates/TemplateLibraryDialog'
-import { MyTemplatesDialog } from '@/components/templates/expert/MyTemplatesDialog'
-import { useIsTemplateAuthor } from '@/hooks/useIsTemplateAuthor'
 import { useLibraryViewerSignals } from '@/lib/templates/useLibraryViewerSignals'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 
@@ -17,7 +15,6 @@ import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
  */
 export function WorkspaceDialogs() {
     const { libraryOpen, newAgentOpen, librarySlug, newBoxOpen, openLibrary, openNewAgent, setLibraryOpen, setNewAgentOpen, setNewBoxOpen } = useBuilderDialogsStore()
-    const isTemplateAuthor = useIsTemplateAuthor()
     const viewerSignals = useLibraryViewerSignals()
 
     return (
@@ -26,7 +23,6 @@ export function WorkspaceDialogs() {
             <TemplateLibraryDialog open={libraryOpen} onOpenChange={setLibraryOpen} priorityCategory={viewerSignals.category} preferredConnectorSlugs={viewerSignals.connectorSlugs} initialSlug={librarySlug} onCreateFromScratch={openNewAgent} />
             <ClaimSpaceDialog target={null} open={newBoxOpen} onClose={() => setNewBoxOpen(false)} />
             <BoxPickerDialog />
-            {isTemplateAuthor && <MyTemplatesDialog />}
             <ToolbarDialogs />
         </>
     )

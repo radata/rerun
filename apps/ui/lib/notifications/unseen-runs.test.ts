@@ -1,6 +1,7 @@
+import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { groupUnseenRuns, unseenCount, unseenCountsByAgent, unseenGroupLabel, withoutSeenLocally, type UnseenRun } from './unseen-runs'
+import { countedUnseenRuns, groupUnseenRuns, unseenCount, unseenCountsByAgent, unseenGroupLabel, withoutSeenLocally, type UnseenRun } from './unseen-runs'
 
 const run = (over: Partial<UnseenRun>): UnseenRun => ({
     session_id: 's1',
@@ -71,11 +72,35 @@ describe('withoutSeenLocally', () => {
 })
 
 describe('unseenCountsByAgent', () => {
-    it('adds up the runs of each coworker, a row counting at least one', () => {
+    it('counts the conversations of each coworker, however many runs one holds', () => {
         const counts = unseenCountsByAgent([run({ session_id: 's1', run_count: 3 }), run({ session_id: 's2', run_count: 0 }), run({ session_id: 's3', agent_id: 'a2' })])
         expect([...counts]).toEqual([
-            ['a1', 4],
+            ['a1', 2],
             ['a2', 1],
         ])
+    })
+})
+
+// RER-927: under « Only when I am needed » an hourly routine that found nothing put a number on its coworker.
+describe('countedUnseenRuns', () => {
+    const routine = [run({ session_id: 's1', source: 'schedule', slug: 'hourly' }), run({ session_id: 's2', source: 'schedule', slug: 'hourly' }), run({ session_id: 's3', agent_id: 'a2' })]
+
+    it('keeps every run under the default setting', () => {
+        expect(countedUnseenRuns(routine, {}, null)).toHaveLength(3)
+    })
+
+    it('keeps none under « Only when I am needed »', () => {
+        expect(countedUnseenRuns(routine, { version: 2, scope: 'needed' }, null)).toEqual([])
+    })
+
+    it('keeps the runs of a coworker set to « All activity »', () => {
+        const kept = countedUnseenRuns(routine, { version: 2, scope: 'needed', coworkers: { a2: { mode: 'everything' } } }, null)
+        expect(kept.map(r => r.session_id)).toEqual(['s3'])
+    })
+
+    it("reads the Chief of Staff's runs under its own setting, not its row's", () => {
+        const chief = [run({ session_id: 'c1', agent_id: 'chief-row' })]
+        expect(countedUnseenRuns(chief, { version: 2, scope: 'needed', coworkers: { [FOREMAN_AGENT_ID]: { mode: 'everything' } } }, 'chief-row')).toHaveLength(1)
+        expect(countedUnseenRuns(chief, { version: 2, scope: 'needed', coworkers: { 'chief-row': { mode: 'everything' } } }, 'chief-row')).toEqual([])
     })
 })

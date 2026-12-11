@@ -52,8 +52,39 @@ describe('facebook provider oauth', () => {
 })
 
 describe('facebook tools', () => {
-    it('exposes no Messenger tool, since pages_messaging is not granted', () => {
-        expect(facebookProvider.tools.some(t => /message|conversation/i.test(t.name))).toBe(false)
+    it('sends a private reply to the author of a comment through the Page messages', async () => {
+        const calls = stubGraph(call => pageTokenOr(call, { recipient_id: 'u1', message_id: 'm1' }))
+        const result = await tool('facebook_send_private_reply').execute({ pageId: 'p1', commentId: 'p1_42_c1', message: 'Your PDF: https://x/ai.pdf' }, 't')
+        const send = calls[1]
+        expect(send.auth).toBe('Bearer page-token')
+        expect(send.method).toBe('POST')
+        expect(send.url.pathname.endsWith('/p1/messages')).toBe(true)
+        expect(JSON.parse(send.body.get('recipient') ?? '')).toEqual({ comment_id: 'p1_42_c1' })
+        expect(JSON.parse(send.body.get('message') ?? '')).toEqual({ text: 'Your PDF: https://x/ai.pdf' })
+        expect(result).toEqual({ recipient_id: 'u1', message_id: 'm1' })
+    })
+
+    it('refuses a private reply without a message', async () => {
+        await expect(tool('facebook_send_private_reply').execute({ pageId: 'p1', commentId: 'c1', message: '' }, 't')).rejects.toThrow('message')
+    })
+
+    it('asks to reconnect Facebook when the Page cannot send Messenger messages', async () => {
+        stubGraph(call => pageTokenOr(call, { error: { message: '(#230) Requires pages_messaging permission to manage the object', code: 230 } }))
+        await expect(tool('facebook_send_private_reply').execute({ pageId: 'p1', commentId: 'c1', message: 'hi' }, 't')).rejects.toThrow('reconnect Facebook')
+    })
+
+    it('keeps the Graph error of a private reply Facebook refuses for another reason', async () => {
+        stubGraph(call => pageTokenOr(call, { error: { message: '(#10901) Activity replying time expired', code: 10901 } }))
+        await expect(tool('facebook_send_private_reply').execute({ pageId: 'p1', commentId: 'c1', message: 'hi' }, 't')).rejects.toThrow('(code 10901): (#10901) Activity replying time expired')
+    })
+
+    it('asks for can_reply_privately only when the coworker wants to answer in private', async () => {
+        const calls = stubGraph(call => pageTokenOr(call, { data: [] }))
+        await tool('facebook_list_comments').execute({ pageId: 'p1', objectId: 'p1_42' }, 't')
+        await tool('facebook_list_comments').execute({ pageId: 'p1', objectId: 'p1_42', privateReplies: true }, 't')
+        const lists = calls.filter(c => c.url.pathname.endsWith('/p1_42/comments')).map(c => c.url.searchParams.get('fields') ?? '')
+        expect(lists[0]).not.toContain('can_reply_privately')
+        expect(lists[1].endsWith(',can_reply_privately')).toBe(true)
     })
 
     it('calls Page endpoints with the Page token read back from the business token', async () => {

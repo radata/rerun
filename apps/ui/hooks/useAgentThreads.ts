@@ -1,9 +1,10 @@
 'use client'
 
+import { withNewestPage } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { listAgentThreadsAction } from '@/app/api/_actions/session.actions'
-import type { ThreadPage, ThreadRow } from '@/app/api/_services/conversation.service'
+import type { ThreadPage, ThreadRow } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { useBoardStore } from '@/stores/board.store'
 
@@ -21,15 +22,6 @@ export type ThreadFeed = {
     retryOlder: () => void
 }
 
-// The newest page read again, over what General holds: the page stands for its own stretch of time
-// (a thread archived meanwhile leaves it), the older pages read by scrolling stay below it.
-export function withNewestPage(held: readonly ThreadRow[], page: ThreadPage): ThreadRow[] {
-    if (!page.before) return page.threads
-    const edge = new Date(page.before).getTime()
-    const fresh = new Set(page.threads.map(thread => thread.id))
-    return [...page.threads, ...held.filter(thread => !fresh.has(thread.id) && new Date(thread.createdAt).getTime() < edge)]
-}
-
 // An older page, below what General holds, never twice.
 function withOlderPage(held: readonly ThreadRow[], page: ThreadPage): ThreadRow[] {
     const known = new Set(held.map(thread => thread.id))
@@ -41,9 +33,10 @@ function withOlderPage(held: readonly ThreadRow[], page: ThreadPage): ThreadRow[
  * `refresh` reads the newest page again, debounced: the panel calls it from the one realtime channel
  * it already holds on the coworker's sessions (a new thread, a title, an outcome), and `patch` puts
  * the change of a thread read further back on screen without reading its page again. What runs right
- * now comes from the board's live statuses, like the dots of the tabs.
+ * now comes from the board's live statuses, like the dots of the tabs. Nothing is read while `enabled`
+ * is false (a column folded away).
  */
-export function useAgentThreads(agentId: string): { feed: ThreadFeed; refresh: () => void; patch: (row: SessionRow) => void } {
+export function useAgentThreads(agentId: string, enabled = true): { feed: ThreadFeed; refresh: () => void; patch: (row: SessionRow) => void } {
     const [rows, setRows] = useState<ThreadRow[]>([])
     // The `before` of the oldest page read; null once General has read back to its first thread.
     const [cursor, setCursor] = useState<string | null>(null)
@@ -68,6 +61,7 @@ export function useAgentThreads(agentId: string): { feed: ThreadFeed; refresh: (
     // A read the network drops (a laptop waking up before its connection) is taken again at the
     // next realtime event or resync; the rows in hand stay until then.
     const refresh = useCallback(() => {
+        if (!enabled) return
         if (timer.current) clearTimeout(timer.current)
         timer.current = setTimeout(() => {
             timer.current = null
@@ -75,9 +69,10 @@ export function useAgentThreads(agentId: string): { feed: ThreadFeed; refresh: (
                 .then(page => takeNewest(agentId, page))
                 .catch(() => {})
         }, REFRESH_DEBOUNCE_MS)
-    }, [agentId, takeNewest])
+    }, [agentId, enabled, takeNewest])
 
     useEffect(() => {
+        if (!enabled) return
         agentRef.current = agentId
         readBack.current = false
         setRows([])
@@ -89,7 +84,7 @@ export function useAgentThreads(agentId: string): { feed: ThreadFeed; refresh: (
         return () => {
             if (timer.current) clearTimeout(timer.current)
         }
-    }, [agentId, takeNewest])
+    }, [agentId, enabled, takeNewest])
 
     const loadOlder = useCallback(async () => {
         if (!cursor || loadingRef.current) return

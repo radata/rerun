@@ -10,7 +10,7 @@
         },
         "program": {
             "title": "Devenez expert Rerun",
-            "description": "Rejoignez le programme Rerun Expert : place dans l'annuaire, agents clients en sandbox gratuite, 95 % des ventes de templates et 20 % récurrents."
+            "description": "Rejoignez le programme Rerun Expert : place dans l'annuaire, mise en relation avec des clients et 20 % récurrents sur chaque client apporté."
         }
     },
     "jsonLd": {
@@ -134,8 +134,6 @@
             "title": "Rejoignez le programme <mark></mark>Rerun Expert",
             "promises": {
                 "listed": "Apparaissez dans l'annuaire des experts et recevez des clients",
-                "workspace": "Profitez d'un workspace gratuit pour construire tout ce que vous voulez",
-                "templates": "Créez ou importez des Coworkers, vendez-les comme templates et gardez 95 % de chaque vente",
                 "revenue": "Touchez 20 % récurrents sur chaque abonnement client que vous apportez"
             },
             "findExpert": "Trouver un expert",
@@ -151,7 +149,7 @@
         "cta": {
             "label": "Programme expert",
             "title": "Devenez expert Rerun",
-            "subtitle": "Postulez une fois. Nous lisons chaque candidature nous-mêmes et répondons par e-mail avec la suite."
+            "subtitle": "Postulez une fois. Nous lisons chaque candidature nous-mêmes, et un profil qui correspond est publié dans l'annuaire des experts."
         },
         "valueProps": {
             "badge": "Pourquoi Rerun",
@@ -179,7 +177,7 @@
                     "desc": "Les Coworkers tournent 24 h/24 sur la machine du client, selon un planning ou un déclencheur. Pas de baby-sitting, pas d'appel d'urgence à 2 h du matin."
                 },
                 "improving": {
-                    "title": "Le Coworker que vous avez vendu s'améliore",
+                    "title": "Le Coworker que vous avez livré s'améliore",
                     "desc": "Il note ce qu'il apprend sur le client : le travail livré s'affine tout seul au lieu de vieillir mal."
                 }
             }
@@ -187,19 +185,11 @@
         "benefits": {
             "badge": "Ce que vous obtenez",
             "title": "Grandissez plus vite comme expert Rerun.",
-            "subtitle": "Une candidature, quatre façons d'être payé pour le travail que vous faites déjà.",
+            "subtitle": "Une candidature, deux façons d'être payé pour le travail que vous faites déjà.",
             "items": {
                 "listed": {
                     "title": "Apparaissez dans l'annuaire des experts",
                     "desc": "Un profil public que les clients parcourent, filtrent par compétence et budget, et contactent en un clic. Chaque brief arrive directement dans votre boîte mail."
-                },
-                "sandbox": {
-                    "title": "Construisez gratuitement dans votre sandbox",
-                    "desc": "Les comptes experts ont une sandbox sans limite de Coworkers et sans facture. Prototypez, faites la démo, puis remettez le Coworker fini au client."
-                },
-                "templates": {
-                    "title": "Gardez 95 % de vos ventes de templates",
-                    "desc": "Transformez un Coworker en template, publiez-le sur la marketplace et soyez payé à chaque installation. Vous fixez le prix, gardez 95 % de chaque vente, et nous gérons le versement."
                 },
                 "revenue": {
                     "title": "Touchez 20 % sur chaque client apporté",
@@ -230,16 +220,6 @@
                     "regular": "Vous cherchez vos clients vous-même",
                     "expert": "Des briefs entrants envoyés selon vos compétences et votre budget"
                 },
-                "sandbox": {
-                    "label": "Sandbox",
-                    "regular": "Limites de Coworkers et une facture par workspace",
-                    "expert": "Illimitée et gratuite, pour créer et montrer les Coworkers de vos clients"
-                },
-                "marketplace": {
-                    "label": "Marketplace de templates",
-                    "regular": "Parcourir et installer des templates",
-                    "expert": "Publiez vos Coworkers et gardez 95 % de chaque vente"
-                },
                 "revenue": {
                     "label": "Partage de revenus",
                     "regular": "Aucun",
@@ -266,11 +246,11 @@
             "button": "Postuler comme expert",
             "sent": {
                 "title": "Candidature reçue",
-                "description": "Nous lisons chaque candidature nous-mêmes. Si votre profil correspond, vous recevez un e-mail avec un lien pour activer votre compte créateur et votre sandbox.",
+                "description": "Nous lisons chaque candidature nous-mêmes. Si votre profil correspond, il est publié dans l'annuaire des experts.",
                 "close": "Fermer"
             },
             "title": "Postuler au programme Expert",
-            "description": "Dites-nous qui vous êtes. Nous répondons par e-mail avec la suite.",
+            "description": "Dites-nous qui vous êtes. Nous lisons chaque candidature nous-mêmes.",
             "fields": {
                 "name": "Nom ou studio",
                 "namePlaceholder": "Ada Lovelace",

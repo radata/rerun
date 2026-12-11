@@ -1,3 +1,4 @@
+import { beamAngle } from '@rerun/contracts'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 import { brandIconFilter } from '../brand-icon'
@@ -32,16 +33,6 @@ const CELL: Record<NonNullable<VariantProps<typeof iconVariants>['size']>, numbe
     lg: 12,
     xl: 16,
     fill: 12,
-}
-
-// Orients the beam differently from one instance to the next so two neighbouring boxes do not carry the
-// same outline. Derived from the React id rather than Math.random(): server and client must land on the
-// same value, otherwise hydration breaks. Ids being sequential, the factor 31 (coprime with 360) spreads
-// two consecutive boxes by about thirty degrees.
-function beamAngleFrom(id: string) {
-    let hash = 0
-    for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) | 0
-    return Math.abs(hash) % 360
 }
 
 // Size of the glyph/image, aligned on the cva's SVG variants above (a brand <img> does not inherit the
@@ -81,9 +72,9 @@ function Icon({ size = 'md', tone = 'neutral', className, glyphClassName, loadin
     const c = CELL[size ?? 'md']
     return (
         <span data-slot="icon" data-size={size} className={cn(iconVariants({ size }), className)} {...rest}>
-            {size !== 'fill' && <BorderBeam tone={tone} animated={false} angle={beamAngleFrom(id)} />}
-            {/* faint square grid: currentColor inherits text-foreground, attenuated by --icon-grid-opacity (much
-                lower in light, see styles.css). Faded towards the edges via a radial mask (fade effect). */}
+            {size !== 'fill' && <BorderBeam tone={tone} animated={false} angle={beamAngle(id)} />}
+            {/* faint square grid: currentColor inherits text-foreground, attenuated by --icon-grid-opacity (dark
+                only, see styles.css). Faded towards the edges via a radial mask (fade effect). */}
             <svg
                 aria-hidden
                 className="pointer-events-none absolute inset-0 size-full text-foreground"

@@ -10,7 +10,7 @@ import type { StageScript } from './auth-stage-board'
 import { stageLinkId } from './auth-stage-board'
 import { useStageScript } from './useStageScript'
 
-// Backdrop of the former two-column auth surfaces (/invite and /creator/join). Like the full-frame
+// Backdrop of the former two-column auth surfaces (/invite). Like the full-frame
 // scene, it plays a written story rather than drawing statuses and links at random: an audit awaits
 // its review, leads move to outreach before the campaign is approved, then a price alert awaits a
 // decision. Each `waiting_human` therefore follows some work and resumes once approval is given.

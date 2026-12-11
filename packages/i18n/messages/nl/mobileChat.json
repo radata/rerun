@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "ChatGPT koppelen",
         "connectClaude": "Claude koppelen",
-        "creditsBody": "Je hebt je Rerun-credits voor deze periode opgebruikt. Betaal je al voor Claude of ChatGPT? Laat je coworkers op dat abonnement draaien, zonder extra kosten hier.",
-        "creditsTitle": "Rerun-credits",
+        "creditsBody": "Je hebt je {brand}-credits voor deze periode opgebruikt. Betaal je al voor Claude of ChatGPT? Laat je coworkers op dat abonnement draaien, zonder extra kosten hier.",
+        "creditsTitle": "{brand}-credits",
         "fallbackTitle": "Er ging iets mis",
         "reconnect": "Opnieuw verbinden",
         "switchModel": "Ander model",
@@ -345,7 +345,7 @@
         "openInBrowser": "Openen in browser",
         "copyLink": "Link kopiëren",
         "backToChat": "Terug naar het gesprek",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "Reageer op deze passage…",

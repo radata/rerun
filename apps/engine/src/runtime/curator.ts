@@ -1,3 +1,4 @@
+import { clipMemoryContent } from '@rerun/contracts'
 import { z } from 'zod'
 import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
@@ -29,7 +30,7 @@ export function curatorPrompt({ userText, assistantText, existing, skills }: { u
         ? `\n\nThese skills already govern how this coworker works, so anything belonging to one of them is not a memory:\n${skills.map(s => `- ${s.name} (slug: ${s.slug}): ${s.description}`).join('\n')}`
         : ''
     const existingBlock = existing.length
-        ? `\n\nExisting related memories you already hold. You may UPDATE one in place by returning its id, or mark some obsolete to delete:\n${existing.map(m => `- [${m.id}] (${m.kind}) ${m.content}`).join('\n')}`
+        ? `\n\nExisting related memories you already hold. You may UPDATE one in place by returning its id, or mark some obsolete to delete:\n${existing.map(m => `- [${m.id}] (${m.kind}) ${clipMemoryContent(m.content)}`).join('\n')}`
         : ''
 
     return `Review this exchange and decide what is worth remembering for the future.\n\nUser: ${userText}\n\nAssistant: ${assistantText}\n\nReturn a durable memory if a lasting fact emerged, otherwise null. Anything that says how the work is done belongs in a skill, not in memory: a procedure, a checklist, a workflow, an output format, a calibre or length target, a naming or style convention, a rule for a recurring task, or a correction of what the assistant just produced. Return null for all of it, even when it is phrased as a preference, and never fold it into an existing memory through updateId. Memory is the fallback for what no skill governs: standalone facts and standing preferences. If the exchange corrects or refines one of the existing related memories shown to you, update it in place by returning its id rather than storing a duplicate.${skillsBlock}${existingBlock}`

@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "Rerun ist nicht erreichbar",
+        "title": "{brand} ist nicht erreichbar",
         "body": "Prüfe deine Verbindung. Die App verbindet sich von selbst wieder mit {host}.",
         "unavailable": "{host} antwortet gerade nicht. Die App versucht es von selbst erneut.",
         "retry": "Erneut versuchen"
     },
     "incompatible": {
-        "title": "Aktualisiere Rerun, um weiterzumachen",
+        "title": "Aktualisiere {brand}, um weiterzumachen",
         "body": "Diese Version der App ist zu alt für {host}.",
         "download": "Neueste Version laden",
         "downloading": "Update wird geladen… {percent} %",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "Alles auf dem neuesten Stand",
-        "upToDateDetail": "Rerun {version} ist die neueste Version.",
+        "upToDateDetail": "{brand} {version} ist die neueste Version.",
         "failed": "Suche nach Updates fehlgeschlagen",
-        "readyToInstall": "Rerun {version} ist bereit zur Installation",
+        "readyToInstall": "{brand} {version} ist bereit zur Installation",
         "readyDetail": "Die App startet neu, um das Update abzuschließen.",
         "restartNow": "Jetzt neu starten",
         "later": "Später"
@@ -122,7 +122,7 @@
         "pause": "Coworker auf diesem Computer pausieren",
         "resume": "Coworker auf diesem Computer fortsetzen",
         "quitWithJobs": "{count, plural, one {Ein Coworker-Job läuft auf diesem Computer} other {# Coworker-Jobs laufen auf diesem Computer}}",
-        "quitWithJobsDetail": "Rerun zu beenden stoppt ihn. Schließ lieber das Fenster, damit er weiterläuft.",
+        "quitWithJobsDetail": "{brand} zu beenden stoppt ihn. Schließ lieber das Fenster, damit er weiterläuft.",
         "quitAnyway": "Trotzdem beenden",
         "keepRunning": "Weiterlaufen lassen"
     },

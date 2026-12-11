@@ -47,15 +47,14 @@ describe('trialOffer', () => {
     const ids = Array.from({ length: 100 }, (_, i) => i + 1)
     const cardId = ids.find(id => trialArm(id) === 'card')!
     const cardlessId = ids.find(id => trialArm(id) === 'cardless')!
-    const fresh = { trial_ends_at: null, is_sandbox: false }
+    const fresh = { trial_ends_at: null }
 
     it('follows the arm of the trial test for a workspace that never had one', () => {
         expect(trialOffer({ id: cardId, ...fresh })).toBe('card_trial')
         expect(trialOffer({ id: cardlessId, ...fresh })).toBe('cardless')
     })
 
-    it('bills a spent trial and a sandbox today, whatever the arm', () => {
-        expect(trialOffer({ id: cardlessId, trial_ends_at: '2026-09-20T00:00:00Z', is_sandbox: false })).toBe('paid')
-        expect(trialOffer({ id: cardlessId, trial_ends_at: null, is_sandbox: true })).toBe('paid')
+    it('bills a spent trial today, whatever the arm', () => {
+        expect(trialOffer({ id: cardlessId, trial_ends_at: '2026-09-20T00:00:00Z' })).toBe('paid')
     })
 })

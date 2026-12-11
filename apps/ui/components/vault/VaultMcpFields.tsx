@@ -16,11 +16,14 @@ import type { ParsedMcpServer } from '@/lib/engine/parse-mcp-config'
 import { looksMasked, problemOfErrorCode } from '@/lib/services/connection-test'
 import { cn } from '@/lib/utils'
 
+import { McpServerAuth, type McpAuth } from './McpServerAuth'
+
 // What a pasted server says about its target, kept whole so arguments with spaces survive.
 type PastedTarget = { text: string; url?: string; transport: ParsedMcpServer['transport']; command?: string; args: string[] }
 
-// `runsOn`: the linked computer a command starts on, null for the workspace's machine.
-export type VaultMcpForm = { name: string; target: string; headers: Pair[]; env: Pair[]; runsOn?: string | null; pasted?: PastedTarget }
+// `runsOn`: the linked computer a command starts on, null for the workspace's machine. `auth`: how a
+// remote server added from the Vault is signed in to, one per server of a pasted config.
+export type VaultMcpForm = { name: string; target: string; headers: Pair[]; env: Pair[]; runsOn?: string | null; pasted?: PastedTarget; auth?: McpAuth }
 
 export const EMPTY_HEADER: Pair = { name: 'Authorization', value: '' }
 
@@ -53,7 +56,7 @@ export function useVaultMcpTest() {
     const send = async (input: McpInput, save: (input: McpInput) => Promise<McpSaveResult>) => {
         const name = input.name
         setError(null)
-        if (input.headers?.some(pair => looksMasked(pair.value))) {
+        if ([...(input.headers ?? []), ...(input.query ?? [])].some(pair => looksMasked(pair.value))) {
             setTest({ phase: 'done', problem: 'masked', host: null, toolCount: null, params: { name } })
             return null
         }
@@ -110,10 +113,12 @@ type FieldsProps = {
     belowTarget?: ReactNode
     // Lines that can be removed, and a link that adds a header.
     editableRows?: boolean
+    // How a remote server is signed in to, on the Add page.
+    auth?: { value: McpAuth; onChange: (patch: Partial<McpAuth>) => void }
 }
 
 // The fields of a custom MCP server, the same whether it is added or edited, with its test under them.
-export function VaultMcpFields({ form, headers, env, check, onName, onTarget, onSecrets, onRunsOn, tint, onFieldPaste, belowTarget, editableRows = false }: FieldsProps) {
+export function VaultMcpFields({ form, headers, env, check, onName, onTarget, onSecrets, onRunsOn, tint, onFieldPaste, belowTarget, editableRows = false, auth }: FieldsProps) {
     const t = useTranslations('vault.addMcp')
     const tEditor = useTranslations('agent.mcpServerEditor')
     const { faulty } = check
@@ -127,6 +132,7 @@ export function VaultMcpFields({ form, headers, env, check, onName, onTarget, on
                   ...(key === 'headers' ? { addLabel: t('addHeader'), onAdd: () => onSecrets({ headers: [...pairs, { name: '', value: '' }] }) } : {}),
               }
             : {}
+    const headersField = <PairRows id="vault-mcp-header" pairs={headers} nameLabel={t('header')} valueLabel={t('headerValue')} optional valuePlaceholder="Bearer …" tint={tint} faulty={faulty === 'secret'} onChange={next => onSecrets({ headers: next })} {...rows('headers', headers)} />
     return (
         <>
             <Field label={t('name')} htmlFor="vault-mcp-name">
@@ -142,7 +148,11 @@ export function VaultMcpFields({ form, headers, env, check, onName, onTarget, on
                 {belowTarget}
             </div>
             {form.target.trim() && 'command' in whereOf(form) && <ComputerSelect value={form.runsOn ?? null} onChange={onRunsOn} helperText={form.runsOn ? tEditor('runsOnHelper') : undefined} hiddenWithoutComputers />}
-            <PairRows id="vault-mcp-header" pairs={headers} nameLabel={t('header')} valueLabel={t('headerValue')} optional valuePlaceholder="Bearer …" tint={tint} faulty={faulty === 'secret'} onChange={next => onSecrets({ headers: next })} {...rows('headers', headers)} />
+            {auth && !('command' in whereOf(form) && form.target.trim()) ? (
+                <McpServerAuth auth={auth.value} onAuth={auth.onChange} faulty={faulty === 'secret'} headersField={headersField} />
+            ) : (
+                headersField
+            )}
             {env.length > 0 && <PairRows id="vault-mcp-env" pairs={env} nameLabel={t('variable')} valueLabel={t('headerValue')} tint={tint} faulty={faulty === 'secret'} onChange={next => onSecrets({ env: next })} {...rows('env', env)} />}
             {check.test && <ConnectionTestSteps state={check.test} />}
             {check.passed && <ConnectionPassed name={form.name.trim()} toolCount={check.test?.phase === 'done' ? check.test.toolCount : null} />}

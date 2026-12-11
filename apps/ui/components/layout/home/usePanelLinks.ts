@@ -4,7 +4,6 @@ import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { clearSearchParams } from '@/lib/clear-search-params'
 import { RECONNECT_PARAM } from '@/lib/engine/ai-sources'
 import { VAULT_ENTRY_PARAM } from '@/lib/vault/alert'
-import { useCreatorStore } from '@/stores/creator.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useSearchParams } from 'next/navigation'
@@ -30,14 +29,4 @@ export function usePanelLinks() {
         useWorkspaceSettingsStore.getState().reconnectAiProvider(connectionId)
         clearSearchParams(RECONNECT_PARAM)
     }, [searchParams, loading, features.aiProviders])
-
-    // Stripe Connect sends a creator back to the home page after onboarding: the creator panel
-    // reopens on its payouts. `connect=refresh` means the link expired, and the pane mints another.
-    useEffect(() => {
-        if (searchParams.get('creator') !== 'payouts') return
-        const store = useCreatorStore.getState()
-        store.openCreator({ kind: 'payouts' })
-        if (searchParams.get('connect') === 'refresh') store.setConnectRefresh(true)
-        clearSearchParams('creator', 'connect')
-    }, [searchParams])
 }

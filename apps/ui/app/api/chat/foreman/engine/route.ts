@@ -17,6 +17,7 @@ import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
 import { shownLanguage } from '@/lib/foreman/language'
 import { loadForemanState } from '@/lib/foreman/state'
 import { resolveForemanSurface } from '@/lib/foreman/surface.server'
+import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { drawsPlanCard } from '@/lib/foreman/subscription-offer'
 import { clientOf } from '@/app/api/v1/_lib/client-platform'
 import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
@@ -41,6 +42,7 @@ async function authorize(): Promise<Awaited<ReturnType<typeof requireWorkspaceCo
         return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
     if (ctx.authUser.is_anonymous) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!(await workspaceHasChiefOfStaff(ctx.workspace.id))) return chiefOfStaffRefusal()
     return ctx
 }
 

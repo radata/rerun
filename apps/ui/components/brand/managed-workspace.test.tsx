@@ -7,10 +7,10 @@ import { ENGLISH_MESSAGES } from '@rerun/i18n/messages/en'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 
 const NORDLYS: Brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys', supportEmail: 'help@nordlys.test' }
-const MANAGED = { id: 7, name: 'Acme', plan: 'organization', subscription_status: 'active', organization_id: 'org-nordlys', is_sandbox: false, boxes_archived_at: null, trial_ends_at: null, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0, rerun_credit_paused_at: null }
+const MANAGED = { id: 7, name: 'Acme', plan: 'organization', subscription_status: 'active', organization_id: 'org-nordlys', boxes_archived_at: null, trial_ends_at: null, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0, rerun_credit_paused_at: null }
 const OWN = { ...MANAGED, plan: 'base', subscription_status: 'canceled', organization_id: null }
 
-const mocks = vi.hoisted(() => ({ workspace: null as unknown, role: 'admin', loadBrand: vi.fn(), billingOpen: vi.fn(), subscriptionState: vi.fn(), pause: vi.fn() }))
+const mocks = vi.hoisted(() => ({ workspace: null as unknown, role: 'admin', refresh: vi.fn(), loadBrand: vi.fn(), billingOpen: vi.fn(), subscriptionState: vi.fn(), pause: vi.fn() }))
 
 vi.mock('@/supabase/session/SessionProvider', () => ({
     useSession: () => ({ workspace: mocks.workspace, role: mocks.role, user: { id: 'member' }, refreshWorkspace: async () => {}, session: null }),
@@ -19,7 +19,7 @@ vi.mock('@/supabase/session/SessionProvider', () => ({
 }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('@/app/api/_actions/workspace-brand.actions', () => ({ loadWorkspaceBrandAction: mocks.loadBrand }))
-vi.mock('@/app/api/_actions/workspace-restore.actions', () => ({ getSandboxArchiveStateAction: vi.fn(), getWorkspaceRestoreStageAction: vi.fn(async () => 'waiting') }))
+vi.mock('@/app/api/_actions/workspace-restore.actions', () => ({ getWorkspaceRestoreStageAction: vi.fn(async () => 'waiting') }))
 vi.mock('@/app/api/_actions/agent.actions', () => ({ activateAgentAction: vi.fn() }))
 vi.mock('@/ee/actions/billing.actions', () => ({ getSubscriptionStateAction: mocks.subscriptionState, getLifetimeBillingStateAction: mocks.subscriptionState, getCreditUsageAction: async () => ({ ok: true, usage: { bySource: [], byCoworker: [], latest: [], byDay: [], period: { start: '2026-11-01', end: '2026-12-01' } } }), setRerunCreditPausedAction: mocks.pause }))
 vi.mock('@/ee/components/dialogs/billing/CheckoutDialog', () => ({ CheckoutDialog: () => 'CHECKOUT' }))
@@ -34,12 +34,12 @@ vi.mock('@/stores/board.store', () => {
 })
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@rerun/analytics/client', () => ({ track: vi.fn() }))
-vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => {}, push: () => {} }), usePathname: () => '/', useSearchParams: () => new URLSearchParams() }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: mocks.refresh, push: () => {} }), usePathname: () => '/', useSearchParams: () => new URLSearchParams() }))
 
 const { BrandProvider, useBrand } = await import('./BrandProvider')
 const { WorkspaceBrandProvider } = await import('./WorkspaceBrandProvider')
 const { RerunOnly } = await import('./RerunOnly')
-const { WorkspacePausedBanner } = await import('@/components/layout/WorkspacePausedBanner')
+const { MachineTransitionOverlay } = await import('@/components/machine/MachineTransitionOverlay')
 const { AgentLockedOverlay } = await import('@/components/agent/AgentLockedOverlay')
 const { NoPlanNotice } = await import('@/components/connections/NoPlanNotice')
 const { SpendCard } = await import('@/components/chat/spend/SpendCard')
@@ -89,6 +89,7 @@ describe('the brand of a managed workspace on Rerun’s own host', () => {
     it('is the organization’s from the first paint when the page was rendered for it', async () => {
         expect(await draw(inWorkspace(NORDLYS), RERUN_BRAND)).toBe('[Nordlys]')
         expect(mocks.loadBrand).not.toHaveBeenCalled()
+        expect(mocks.refresh).not.toHaveBeenCalled()
     })
 
     it('is read for a tab on another workspace, and shows nothing of Rerun meanwhile', async () => {
@@ -99,10 +100,18 @@ describe('the brand of a managed workspace on Rerun’s own host', () => {
         expect(document.body.textContent).toBe('[Nordlys]')
     })
 
+    it('has a page rendered for the account’s other workspace render again, once, for the tab’s', async () => {
+        mocks.loadBrand.mockResolvedValue(NORDLYS)
+        await draw(inWorkspace(RERUN_BRAND), RERUN_BRAND)
+        await draw(inWorkspace(RERUN_BRAND), RERUN_BRAND)
+        expect(mocks.refresh).toHaveBeenCalledTimes(1)
+    })
+
     it('stays Rerun’s for a direct customer', async () => {
         mocks.workspace = OWN
         expect(await draw(inWorkspace(RERUN_BRAND), RERUN_BRAND)).toBe('[Rerun]RERUN_ONLY')
         expect(mocks.loadBrand).not.toHaveBeenCalled()
+        expect(mocks.refresh).not.toHaveBeenCalled()
     })
 })
 
@@ -122,7 +131,7 @@ describe('a managed workspace put away by its organization', () => {
     })
 
     it.each([
-        ['the board', () => createElement(WorkspacePausedBanner)],
+        ['the board', () => createElement(MachineTransitionOverlay)],
         ['a coworker', () => createElement(AgentLockedOverlay, { agent: { id: 'a', name: 'Otto', disabledAt: null } as never })],
         ['the AI providers', () => createElement(NoPlanNotice)],
     ])('says who to contact on %s, and sells nothing', async (_where, node) => {
@@ -133,13 +142,13 @@ describe('a managed workspace put away by its organization', () => {
     })
 
     it('names the organization without an address to write to', async () => {
-        const text = await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, supportEmail: null })
+        const text = await draw(createElement(MachineTransitionOverlay), { ...NORDLYS, supportEmail: null })
         expect(text).toContain('Contact Nordlys')
         expect(mailto()).toEqual([])
     })
 
     it('offers its admins the payment page of the organization, beside Contact', async () => {
-        const text = await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
+        const text = await draw(createElement(MachineTransitionOverlay), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
         expect(text).toContain('Pay')
         expect(text).toContain('Contact Nordlys')
         const pay = document.body.querySelector<HTMLAnchorElement>('a[href="https://billing.nordlys.test"]')!
@@ -150,20 +159,20 @@ describe('a managed workspace put away by its organization', () => {
 
     it('shows the others why they cannot pay', async () => {
         mocks.role = 'member'
-        await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
+        await draw(createElement(MachineTransitionOverlay), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
         const pay = [...document.body.querySelectorAll('button')].find(button => button.textContent === 'Pay')!
         expect(pay.disabled).toBe(true)
         expect(document.body.querySelector('a[href="https://billing.nordlys.test"]')).toBeNull()
     })
 
     it('has no Pay button without a payment page', async () => {
-        const text = await draw(createElement(WorkspacePausedBanner))
+        const text = await draw(createElement(MachineTransitionOverlay))
         expect(text).not.toContain('Pay')
     })
 
     it('has no upgrade pill, no billing command and a closed API panel', async () => {
         expect(await draw(createElement(UpgradePill))).toBe('')
-        const gates = { isSandbox: false, managed: true, apiPausedReason: 'paused', workspaceAdmin: true, apiEntitled: false, needsMachineReason: 'paused', assistantReady: false, hasChangelog: false, darkTheme: false, supportAvailable: true }
+        const gates = { managed: true, apiPausedReason: 'paused', workspaceAdmin: true, apiEntitled: false, needsMachineReason: 'paused', assistantReady: false, hasChangelog: false, darkTheme: false, supportAvailable: true }
         const commands = buildControlCommands(gates)
         expect(commands.map(command => command.id)).not.toContain('billing')
         expect(commands.find(command => command.id === 'api_keys')).toMatchObject({ paid: false, disabledReason: 'paused' })
@@ -229,7 +238,7 @@ describe('the billing dialog of a managed workspace', () => {
 })
 
 describe('what a managed workspace installs', () => {
-    const template = (overrides: object) => ({ id: 't', slug: 'lead-scout', title: 'Lead Scout', archiveAgentNames: ['Scout'], pricing: { model: 'one_time', amountCents: 4900, currency: 'usd' }, owned: false, isMine: false, access: 'none', ...overrides }) as never
+    const template = { id: 't', slug: 'lead-scout', title: 'Lead Scout', archiveAgentNames: ['Scout'] } as never
 
     async function ctaOf(read: () => unknown) {
         let seen: unknown
@@ -241,17 +250,13 @@ describe('what a managed workspace installs', () => {
         return seen
     }
 
-    it('is never a template to buy', async () => {
-        expect(await ctaOf(() => useTemplateCta(template({}), () => {}))).toMatchObject({ gate: 'blocked', disabled: true, disabledReason: 'Not available in this workspace', steps: [] })
-    })
-
-    it('is a free template', async () => {
-        expect(await ctaOf(() => useTemplateCta(template({ pricing: { model: 'free', amountCents: 0, currency: 'usd' }, owned: true }), () => {}))).toMatchObject({ gate: 'place', disabled: false })
+    it('is a template of its library', async () => {
+        expect(await ctaOf(() => useTemplateCta(template, () => {}))).toMatchObject({ gate: 'place', disabled: false })
     })
 
     it('waits while the workspace is paused, with no plan to start', async () => {
         mocks.workspace = { ...MANAGED, subscription_status: 'canceled' }
-        expect(await ctaOf(() => useTemplateCta(template({ owned: true }), () => {}))).toMatchObject({ gate: 'blocked', disabledReason: 'This workspace is paused. Contact Nordlys.' })
+        expect(await ctaOf(() => useTemplateCta(template, () => {}))).toMatchObject({ gate: 'blocked', disabledReason: 'This workspace is paused. Contact Nordlys.' })
         expect(await ctaOf(() => useAgentShareCta('token', { agent: { name: 'Otto' } } as never, () => {}))).toMatchObject({ gate: 'place', disabledReason: 'This workspace is paused. Contact Nordlys.', steps: [] })
     })
 })

@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "连接 ChatGPT",
         "connectClaude": "连接 Claude",
-        "creditsBody": "您本周期的 Rerun 积分已用完。已经在为 Claude 或 ChatGPT 付费？让您的同事使用该订阅运行，这里无需额外付费。",
-        "creditsTitle": "Rerun 积分",
+        "creditsBody": "您本周期的 {brand} 积分已用完。已经在为 Claude 或 ChatGPT 付费？让您的同事使用该订阅运行，这里无需额外付费。",
+        "creditsTitle": "{brand} 积分",
         "fallbackTitle": "出了点问题",
         "reconnect": "重新连接",
         "switchModel": "切换模型",
@@ -345,7 +345,7 @@
         "openInBrowser": "在浏览器中打开",
         "copyLink": "复制链接",
         "backToChat": "返回对话",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "回复这段内容…",

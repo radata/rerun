@@ -5,7 +5,7 @@ import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
-import { ApiError } from '@/api/client'
+import { ApiError, type Caller } from '@/api/client'
 import { createAiConnection, finishClaudeSignIn, pollCodexSignIn, pollGrokSignIn, replaceAiConnectionKey, startClaudeSignIn, startCodexSignIn, startGrokSignIn, updateAiConnection } from '@/api/aiConnections'
 import { messageOf, useAiConnections } from '@/data/useAiConnections'
 import { track } from '@/lib/analytics'
@@ -28,9 +28,7 @@ function connected(provider: AddableProvider, method: AiConnectionMethod, surfac
 
 // Adding a plan ends on its name: the connection already exists, under the suggested one, once the
 // sign-in lands. Signing one in again ends where it was opened from.
-type Caller = ReturnType<typeof useAiConnections>['caller']
-
-function useEnding(provider: AddableProvider, connectionId: string | null, reconnect: boolean, view: AiConnectionsView | null, caller: Caller): SignInEnding {
+function useEnding(provider: AddableProvider, connectionId: string | null, reconnect: boolean, view: AiConnectionsView | null, caller: Caller | null): SignInEnding {
     const suggested = view?.addable.find(entry => entry.provider === provider)?.suggestedName ?? ''
     const [name, setName] = useState<string | null>(null)
     const [saving, setSaving] = useState(false)

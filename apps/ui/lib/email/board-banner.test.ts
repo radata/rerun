@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase } from '@/test/supabase-fake'
-import { FOREMAN_AGENT_ID, RERUN_BRAND } from '@rerun/contracts'
+import { RERUN_BRAND } from '@rerun/contracts'
 import { alertBanner, emailBoardBanner, emailPortrait } from './board-banner'
 
 function database() {
@@ -70,7 +70,7 @@ describe('emailPortrait', () => {
     afterEach(() => vi.restoreAllMocks())
 
     const COWORKER = { agentId: 'agent-1', name: 'Kai Moreau', look: null }
-    const AGENCY = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', color: '#0e9f8e', chiefOfStaffImageUrl: 'https://cdn.test/chief.webp', appUrl: 'https://agents.nordlys.no' }
+    const AGENCY = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', color: '#0e9f8e', appUrl: 'https://agents.nordlys.no' }
 
     it('links the portrait turned towards its bubble, on the side the language reads from', async () => {
         respond({ status: 200 })
@@ -95,11 +95,6 @@ describe('emailPortrait', () => {
         const url = new URL((await emailPortrait(COWORKER, 'en', 1_000, AGENCY)) as string)
         expect(url.pathname).toBe('/og/coworker/initials-KM-0e9f8e')
         expect(url.searchParams.get('bare')).toBe('right')
-    })
-
-    it('is the agency’s picture for its Chief of Staff', async () => {
-        respond({ status: 200 })
-        await expect(emailPortrait({ agentId: FOREMAN_AGENT_ID, name: 'Chief of Staff', look: null }, 'en', 1_000, AGENCY)).resolves.toBe('https://agents.nordlys.no/email/coworker?src=https%3A%2F%2Fcdn.test%2Fchief.webp&v=1')
     })
 
     it('does without it when the capture fails', async () => {

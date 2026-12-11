@@ -37,9 +37,6 @@
         "paused": "Hãy đăng ký để khôi phục workspace trước",
         "restoring": "Dùng được sau khi workspace được khôi phục",
         "paymentFailed": "Hãy cập nhật thanh toán để khôi phục workspace trước",
-        "sandboxArchived": "Dùng được sau khi sandbox được kích hoạt lại",
-        "sandboxNone": "Sandbox của chuyên gia không có mục này",
-        "adminsOnly": "Chỉ dành cho quản trị viên",
-        "sandboxSingleBox": "Sandbox chỉ có một Box"
+        "adminsOnly": "Chỉ dành cho quản trị viên"
     }
 }

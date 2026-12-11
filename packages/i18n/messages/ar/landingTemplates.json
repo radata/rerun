@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "مجاني",
-        "monthly": "{amount}/شهريًا",
-        "useForFree": "استخدمه مجانًا",
-        "hire": "{count, plural, zero {وظّف الزملاء · {price}} one {وظّف هذا الزميل · {price}} two {وظّف هذين الزميلين · {price}} few {وظّف هؤلاء الـ # زملاء · {price}} many {وظّف هؤلاء الـ # زميلًا · {price}} other {وظّف هؤلاء الـ # زميل · {price}}}",
-        "hireCard": "وظّف · {price}"
+        "useForFree": "استخدمه مجانًا"
     },
     "categories": {
         "agencies": "الوكالات",

@@ -53,7 +53,7 @@ export function MachineSizeCards({
                             onClick={() => onSelect(size)}
                             className={cn(
                                 'relative flex w-full flex-col gap-2 rounded-xl p-4 text-start ring-1 ring-border transition-colors disabled:cursor-not-allowed disabled:opacity-60',
-                                picked ? 'bg-brand/5' : 'enabled:hover:ring-foreground/20',
+                                !picked && 'enabled:hover:ring-foreground/20',
                             )}
                         >
                             {picked && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}

@@ -10,6 +10,7 @@ type Finish = { message: { parts: unknown[] }; isAbort: boolean; isDisconnect: b
 
 const mocks = vi.hoisted(() => ({
     reReadAgentsChangedBy: vi.fn(),
+    invalidateAgentSkillSummaries: vi.fn(),
     onFinish: null as ((finish: Finish) => void) | null,
     reconnect: null as (() => RunReconnectTarget | null) | null,
     engineMessages: [] as { id: string; role: string; parts: unknown[] }[],
@@ -30,6 +31,7 @@ vi.mock('@/hooks/useRunReconnect', () => ({
     },
 }))
 vi.mock('@/hooks/useAgentContext', () => ({ reReadAgentsChangedBy: mocks.reReadAgentsChangedBy }))
+vi.mock('@/hooks/useAgentSkillSummaries', () => ({ invalidateAgentSkillSummaries: mocks.invalidateAgentSkillSummaries }))
 vi.mock('@/hooks/useTranscriptCatchUp', () => ({ useTranscriptCatchUp: () => {} }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ refreshWorkspaceConnections: vi.fn() }))
 vi.mock('@/components/foreman/useForemanSurface', () => ({ refreshForemanSurface: vi.fn() }))
@@ -57,7 +59,10 @@ async function mountChat() {
 }
 
 describe('useForemanChat re-reading the coworkers a turn changed', () => {
-    beforeEach(() => mocks.reReadAgentsChangedBy.mockReset())
+    beforeEach(() => {
+        mocks.reReadAgentsChangedBy.mockReset()
+        mocks.invalidateAgentSkillSummaries.mockReset()
+    })
     afterEach(() => {
         act(() => root?.unmount())
         root = null
@@ -73,6 +78,8 @@ describe('useForemanChat re-reading the coworkers a turn changed', () => {
         await mountChat()
         act(() => mocks.onFinish!({ message: { parts: [UPDATE] }, isAbort: false, isDisconnect: false, isError: false, ...how }))
         expect(mocks.reReadAgentsChangedBy).toHaveBeenCalledWith([UPDATE])
+        // Its turn may have written or deleted its own skills (RER-986).
+        expect(mocks.invalidateAgentSkillSummaries).toHaveBeenCalledWith('foreman')
     })
 
     it('re-reads them from the last turn of the transcript when the run ended while the stream was down', async () => {
@@ -90,6 +97,7 @@ describe('useForemanChat re-reading the coworkers a turn changed', () => {
         act(() => useForemanStore.getState().setEngineRunId('run-1'))
         expect(await mocks.reconnect!()!.fetchMessages()).toEqual(messages)
         expect(mocks.reReadAgentsChangedBy).toHaveBeenCalledWith([UPDATE, answer])
+        expect(mocks.invalidateAgentSkillSummaries).toHaveBeenCalledWith('foreman')
     })
 })
 

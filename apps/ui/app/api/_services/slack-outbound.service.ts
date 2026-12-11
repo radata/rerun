@@ -16,7 +16,7 @@ import { SESSION_LINK_PARAM } from '@rerun/contracts'
 
 type Client = SupabaseClient<Database>
 
-export type SlackRelay = { botToken: string; botUserId: string | null; address: SlackAddress; threadTs: string | undefined; conversationUrl: string; slackRunId: string | null }
+export type SlackRelay = { botToken: string; botUserId: string | null; address: SlackAddress; threadTs: string | undefined; conversationUrl: string; brandName: string; slackRunId: string | null }
 
 // The Slack thread a conversation answers in, with what posting there takes. Null for a conversation
 // that did not start in Slack, or whose coworker is no longer in it.
@@ -30,9 +30,10 @@ export async function slackRelayOf(supabase: Client, workspaceId: number, agentI
     const connection = connections?.[0]
     const botToken = openAppSecrets(connection?.provider_credentials ?? null)?.botToken
     if (!connection || !botToken) return null
-    const origin = brandAppUrl(await workspaceBrand(workspaceId)).replace(/\/$/, '')
+    const brand = await workspaceBrand(workspaceId)
+    const origin = brandAppUrl(brand).replace(/\/$/, '')
     const conversationUrl = `${origin}/?${new URLSearchParams({ agent: agentId, [SESSION_LINK_PARAM]: conversationId })}`
-    return { botToken, botUserId: connection.provider_member_id, address, threadTs: isDmChannel(address.channel) ? undefined : address.rootTs, conversationUrl, slackRunId: session?.channel_run_id ?? null }
+    return { botToken, botUserId: connection.provider_member_id, address, threadTs: isDmChannel(address.channel) ? undefined : address.rootTs, conversationUrl, brandName: brand.name, slackRunId: session?.channel_run_id ?? null }
 }
 
 type ThreadMessage = SlackMessageEvent & { reactions?: { name: string; users?: string[] }[] }
@@ -96,7 +97,7 @@ async function relayRunEnd(relay: SlackRelay, { workspaceId, agent, notification
     const hops = (incoming ? hopsOf(incoming) : 0) + 1
 
     if (notification.kind === 'error') {
-        await postToThread(relay, `I could not finish this one. The conversation is in Rerun: <${relay.conversationUrl}|open it>.`, hops)
+        await postToThread(relay, `I could not finish this one. The conversation is in ${relay.brandName}: <${relay.conversationUrl}|open it>.`, hops)
         await settleReaction(relay, incoming, 'x')
         return
     }
@@ -108,11 +109,11 @@ async function relayRunEnd(relay: SlackRelay, { workspaceId, agent, notification
     await settleReaction(relay, incoming, 'white_check_mark')
 }
 
-// A card the coworker raised: buttons when a click answers it, a link to Rerun otherwise.
+// A card the coworker raised: buttons when a click answers it, a link to the app otherwise.
 async function relayCard(relay: SlackRelay, { workspaceId, agent, conversationId, notification }: RelayInput): Promise<void> {
     const { toolCallId, toolName, input } = notification.metadata ?? {}
     if (typeof toolCallId !== 'string' || typeof toolName !== 'string') return
-    const card = slackCardOf({ toolName, toolCallId, input: input && typeof input === 'object' ? (input as Record<string, unknown>) : {}, summary: notification.message, conversationId, conversationUrl: relay.conversationUrl })
+    const card = slackCardOf({ toolName, toolCallId, input: input && typeof input === 'object' ? (input as Record<string, unknown>) : {}, summary: notification.message, conversationId, conversationUrl: relay.conversationUrl, brandName: relay.brandName })
     if (!card) return
     const incoming = await lastIncoming(relay)
     const hops = (incoming ? hopsOf(incoming) : 0) + 1

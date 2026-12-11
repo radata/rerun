@@ -6,10 +6,10 @@
     "type": "module",
     "packageManager": "pnpm@8.15.4",
     "engines": {
-        "node": ">=20"
+        "node": ">=22.18"
     },
     "scripts": {
-        "postinstall": "([ ! -f scripts/install-cloud.mjs ] || node scripts/install-cloud.mjs) && ([ ! -f scripts/install-git-hooks.mjs ] || node scripts/install-git-hooks.mjs)",
+        "postinstall": "([ ! -f scripts/install/check-pnpm-node.mjs ] || node scripts/install/check-pnpm-node.mjs) && ([ ! -f scripts/install-cloud.mjs ] || node scripts/install-cloud.mjs) && ([ ! -f scripts/install-git-hooks.mjs ] || node scripts/install-git-hooks.mjs)",
         "cloud": "pnpm --dir cloud",
         "build:contracts": "pnpm --filter @rerun/contracts build",
         "build": "pnpm -r build",

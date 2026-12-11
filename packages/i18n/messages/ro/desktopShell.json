@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} este gata",
+        "ready": "{brand} {version} este gata",
         "description": "Reporniți aplicația pentru a folosi noua versiune.",
         "restart": "Reporniți"
     },
@@ -34,18 +34,18 @@
             "expired": "Acest cod a expirat. Începeți din nou.",
             "invalid": "Acest cod nu este valid. Începeți din nou.",
             "state-mismatch": "Această conectare a fost pornită din altă fereastră. Începeți din nou.",
-            "network": "Rerun nu poate fi accesat. Verificați conexiunea.",
+            "network": "{brand} nu poate fi accesat. Verificați conexiunea.",
             "cancelled": "Conectarea a fost anulată."
         }
     },
     "settings": {
         "openAtLogin": "Deschideți la pornire",
-        "openAtLoginMac": "Rerun pornește odată cu Mac-ul, în bara de meniu.",
-        "openAtLoginOther": "Rerun pornește odată cu computerul, în zona de notificări.",
+        "openAtLoginMac": "{app} pornește odată cu Mac-ul, în bara de meniu.",
+        "openAtLoginOther": "{app} pornește odată cu computerul, în zona de notificări.",
         "closeToTray": "Continuați rularea după închidere",
-        "closeToTrayHint": "La închiderea ferestrei, Rerun rămâne în zona de notificări, așa că notificările sosesc în continuare.",
+        "closeToTrayHint": "La închiderea ferestrei, {app} rămâne în zona de notificări, așa că notificările sosesc în continuare.",
         "updates": "Actualizări",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Se caută actualizări…",
         "downloading": "Se descarcă actualizarea… {percent}%",
         "updateFailed": "Actualizările nu au putut fi verificate.",
@@ -65,7 +65,7 @@
             "needsModifier": "Adăugați o tastă modificatoare, de exemplu {key}",
             "reserved": "{keys} este folosită de {owner, select, spotlight {Spotlight} finder {căutarea din Finder} inputSources {sursele de intrare} appSwitcher {comutatorul de aplicații} screenshot {capturile de ecran} windowMenu {meniul ferestrei} system {sistem} other {toate aplicațiile}}",
             "taken": "{keys} este folosită de altă aplicație",
-            "permission": "Permiteți Rerun în Setări de sistem, Confidențialitate și securitate, Accesibilitate, apoi apăsați din nou de două ori {key}"
+            "permission": "Permiteți {app} în Setări de sistem, Confidențialitate și securitate, Accesibilitate, apoi apăsați din nou de două ori {key}"
         },
         "quickAskVoice": "Întrebare rapidă vocală",
         "quickAskVoiceOn": "Vorbiți cu Chief of Staff din orice aplicație.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "Coworkerii dumneavoastră pe marginea ecranului, deasupra oricărei aplicații.",
         "links": "Deschide linkurile",
         "linksHint": "Unde se deschide un link dintr-un chat. Conectarea la o aplicație folosește mereu browserul dumneavoastră.",
-        "linksInApp": "În Rerun",
+        "linksInApp": "În {brand}",
         "linksInBrowser": "În browserul dumneavoastră"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Trimis către Chief of Staff",
         "nothingHeard": "Nu s-a auzit nimic. Țineți apăsat Space și vorbiți.",
         "transcriptionFailed": "Înregistrarea nu a putut fi transformată în text. Încercați din nou sau tastați.",
-        "micDeniedTitle": "Rerun nu vă poate auzi",
-        "micDeniedBody": "Permiteți accesul Rerun la microfon din setările sistemului.",
+        "micDeniedTitle": "{app} nu vă poate auzi",
+        "micDeniedBody": "Permiteți accesul {app} la microfon din setările sistemului.",
         "openSettings": "Deschideți setările",
         "typeInstead": "Tastați în schimb",
         "toggleHint": "Enter trimite, Esc anulează",
-        "cancel": "Anulați"
+        "cancel": "Anulați",
+        "unavailable": "Întrebarea rapidă nu este disponibilă în acest spațiu de lucru."
     },
     "server": {
         "otherServer": "Folosiți alt server Rerun"
@@ -117,7 +118,7 @@
         "allNotifications": "Toate notificările",
         "allCoworkers": "Toți coworkerii",
         "nothingWaiting": "Nimic nu vă așteaptă.",
-        "openInRerun": "Deschideți în Rerun",
+        "openInRerun": "Deschideți în {brand}",
         "replyTo": "Răspundeți: {name}",
         "send": "Trimiteți",
         "markRead": "Marcați ca citit",

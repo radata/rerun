@@ -1,12 +1,11 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
+import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONVERSATION_TOOL_DEFS } from './conversation-tools'
-import { KNOWLEDGE_TOOL_DEFS, MAX_MEMORY_CHARS } from './knowledge-tools'
+import { KNOWLEDGE_TOOL_DEFS } from './knowledge-tools'
 import { LIBRARY_TOOL_DEFS } from './library-tools'
 import { COWORKER_BACKUPS_PROPERTY, MODEL_TOOL_DEFS } from './model-tools'
 import { PUBLISH_TOOL_DEFS } from './publish-tools'
 import { SHARE_TOOL_DEFS } from './share-tools'
-import { TEMPLATE_TOOL_DEFS } from './template-tools'
 import { VAULT_TOOL_DEFS } from './vault-tools'
 
 export const MAX_MEMORIES_PER_CALL = 100
@@ -24,12 +23,12 @@ export const MAX_UPLOAD_MB = 5
 // Descriptions are the only documentation the calling model gets, so anything surprising
 // (what a field really promises, what a call leaves behind) belongs here rather than in a
 // comment it will never read.
-// Same shape as the `setup` field of capture_template_agents, on purpose: an agent written from
-// here and an agent captured into a template answer the same question in the same words.
+// Same shape as the setup a template capture asks for, on purpose: an agent written from here and an
+// agent captured into a template answer the same question in the same words.
 const SETUP_PROPERTY = {
     type: 'object',
     description:
-        'The guided setup this coworker runs on the account of whoever installs it, and the answer a template cannot be submitted without. `required: false` means it works out of the box; `required: true` means the copy opens on a "Start installation" button and runs `prompt` on its own to walk its new owner through the setup. Answering here also marks the setup done for this agent: you are its author, so it never installs itself.',
+        'The guided setup this coworker runs on the account of whoever installs it, from a share link or a template. `required: false` means it works out of the box; `required: true` means the copy opens on a "Start installation" button and runs `prompt` on its own to walk its new owner through the setup. Answering here also marks the setup done for this agent: you are its author, so it never installs itself.',
     properties: {
         required: { type: 'boolean' },
         prompt: { type: 'string', description: 'Addressed to the coworker, not to the user: what to check, what to ask for with ask_user, what to test. Required when `required` is true, and erased when it is false.' },
@@ -672,7 +671,7 @@ const AGENT_TOOL_DEFS = [
 ] as const
 
 // The other families are declared next door: same server, same key, and this file was already long
-// enough. The template authoring tools come last because they need an expert sandbox.
-export const ACCOUNT_TOOL_DEFS = [...AGENT_TOOL_DEFS, ...KNOWLEDGE_TOOL_DEFS, ...CONVERSATION_TOOL_DEFS, ...PUBLISH_TOOL_DEFS, ...LIBRARY_TOOL_DEFS, ...VAULT_TOOL_DEFS, ...SHARE_TOOL_DEFS, ...TEMPLATE_TOOL_DEFS]
+// enough.
+export const ACCOUNT_TOOL_DEFS = [...AGENT_TOOL_DEFS, ...KNOWLEDGE_TOOL_DEFS, ...CONVERSATION_TOOL_DEFS, ...PUBLISH_TOOL_DEFS, ...LIBRARY_TOOL_DEFS, ...VAULT_TOOL_DEFS, ...SHARE_TOOL_DEFS]
 
 export const ACCOUNT_TOOL_NAMES = ACCOUNT_TOOL_DEFS.map(t => t.name)

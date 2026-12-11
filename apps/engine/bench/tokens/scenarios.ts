@@ -26,6 +26,15 @@ const GRAPH_MCP = { name: 'ms365', command: process.execPath, args: [resolve(imp
 
 const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`
 
+// About 125,000 characters of plain orders, some 40K tokens for a GPT model: five of them pass 204K.
+const BREADS = ['sourdough loaves', 'baguettes', 'kouign-amann', 'rye loaves', 'brioches', 'croissants', 'buckwheat crêpes']
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const orderLog = (part: number) =>
+    Array.from({ length: 1_550 }, (_, i) => {
+        const n = part * 10_000 + i
+        return `Order ${n}: ${(n % 37) + 4} ${BREADS[n % BREADS.length]} for shop ${(n % 12) + 1}, delivered ${DAYS[n % DAYS.length]} by Minoterie Kerlann.`
+    }).join('\n')
+
 const LONG_CITIES = ['Brest,_France', 'Quimper', 'Lorient', 'Saint-Malo', 'Vannes', 'Rennes', 'Saint-Brieuc', 'Morlaix', 'Concarneau', 'Dinan', 'Lannion', 'Fougères']
 const MORE_CITIES = ['Nantes', 'Angers', 'Le_Mans', 'Laval,_Mayenne', 'Caen', 'Cherbourg-en-Cotentin', 'Le_Havre', 'Rouen', 'Tours', 'La_Rochelle']
 
@@ -94,7 +103,7 @@ export const SCENARIOS: Record<string, Scenario> = {
             { turn: 20, name: 'digest.md written', pass: fileHas('digest.md', /Brest/) },
         ],
     },
-    // Past the 204K a Codex session is compacted at: the run after a summary starts a new thread.
+    // Meant to pass the 204K a Codex session is compacted at, it never did: its pages go back as pointers.
     longer: {
         soul: 'You are Scout, a research assistant for a small marketing agency in Brittany. You find facts on the web, check them and write short reports.',
         turns: [
@@ -106,6 +115,21 @@ export const SCENARIOS: Record<string, Scenario> = {
         checks: [
             { turn: 23, name: 'river Odet', pass: has(/Odet/) },
             { turn: 24, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 March|March 14/i) },
+        ],
+    },
+    // RER-954: pasted text stays whole in the history, so the session passes the 204K a Codex session
+    // is compacted at. The questions after the summary show whether the thread was resumed or started anew.
+    pasted: {
+        soul: 'You are Scout, an assistant for a bakery chain. You keep track of what you are told and answer briefly.',
+        turns: [
+            `Please remember for later: our client is a bakery chain called Pain de Mer, based in Brest, with 12 shops. Their new shop opens on 14 March. Here is part 1 of their order log, just reply "noted":\n${orderLog(1)}`,
+            ...[2, 3, 4, 5].map(part => `Part ${part} of the order log, just reply "noted":\n${orderLog(part)}`),
+            'What is the name of our client, how many shops does it have, and when does the new shop open?',
+            'In one sentence: which supplier appears in the order log?',
+        ],
+        checks: [
+            { turn: 5, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 March|March 14/i) },
+            { turn: 6, name: 'supplier recalled', pass: has(/Kerlann/) },
         ],
     },
     // The state of the workspace (skills, memory index) leaves the system prompt in a later step:

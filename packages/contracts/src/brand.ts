@@ -9,8 +9,6 @@ export type Brand = {
     iconUrl: string | null
     // Null is the neutral palette for an organization, Rerun's indigo for Rerun.
     color: string | null
-    // The picture of its Chief of Staff in place of the orb. Null shows its initials, and Rerun keeps its orb.
-    chiefOfStaffImageUrl: string | null
     supportEmail: string | null
     // The domain of its own its emails leave from, once Resend verified it.
     emailDomain: string | null
@@ -27,7 +25,6 @@ export const RERUN_BRAND: Brand = {
     name: 'Rerun',
     iconUrl: null,
     color: null,
-    chiefOfStaffImageUrl: null,
     supportEmail: null,
     emailDomain: null,
     appUrl: null,
@@ -38,6 +35,11 @@ export const RERUN_BRAND: Brand = {
 // Rerun's own pages, community, offers and programs show on Rerun's brand only.
 export function isWhiteLabel(brand: Brand): boolean {
     return brand.organizationId !== null
+}
+
+// The Chief of Staff is Rerun's own: an organization that wants such an assistant makes it a coworker.
+export function hasChiefOfStaff(brand: Brand): boolean {
+    return !isWhiteLabel(brand)
 }
 
 // On <html>, for what runs before React: the page belongs to an organization, not to Rerun.

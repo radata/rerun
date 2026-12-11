@@ -294,10 +294,10 @@ async function fire(supabase: Client, workspaceId: number, userId: string, alert
 
 type AlertEmail = { workspaceId: number; userId: string; alert: RunAlert; notice: NoticeCopy; notificationId: string; kind: 'error' | 'approval'; brand: Awaited<ReturnType<typeof workspaceBrand>> }
 
-// A sandbox workspace keeps its bell but never emails anyone; the daily cap of every email holds.
+// The daily cap of every email holds.
 async function emailAlert(supabase: Client, { workspaceId, userId, alert, notice, notificationId, kind, brand }: AlertEmail): Promise<void> {
-    const [{ data: workspace }, recipient] = await Promise.all([selectMaybeSingle(supabase, 'workspaces', ['is_sandbox'] as const, { id: workspaceId }), loadEmailRecipient(supabase, userId)])
-    if (!workspace || workspace.is_sandbox || !recipient) return
+    const [{ data: workspace }, recipient] = await Promise.all([selectMaybeSingle(supabase, 'workspaces', ['id'] as const, { id: workspaceId }), loadEmailRecipient(supabase, userId)])
+    if (!workspace || !recipient) return
     const locale = await recipientLocale(supabase, userId, workspaceId)
     const sentence = noticeText({ message: '', metadata: { notice } }, await translatorFor(locale, 'notifications.notices', brand.name))
     await sendWithinCap(supabase, { notificationId, workspaceId, kind, key: `${STREAK_PREFIX}${alert.id}`, userId, now: new Date() }, async () => {

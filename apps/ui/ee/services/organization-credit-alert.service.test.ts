@@ -35,7 +35,7 @@ type Before = (table: string, calls: readonly SupabaseCall[]) => { error: unknow
 function open({ client = {}, before }: { client?: Record<string, unknown>; before?: Before } = {}): void {
     const tables = organizationTables({ notifications: [] })
     tables.users = tables.users.map(user => ({ email_notification_prefs: null, ...user }))
-    world = organizationWorld({ ...tables, workspaces: [...tables.workspaces.filter(row => row.id !== CLIENT), workspaceRow(CLIENT, { name: 'Acme', is_sandbox: false, rerun_credit_paused_at: null, organization_credit_alerted_at: null, rerun_used_micros: SPENT_MICROS, ...client })] }, before, INBOXES)
+    world = organizationWorld({ ...tables, workspaces: [...tables.workspaces.filter(row => row.id !== CLIENT), workspaceRow(CLIENT, { name: 'Acme', rerun_credit_paused_at: null, organization_credit_alerted_at: null, rerun_used_micros: SPENT_MICROS, ...client })] }, before, INBOXES)
     withServiceRole(world)
 }
 

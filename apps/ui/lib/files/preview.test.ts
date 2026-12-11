@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ArchiveIcon, BinaryIcon, Code2 } from '@/lib/icons'
-import { fileExtension, filePreviewKind, fileTypeIcon, framedHtmlDocument, isArchive, isCode, textPreviewFormat } from './preview'
+import { fileExtension } from '@rerun/contracts'
+import { filePreviewKind, fileTypeIcon, framedHtmlDocument, isArchive, isCode, textPreviewFormat } from './preview'
 
 describe('fileExtension', () => {
     it('lowercases the last extension and has none without a dot', () => {

@@ -14,7 +14,7 @@
         "groupByBox": "Nach Box",
         "openLinksIn": "Links öffnen in",
         "linksBrowser": "Browser",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "Sprache",
         "notifications": "Benachrichtigungen",
         "pushOff": "Push aus",
@@ -138,7 +138,7 @@
             "deny": "Abgelehnt. {agent} wird es nicht tun.",
             "reply": "Gesendet. {agent} kümmert sich darum.",
             "failed": "Nicht gesendet: {reason}",
-            "signedOut": "Öffne Rerun, um dich erneut anzumelden.",
+            "signedOut": "Öffne {brand}, um dich erneut anzumelden.",
             "fallbackAgent": "Dein Coworker"
         }
     }

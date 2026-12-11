@@ -73,7 +73,7 @@ export function useCaptureFlow(actions: CaptureActions): CaptureFlow {
                     return
                 }
                 setSpaces(result.spaces)
-                // A sandbox holds a single space, so asking which one would be a step for nothing.
+                // A single space leaves nothing to ask.
                 if (result.spaces.length === 1) setSpaceIdState(result.spaces[0].id)
             })
             .catch(() => {

@@ -16,6 +16,7 @@ import { useReplayedRunError } from '@/components/chat/agent-chat/useReplayedRun
 import { useResumeAfterUpgrade } from '@/components/chat/agent-chat/useResumeAfterUpgrade'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatComposer, type ChatComposerHandle } from '@/components/chat/ChatComposer'
+import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
 import { ChatScreen } from '@/components/chat/ChatScreen'
 import { ChatTranscript } from '@/components/chat/ChatTranscript'
 import { ComposerSubscriptionCta } from '@/components/chat/ComposerSubscriptionCta'
@@ -349,6 +350,8 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         clearError()
     }, [setRunError, clearError])
     const models = useChatModelControls({ pickerKey: uid, agentId, sessionId, selectModel, clearFailure })
+    const machineGate = useMachineComposerGate()
+    const composerGate = machineGate && !machineGate.ready ? machineGate : { ready: models.modelReady, onBlocked: models.blockSend, hint: models.modelHint ?? machineGate?.hint }
     const { features } = models
 
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
@@ -574,7 +577,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         key: 'composer',
                                         content: (
                                             <>
-                                                <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={{ ready: models.modelReady, onBlocked: models.blockSend, hint: models.modelHint }} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
+                                                <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composerGate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
                                                 <ComposerSubscriptionCta open={!models.hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={models.grokOffered} onClick={models.connectSubscription} />
                                             </>
                                         ),

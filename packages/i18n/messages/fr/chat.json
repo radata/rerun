@@ -761,5 +761,11 @@
         },
         "captureGone": "La capture n'est plus conservée",
         "captureAlt": "La fenêtre vue par le coworker"
+    },
+    "audio": {
+        "play": "Lire {name}",
+        "pause": "Mettre {name} en pause",
+        "seek": "Se déplacer dans {name}",
+        "download": "Télécharger {name}"
     }
 }

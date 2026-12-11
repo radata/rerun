@@ -11,7 +11,7 @@ import { DOCK_CHAT_LIMIT, listDockChats } from './dock-chat.service'
 
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
-vi.mock('@/app/api/_services/conversation.service', () => ({
+vi.mock('@/app/api/_services/session-history.service', () => ({
     NOT_ARCHIVED: { archived_at: { isNull: true } },
     ownerFilterOf: (agent: { kind: string }, caller: { userId: string }) => (agent.kind === 'personal' ? { filter: { owner_user_id: caller.userId } } : { filter: {} }),
 }))

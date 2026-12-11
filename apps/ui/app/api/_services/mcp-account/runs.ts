@@ -17,6 +17,7 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ensureSessionRow, resolveAgentTarget } from '../chat.service'
 import { recordSessionParticipant } from '../notification-audience.service'
 import type { AccountToolHandler } from './context'
+import { discardBody } from '@/lib/net/discard-body'
 
 const RUN_POLL_INTERVAL_MS = 2000
 const DEFAULT_WAIT_SECONDS = 120
@@ -84,7 +85,7 @@ export const runTools: Record<string, AccountToolHandler> = {
         const sessionId = res.headers.get('x-session-id')
         // The engine buffers the run's stream on its side, so dropping the response here
         // reads as one subscriber leaving: the agent keeps working either way.
-        await res.body?.cancel().catch(() => {})
+        discardBody(res)
         if (!runId) throw new Error('The engine accepted the message but did not return a run id.')
         // Same reason as the foreman's setup hand-over: /chat announces no session, so without
         // this the conversation never shows up in the agent's chat.

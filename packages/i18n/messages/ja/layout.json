@@ -1,7 +1,6 @@
 {
     "loading": "読み込み中...",
     "signIn": "サインイン",
-    "purchaseCancelled": "購入をキャンセルしました",
     "help": {
         "label": "ヘルプ",
         "contactSupport": "サポートに問い合わせる"
@@ -47,30 +46,14 @@
         "resize": "パネルのサイズを変更"
     },
     "paused": {
-        "title": "ワークスペースは一時停止中です。",
         "paymentFailed": "支払いに失敗したため、ワークスペースを一時停止しました。",
-        "saved": "コワーカーとそのデータは保存されています。",
         "savedUntil": "コワーカーとそのデータは{date}まで保存されます。",
-        "updatePayment": "支払い情報を更新",
-        "subscribe": "登録して復元"
-    },
-    "sandboxArchived": {
-        "title": "30日間使用されなかったため、サンドボックスをアーカイブしました。",
-        "requested": "再開をリクエストしました。",
-        "declined": "再開のリクエストは承認されませんでした。",
-        "declinedHint": "誤りだと思われる場合はお問い合わせください。",
-        "savedUntil": "コワーカーとそのデータは{date}まで保存されます。",
-        "expired": "保存データの期限が切れたため、再開すると空のサンドボックスから始まります。",
-        "requestedReason": "リクエストを確認しています",
-        "request": "再開をリクエスト"
+        "updatePayment": "支払い情報を更新"
     },
     "restoring": {
-        "title": "ワークスペースを復元しています…",
-        "waitingApproved": "再開が承認されました。順番は最優先です。",
         "waitingPaid": "お支払いを確認しました。順番は最優先です。",
         "waitingHint": "数分以内に自動で復帰します。",
         "failed": "復元には当社での確認が必要です。",
-        "failedApproved": "通知を受け、サンドボックスを手動で復旧しています。",
         "failedPaid": "お支払いを確認しました。通知を受け、ワークスペースを手動で復旧しています。",
         "steps": {
             "machine": "マシンを割り当てました",
@@ -83,7 +66,6 @@
         "defaultName": "ワークスペース",
         "rename": "ワークスペース名を変更",
         "summary": {
-            "sandbox": "エキスパート用サンドボックス",
             "seats": "{count, plural, other {#席}}",
             "unlimitedSeats": "席数無制限",
             "limits": "コワーカー{agents}人 · {seats}",
@@ -113,13 +95,6 @@
         "inviteFriends": "友達を招待",
         "freeMonth": "1か月無料",
         "newWorkspace": "新しいワークスペース",
-        "templates": "テンプレート",
-        "myTemplates": "マイテンプレート",
-        "newTemplate": "新しいテンプレート",
-        "expert": "エキスパート",
-        "sandbox": "サンドボックス",
-        "preparingSandbox": "サンドボックスを準備中…",
-        "publicProfile": "公開プロフィール",
         "admin": "管理",
         "adminPanel": "管理パネル",
         "account": "アカウント",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "コントロールセンター",
         "description": "{named, select, yes {エージェント、設定、会話に移動するか、{name}に質問できます。} other {エージェント、設定、会話に移動するか、Chief of Staffに質問できます。}}",
+        "descriptionWithoutAssistant": "コワーカー、設定、会話に移動できます。",
         "back": "戻る",
         "askRerun": "{named, select, yes {{name}に質問} other {Chief of Staffに質問}}",
         "quotedQuery": "「{query}」",
@@ -383,5 +359,44 @@
             "display": "表示",
             "desktop": "デスクトップアプリ"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "夜間バックアップ中",
+            "description": "データを保存する間、コワーカーは眠っています。"
+        },
+        "updating": {
+            "title": "マシンを更新中",
+            "description": "コワーカーが最新のエンジンを受け取ります。"
+        },
+        "restarting": {
+            "title": "マシンを再起動中",
+            "description": "コワーカーはまもなく目を覚まします。"
+        },
+        "archived": {
+            "title": "マシンはアーカイブされています",
+            "description": "コワーカーとデータは安全に保管されています。再有効化すると目を覚まします。"
+        },
+        "restoring": {
+            "title": "マシンを再有効化中",
+            "description": "データが戻り、そのあとコワーカーが目を覚まします。"
+        },
+        "back": {
+            "title": "マシンが復帰しました",
+            "description": "コワーカーが再び目を覚ましました。"
+        },
+        "eta": "あと約{minutes, plural, other {#分}}で復帰します",
+        "etaSoon": "まもなく復帰します",
+        "etaUnknown": "数分で復帰します",
+        "reactivate": "再有効化",
+        "tile": {
+            "backup": "バックアップ中は休止中",
+            "updating": "更新中は休止中",
+            "restarting": "再起動後に起動中",
+            "archived": "マシンと一緒にアーカイブ済み",
+            "restoring": "起動中"
+        },
+        "modelWaiting": "マシンを待っています",
+        "composer": "マシンが復帰したらメッセージを送れます。"
     }
 }

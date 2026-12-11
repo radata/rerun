@@ -12,9 +12,10 @@ export type AppSlug = (typeof APP_SLUGS)[number]
 
 export const APP_ADDON_KEYS: Record<AppSlug, AddonKey> = { linkedin: 'linkedin_slot', whatsapp: 'whatsapp_slot', slack: 'slack_slot' }
 
-// The paid apps an organization may hand its client workspaces. It gives each one a number of
-// accounts from its console, held in `workspace_apps.slots` and billed to the organization.
-export const ORGANIZATION_APP_SLUGS = ['whatsapp', 'linkedin'] as const satisfies readonly AppSlug[]
+// The paid apps an organization may hand its client workspaces. It gives each one a number of slots
+// (accounts, or coworkers in the client's Slack) from its console, held in `workspace_apps.slots` and
+// billed to the organization.
+export const ORGANIZATION_APP_SLUGS = ['whatsapp', 'linkedin', 'slack'] as const satisfies readonly AppSlug[]
 
 export type OrganizationAppSlug = (typeof ORGANIZATION_APP_SLUGS)[number]
 

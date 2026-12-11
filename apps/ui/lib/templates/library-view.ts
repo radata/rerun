@@ -34,7 +34,7 @@ export function templateHeadline(template: { title: string; tagline: string; age
 export function matchesQuery(template: LibraryTemplate, query: string): boolean {
     const q = query.trim().toLowerCase()
     if (!q) return true
-    return [template.title, template.tagline, template.creator?.name ?? '', ...template.agents.map(agent => agent.name), ...template.connectors.map(connector => connector.name), ...template.tags].some(field => field.toLowerCase().includes(q))
+    return [template.title, template.tagline, ...template.agents.map(agent => agent.name), ...template.connectors.map(connector => connector.name), ...template.tags].some(field => field.toLowerCase().includes(q))
 }
 
 // "Other" goes last whatever its size: it is the drawer, not a shelf anyone came for.

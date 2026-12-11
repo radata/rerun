@@ -14,7 +14,6 @@
             "accessEnds": "이용 종료",
             "amount": "금액",
             "archivedOn": "보관일",
-            "archivedSince": "보관 시작일",
             "coworker": "동료",
             "coworkers": "동료",
             "coworkersSaved": "저장된 동료",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "{brand} 체험이 끝났어요. 2시간 후 워크스페이스가 일시 중지돼요",
         "paymentFailed": "결제 거절: {days, plural, other {#일}} 후 워크스페이스가 일시 중지돼요",
         "subscriptionEnding": "{daysLeft, plural, =1 {{brand} 구독이 내일 끝나요} other {{brand} 구독이 #일 후에 끝나요}}",
-        "archiveExpiring": "{kind, select, sandbox {보관된 {brand} 샌드박스가 {date}에 삭제돼요} other {일시 중지된 {brand} 워크스페이스가 {date}에 삭제돼요}}",
-        "sandboxIdle": "{brand} 샌드박스를 열지 않으면 {date}에 보관돼요",
+        "archiveExpiring": "일시 중지된 {brand} 워크스페이스가 {date}에 삭제돼요",
         "renewalReminder": "{daysLeft, plural, =1 {{brand} 요금제가 내일 갱신돼요} other {{brand} 요금제가 #일 후에 갱신돼요}}",
-        "creatorPitch": "Rerun에서 만든 동료를 판매하세요",
         "organizationCreditOut": "{workspaceName}의 크레딧이 모두 소진됐어요",
         "organizationBillingWelcome": "{brand}에서 {organization} 준비 완료",
         "organizationBillingPaymentFailed": "{organization} 결제 실패",
@@ -214,39 +211,13 @@
         "footnote": "워크스페이스에 들어가면 질문이 자동으로 다시 열려요."
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {보관된 {brand} 샌드박스가 {date}에 삭제돼요} other {일시 중지된 {brand} 워크스페이스가 {date}에 삭제돼요}}",
-        "heading": "{kind, select, sandbox {보관된 샌드박스가 {date}에 삭제돼요} other {일시 중지된 워크스페이스가 {date}에 삭제돼요}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong>: <strong>{pausedOn}</strong>부터 보관 중이에요. 동료와 동료가 아는 모든 것이 아직 저장되어 있지만, 이번 주가 마지막이에요.} other {<strong>{workspaceName}</strong>: <strong>{pausedOn}</strong>부터 일시 중지 중이에요. 동료와 동료가 아는 모든 것이 아직 저장되어 있지만, 이번 주가 마지막이에요.}}",
-        "statusUnnamed": "{kind, select, sandbox {워크스페이스가 <strong>{pausedOn}</strong>부터 보관 중이에요. 동료와 동료가 아는 모든 것이 아직 저장되어 있지만, 이번 주가 마지막이에요.} other {워크스페이스가 <strong>{pausedOn}</strong>부터 일시 중지 중이에요. 동료와 동료가 아는 모든 것이 아직 저장되어 있지만, 이번 주가 마지막이에요.}}",
-        "deletion": "{kind, select, sandbox {<strong>{date}</strong>에 저장된 사본이 영구 삭제되며 복구할 수 없어요. 그 전에 샌드박스를 열고 재활성화를 요청하면 떠날 때 그대로 돌려받을 수 있어요.} other {<strong>{date}</strong>에 저장된 사본이 영구 삭제되며 복구할 수 없어요. 그 전에 구독하면 워크스페이스가 떠날 때 그대로 돌아와요.}}",
-        "button": "{kind, select, sandbox {샌드박스 열기} other {워크스페이스 되살리기}}",
-        "footnote": "{kind, select, sandbox {이 샌드박스에 관한 마지막 이메일이에요.} other {이 워크스페이스에 관한 마지막 이메일이에요.}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "공개된 작업을 바탕으로 만들었어요. 프로필과 샌드박스를 받으세요.",
-        "previewApplication": "합격이에요. 샌드박스를 받고 템플릿을 만들어 보세요.",
-        "headingOutreach": "축하해요, {firstName} 님",
-        "headingApplication": "합격이에요, {firstName} 님",
-        "introOutreach": "AI 동료를 설계하고 배포하는 전문가 디렉터리에 프로필이 추가됐어요. 공개된 작업을 바탕으로 프로필을 미리 채워 두었어요.",
-        "introApplication": "Rerun Creator 프로그램 지원서를 검토했어요. 함께하게 되어 정말 기뻐요.",
-        "cardAlt": "{firstName} 님의 Rerun Expert 카드",
-        "sandbox": "아래 링크로 크리에이터 계정을 만들고 샌드박스를 받으세요. 샌드박스는 제한 없는 워크스페이스로, 동료를 만들고 템플릿으로 저장해 마켓플레이스에 게시할 수 있어요. 크리에이터는 판매한 유료 템플릿의 수익을 가져가요.",
-        "button": "내 Box 받기",
-        "conditions": "샌드박스가 열리기 전에 프로그램 조건에 동의해야 해요. 1분이면 돼요. 공개 프로필은 언제든 앱에서 직접 수정할 수 있어요.",
-        "fallbackLink": "버튼이 작동하지 않으면 이 주소를 브라우저에 붙여 넣으세요: <link>{url}</link>",
-        "signoff": "Rerun 팀 드림",
-        "unsubscribe": "내 프로필 삭제"
-    },
-    "creatorPitch": {
-        "preview": "Rerun에서 만든 동료를 판매하세요",
-        "headingNamed": "{firstName} 님, 만든 것을 판매하세요",
-        "heading": "만든 것을 판매하세요",
-        "bodyWithAgent": "Rerun에서 <strong>{agentName}</strong> 동료를 만드셨어요. 다른 사람도 겪는 문제를 해결한다면, 클릭 한 번으로 설치하는 템플릿으로 만들 수 있어요.",
-        "bodyWithoutAgent": "Rerun에서 잘 작동하는 동료를 만드셨어요. 그중 하나가 다른 사람도 겪는 문제를 해결한다면, 클릭 한 번으로 설치하는 템플릿으로 만들 수 있어요.",
-        "creator": "Rerun Creator가 되면 가격은 직접 정하고, 결제와 정산은 저희가 맡아요. 구매자는 바로 작동하는 구성을 받아요.",
-        "button": "Creator 되기",
-        "footnoteWithAgent": "{agentName}부터 시작하거나, 마켓플레이스용으로 새로 만들어 보세요.",
-        "footnoteWithoutAgent": "이미 있는 동료로 시작하거나, 마켓플레이스용으로 새로 만들어 보세요."
+        "preview": "일시 중지된 {brand} 워크스페이스가 {date}에 삭제돼요",
+        "heading": "일시 중지된 워크스페이스가 {date}에 삭제돼요",
+        "statusNamed": "<strong>{workspaceName}</strong>: <strong>{pausedOn}</strong>부터 일시 중지 중이에요. 동료와 동료가 아는 모든 것이 아직 저장되어 있지만, 이번 주가 마지막이에요.",
+        "statusUnnamed": "워크스페이스가 <strong>{pausedOn}</strong>부터 일시 중지 중이에요. 동료와 동료가 아는 모든 것이 아직 저장되어 있지만, 이번 주가 마지막이에요.",
+        "deletion": "<strong>{date}</strong>에 저장된 사본이 영구 삭제되며 복구할 수 없어요. 그 전에 구독하면 워크스페이스가 떠날 때 그대로 돌아와요.",
+        "button": "워크스페이스 되살리기",
+        "footnote": "이 워크스페이스에 관한 마지막 이메일이에요."
     },
     "paymentFailed": {
         "heading": "결제가 거절됐어요",
@@ -266,13 +237,6 @@
         "body": "<strong>{workspace}</strong> 요금제가 갱신되기 전에 알려 달라고 하셨어요. <strong>{date}</strong>에 갱신되며, 그때 등록된 카드로 결제돼요. 그날까지 동료는 지금처럼 계속 일해요.",
         "button": "요금제 확인",
         "footnote": "취소하시겠어요? {date} 전에 워크스페이스 메뉴의 결제에서 취소하면 다시 청구되지 않아요."
-    },
-    "sandboxIdle": {
-        "preview": "{brand} 샌드박스를 열지 않으면 {date}에 보관돼요",
-        "heading": "샌드박스가 {date}에 보관돼요",
-        "unused": "<strong>{lastActive}</strong> 이후로 {brand} 샌드박스를 연 적이 없어요. 샌드박스는 머신을 계속 켜 두기 때문에, 30일 동안 쓰지 않으면 머신을 비우기 위해 보관돼요.",
-        "openBefore": "<strong>{date}</strong> 전에 샌드박스를 열면 아무것도 바뀌지 않아요. 그 이후에도 동료와 데이터는 저장되지만, 되살리려면 재활성화를 요청해야 해요.",
-        "button": "샌드박스 열기"
     },
     "subscriptionEnding": {
         "preview": "{brand} 구독이 {date}에 끝나요",

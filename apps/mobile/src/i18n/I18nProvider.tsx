@@ -6,6 +6,7 @@ import { I18nManager } from 'react-native'
 import { IntlProvider, type IntlError } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
+import { useBrandName } from '@/data/useBrand'
 import { accountLocale, appLocaleOf } from '@/i18n/locale'
 import { messagesFor } from '@/i18n/messages'
 import { installPluralRules } from '@/i18n/plural-rules'
@@ -35,9 +36,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const phoneLocales = useLocales()
     const phoneTags = phoneLocales.map(locale => locale.languageTag).join(',')
     const locale = appLocaleOf(accountLocale(me), phoneTags.split(','))
-    const messages = useMemo(() => messagesFor(locale), [locale])
+    // The organization that runs the workspace names the product there; Rerun everywhere else.
+    const brandName = useBrandName()
+    const messages = useMemo(() => messagesFor(locale, brandName), [locale, brandName])
     const timeZone = getCalendars()[0]?.timeZone ?? undefined
-    setCurrentLocale(locale)
+    setCurrentLocale(locale, brandName)
     useLayoutDirection(locale, ready && (!session || me !== null))
 
     return (

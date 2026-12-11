@@ -8,7 +8,7 @@ import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactEl
 import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
 import { useScrollFade } from '@rerun/ui/primitives'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { Conversation, ConversationContent, ConversationScrollButton, type ConversationHandle } from '@/components/ai-elements/conversation'
 import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
@@ -24,8 +24,7 @@ import type { ChatErrorKind } from '@/lib/chat-error'
 import { HITL_CANCELLED, hitlKindOf, pendingTakeover } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import { hitlCallBefore } from '@/lib/chat/hitl-receipts'
-import { threadsByMessage } from '@/lib/chat/thread-rows'
-import { FOREMAN_AGENT_ID, runUsesScreen, screenSite, type MessageFeedbackRating, type TableCard } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, generalWindowOf, runUsesScreen, screenSite, type MessageFeedbackRating, type TableCard, type ThreadRow } from '@rerun/contracts'
 import type { RawUrlFor } from '@/lib/files/raw-url'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { isEngineHitl, type PendingWidget } from '@/lib/foreman/pending-widget'
@@ -90,10 +89,12 @@ type ForemanChatLayerProps = {
     sharedFiles?: FileAccess
     /** Where a table it showed opens: its own card, or the workspace's knowledge base for a shared one. */
     onOpenTable?: (card: TableCard) => void
-    /** Older turns left to read above the last ones it holds, read as the person scrolls up. */
-    older?: { olderLeft: boolean; loading: boolean; failed: boolean; onLoad: () => void; onRetry: () => void }
+    /** Older turns (and on General, older threads) left to read above what it holds, read as the person scrolls up. */
+    older?: { olderLeft: boolean; loading: boolean; failed: boolean; loaded: number; onLoad: () => void; onRetry: () => void }
     /** General's threads, each under the message it was opened after. Only General has them. */
     threads?: ThreadRow[]
+    /** Where General starts while its turns and its threads are read back a page at a time: nothing older shows. */
+    windowStart?: number | null
     onOpenThread?: (sessionId: string) => void
     /** A thread is on screen: the header carries the way back to General under its tabs. */
     underCrumb?: boolean
@@ -118,7 +119,7 @@ type ForemanChatLayerProps = {
  * Scrolling is that of an agent's chat: `Conversation` sticks to the bottom and renders the same
  * back-to-bottom button.
  */
-export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined
@@ -177,7 +178,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     // All the shortcut rows of a message fit in a single card, placed at the first call.
     const shortcuts = planAgentShortcuts(visible)
     const messageTimes = useMessageTimes(visible)
-    const threadRows = useMemo(() => threadsByMessage(messageTimes, threads ?? []), [messageTimes, threads])
+    const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
     const threadOwner = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, agentName: tName('name', foremanName) }), [tName, foremanName])
     const threadBranches = (rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />)
 
@@ -218,12 +219,12 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                             )}
                         >
                             {restoring && <ForemanChatSkeleton still={orbPaused} />}
-                            {older && <OlderMessagesEdge rootRef={scrollRef} olderLeft={older.olderLeft} loading={older.loading} failed={older.failed} loaded={visible.length} onLoad={older.onLoad} onRetry={older.onRetry} />}
+                            {older && <OlderMessagesEdge rootRef={scrollRef} {...older} />}
                             {!older?.olderLeft && threadBranches(threadRows.leading)}
                             {empty && !restoring ? (
                                 <ForemanTeamEmptyStateSlot onSend={onSuggestion} onPrefill={onPrefill} orbPaused={orbPaused} />
                             ) : (
-                                visible.flatMap((message, index) => [
+                                visible.flatMap((message, index) => index < firstMessage ? [] : [
                                     <FloatingMessage
                                         key={message.id}
                                         message={message}

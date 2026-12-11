@@ -9,7 +9,7 @@ import { attachBrowserHost, browserNavigate, closeBrowserFor, openBrowserPageInS
 import { bootstrapPayload, shellPlatform } from './identity'
 import { audienceOf, handle } from './ipc'
 import { currentServer, getMainWindow, openExternal, reloadApp, replaceMainWindow, showServerPicker, setTitleBarColors, windowState } from './main-window'
-import { setShellLocale, shellLocale } from './messages'
+import { brandName, setShellBrand, setShellLocale, shellLocale } from './messages'
 import { changeDesktopSettings, changeQuickAskShortcut, desktopSettings, setBadge, showNotification } from './native'
 import { hideQuickAsk, holdQuickAsk, openMicrophoneSettings, pauseQuickAskShortcut, quickAskSent, resetQuickAsk, takePendingQuickAsk } from './quick-ask'
 import { partitionFor, serverOrigin, setServerOrigin } from './server'
@@ -24,7 +24,7 @@ export function registerIpcHandlers(): void {
         const audience = audienceOf(event)
         let payload: ShellBootstrap = null
         if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperAvailable() ? (['quickAskDoubleControl'] as const) : [])]) }
-        if (audience === 'local') payload = { audience, locale: shellLocale(), platform: shellPlatform() }
+        if (audience === 'local') payload = { audience, locale: shellLocale(), brandName: brandName(), platform: shellPlatform() }
         event.returnValue = payload
     })
 
@@ -94,6 +94,7 @@ export function registerIpcHandlers(): void {
     handle(IPC.coworkerDockSetFocusable, ['app'], coworkerDockHandlers.setFocusable)
     handle(IPC.coworkerDockOpenChat, ['app'], coworkerDockHandlers.openChat)
     handle(IPC.localeSet, ['app'], (_event, locale: string) => setShellLocale(String(locale).slice(0, 16)))
+    handle(IPC.brandSet, ['app'], (_event, name: string | null) => setShellBrand(typeof name === 'string' && name.trim() ? name.trim().slice(0, 80) : null))
 
     handle(IPC.localFind, ['local'], (_event, request: FindRequest) => find({ text: String(request?.text ?? '').slice(0, 500), forward: request?.forward !== false, findNext: !!request?.findNext }))
     handle(IPC.localFindClose, ['local'], () => closeFindBar())

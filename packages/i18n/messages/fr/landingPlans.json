@@ -109,7 +109,7 @@
         },
         "7": {
             "question": "Les templates sont-ils inclus ?",
-            "answer": "Les templates de la bibliothèque sont inclus, sauf ceux dont le créateur a fixé un prix : ils sont facturés à part de votre offre, et leur page l’indique."
+            "answer": "Oui. Tous les templates de la bibliothèque sont inclus dans votre offre."
         },
         "8": {
             "question": "Facturez-vous par tâche ou par exécution ?",

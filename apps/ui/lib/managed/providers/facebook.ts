@@ -7,8 +7,9 @@ const GRAPH_VIDEO_BASE = `https://graph-video.facebook.com/${GRAPH_VERSION}`
 const MAX_PAGE_SIZE = 100
 
 // The Facebook Login for Business configuration on the Rerun app: Pages as assets, the seven
-// Pages permissions, and a system-user token that never expires. The permissions live in the
-// configuration, so the authorize URL carries config_id instead of a scope.
+// Pages permissions plus pages_messaging, and a system-user token that never expires. The
+// permissions live in the configuration, so the authorize URL carries config_id instead of a scope.
+// Until Meta grants pages_messaging advanced access, it is only asked of people with a role on the app.
 const LOGIN_CONFIG_ID = '1664481615043702'
 
 const POST_FIELDS = 'id,message,created_time,updated_time,permalink_url,full_picture,status_type,is_published,shares,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)'
@@ -17,6 +18,9 @@ const COMMENT_FIELDS = 'id,message,created_time,from,like_count,comment_count,is
 // fails the whole call, so the defaults only name metrics checked against the live API.
 const DEFAULT_PAGE_METRICS = ['page_media_view', 'page_total_media_view_unique', 'page_follows', 'page_post_engagements']
 const DEFAULT_POST_METRICS = ['post_media_view', 'post_total_media_view_unique', 'post_clicks', 'post_reactions_by_type_total']
+
+// Code 10 alone is not enough: Meta also answers it for a private reply sent past its window.
+const MESSAGING_DENIED = /pages_messaging|\(code 230\)/
 
 type GraphError = { error?: { message?: string; code?: number; error_subcode?: number; error_user_msg?: string } }
 
@@ -408,14 +412,17 @@ const tools: ManagedTool[] = [
                 pageId: PAGE_ID,
                 objectId: { type: 'string', description: 'The post id, or a comment id to read its replies.' },
                 order: { type: 'string', enum: ['chronological', 'reverse_chronological'], description: 'Default chronological.' },
+                privateReplies: { type: 'boolean', description: 'true to add can_reply_privately to each comment: whether facebook_send_private_reply can still answer it.' },
                 limit: LIMIT,
                 after: AFTER,
             },
             required: ['pageId', 'objectId'],
         },
+        // can_reply_privately is only asked for on demand: it was checked with a token holding
+        // pages_messaging only, and the connections made before it do not hold that permission.
         execute: async (args, token) =>
             graph(await pageToken(token, requireStr(args, 'pageId')), 'GET', `/${id(args, 'objectId')}/comments`, {
-                fields: COMMENT_FIELDS,
+                fields: bool(args, 'privateReplies') ? `${COMMENT_FIELDS},can_reply_privately` : COMMENT_FIELDS,
                 filter: 'stream',
                 summary: 'total_count',
                 order: str(args, 'order'),
@@ -447,6 +454,38 @@ const tools: ManagedTool[] = [
             const imageUrl = str(args, 'imageUrl')
             if (!message && !imageUrl) throw new Error('Pass a message, an imageUrl, or both')
             return graph(await pageToken(token, requireStr(args, 'pageId')), 'POST', `/${id(args, 'objectId')}/comments`, { message, attachment_url: imageUrl })
+        },
+    },
+    {
+        name: 'facebook_send_private_reply',
+        description:
+            "Send a private Messenger message from the Page to the author of a comment on one of the Page posts, e.g. the link promised to everyone who comments a keyword. Send at most one per comment, within 7 days of the comment (Facebook refuses older ones), text only (a link goes in the text). To also answer in public, use facebook_create_comment. Returns the recipient_id and message_id.",
+        inputSchema: {
+            type: 'object',
+            properties: {
+                pageId: PAGE_ID,
+                commentId: { type: 'string', description: 'The comment whose author receives the message.' },
+                message: { type: 'string', description: 'The message text.' },
+            },
+            required: ['pageId', 'commentId', 'message'],
+        },
+        execute: async (args, token) => {
+            const commentId = requireStr(args, 'commentId')
+            const text = requireStr(args, 'message')
+            const accessToken = await pageToken(token, requireStr(args, 'pageId'))
+            try {
+                return await graph(accessToken, 'POST', `/${id(args, 'pageId')}/messages`, {
+                    recipient: JSON.stringify({ comment_id: commentId }),
+                    message: JSON.stringify({ text }),
+                })
+            } catch (error) {
+                if (error instanceof Error && MESSAGING_DENIED.test(error.message)) {
+                    throw new Error(
+                        'Facebook does not let this connection send Messenger messages: either Messenger was not allowed when Facebook was connected, or Meta has not opened private replies to this Page yet. Ask the user to reconnect Facebook once and allow Messenger; if it still fails, the message has to be sent by hand from Meta Business Suite.'
+                    )
+                }
+                throw error
+            }
         },
     },
     {

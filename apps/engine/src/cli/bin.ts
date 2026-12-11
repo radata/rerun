@@ -11,6 +11,7 @@ import { doctorCommand } from './commands/doctor.js'
 import { installBrowserCommand, installDesktop, installLayoutCommand, installPip, rollbackCommand, updateCliTools, updateCommand } from './commands/update.js'
 import { serviceCommand } from './commands/service.js'
 import { restoreFinalizeCommand } from './commands/restore-finalize.js'
+import { releaseCommand } from './commands/release-root.js'
 import { unsealCommand } from './commands/unseal.js'
 
 const HELP = `rerun-engine
@@ -34,7 +35,8 @@ Usage:
   rerun update --artifact <url> --sha256 <hex> --commit <sha>
                                   Install a prebuilt release, migrate and restart the service
   rerun rollback                  Go back to the previous release and restart the service
-  rerun install-layout            Write the launcher and the systemd units for the release layout
+  rerun install-layout            Set the release layout: releases owned by root, config, launcher, units
+  rerun release <action>          What an update does as root to the releases (place, switch, prune…)
   rerun install-browser           Install Chromium for the browser tool
   rerun install-desktop           Install the window manager and VNC server behind the Computer
   rerun install-pip               Install pip, so the coworkers can add the Python libraries they need
@@ -69,6 +71,8 @@ async function main() {
             return updateCommand(rest)
         case 'rollback':
             return rollbackCommand()
+        case 'release':
+            return releaseCommand(rest)
         case 'install-layout':
             return installLayoutCommand()
         case 'install-browser':

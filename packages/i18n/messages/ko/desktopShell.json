@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} 준비 완료",
+        "ready": "{brand} {version} 준비 완료",
         "description": "새 버전을 쓰려면 앱을 다시 시작하세요.",
         "restart": "다시 시작"
     },
@@ -34,18 +34,18 @@
             "expired": "코드가 만료됐어요. 다시 시작하세요.",
             "invalid": "유효하지 않은 코드예요. 다시 시작하세요.",
             "state-mismatch": "다른 창에서 시작한 로그인이에요. 다시 시작하세요.",
-            "network": "Rerun에 연결하지 못했어요. 인터넷 연결을 확인하세요.",
+            "network": "{brand}에 연결하지 못했어요. 인터넷 연결을 확인하세요.",
             "cancelled": "로그인이 취소됐어요."
         }
     },
     "settings": {
         "openAtLogin": "로그인 시 열기",
-        "openAtLoginMac": "Mac을 켜면 Rerun이 메뉴 막대에서 시작돼요.",
-        "openAtLoginOther": "컴퓨터를 켜면 Rerun이 알림 영역에서 시작돼요.",
+        "openAtLoginMac": "Mac을 켜면 {app}이 메뉴 막대에서 시작돼요.",
+        "openAtLoginOther": "컴퓨터를 켜면 {app}이 알림 영역에서 시작돼요.",
         "closeToTray": "닫아도 계속 실행",
-        "closeToTrayHint": "창을 닫아도 Rerun이 알림 영역에 남아 알림을 계속 받을 수 있어요.",
+        "closeToTrayHint": "창을 닫아도 {app}이 알림 영역에 남아 알림을 계속 받을 수 있어요.",
         "updates": "업데이트",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "업데이트 확인 중…",
         "downloading": "업데이트 다운로드 중… {percent}%",
         "updateFailed": "업데이트를 확인하지 못했어요.",
@@ -65,7 +65,7 @@
             "needsModifier": "보조 키를 추가하세요 (예: {key})",
             "reserved": "{keys} 단축키는 {owner, select, spotlight {Spotlight} finder {Finder 검색} inputSources {입력 소스} appSwitcher {앱 전환기} screenshot {스크린샷} windowMenu {윈도우 메뉴} system {시스템} other {모든 앱}}에서 사용 중이에요",
             "taken": "{keys} 단축키는 다른 앱에서 사용 중이에요",
-            "permission": "시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용에서 Rerun을 허용한 다음 {key}를 다시 두 번 누르세요"
+            "permission": "시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용에서 {app}을 허용한 다음 {key}를 다시 두 번 누르세요"
         },
         "quickAskVoice": "음성 빠른 질문",
         "quickAskVoiceOn": "어떤 앱에서든 Chief of Staff에게 말로 물어보세요.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "화면 가장자리, 모든 앱 위에 동료가 표시돼요.",
         "links": "링크 열기",
         "linksHint": "채팅의 링크가 열리는 곳입니다. 앱 로그인은 항상 브라우저에서 진행됩니다.",
-        "linksInApp": "Rerun에서",
+        "linksInApp": "{brand}에서",
         "linksInBrowser": "브라우저에서"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Chief of Staff에게 보냈어요",
         "nothingHeard": "아무것도 들리지 않았어요. Space를 누른 채 말하세요.",
         "transcriptionFailed": "텍스트로 바꾸지 못했어요. 다시 시도하거나 입력하세요.",
-        "micDeniedTitle": "Rerun이 소리를 들을 수 없어요",
-        "micDeniedBody": "시스템 설정에서 Rerun의 마이크 사용을 허용하세요.",
+        "micDeniedTitle": "{app}이 소리를 들을 수 없어요",
+        "micDeniedBody": "시스템 설정에서 {app}의 마이크 사용을 허용하세요.",
         "openSettings": "설정 열기",
         "typeInstead": "대신 입력하기",
         "toggleHint": "Enter로 보내기, Esc로 취소",
-        "cancel": "취소"
+        "cancel": "취소",
+        "unavailable": "이 워크스페이스에서는 빠른 질문을 사용할 수 없어요."
     },
     "server": {
         "otherServer": "다른 Rerun 서버 사용"
@@ -117,7 +118,7 @@
         "allNotifications": "모든 알림",
         "allCoworkers": "모든 동료",
         "nothingWaiting": "기다리는 항목이 없어요.",
-        "openInRerun": "Rerun에서 열기",
+        "openInRerun": "{brand}에서 열기",
         "replyTo": "{name}에게 답장",
         "send": "보내기",
         "markRead": "읽음으로 표시",

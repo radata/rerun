@@ -1,3 +1,4 @@
+import { beamAngle } from '@rerun/contracts'
 import { useId } from 'react'
 import { View } from 'react-native'
 import Svg, { Defs, Mask, Path, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg'
@@ -21,13 +22,6 @@ const REACH = (INNER / 2) * Math.SQRT2
 const GLINT = { light: { color: '#000000', core: 0.05, halo: 0.012, grid: 0.15 }, dark: { color: '#ffffff', core: 0.18, halo: 0.04, grid: 0.25 } } as const
 
 export type IconTileTone = 'neutral' | 'orange'
-
-// Same hash as the web `Icon`: two tiles side by side do not carry the same beam.
-function beamAngleFrom(id: string) {
-    let hash = 0
-    for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) | 0
-    return Math.abs(hash) % 360
-}
 
 function GridAndGlint({ id }: { id: string }) {
     const theme = useTheme()
@@ -65,7 +59,7 @@ export function IconTile({ symbol, tone = 'neutral' }: { symbol: IconName; tone?
     const surface = tone === 'orange' ? mix(theme.card, ORANGE, 0.1) : mix(theme.card, theme.primary, 0.05)
     return (
         <View style={{ width: TILE, height: TILE, borderRadius: CORNER, borderCurve: 'continuous', borderWidth: 1, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' }}>
-            <BorderBeam tone={tone} radius={CORNER} surface={surface} animated={false} angle={beamAngleFrom(id)} />
+            <BorderBeam tone={tone} radius={CORNER} surface={surface} animated={false} angle={beamAngle(id)} />
             <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, borderRadius: CORNER - 1, borderCurve: 'continuous', overflow: 'hidden' }}>
                 <GridAndGlint id={id} />
             </View>

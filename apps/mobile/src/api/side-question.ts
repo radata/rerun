@@ -1,8 +1,6 @@
 import { mobileApi } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 // A quick question beside a conversation (`/btw`): answered at once, while its run goes on, and kept
 // out of it. `sessionId` is the conversation's, absent before its first message.

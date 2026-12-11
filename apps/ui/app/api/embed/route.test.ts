@@ -13,7 +13,7 @@ const ask = (body: unknown, authorization: string | null = 'Bearer box-key') =>
 describe('POST /api/embed', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7, isSandbox: false })
+        mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7 })
         mocks.embedTextShared.mockResolvedValue([0.1, 0.2])
     })
 

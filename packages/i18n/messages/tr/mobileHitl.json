@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "Aşağıdan yanıtlayın veya",
-        "typeOnWeb": "Bunu web'deki Rerun'dan yazın, asla bu sohbete değil.",
+        "typeOnWeb": "Bunu web'deki {brand}'dan yazın, asla bu sohbete değil.",
         "needsYou": "{name} sizi bekliyor"
     },
     "steps": {

@@ -37,7 +37,7 @@ const TAGS = [
 function tagOf(route) {
     const [first, , third] = route.split('/').filter(Boolean)
     if (first !== 'workspaces') return first === 'usage' ? 'credit' : first
-    if (third === undefined || third === 'archive' || third === 'restore') return 'workspaces'
+    if (third === undefined || third === 'archive' || third === 'restore' || third === 'resize') return 'workspaces'
     if (third === 'invitations') return 'members'
     if (third === 'usage') return 'credit'
     if (third === 'tools') return 'workspace-tools'
@@ -97,6 +97,7 @@ function operationOf(z, contracts, name, op) {
         responses: { [String(op.status)]: success, default: failure },
         'x-mint': { metadata: { title: titleOf(name), sidebarTitle: titleOf(name) }, content: contentOf(contracts, name, op) },
     }
+    if (op.deprecated) operation.deprecated = true
     if (op.body) operation.requestBody = { required: true, content: { 'application/json': { schema: schemaOf(z, op.body, 'input') } } }
     return operation
 }
@@ -125,7 +126,7 @@ async function organizationDocument() {
             {
                 url: `https://{address}${contracts.ORGANIZATION_API_BASE}`,
                 description: 'The address of your organization, or a domain of your own',
-                variables: { address: { default: 'your-agency.rerun.work', description: 'The host your clients sign in at' } },
+                variables: { address: { default: 'your-agency.teamhq.cloud', description: 'The host your clients sign in at' } },
             },
         ],
         security: [{ organizationKey: [] }],

@@ -68,8 +68,8 @@ self.addEventListener('push', (event) => {
       return self.registration.showNotification(payload.title, {
         body: payload.body,
         tag: payload.tag,
-        icon: payload.icon || DEFAULT_ICON,
-        badge: DEFAULT_ICON,
+        icon: payload.icon || payload.badge || DEFAULT_ICON,
+        badge: payload.badge || DEFAULT_ICON,
         silent: Boolean(payload.silent),
         data: { url: payload.url, clickId: payload.tag },
       })

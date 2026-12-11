@@ -101,10 +101,9 @@ async function notifyAdmins(supabase: Client, workspaceId: number, item: VaultIt
     })
 }
 
-// A sandbox workspace keeps its bell but never emails anyone.
 async function emailAdmins(supabase: Client, workspaceId: number, item: VaultItemSummary): Promise<void> {
-    const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['name', 'is_sandbox'] as const, { id: workspaceId })
-    if (!workspace || workspace.is_sandbox) return
+    const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId })
+    if (!workspace) return
     const brand = await workspaceBrand(workspaceId)
     const alert = { workspaceId, key: alertKey(workspaceId, item.id), awayOnly: true, reopenAfterMs: FORGOTTEN_AFTER_MS, brand }
     const adminIds = await adminsToAlert(supabase, alert)

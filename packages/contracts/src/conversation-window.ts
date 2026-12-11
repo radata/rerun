@@ -25,6 +25,16 @@ export function turnsToCover(held: readonly Identified[]): number {
     return Math.min(MESSAGE_PAGE_MAX_TURNS, Math.max(MESSAGE_PAGE_TURNS, heldTurns + 1))
 }
 
+// The last `turns` turns of a conversation, cut on a message of the user, as a page of them reads it:
+// what a phone keeps of a conversation to open it again on. The whole of it when it holds no more.
+export function lastTurns<M extends Identified>(messages: readonly M[], turns: number): M[] {
+    let seen = 0
+    for (let i = messages.length - 1; i >= 0; i--) {
+        if (messages[i].role === 'user' && ++seen === turns) return messages.slice(i)
+    }
+    return [...messages]
+}
+
 // The conversation as far as the chat has read it: what it holds before `tail.from`, then the tail.
 // A tail that starts over (its `from` gone, deleted or edited) replaces everything.
 export function withTail<M extends Identified>(held: readonly M[], tail: TailOf): M[] {

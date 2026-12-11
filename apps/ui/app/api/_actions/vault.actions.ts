@@ -97,16 +97,16 @@ export async function markVaultEntryAuthorizedAction(itemId: string): Promise<Re
 export async function vaultCatalogAction(query?: string): Promise<Result<VaultCatalogApp[]>> {
     await requireFeatureContext('vault')
     return attempt(async () => {
-        await requireLightSessionActor()
-        return vaultCatalog(query)
+        const actor = await requireLightSessionActor()
+        return vaultCatalog(actor.workspaceId, query)
     })
 }
 
 export async function vaultPopularAppsAction(): Promise<Result<VaultCatalogApp[]>> {
     await requireFeatureContext('vault')
     return attempt(async () => {
-        await requireLightSessionActor()
-        return vaultPopularApps()
+        const actor = await requireLightSessionActor()
+        return vaultPopularApps(actor.workspaceId)
     })
 }
 

@@ -9,6 +9,7 @@ import { SlackConfigTokenMissing, adoptConfigToken, freshConfigToken } from '@/l
 import { openAppSecrets, removeSlackApp, sealAppSecrets } from '@/lib/apps/slack/connections'
 import { SLACK_BOT_SCOPES } from '@/lib/apps/slack/manifest'
 import { openOAuthState, sealOAuthState } from '@/lib/apps/slack/oauth-state'
+import { workspaceStableUrl } from '@/lib/brand/workspace'
 import { fakeSupabase, keeps, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { addCoworkerToSlack, connectSlackWorkspace, finishSlackAuthorization, removeCoworkerFromSlack } from './slack-apps.service'
@@ -32,7 +33,7 @@ vi.mock('@/lib/apps/bindings', () => ({ syncAppConnector: vi.fn(async () => 1), 
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/stripe-slots', () => ({ addTrialSlot: vi.fn() }))
 vi.mock('@/ee/services/lifetime-addons.service', () => ({ resumeLifetimeAddons: vi.fn() }))
-vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun' })) }))
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun' })), workspaceStableUrl: vi.fn(async () => null) }))
 vi.mock('@/lib/apps/slack/icon-request', () => ({ requestSlackIcon: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), createApp: vi.fn(), exchangeOAuthCode: vi.fn(), revokeToken: vi.fn(async () => {}), updateApp: vi.fn() }))
 vi.mock('@/lib/apps/slack/config-token', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/config-token')>()), adoptConfigToken: vi.fn(), freshConfigToken: vi.fn() }))
@@ -141,10 +142,31 @@ describe('addCoworkerToSlack', () => {
         expect(openOAuthState(url.searchParams.get('state'))).toEqual({ connectionId: 'conn-new', workspaceId: 7, userId: 'user-1' })
     })
 
+    it('points the app of a client of an agency at the default address of the agency', async () => {
+        workspace({ app_connections: [{ id: 'conn-new', workspace_id: 7, app_slug: 'slack', status: 'connecting' }] })
+        vi.mocked(workspaceStableUrl).mockResolvedValueOnce('https://nordlys.teamhq.test')
+        vi.mocked(createApp).mockResolvedValue({ appId: 'A1', clientId: '111.222', clientSecret: 'secret', signingSecret: 'signing', authorizeUrl: 'https://slack.com/oauth/v2/authorize?client_id=111.222' })
+
+        await addCoworkerToSlack('agent-1')
+
+        expect(JSON.stringify(vi.mocked(createApp).mock.calls[0][1])).not.toContain('app.rerun.test')
+        const manifest = vi.mocked(createApp).mock.calls[0][1] as { settings: { event_subscriptions: { request_url: string } }; oauth_config: { redirect_urls: string[] } }
+        expect(manifest.settings.event_subscriptions.request_url).toBe('https://nordlys.teamhq.test/api/webhooks/slack/conn-new')
+        expect(manifest.oauth_config.redirect_urls).toEqual(['https://nordlys.teamhq.test/api/apps/slack/oauth/callback'])
+    })
+
     it('asks for a slot when every slot is taken, before anything is created', async () => {
         workspace({})
         slots.allowanceOf.mockReturnValue('buy_slot')
         await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ reason: 'needs_slot', code: 'slackSlotsTaken' })
+        expect(createApp).not.toHaveBeenCalled()
+    })
+
+    it('sends a client workspace to the organization that runs it when every slot it gave is taken', async () => {
+        workspace({})
+        slots.readSlotState.mockResolvedValue({ subscription: null, lifetime: false, organization: true } as never)
+        slots.allowanceOf.mockReturnValue('buy_slot')
+        await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ reason: 'needs_slot', code: 'slackSlotsTakenManaged', params: { organization: 'Rerun' } })
         expect(createApp).not.toHaveBeenCalled()
     })
 
@@ -188,6 +210,7 @@ describe('addCoworkerToSlack', () => {
 })
 
 describe('finishSlackAuthorization', () => {
+    const RERUN = 'https://app.rerun.test'
     const connecting = () => ({ id: 'c1', workspace_id: 7, app_slug: 'slack', status: 'connecting', label: 'Léa', provider_account_id: 'A1', provider_credentials: sealAppSecrets({ clientId: '1.2', clientSecret: 's' }) })
     const grant = { botToken: 'xoxb-1', botUserId: 'U1', appId: 'A1', teamId: 'T1', teamName: 'Acme', scope: 'chat:write' }
 
@@ -202,7 +225,7 @@ describe('finishSlackAuthorization', () => {
         slots.allowanceOf.mockReturnValue('subscriber_trial')
         vi.mocked(claimSubscriberTrial).mockResolvedValue('2026-12-07T00:00:00.000Z')
 
-        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toEqual({ status: 'connected', agentName: 'Léa', trialEndsAt: '2026-12-07T00:00:00.000Z', workspaceId: 7 })
+        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toEqual({ status: 'connected', agentName: 'Léa', trialEndsAt: '2026-12-07T00:00:00.000Z', workspaceId: 7 })
 
         expect(exchangeOAuthCode).toHaveBeenCalledWith('1.2', 's', 'code-1', 'https://app.rerun.test/api/apps/slack/oauth/callback')
         expect(claimSubscriberTrial).toHaveBeenCalledWith(db.client, 'slack', 7, 'T1')
@@ -216,23 +239,23 @@ describe('finishSlackAuthorization', () => {
     it('refuses an app allowed in another Slack than the one connected here, and revokes it', async () => {
         const state = allowing()
         vi.mocked(exchangeOAuthCode).mockResolvedValue({ ...grant, teamId: 'T9' })
-        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toMatchObject({ status: 'refused', code: 'slackAllowedInOtherSlack' })
+        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toMatchObject({ status: 'refused', code: 'slackAllowedInOtherSlack' })
         expect(revokeToken).toHaveBeenCalledWith('xoxb-1')
         expect(tables.app_connections[0].status).toBe('connecting')
     })
 
     it('leaves the coworker waiting when the person refused', async () => {
         const state = allowing()
-        await expect(finishSlackAuthorization({ state, code: null, error: 'access_denied' })).resolves.toMatchObject({ status: 'refused', code: 'slackNotAllowed', agentName: 'Léa', workspaceId: 7 })
+        await expect(finishSlackAuthorization({ state, code: null, error: 'access_denied', origin: RERUN })).resolves.toMatchObject({ status: 'refused', code: 'slackNotAllowed', agentName: 'Léa', workspaceId: 7 })
         expect(exchangeOAuthCode).not.toHaveBeenCalled()
         expect(tables.app_connections[0].status).toBe('connecting')
     })
 
     it('refuses a forged state, or one for a coworker taken out since', async () => {
         allowing()
-        await expect(finishSlackAuthorization({ state: 'forged', code: 'code-1', error: null })).resolves.toMatchObject({ status: 'invalid', code: 'slackLinkExpired', workspaceId: null })
+        await expect(finishSlackAuthorization({ state: 'forged', code: 'code-1', error: null, origin: RERUN })).resolves.toMatchObject({ status: 'invalid', code: 'slackLinkExpired', workspaceId: null })
         const state = allowing({ app_connections: [{ ...connecting(), status: 'deleted' }] })
-        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toMatchObject({ status: 'invalid', code: 'slackLinkExpired' })
+        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toMatchObject({ status: 'invalid', code: 'slackLinkExpired' })
         expect(exchangeOAuthCode).not.toHaveBeenCalled()
     })
 
@@ -240,8 +263,16 @@ describe('finishSlackAuthorization', () => {
         const state = allowing()
         vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
         slots.allowanceOf.mockReturnValue('buy_slot')
-        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toMatchObject({ status: 'refused', code: 'slackSlotsTaken' })
+        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: RERUN })).resolves.toMatchObject({ status: 'refused', code: 'slackSlotsTaken' })
         expect(revokeToken).toHaveBeenCalledWith('xoxb-1')
+    })
+
+    it('trades the code on the address Slack came back to, the default one of an agency included', async () => {
+        const state = allowing()
+        vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
+        slots.allowanceOf.mockReturnValue('free_slot')
+        await expect(finishSlackAuthorization({ state, code: 'code-1', error: null, origin: 'https://nordlys.teamhq.test' })).resolves.toMatchObject({ status: 'connected' })
+        expect(exchangeOAuthCode).toHaveBeenCalledWith('1.2', 's', 'code-1', 'https://nordlys.teamhq.test/api/apps/slack/oauth/callback')
     })
 })
 

@@ -14,7 +14,7 @@
             },
             "2": {
                 "question": "Bir sektörün şablonları plana dahil mi?",
-                "answer": "Kütüphanedeki şablonların çoğu dahildir. Oluşturanın kendi fiyatını koyduğu bir şablon planınızdan ayrı faturalandırılır ve sayfasında bunu belirtir."
+                "answer": "Evet. Kütüphanedeki tüm şablonlar planınıza dahildir."
             },
             "3": {
                 "question": "Tek hesaptan birden fazla işletme yönetebilir miyim?",

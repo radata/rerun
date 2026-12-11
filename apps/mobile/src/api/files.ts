@@ -1,10 +1,8 @@
 import { hubPath, mobileApi } from '@rerun/contracts'
 import { Directory, File, Paths } from 'expo-file-system'
 
-import { clientHeader, hubHeaders } from '@/api/client'
+import { clientHeader, hubHeaders, type Caller } from '@/api/client'
 import { environment } from '@/config/environment'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 export type FileRef = { agentId: string; path: string; scope?: 'agent' | 'shared' }
 

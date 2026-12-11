@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { finishSlackAuthorization } from '@/app/api/_services/slack-apps.service'
 import { hubPublicUrl } from '@/lib/apps/slack/manifest'
 import { brandAppUrl } from '@/lib/brand/urls'
+import { requestOrigin } from '@/lib/request-host'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { PAID_APP_PARAM, SLACK_COWORKER_PARAM, SLACK_RESULT_PARAM } from '@/lib/apps/types'
 
@@ -13,7 +14,7 @@ export const dynamic = 'force-dynamic'
 // app of the workspace's brand, which reopens Slack Pro on it.
 export async function GET(req: NextRequest): Promise<NextResponse> {
     const params = req.nextUrl.searchParams
-    const outcome = await finishSlackAuthorization({ state: params.get('state'), code: params.get('code'), error: params.get('error') }).catch(err => {
+    const outcome = await finishSlackAuthorization({ state: params.get('state'), code: params.get('code'), error: params.get('error'), origin: requestOrigin(req.headers) }).catch(err => {
         console.error('[apps:slack] could not finish an authorization', err)
         return { status: 'refused' as const, code: 'connectionFailedRetry' as const, agentName: null, workspaceId: null }
     })

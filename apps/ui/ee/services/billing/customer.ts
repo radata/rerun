@@ -13,8 +13,6 @@ import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
 // Resolve (and lazily create) the Stripe customer for the caller's workspace.
 // The customer id is persisted on the workspace so subsequent checkouts and the
 // portal reuse it, and the webhook can map events back to the workspace.
-// Exported for the marketplace checkout: a template is bought by the workspace, on the same
-// customer, so creating a second one would split its billing history in two.
 export async function ensureStripeCustomer(): Promise<{ workspaceId: number; customerId: string }> {
     const workspaceId = await requireWorkspaceId()
     const { session } = await getServerSession()

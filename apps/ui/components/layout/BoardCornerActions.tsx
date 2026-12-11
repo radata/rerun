@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
+import { RewindCornerCard } from '@/components/rewind/RewindEntry'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
 import { WorkspaceInbox } from '@/components/notifications/WorkspaceInbox'
 
@@ -29,7 +30,8 @@ export function BoardCornerActions() {
         <div ref={rowRef} className="group/corner absolute bottom-[calc(1rem+var(--chrome-bottom-inset))] start-4 z-40 flex items-center gap-2 has-[[data-inbox-card]]:z-[41]">
             {/* Perched where the inbox announces an arrival: it gives way while the inbox speaks. No room
                 for it on a phone, where the menu keeps the updates. */}
-            <div className="absolute bottom-full start-0 pb-2 empty:hidden max-sm:hidden group-has-[[data-inbox-card]]/corner:hidden group-has-[[data-inbox-announcement]]/corner:hidden">
+            <div className="absolute bottom-full start-0 flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden group-has-[[data-inbox-card]]/corner:hidden group-has-[[data-inbox-announcement]]/corner:hidden">
+                <RewindCornerCard />
                 <WhatsNewCornerCard />
             </div>
             <WorkspaceInbox />

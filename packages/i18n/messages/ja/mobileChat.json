@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "ChatGPTを接続",
         "connectClaude": "Claudeを接続",
-        "creditsBody": "今期のRerunクレジットを使い切りました。すでにClaudeやChatGPTをお支払い中ですか？そのプランでコワーカーを動かせば、ここでの追加費用はかかりません。",
-        "creditsTitle": "Rerunクレジット",
+        "creditsBody": "今期の{brand}クレジットを使い切りました。すでにClaudeやChatGPTをお支払い中ですか？そのプランでコワーカーを動かせば、ここでの追加費用はかかりません。",
+        "creditsTitle": "{brand}クレジット",
         "fallbackTitle": "問題が発生しました",
         "reconnect": "再接続",
         "switchModel": "モデルを切り替え",
@@ -345,7 +345,7 @@
         "openInBrowser": "ブラウザで開く",
         "copyLink": "リンクをコピー",
         "backToChat": "会話に戻る",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "この部分に返信…",

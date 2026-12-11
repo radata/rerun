@@ -17,7 +17,7 @@ export function KnowledgeBaseDialog({ open, onOpenChange }: { open: boolean; onO
     const focus = useWorkspaceSettingsStore(s => s.focus)
     const clearFocus = useWorkspaceSettingsStore(s => s.clearFocus)
     const { workspace } = useSession()
-    const publishedEnabled = !(workspace?.is_sandbox ?? true)
+    const publishedEnabled = !!workspace
     // What the rest of the app asked to open travels as one request, the table along with the
     // section: the database view only mounts once selected, and would miss a table sent apart.
     const [request, setRequest] = useState<BrainRequest | null>(null)

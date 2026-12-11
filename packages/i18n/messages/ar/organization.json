@@ -168,7 +168,36 @@
             "confirm": "إعادة التشغيل"
         },
         "restarting": "الجهاز قيد إعادة التشغيل",
-        "summary": "{state}، القرص {percent}%"
+        "summary": "{state}، القرص {percent}%",
+        "size": {
+            "title": "حجم الجهاز",
+            "description": "ما يعمل عليه {name}: الذاكرة والمعالجات والقرص.",
+            "rows": {
+                "organization": "تدفع مؤسستك",
+                "machine": "الجهاز"
+            },
+            "cost": {
+                "more": "{amount} إضافية شهريًا، بدءًا من اليوم",
+                "less": "{amount} أقل شهريًا، بدءًا من الفاتورة القادمة"
+            },
+            "grows": "يُعاد تشغيله مرة واحدة، خلال أقل من دقيقة",
+            "shrinks": "ينتقل إلى جهاز جديد، بضع دقائق دون اتصال",
+            "keeps": "تبقى الملفات والزملاء والمحادثات.",
+            "move": "الانتقال إلى جهاز {size}",
+            "tooFull": "يحتوي على {used} GB، وهذا أكثر من سعة {disk} GB.",
+            "resizing": "قيد تغيير الحجم، جاهز خلال بضع دقائق",
+            "changeSize": "تغيير الحجم"
+        },
+        "perf": {
+            "title": "الجهاز",
+            "now": "الآن",
+            "day": "آخر 24 ساعة",
+            "overloaded": "تحميل زائد لمدة {duration} خلال آخر 24 ساعة{count, plural, =0 {} zero {} one { · فشلت مهمة واحدة} two { · فشلت مهمتان} few { · فشلت # مهام} many { · فشلت # مهمة} other { · فشلت # مهمة}}",
+            "calm": "لا تحميل زائد خلال آخر 24 ساعة",
+            "notRunning": "تظهر الأرقام بعد تشغيل الجهاز",
+            "ago": "قبل 24 ساعة",
+            "nowTick": "الآن"
+        }
     },
     "danger": {
         "archive": "أرشفة",
@@ -335,13 +364,6 @@
             "name": "اسم الصورة",
             "namePlaceholder": "الاسم",
             "remove": "إزالة {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "تظهر في كل مساحة عمل تديرها.",
-            "chiefOfStaffInitials": "بدون صورة، تظهر الأحرف الأولى منه.",
-            "upload": "رفع",
-            "replace": "استبدال",
-            "useInitials": "استخدام الأحرف الأولى",
             "problems": {
                 "type": "{name} ليست صورة PNG أو JPEG أو WebP.",
                 "tooLarge": "{name} أكبر من {max} ميغابايت."
@@ -401,6 +423,22 @@
             "records": "أضف هذه السجلات حيث اشتريت النطاق",
             "seen": "نرى أنه يشير إلى هنا",
             "https": "يفتح عبر HTTPS"
+        },
+        "pages": {
+            "title": "الصفحات المنشورة",
+            "add": "استخدم نطاقك",
+            "address": "your-page.{hostname}",
+            "shared": "نطاق مشترك",
+            "own": "نطاقك",
+            "removeDescription": "تعود الصفحات إلى النطاق المشترك. وتتوقف روابطها تحت نطاقك عن العمل.",
+            "dialog": {
+                "title": "انشر الصفحات تحت نطاقك",
+                "description": "تحصل كل صفحة ينشرها عملاؤك على عنوانها الخاص تحت هذا النطاق.",
+                "domain": "النطاق",
+                "invalid": "أدخل نطاقًا يبدأ بـ pages.، مثل pages.acme.com",
+                "apex": "استخدم نطاقًا فرعيًا، مثل pages.{hostname}",
+                "submit": "إضافة النطاق"
+            }
         },
         "email": {
             "title": "رسائل البريد",
@@ -567,7 +605,6 @@
         "admin": "مشرف",
         "search": "بحث",
         "inbox": "صندوق الوارد",
-        "chief": "Chief of Staff",
         "credits": "الأرصدة",
         "creditsLeft": "المتبقي {amount}",
         "tier": "متوازن",
@@ -581,7 +618,6 @@
         "optionSmall": "الفرق الصغيرة الـ38",
         "optionHiring": "الوكالات الـ7 التي توظّف",
         "lines": {
-            "chief": "اكتملت المتابعة الصباحية.",
             "nova": "المسودة جاهزة: 900 كلمة، ثلاثة أقسام.",
             "ledger": "فواتير أكتوبر",
             "pulse": "الموافقة على العملاء المحتملين في ليون",
@@ -731,6 +767,8 @@
         "monthly": "{amount} شهريًا",
         "perWorkspace": "{amount} لكل مساحة عمل، دون احتساب الضرائب",
         "perWorkspaceAndApps": "{workspace} لكل مساحة عمل و{apps} لتطبيقات Pro، دون احتساب الضرائب",
+        "perWorkspaceAndMachines": "{workspace} لكل مساحة عمل و{machines} للأجهزة الأكبر، دون احتساب الضرائب",
+        "perWorkspaceAppsAndMachines": "{workspace} لكل مساحة عمل، و{apps} لتطبيقات Pro، و{machines} للأجهزة الأكبر، دون احتساب الضرائب",
         "renews": "يتجدد في {date}",
         "pastDue": "فشلت آخر دفعة لك",
         "endsOn": "ينتهي في {date}",
@@ -1196,11 +1234,17 @@
         "discard": "تجاهل",
         "fewer": "حساب أقل لـ {app}",
         "more": "حساب أكثر لـ {app}",
+        "fewerCoworker": "زميل أقل لـ {app}",
+        "moreCoworker": "زميل أكثر لـ {app}",
         "workspace": {
             "connected": "{accounts} من {slots, plural, zero {# حساب} one {حساب واحد} two {حسابين} few {# حسابات} many {# حسابًا} other {# حساب}} متصل",
             "none": "لا يوجد حساب متصل بعد",
-            "hint": "{price} لكل حساب شهريًا، يُضاف إلى فاتورة White label. يربط عميلك هذا العدد من الحسابات كحد أقصى، تحت علامتك.",
-            "hintManual": "{price} لكل حساب شهريًا، يُضاف إلى فاتورة عقدك. يربط عميلك هذا العدد من الحسابات كحد أقصى، تحت علامتك."
+            "coworkers": "{coworkers} من {slots, plural, zero {# زميل} one {زميل واحد} two {زميلين} few {# زملاء} many {# زميلًا} other {# زميل}} في Slack",
+            "noCoworker": "لا يوجد زميل في Slack بعد",
+            "price": "{price} لكل حساب شهريًا",
+            "pricePerCoworker": "{price} لكل زميل شهريًا",
+            "hint": "يُضاف إلى فاتورة White label كل شهر. يستخدم عميلك حتى الحد الذي تمنحه، تحت علامتك.",
+            "hintManual": "يُضاف إلى فاتورة عقدك كل شهر. يستخدم عميلك حتى الحد الذي تمنحه، تحت علامتك."
         }
     }
 }

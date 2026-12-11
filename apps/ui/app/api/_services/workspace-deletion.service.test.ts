@@ -20,7 +20,6 @@ const { deletePersonalWorkspace, workspaceDeletionStatus } = await import('./wor
 
 const STUDIO = 10
 const CLIP = 11
-const SANDBOX = 12
 const FRIEND = '00000000-0000-4000-8000-0000000a0099'
 
 let world: OrganizationWorld
@@ -29,7 +28,7 @@ let world: OrganizationWorld
 function open(overrides: Parameters<typeof organizationWorld>[0] = {}) {
     world = organizationWorld(
         {
-            workspaces: [workspaceRow(STUDIO, { name: 'Eric Studio', organization_id: null, is_sandbox: false, plan: 'lifetime' }), workspaceRow(CLIP, { name: 'clip work', organization_id: null, is_sandbox: false, plan: 'base', stripe_customer_id: 'cus_clip' }), workspaceRow(SANDBOX, { name: 'Sandbox', organization_id: null, is_sandbox: true })],
+            workspaces: [workspaceRow(STUDIO, { name: 'Eric Studio', organization_id: null, plan: 'lifetime' }), workspaceRow(CLIP, { name: 'clip work', organization_id: null, plan: 'base', stripe_customer_id: 'cus_clip' })],
             workspace_members: [memberRow(OWNER, STUDIO), memberRow(OWNER, CLIP), memberRow(FRIEND, CLIP, { role: 'member' })],
             users: [
                 { id: OWNER, workspace_id: CLIP, locale: null },
@@ -78,8 +77,8 @@ describe('deleting a workspace of a personal account', () => {
         expect(mocks.destroy).toHaveBeenCalledExactlyOnceWith(CLIP)
     })
 
-    it('lands them on their other workspace, not on a sandbox they joined before it', async () => {
-        open({ workspace_members: [memberRow(OWNER, SANDBOX, { created_at: '2026-01-01T00:00:00.000Z' }), memberRow(OWNER, STUDIO), memberRow(OWNER, CLIP)] })
+    it('lands them on their other workspace', async () => {
+        open({ workspace_members: [memberRow(OWNER, STUDIO), memberRow(OWNER, CLIP)] })
         await deletePersonalWorkspace(ctx(), 'clip work')
         expect(currentOf(OWNER)).toBe(STUDIO)
     })
@@ -125,8 +124,8 @@ describe('what keeps a workspace from being deleted', () => {
         expect(await workspaceDeletionStatus(ctx({ workspaceId: STUDIO }))).toEqual({ blocked: null, lifetime: true })
     })
 
-    it('the only workspace of the account, the sandbox aside', async () => {
-        open({ workspace_members: [memberRow(OWNER, CLIP), memberRow(OWNER, SANDBOX)] })
+    it('the only workspace of the account', async () => {
+        open({ workspace_members: [memberRow(OWNER, CLIP)] })
         expect((await workspaceDeletionStatus(ctx())).blocked).toBe('only')
     })
 

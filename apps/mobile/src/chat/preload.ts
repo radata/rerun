@@ -1,9 +1,9 @@
 import { byRecency } from '@rerun/contracts'
 
+import type { Caller } from '@/api/client'
 import { readCoworkerPage } from '@/chat/endpoints'
 import { loadTranscriptPage } from '@/data/local-cache'
 
-type Caller = { accessToken: string; workspaceId: number }
 type Preloadable = { id: string; generalSessionId: string | null; latest: { updatedAt: string } | null }
 
 // The Generals of the coworkers talked to last, read while the Home rests: the next one tapped opens

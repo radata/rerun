@@ -10,7 +10,7 @@
         },
         "program": {
             "title": "Werde Rerun-Experte",
-            "description": "Tritt dem Rerun-Expertenprogramm bei: Eintrag im Verzeichnis, Kunden-Agenten in einer Gratis-Sandbox, 95 % der Vorlagen-Verkäufe und 20 % wiederkehrend."
+            "description": "Tritt dem Rerun-Expertenprogramm bei: Eintrag im Verzeichnis, Vermittlung an Kunden und 20 % wiederkehrend für jeden Kunden, den du mitbringst."
         }
     },
     "jsonLd": {
@@ -134,8 +134,6 @@
             "title": "Werde Teil des <mark></mark>Rerun-Expertenprogramms",
             "promises": {
                 "listed": "Werde im Expertenverzeichnis gelistet und mit Kunden zusammengebracht",
-                "workspace": "Erhalte einen kostenlosen Workspace, um alles zu bauen, was du willst",
-                "templates": "Baue oder importiere Coworker, verkaufe sie als Vorlagen und behalte 95 % jedes Verkaufs",
                 "revenue": "Verdiene 20 % wiederkehrend an jedem Kundenplan, den du bringst"
             },
             "findExpert": "Experten finden",
@@ -151,7 +149,7 @@
         "cta": {
             "label": "Expertenprogramm",
             "title": "Werde Rerun-Experte",
-            "subtitle": "Einmal bewerben. Wir prüfen jede Bewerbung von Hand und antworten per E-Mail mit dem nächsten Schritt."
+            "subtitle": "Einmal bewerben. Wir prüfen jede Bewerbung von Hand, und ein passendes Profil geht im Expertenverzeichnis online."
         },
         "valueProps": {
             "badge": "Warum Rerun",
@@ -179,7 +177,7 @@
                     "desc": "Coworker laufen rund um die Uhr auf der eigenen Maschine des Kunden, nach Zeitplan oder per Auslöser. Kein Babysitten, kein Notruf um 2 Uhr nachts."
                 },
                 "improving": {
-                    "title": "Der verkaufte Coworker wird immer besser",
+                    "title": "Der gelieferte Coworker wird immer besser",
                     "desc": "Er notiert, was er über den Kunden lernt, so wird deine gelieferte Arbeit von selbst schärfer, statt schlecht zu altern."
                 }
             }
@@ -187,19 +185,11 @@
         "benefits": {
             "badge": "Was du bekommst",
             "title": "Wachse schneller als Rerun-Experte.",
-            "subtitle": "Eine Bewerbung, vier Wege, für die Arbeit bezahlt zu werden, die du schon machst.",
+            "subtitle": "Eine Bewerbung, zwei Wege, für die Arbeit bezahlt zu werden, die du schon machst.",
             "items": {
                 "listed": {
                     "title": "Im Expertenverzeichnis gelistet",
                     "desc": "Ein öffentliches Profil, das Kunden durchsuchen, nach Skill und Budget filtern und mit einem Klick kontaktieren. Jede Anfrage landet direkt in deinem Posteingang."
-                },
-                "sandbox": {
-                    "title": "Kostenlos in deiner Sandbox bauen",
-                    "desc": "Expertenkonten bekommen eine Sandbox ohne Coworker-Limit und ohne Rechnung. Prototyp bauen, vorführen, dann den fertigen Coworker an den Kunden übergeben."
-                },
-                "templates": {
-                    "title": "Behalte 95 % deiner Vorlagen-Verkäufe",
-                    "desc": "Verpacke einen Coworker als Vorlage, veröffentliche ihn auf dem Marktplatz und werde bei jeder Installation bezahlt. Du legst den Preis fest, behältst 95 % jedes Verkaufs, und wir kümmern uns um die Auszahlung."
                 },
                 "revenue": {
                     "title": "Verdiene 20 % an jedem Kunden, den du bringst",
@@ -230,16 +220,6 @@
                     "regular": "Du jagst deinen eigenen Leads hinterher",
                     "expert": "Eingehende Anfragen, nach Skill und Budget an dich geleitet"
                 },
-                "sandbox": {
-                    "label": "Sandbox",
-                    "regular": "Coworker-Limits und eine Rechnung pro Workspace",
-                    "expert": "Unbegrenzt und kostenlos, um Kunden-Coworker zu bauen und vorzuführen"
-                },
-                "marketplace": {
-                    "label": "Vorlagen-Marktplatz",
-                    "regular": "Vorlagen durchsuchen und installieren",
-                    "expert": "Veröffentliche deine Coworker und behalte 95 % jedes Verkaufs"
-                },
                 "revenue": {
                     "label": "Umsatzbeteiligung",
                     "regular": "Keine",
@@ -266,11 +246,11 @@
             "button": "Als Experte bewerben",
             "sent": {
                 "title": "Bewerbung erhalten",
-                "description": "Wir prüfen jede Bewerbung von Hand. Wenn es passt, bekommst du eine E-Mail mit einem Link zu deinem Creator-Konto und deiner Sandbox.",
+                "description": "Wir prüfen jede Bewerbung von Hand. Wenn es passt, geht dein Profil im Expertenverzeichnis online.",
                 "close": "Schließen"
             },
             "title": "Für das Expertenprogramm bewerben",
-            "description": "Erzähl uns, wer du bist. Wir antworten per E-Mail mit dem nächsten Schritt.",
+            "description": "Erzähl uns, wer du bist. Wir prüfen jede Bewerbung von Hand.",
             "fields": {
                 "name": "Name oder Studio",
                 "namePlaceholder": "Ada Lovelace",

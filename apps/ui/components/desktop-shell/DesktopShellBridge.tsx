@@ -11,7 +11,8 @@ const DESKTOP_FULLSCREEN_ATTRIBUTE = 'data-desktop-fullscreen'
 
 // What the desktop app tells the page and the page shows in its own toasts: an app update ready to
 // install, a file it downloaded. Renders nothing, and does nothing in a browser.
-export function DesktopShellBridge() {
+// `brandName`: the organization's, in a workspace it runs; null under Rerun's own.
+export function DesktopShellBridge({ brandName }: { brandName: string | null }) {
     const t = useTranslations('desktopShell')
     const locale = useLocale()
 
@@ -80,10 +81,15 @@ export function DesktopShellBridge() {
         return () => window.removeEventListener('keydown', onKey)
     }, [])
 
-    // The app's menus and tray speak the language the person reads Rerun in.
+    // The app's menus and tray speak the language the person reads the app in.
     useEffect(() => {
         desktopShell('locale')?.locale.set(locale)
     }, [locale])
+
+    // And under the name of the organization whose workspace is open.
+    useEffect(() => {
+        desktopShell('brand')?.brand.set(brandName)
+    }, [brandName])
 
     return null
 }

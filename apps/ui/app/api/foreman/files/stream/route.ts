@@ -2,6 +2,7 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { mediaContentType } from '@/lib/files/content-type'
 import { invalidDir, invalidName } from '@/lib/files/path-guards'
 import { FOREMAN_FILES_BUCKET, foremanFileKey } from '@/lib/foreman/files'
+import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { FOREMAN_MAX_UPLOAD_BYTES } from '@/lib/foreman/upload-limit'
 import { uploadPrivateFile } from '@/lib/storage/private'
 import { withQueryWorkspace } from '@/lib/workspace/query-workspace'
@@ -21,6 +22,7 @@ async function upload(req: Request) {
     } catch {
         return Response.json({ error: 'Unauthorized', code: 'notAuthenticated' }, { status: 401 })
     }
+    if (!(await workspaceHasChiefOfStaff(ctx.workspace.id))) return chiefOfStaffRefusal()
 
     const url = new URL(req.url)
     const sessionId = url.searchParams.get('sessionId') ?? ''

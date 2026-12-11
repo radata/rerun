@@ -4,7 +4,6 @@ const mocks = vi.hoisted(() => ({
     getClaims: vi.fn(),
     getUser: vi.fn(),
     touchPresence: vi.fn(),
-    touchSandboxActivity: vi.fn(),
     clearPresence: vi.fn(),
 }))
 
@@ -16,19 +15,16 @@ vi.mock('@/supabase/server', () => ({
 }))
 vi.mock('@/app/api/_services/presence.service', () => ({
     touchPresence: mocks.touchPresence,
-    touchSandboxActivity: mocks.touchSandboxActivity,
     clearPresence: mocks.clearPresence,
 }))
 
 const { DELETE, POST } = await import('./route')
-const { forgetStamps } = await import('@/lib/server/stamp-memory')
 
 const claimsOf = (claims: Record<string, unknown> | null) => ({ data: claims ? { claims } : null, error: null })
 
 describe('/api/presence', () => {
     beforeEach(() => {
         for (const mock of Object.values(mocks)) mock.mockReset()
-        forgetStamps()
     })
 
     it('stamps a signed-in tab from its token, without asking the auth server', async () => {
@@ -36,7 +32,6 @@ describe('/api/presence', () => {
         const res = await POST()
         expect(res.status).toBe(204)
         expect(mocks.touchPresence).toHaveBeenCalledWith('u1')
-        expect(mocks.touchSandboxActivity).toHaveBeenCalledWith('u1')
         expect(mocks.getUser).not.toHaveBeenCalled()
     })
 
@@ -60,19 +55,5 @@ describe('/api/presence', () => {
         expect((await POST()).status).toBe(204)
         expect(mocks.touchPresence).not.toHaveBeenCalled()
         expect(mocks.getUser).not.toHaveBeenCalled()
-    })
-
-    it('touches the presence on every beat, the sandbox activity once every five minutes', async () => {
-        vi.useFakeTimers()
-        mocks.getClaims.mockResolvedValue(claimsOf({ sub: 'u1', is_anonymous: false }))
-        await POST()
-        vi.advanceTimersByTime(30_000)
-        await POST()
-        expect(mocks.touchPresence).toHaveBeenCalledTimes(2)
-        expect(mocks.touchSandboxActivity).toHaveBeenCalledTimes(1)
-        vi.advanceTimersByTime(5 * 60_000)
-        await POST()
-        expect(mocks.touchSandboxActivity).toHaveBeenCalledTimes(2)
-        vi.useRealTimers()
     })
 })

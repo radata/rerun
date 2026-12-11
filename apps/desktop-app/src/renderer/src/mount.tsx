@@ -23,13 +23,15 @@ function applyTheme(): void {
 export function mount(page: ReactNode): void {
     applyTheme()
     const locale = resolveShellLocale(shellLocal()?.locale, navigator.language)
+    const brandName = shellLocal()?.brandName ?? __RERUN_PRODUCT_NAME__
+    document.title = brandName
     document.documentElement.lang = locale
     document.documentElement.dir = localeDirection(locale)
     document.documentElement.dataset.platform = shellLocal()?.platform ?? 'mac'
     const kit = (Object.entries(kitPacks).find(([path]) => path.endsWith(`/${locale}/kit.json`))?.[1].default ?? englishKit) as typeof englishKit
     createRoot(document.getElementById('root')!).render(
         <StrictMode>
-            <IntlProvider locale={locale} messages={{ desktopApp: desktopAppMessages(locale) }} timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}>
+            <IntlProvider locale={locale} messages={{ desktopApp: desktopAppMessages(locale, brandName) }} timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}>
                 <UiLocaleProvider locale={locale ?? DEFAULT_LOCALE} messages={{ kit: { ...englishKit, ...kit } }}>
                     {page}
                 </UiLocaleProvider>

@@ -1,7 +1,5 @@
 import { TEMPLATE_TITLE_MAX_LENGTH, templateDocumentSchema } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
-import { TEMPLATE_TOOL_DEFS } from '@/lib/mcp/template-tools'
-import { templateAuthorPatchSchema } from './expert'
 import { duplicateTemplateTitle } from './limits'
 
 describe('template title limit', () => {
@@ -10,18 +8,6 @@ describe('template title limit', () => {
         expect(() => templateDocumentSchema.parse({ slug: 'long-title', title: 'a'.repeat(TEMPLATE_TITLE_MAX_LENGTH + 1) })).toThrow(
             `Title must be ${TEMPLATE_TITLE_MAX_LENGTH} characters or fewer`,
         )
-    })
-
-    it('rejects an overlong author patch used by MCP updates', () => {
-        expect(() => templateAuthorPatchSchema.strict().parse({ title: 'a'.repeat(TEMPLATE_TITLE_MAX_LENGTH + 1) })).toThrow()
-    })
-
-    it('publishes the limit in both MCP title inputs', () => {
-        for (const name of ['create_template', 'update_template']) {
-            const tool = TEMPLATE_TOOL_DEFS.find(candidate => candidate.name === name)
-            const properties = tool?.inputSchema.properties
-            expect(properties && 'title' in properties ? properties.title.maxLength : undefined).toBe(TEMPLATE_TITLE_MAX_LENGTH)
-        }
     })
 
     it('keeps duplicated titles within the cap without splitting the last kept word', () => {

@@ -2,6 +2,7 @@ import { bestEffort, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { automationModel } from '../agents/availability.js'
 import { listAgentIdsOnDisk } from '../agents/loader.js'
 import { getAgent } from '../agents/registry.js'
+import { boxBrand } from '../brand/brand.js'
 import { deleteFiredOneOff, listSchedules, markFired, type Schedule } from '../schedules/loader.js'
 import { buildScheduledRunMessage } from '../schedules/message.js'
 import { fireScript } from '../schedules/script-run.js'
@@ -156,6 +157,8 @@ async function tick(): Promise<void> {
         // letting fireSchedule throw keeps the tick from logging an error every 30 seconds.
         const agent = await getAgent(agentId).catch(() => null)
         if (!agent?.config.enabled) continue
+        // An organization's machine has no Chief of Staff: what it scheduled before stays asleep.
+        if (agent.config.kind === 'foreman' && boxBrand().whiteLabel) continue
         void resumeDueRuns(agentId, startHeadlessRun, now).catch(err => logger.warn({ agent: agentId, err }, 'reading the paused runs failed'))
 
         let schedules: Schedule[]

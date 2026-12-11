@@ -9,13 +9,11 @@ import { ENABLED_OAUTH_PROVIDERS } from '@/lib/auth/oauth-providers'
 import { startOAuthSignIn } from '@/lib/auth/oauth-sign-in'
 import { dropWebPush } from '@/lib/notifications/web-push'
 import { createClient } from '@/supabase/client'
-import { DESKTOP_APP_COOKIE, DESKTOP_AUTH_CALLBACK_HOST, DESKTOP_AUTH_CALLBACK_PATH, desktopShellScheme, type DesktopShellChannel, type DesktopSignInProvider } from '@rerun/contracts'
+import { DESKTOP_APP_COOKIE, DESKTOP_AUTH_CALLBACK_HOST, DESKTOP_SHELL_APP_NAMES, DESKTOP_AUTH_CALLBACK_PATH, desktopShellScheme, type DesktopShellChannel, type DesktopSignInProvider } from '@rerun/contracts'
 import { Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { approveDesktopSignIn } from './actions'
-
-const APP_NAMES: Record<DesktopShellChannel, string> = { stable: 'Rerun', staging: 'Rerun Staging', dev: 'Rerun Dev' }
 
 type Props = { challenge: string; state: string; channel: DesktopShellChannel; provider: DesktopSignInProvider | null; account: string | null }
 
@@ -40,7 +38,7 @@ export function DesktopHandoff({ challenge, state, channel, provider, account }:
     const [code, setCode] = useState<string | null>(null)
     const [switching, setSwitching] = useState(false)
     useSignInFirst(account !== null, provider)
-    const app = APP_NAMES[channel]
+    const app = DESKTOP_SHELL_APP_NAMES[channel]
 
     if (account === null) {
         return (

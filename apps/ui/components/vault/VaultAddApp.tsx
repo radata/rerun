@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ScrollFade } from '@rerun/ui/primitives'
 import type { VaultListing } from '@rerun/contracts'
@@ -17,6 +17,7 @@ import { PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
+import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
 import { ChevronRightIcon, SearchIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { Segmented } from '@/components/ui/segmented'
@@ -28,6 +29,9 @@ import { VaultAddMcp, VaultAddSecret } from './VaultAddOther'
 export type VaultAddKind = 'app' | 'mcp' | 'secret'
 
 const SEARCH_DELAY_MS = 250
+// The catalog is read whole, but drawn a page at a time: its few hundred rows mounted at once froze
+// the page on modest machines (RER-1004).
+const CATALOG_PAGE = 60
 
 // Adding an app to the Vault: pick it in the catalog, then sign in or type its key once. Who uses it is
 // picked next, on the entry itself.
@@ -77,8 +81,23 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
     const [apps, setApps] = useState<VaultCatalogApp[] | null>(null)
     const [error, setError] = useState<string | null>(null)
     const [filters, setFilters] = useState(NO_CATALOG_FILTERS)
+    const [limit, setLimit] = useState(CATALOG_PAGE)
     const premiumOffered = usePremiumFilterOffered()
     const shown = apps && apps.filter(app => passesCatalogFilters(filters, { thirdParty: app.thirdParty, premium: !!app.paidApp }))
+    const scrollRef = useRef<HTMLDivElement | null>(null)
+    const sentinelRef = useRef<HTMLDivElement | null>(null)
+    const loadMore = useCallback(() => setLimit(drawn => drawn + CATALOG_PAGE), [])
+    useLoadMoreOnScroll({ sentinelRef, rootRef: scrollRef, enabled: !error && !!shown && limit < shown.length, loaded: limit, loadMore })
+
+    function search(next: string) {
+        setQuery(next)
+        setLimit(CATALOG_PAGE)
+    }
+
+    function filter(next: typeof filters) {
+        setFilters(next)
+        setLimit(CATALOG_PAGE)
+    }
 
     useEffect(() => {
         let cancelled = false
@@ -102,14 +121,14 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
     return (
         <div className="flex min-h-0 flex-1 flex-col">
             <div className="border-b p-3">
-                <CatalogSearchBar filters={filters} onFilters={setFilters} premium={premiumOffered}>
+                <CatalogSearchBar filters={filters} onFilters={filter} premium={premiumOffered}>
                     <div className="relative">
                         <SearchIcon className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                        <Input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder={t('addPage.search')} className="ps-8" aria-label={t('addPage.search')} />
+                        <Input autoFocus value={query} onChange={e => search(e.target.value)} placeholder={t('addPage.search')} className="ps-8" aria-label={t('addPage.search')} />
                     </div>
                 </CatalogSearchBar>
             </div>
-            <ScrollFade className="min-h-0 flex-1 p-3">
+            <ScrollFade scrollRef={scrollRef} className="min-h-0 flex-1 p-3">
                 <div className="space-y-1.5">
                     {error ? (
                         <p className="py-6 text-center text-sm text-muted-foreground">{error}</p>
@@ -130,16 +149,19 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
                             <p className="py-6 text-center text-sm text-muted-foreground">{t('noMatch')}</p>
                         )
                     ) : (
-                        shown.map(app => (
-                            <PanelRow
-                                key={app.slug}
-                                onClick={() => onPick(app)}
-                                leading={<Icon {...serviceIconProps(app.icon, app.category)} size="sm" />}
-                                title={<CatalogAppTitle name={app.name} thirdParty={app.thirdParty} premium={!!app.paidApp} />}
-                                description={app.summary}
-                                actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
-                            />
-                        ))
+                        <>
+                            {shown.slice(0, limit).map(app => (
+                                <PanelRow
+                                    key={app.slug}
+                                    onClick={() => onPick(app)}
+                                    leading={<Icon {...serviceIconProps(app.icon, app.category)} size="sm" />}
+                                    title={<CatalogAppTitle name={app.name} thirdParty={app.thirdParty} premium={!!app.paidApp} />}
+                                    description={app.summary}
+                                    actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
+                                />
+                            ))}
+                            <div ref={sentinelRef} className="h-px" />
+                        </>
                     )}
                 </div>
             </ScrollFade>

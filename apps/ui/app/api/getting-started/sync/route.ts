@@ -16,7 +16,6 @@ export async function POST(): Promise<Response> {
     } catch {
         return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
-    if (ctx.workspace.is_sandbox) return Response.json({ visible: false })
 
     const workspaceId = ctx.workspace.id
     await reportGettingStartedSteps(ctx.supabase, workspaceId)

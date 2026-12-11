@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "Gratuit",
-        "monthly": "{amount}/lună",
-        "useForFree": "Folosiți gratuit",
-        "hire": "{count, plural, one {Angajați acest coworker · {price}} few {Angajați acești # coworkeri · {price}} other {Angajați acești # de coworkeri · {price}}}",
-        "hireCard": "Angajați · {price}"
+        "useForFree": "Folosiți gratuit"
     },
     "categories": {
         "agencies": "Agenții",

@@ -9,7 +9,7 @@ import type { SessionTab } from '@/hooks/useSessionTabs'
 // General and the conversation on screen, where a coworker's keeps every thread opened.
 
 type TabsProps = { tabs: SessionTab[]; activeIndex: number; onSelect: (index: number) => void; onClose: (index: number) => void; onCreate: () => void }
-const bar = vi.hoisted(() => ({ props: null as TabsProps | null, workspaceId: 1 }))
+const bar = vi.hoisted(() => ({ props: null as TabsProps | null, workspaceId: 1, generalId: null as string | null }))
 
 vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({
     OpenChatsTabs: (props: TabsProps) => {
@@ -36,7 +36,7 @@ function Harness() {
     const blankDraft = draftId === sessionId && !written.has(sessionId)
     const store = useForemanStore.getState()
     const conversations = useForemanTabs({ sessionId, inThread, draftId, blankDraft, threadOpenRequest: 0, threads: [], untitled: 'untitled', hasThreads: true, onScreen: false, onShowGeneral: store.showGeneral, onOpenThread: store.openThread })
-    return createElement(ForemanTopBar, { conversations, onNewTask: () => !blankDraft && store.newChat() })
+    return createElement(ForemanTopBar, { conversations, generalId: bar.generalId, onNewTask: () => !blankDraft && store.newChat() })
 }
 
 let container: HTMLDivElement
@@ -56,6 +56,7 @@ beforeEach(() => {
     localStorage.clear()
     written.clear()
     bar.workspaceId = 1
+    bar.generalId = null
     useForemanStore.getState().reset()
     useForemanStore.getState().setSurface('engine')
     useForemanStore.getState().setGeneral('general')
@@ -71,6 +72,14 @@ afterEach(() => {
 })
 
 describe('the Chief of Staff tabs', () => {
+    // RER-927: its General tab never learns its row, which the mark of a result not opened yet reads.
+    it("gives General's tab the row the list read", () => {
+        expect(bar.props!.tabs[0].id).toBeNull()
+        bar.generalId = 'general-row'
+        render()
+        expect(bar.props!.tabs[0].id).toBe('general-row')
+    })
+
     it('keeps the thread on screen when + opens another one', () => {
         press(props => props.onCreate())
         const first = active()

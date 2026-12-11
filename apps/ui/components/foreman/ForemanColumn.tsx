@@ -1,11 +1,8 @@
 'use client'
 
 import { type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FOREMAN_AGENT_ID, MAX_UPLOAD_FILE_BYTES, type TableCard } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type TableCard } from '@rerun/contracts'
 import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
-import { readFileAction } from '@/app/api/_actions/file.actions'
-import { readWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actions'
-import { foremanCoworkerAction, foremanEngineFilesAction, readForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
 import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
 import { MessageFeedbackDialog } from '@/components/chat/MessageFeedbackDialog'
@@ -21,12 +18,12 @@ import { ForemanCard } from '@/components/foreman/ForemanCard'
 import { ForemanDetails } from '@/components/foreman/ForemanDetails'
 import { DetailsColumn } from '@/components/workspace-view/DetailsColumn'
 import { DetailsToggle } from '@/components/workspace-view/DetailsToggle'
-import { useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
+import { useDetailsColumn, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { ForemanComposerSlot } from '@/components/foreman/ForemanComposerSlot'
 import { ForemanDockResizeHandle } from '@/components/foreman/ForemanDockResizeHandle'
 import { ForemanResizeHandle } from '@/components/foreman/ForemanResizeHandle'
 import { ForemanRoutines } from '@/components/foreman/ForemanRoutines'
-import { useForemanThreads } from '@/components/foreman/useForemanThreads'
+import { useForemanGeneralWindow, useForemanThreadOnScreen, useForemanThreads } from '@/components/foreman/useForemanThreads'
 import { threadStateOf } from '@/components/agent/sheet/ThreadBranch'
 import { FLOAT_CORNER_CLASSES, FLOAT_SIZE_CLASSES, floatSizeStyle } from '@/components/foreman/placement-classes'
 import { useForemanDrag } from '@/components/foreman/useForemanDrag'
@@ -35,6 +32,8 @@ import { useForemanDockFeed } from '@/components/foreman/useForemanDockFeed'
 import { useForemanSurface } from '@/components/foreman/useForemanSurface'
 import { useForemanSheetHeight } from '@/components/foreman/useForemanSheetHeight'
 import { useForemanSheetResize } from '@/components/foreman/useForemanSheetResize'
+import { useForemanFiles } from '@/components/foreman/useForemanFiles'
+import { useBoardCoverWhileMoving } from '@/components/foreman/useBoardCoverWhileMoving'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
@@ -46,13 +45,11 @@ import type { MessageAction } from '@/lib/chat/message-actions'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
 import { keepsComposer } from '@/lib/foreman/pending-widget'
-import { agentFileRawUrl, foremanFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
 import { type ForemanPlacement, dockedForemanSide } from '@/lib/foreman-layout'
 import { browserPermission } from '@/lib/notifications/browser'
 import { useHoldAppBoot } from '@/stores/app-boot.store'
-import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useBoardStore } from '@/stores/board.store'
-import { selectForemanInThread, useForemanStore } from '@/stores/foreman.store'
+import { selectForemanInThread, showForemanCardScreen, useForemanStore } from '@/stores/foreman.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
@@ -61,8 +58,6 @@ import { useForemanName } from '@/hooks/useForemanName'
 import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-
-const TRANSITION_MS = 300
 
 const FOREMAN_MESSAGE_ACTIONS = ['copy', 'delete'] as const satisfies readonly MessageAction[]
 const NO_REPLAY = () => {}
@@ -79,7 +74,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // A send the engine refused because the thread still holds a run is given back: a queued message
     // goes back to waiting, it left on its own and will leave on its own again; a typed one goes back to
     // the composer the user is still looking at.
-    const { messages, setMessages, readHistory, applyHistory, clearError, older, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
+    const { messages, setMessages, readHistory, applyHistory, clearError, messageFeed, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
+        simpleView: pinned,
         onRefused: ({ text, queued: wasQueued }) => {
             if (wasQueued) enqueueMessage(text, null, { front: true })
             else composerRef.current?.restore(text)
@@ -103,10 +99,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const openCardSkill = useCallback(
         (slug: string) => {
             useBoardStore.setState({ agentSkillFocus: { agentId: FOREMAN_AGENT_ID, slug } })
-            const store = useForemanStore.getState()
-            store.setCardScreen('skills')
-            if (pinned) useSimpleDetailsStore.getState().setWanted(true)
-            else store.setTab('routines')
+            showForemanCardScreen('skills', pinned)
         },
         [pinned]
     )
@@ -116,10 +109,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         (card: TableCard) => {
             if (card.scope === 'shared') return useWorkspaceSettingsStore.getState().openKnowledgeBase('database', card.table, card.view)
             useBoardStore.setState({ agentDataFocus: { agentId: FOREMAN_AGENT_ID, table: card.table, view: card.view } })
-            const store = useForemanStore.getState()
-            store.setCardScreen('data')
-            if (pinned) useSimpleDetailsStore.getState().setWanted(true)
-            else store.setTab('routines')
+            showForemanCardScreen('data', pinned)
         },
         [pinned]
     )
@@ -165,7 +155,9 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const tThreads = useTranslations('foreman.threads')
     const surface = useForemanStore(state => state.surface)
     const hasThreads = surface === 'engine'
-    const { threads, entries: threadEntries, archived: archivedThreadEntries, general: foremanGeneral, refresh: refreshThreads } = useForemanThreads(open === true && hasThreads)
+    const { threads, archived: archivedThreadEntries, general: foremanGeneral, refresh: refreshThreads } = useForemanThreads(open === true && hasThreads)
+    const generalWindow = useForemanGeneralWindow(messages, messageFeed, { enabled: open === true && hasThreads, onGeneral: !inThread })
+    useForemanThreadOnScreen(inThread ? sessionId : null)
     // A new id for General: its chat starts empty, and the next message opens a new one on the server.
     const startGeneralOver = useCallback(() => useForemanStore.getState().startGeneralOver(), [])
     const threadWaiting = useMemo(() => threads.some(thread => threadStateOf(thread.status) === 'needs'), [threads])
@@ -195,10 +187,12 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const tChat = useTranslations('chat.agentChat')
     const foremanName = useForemanName()
     const tDetails = useTranslations('workspaceView.details')
-    const detailsShown = useDetailsOpen() && pinned && open === true
-    // Mounted the first time it opens, then kept: opening it again only slides it in.
-    const [details, setDetails] = useState({ mounted: false, slideIn: false })
-    if (detailsShown && !details.mounted) setDetails({ mounted: true, slideIn: restoreDone })
+    const detailsWanted = useDetailsOpen()
+    const detailsShown = detailsWanted && pinned && open === true
+    const details = useDetailsColumn(open === true, detailsWanted, detailsShown)
+    // `restoreDone` drops again while each conversation is read: only the first restore holds the slide back.
+    const [restoredOnce, setRestoredOnce] = useState(restoreDone)
+    if (restoreDone && !restoredOnce) setRestoredOnce(true)
     const framedPlaceholder = pinned && threadOnScreen && threadOnScreen.title !== tThreads('untitled') ? tAgent('replyPlaceholder', { title: threadOnScreen.title }) : undefined
 
     const askNotificationPermission = useNotificationsStore(state => state.askPermission)
@@ -338,31 +332,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         [queuedItems, stopping, activeRunId, enqueueMessage, sendQueuedNow, removeQueued, clearQueued]
     )
 
-    // The Foreman's files do not live on a Box: thumbnails, the lightbox and voice playback go
-    // through the hub's bucket, under this conversation's key.
-    // On the engine they live in the foreman's own workspace there, once the engine can take them.
-    const [filesOnEngine, setFilesOnEngine] = useState(false)
-    useEffect(() => {
-        if (!open || surface !== 'engine') return
-        let cancelled = false
-        void foremanEngineFilesAction().then(supported => {
-            if (!cancelled) setFilesOnEngine(supported)
-        })
-        void foremanCoworkerAction().then(capabilities => {
-            if (!cancelled) useForemanStore.getState().setCardCapabilities(capabilities)
-        })
-        return () => {
-            cancelled = true
-        }
-    }, [open, surface])
-    const engineFiles = filesOnEngine
-    const rawUrlFor = useCallback((path: string) => (engineFiles ? agentFileRawUrl(FOREMAN_AGENT_ID, path) : foremanFileRawUrl(sessionId, path)), [engineFiles, sessionId])
-    const readFile = useCallback((path: string) => (engineFiles ? readFileAction(FOREMAN_AGENT_ID, path) : readForemanFileAction(sessionId, path)), [engineFiles, sessionId])
-    const sharedFiles = useMemo(() => (engineFiles ? { rawUrlFor: sharedFileRawUrl, readFile: readWorkspaceFileAction } : undefined), [engineFiles])
-    // A file joined to an engine question has to land where the foreman's tools can open it, which is
-    // its own workspace on the Box. Until the engine can take them, the question carries no paperclip.
-    const answerAttachments = useMemo(() => (engineFiles ? { target: { kind: 'agent', agentId: FOREMAN_AGENT_ID } as const, maxFileSize: MAX_UPLOAD_FILE_BYTES } : null), [engineFiles])
-
+    const { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments } = useForemanFiles({ open, sessionId })
     const stopTask = useMemo(() => (activeRunId ? (taskId: string) => void cancelSubRunAction(FOREMAN_AGENT_ID, activeRunId, taskId) : undefined), [activeRunId])
 
     const feedback = useMessageFeedback(sessionId, 'foreman')
@@ -406,6 +376,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const [slotEl, setSlotEl] = useState<HTMLDivElement | null>(null)
     useForemanSheetHeight({ panelRef, stackEl, slotEl })
     const { onPointerDown: onSheetPointerDown, toggleDetent } = useForemanSheetResize({ panelRef })
+    useBoardCoverWhileMoving(dockedSide, dragging)
     const handleHeaderPointerDown = useCallback(
         (event: PointerEvent<HTMLElement>) => {
             onSheetPointerDown(event)
@@ -414,34 +385,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         [onSheetPointerDown, onHeaderPointerDown, pinned]
     )
 
-    // Resizing the grid track resizes the board's GPU layer on every frame: freeze it for the
-    // transition, through the channel that already pauses the board under a dialog. Not at mount,
-    // otherwise the landing of the tiles on the board's first render would be frozen. Opening or
-    // closing the floating window touches no track: nothing to freeze there.
-    const mounted = useRef(false)
-    useEffect(() => {
-        if (!mounted.current) {
-            mounted.current = true
-            return
-        }
-        let released = false
-        const release = useBoardCoverStore.getState().cover()
-        const releaseOnce = () => {
-            if (released) return
-            released = true
-            release()
-        }
-        const timer = setTimeout(releaseOnce, TRANSITION_MS + 20)
-        return () => {
-            clearTimeout(timer)
-            releaseOnce()
-        }
-    }, [dockedSide])
-
-    useEffect(() => {
-        if (!dragging) return
-        return useBoardCoverStore.getState().cover()
-    }, [dragging])
+    // The same list of conversations in the top bar of the Simple view and in the header of the column.
+    const history = (inBar: boolean) => hasThreads && <ForemanHistory inBar={inBar} open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onGeneralCleared={startGeneralOver} />
 
     return (
         // `inert` rather than `hidden`: the folded column keeps its scroll position, it only has to
@@ -511,10 +456,11 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     {pinned ? (
                         <ForemanTopBar
                             conversations={conversations}
+                            generalId={foremanGeneral?.id ?? null}
                             onNewTask={startNewChat}
                             active={open === true}
                             start={<DetailsToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} />}
-                            history={hasThreads && <ForemanHistory inBar open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} archived={archivedThreadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onGeneralCleared={startGeneralOver} />}
+                            history={history(true)}
                         />
                     ) : (
                         <ForemanHeader
@@ -524,7 +470,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             onNewChat={startNewChat}
                             thread={threadOnScreen}
                             onBackToGeneral={backToGeneral}
-                            history={hasThreads && <ForemanHistory open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} archived={archivedThreadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onGeneralCleared={startGeneralOver} />}
+                            history={history(false)}
                         />
                     )}
                     {/* Hidden rather than unmounted off the Assistant tab: a round trip to
@@ -536,7 +482,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             <ForemanChatLayer
                                 orbPaused={!open}
                                 messages={messages}
-                                older={older}
+                                older={generalWindow.edge}
+                                windowStart={generalWindow.windowStart}
                                 streaming={busy}
                                 runHeld={activeRunId !== null}
                                 restored={restoreDone}
@@ -557,7 +504,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 rawUrlFor={rawUrlFor}
                                 readFile={readFile}
                                 sharedFiles={sharedFiles}
-                                threads={inThread || !hasThreads ? undefined : threads}
+                                threads={generalWindow.threads}
                                 onOpenThread={openThread}
                                 underCrumb={inThread}
                                 framed={pinned}
@@ -602,7 +549,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     )}
                 </div>
                 {pinned && details.mounted && (
-                    <DetailsColumn label={tDetails('label', { name: tView('name', foremanName) })} open={detailsShown} slideIn={details.slideIn} onClose={() => useSimpleDetailsStore.getState().setWanted(false)}>
+                    <DetailsColumn label={tDetails('label', { name: tView('name', foremanName) })} open={detailsShown} slideIn={restoredOnce && details.slides} onClose={() => useSimpleDetailsStore.getState().setWanted(false)}>
                         <ForemanDetails shown={detailsShown} onClose={() => useSimpleDetailsStore.getState().setWanted(false)} />
                     </DetailsColumn>
                 )}

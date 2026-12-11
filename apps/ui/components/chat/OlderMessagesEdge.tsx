@@ -6,6 +6,7 @@ import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import { SkeletonChat } from '@/components/ui/skeleton'
 import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
+import { useScrollUpGesture } from '@/hooks/useScrollUpGesture'
 
 type OlderMessagesEdgeProps = {
     // The element the conversation scrolls in.
@@ -31,12 +32,17 @@ export function OlderMessagesEdge({ rootRef, olderLeft, loading, failed, loaded,
     const fromBottom = useRef<number | null>(null)
     const loadedAtStart = useRef(loaded)
 
+    // Nothing above is read until the person moves up: a chat that opens shows its top for a moment,
+    // before it settles at the bottom. A conversation too short to scroll has nothing to move, so it
+    // reads on.
+    const movedUp = useScrollUpGesture(rootRef, olderLeft)
     const load = useCallback(() => {
         const root = rootRef.current
+        if (!movedUp && root && root.scrollHeight > root.clientHeight) return
         fromBottom.current = root ? root.scrollHeight - root.scrollTop : null
         loadedAtStart.current = loaded
         onLoad()
-    }, [rootRef, onLoad, loaded])
+    }, [rootRef, onLoad, loaded, movedUp])
     useLoadMoreOnScroll({ sentinelRef, rootRef, enabled: olderLeft && !loading && !failed, loaded, loadMore: load })
 
     // The end of the read and the turns it brought can land on two renders, in either order (a chat

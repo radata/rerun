@@ -761,5 +761,11 @@
         },
         "captureGone": "De opname wordt niet meer bewaard",
         "captureAlt": "Het venster dat de coworker zag"
+    },
+    "audio": {
+        "play": "{name} afspelen",
+        "pause": "{name} pauzeren",
+        "seek": "Spoelen in {name}",
+        "download": "{name} downloaden"
     }
 }

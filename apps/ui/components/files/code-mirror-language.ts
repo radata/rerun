@@ -1,6 +1,6 @@
 import type { LanguageSupport } from '@codemirror/language'
 
-import { fileExtension } from '@/lib/files/preview'
+import { fileExtension } from '@rerun/contracts'
 
 // Each grammar is its own chunk, pulled only when a file of that kind is opened. A workspace holds
 // mostly markdown, json and scripts; anything else opens without highlighting rather than dragging

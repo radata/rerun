@@ -13,7 +13,8 @@ import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { createClient } from '@/supabase/client'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { AGENT_KIND_POLICY, FOREMAN_AGENT_ID, hasChiefOfStaff } from '@rerun/contracts'
+import { useBrand } from '@/components/brand/BrandProvider'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -53,7 +54,8 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
     // Every agent of the workspace answers to `call_agent`, whichever Box it sits in. Its own Box
     // opens the list, and only the others carry a Box name, so a single-Box workspace sees none.
     // The Chief of Staff answers too, under its fixed id: the engine does not know the name the
-    // workspace gave it, so the mention is `@foreman`.
+    // workspace gave it, so the mention is `@foreman`. An organization's workspace has none.
+    const chiefOfStaff = hasChiefOfStaff(useBrand())
     const mentionAgents = useMemo<MentionAgent[]>(() => {
         const self = boardAgents.find(a => a.id === agentId)
         if (!self) return []
@@ -68,8 +70,8 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
         const coworkers = boardAgents
             .filter(a => a.id !== agentId && !a.disabledAt)
             .map(a => ({ id: a.id, name: a.name, handle: a.handle, hint: a.spaceId === self.spaceId ? undefined : (boxNames.get(a.spaceId) ?? undefined), preferred: a.spaceId === self.spaceId }))
-        return [foreman, ...coworkers]
-    }, [boardAgents, spaces, agentId, tForeman, foremanName])
+        return chiefOfStaff ? [foreman, ...coworkers] : coworkers
+    }, [boardAgents, spaces, agentId, tForeman, foremanName, chiefOfStaff])
 
     const mentionSkills = useAgentSkillSummaries(agentId)
 

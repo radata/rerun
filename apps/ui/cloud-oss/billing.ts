@@ -7,7 +7,7 @@ export { PLAN_CURRENCY, TRIAL_ACTIVE_AGENTS, basePriceCents, type AddonKey } fro
 
 export const BILLING_ENABLED = false
 
-type WorkspacePlan = { subscription_status: string | null; is_sandbox: boolean }
+type WorkspacePlan = { subscription_status: string | null }
 
 export const isSubscriptionEntitled = (_status: string | null | undefined): boolean => true
 export const isMachineEntitled = (_status: string | null | undefined): boolean => true
@@ -50,5 +50,5 @@ export const TRIAL_CARD_PROPERTY = 'ab_trial_card'
 export const trialArm = (_workspaceId: number): 'card' | 'cardless' => 'cardless'
 
 export type TrialOffer = 'cardless' | 'card_trial' | 'paid'
-export const trialOffer = (_workspace: { id: number; trial_ends_at: string | null; is_sandbox: boolean } | null | undefined): TrialOffer => 'paid'
+export const trialOffer = (_workspace: { id: number; trial_ends_at: string | null } | null | undefined): TrialOffer => 'paid'
 export const trialOfferLine = (_offer: TrialOffer, _t: TrialCopy, _locale: string, _now?: Date): string => ''

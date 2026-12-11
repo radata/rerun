@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Rewind-ul dumneavoastră {year}",
+        "close": "Închideți",
+        "previous": "Înapoi",
+        "next": "Înainte",
+        "soundOn": "Porniți muzica",
+        "soundOff": "Opriți muzica"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Un an cu {workspace}",
+        "firstDays": "Primele dumneavoastră {days, plural, one {# zi} few {# zile} other {# de zile}} cu {maker}",
+        "team": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} în echipă"
+    },
+    "hours": {
+        "kicker": "Timp lucrat",
+        "unit": "ore",
+        "weeks": "Echivalentul a {weeks, plural, one {# săptămână} few {# săptămâni} other {# de săptămâni}} de lucru cu normă întreagă.",
+        "people": "Echivalentul a {people} oameni care lucrează cu normă întreagă, tot anul.",
+        "runs": "În {runs} rulări.",
+        "legend": "O siluetă este o persoană care lucrează cu normă întreagă un an"
+    },
+    "night": {
+        "kicker": "În timp ce dormeați",
+        "unit": "rulări între 23:00 și 07:00",
+        "share": "{percent}% din tot ce a făcut echipa dumneavoastră.",
+        "midnight": "00:00",
+        "noon": "12:00"
+    },
+    "mvp": {
+        "kicker": "Coworkerul anului",
+        "runs": "{runs} rulări · {hours} ore",
+        "busiest": "Cea mai aglomerată zi: {date}, {runs} rulări",
+        "rest": "Restul echipei"
+    },
+    "marathon": {
+        "kicker": "Maratonul",
+        "lead": "{coworker} a petrecut",
+        "on": "pe o singură sarcină"
+    },
+    "apps": {
+        "kicker": "Aplicațiile dumneavoastră",
+        "title": "{app} a fost folosită de {calls} ori",
+        "calls": "{calls} apeluri"
+    },
+    "reading": {
+        "kicker": "Citit și scris",
+        "pages": "pagini web citite",
+        "words": "cuvinte scrise",
+        "books": "Cât {books, plural, one {# exemplar} few {# exemplare} other {# de exemplare}} din Război și pace.",
+        "files": "{files} fișiere livrate"
+    },
+    "memory": {
+        "kicker": "Ce își amintesc cel mai bine",
+        "recalls": "Amintit de {recalls} ori de {coworker}"
+    },
+    "persona": {
+        "kicker": "Echipa dumneavoastră este",
+        "top": "Top {percent}% dintre spațiile de lucru {maker}",
+        "night-shift": {
+            "title": "Tura de noapte",
+            "line": "Cea mai mare parte a muncii se face cât luminile sunt stinse."
+        },
+        "lead-machine": {
+            "title": "Mașina de lead-uri",
+            "line": "Prospecți la intrare, pipeline la ieșire, în fiecare zi."
+        },
+        "conductor": {
+            "title": "Dirijorul",
+            "line": "Coworkeri care își predau munca unii altora, ca într-o orchestră."
+        },
+        "researcher": {
+            "title": "Cercetătorul",
+            "line": "A citit totul, apoi a scris totul."
+        }
+    },
+    "share": {
+        "kicker": "Distribuiți Rewind-ul",
+        "download": "Descărcați",
+        "copyLink": "Copiați linkul",
+        "share": "Distribuiți",
+        "hours": "ore lucrate",
+        "runs": "rulări",
+        "mvp": "Coworkerul anului",
+        "apps": "Aplicații de top",
+        "made": "Făcut cu {maker}",
+        "shareTitle": "Rewind-ul nostru {year}",
+        "copied": "Link copiat",
+        "copyFailed": "Linkul nu a putut fi copiat.",
+        "shareFailed": "Linkul nu a putut fi actualizat. Încercați din nou.",
+        "downloadFailed": "Cardul nu a putut fi creat. Încercați din nou.",
+        "stopSharing": "Opriți distribuirea",
+        "stopped": "Linkul public este dezactivat",
+        "publicTitle": "Faceți Rewind-ul public?",
+        "publicDescription": "Oricine are linkul vede povestea anului dumneavoastră: ore, rulări, coworkeri și aplicații. Memoria anului rămâne privată. Puteți dezactiva linkul oricând.",
+        "publicConfirm": "Faceți public"
+    },
+    "corner": {
+        "title": "Rewind-ul dumneavoastră {year} este gata",
+        "dismiss": "Ascundeți",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year} al spațiului de lucru {workspace}",
+        "description": "{hours, plural, one {# oră lucrată} few {# ore lucrate} other {# de ore lucrate}} și {runs, plural, one {# rulare} few {# rulări} other {# de rulări}}, povestite ca o poveste."
+    }
+}

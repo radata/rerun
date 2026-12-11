@@ -1,28 +1,26 @@
 import type { Actor } from '@/app/api/_auth/access'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { compileService } from '@/lib/services/compiler'
-import { type ServiceManifest, autoInstallableMethod, isPaidApp, serviceManifestSchema } from '@/lib/services/manifest'
+import { type ServiceManifest, autoInstallableMethod, isPaidApp } from '@/lib/services/manifest'
 import { readRegistry } from '@/lib/services/registry'
 import type { ServiceChecklistItem } from '@/lib/services/types'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { type CoworkerLook, type PinnedModel } from '@rerun/contracts'
-import { selectSingle } from '@/supabase/supabase-helpers'
 import { createAgent } from './agent.service'
 import { modelPinOnMachine } from './agent-model.service'
 import { getSpaceConnection } from './space.service'
 import type { ServiceInstanceSeed } from '@/lib/services/instances'
-import { installService, markServiceNeedsConfig, toAuthMethodSummaries } from './services.service'
+import { installService, loadWorkspaceManifest, markServiceNeedsConfig, toAuthMethodSummaries } from './services.service'
 
 // Install each catalog service onto an agent. Services with required secrets can't be
 // auto-supplied, so they're marked needs_config and returned in the checklist for the user
 // to finish; the rest are compiled immediately. Unknown/disabled slugs are skipped.
 export async function installServiceSlugs(agentId: string, slugs: string[], actor?: Actor): Promise<ServiceChecklistItem[]> {
-    const supabase = createServiceRoleClient()
     const checklist: ServiceChecklistItem[] = []
+    const { workspaceId } = (await resolveAgentTarget(agentId, 'manage', actor)).conn
     for (const slug of slugs) {
-        const { data: svc } = await selectSingle(supabase, 'services', ['manifest', 'enabled'] as const, { slug })
-        if (!svc || !svc.enabled) continue
-        const manifest = serviceManifestSchema.parse(svc.manifest)
+        // An app the workspace's edition cannot connect is skipped like a disabled one.
+        const manifest = await loadWorkspaceManifest(slug, workspaceId)
+        if (!manifest) continue
         const declared = await declareService(agentId, manifest, actor)
         if (declared === 'needs_config') checklist.push({ slug: manifest.slug, name: manifest.name, authMethods: toAuthMethodSummaries(manifest) })
     }

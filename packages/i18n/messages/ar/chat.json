@@ -761,5 +761,11 @@
         },
         "captureGone": "لم تعد اللقطة محفوظة",
         "captureAlt": "النافذة التي رآها الزميل"
+    },
+    "audio": {
+        "play": "تشغيل {name}",
+        "pause": "إيقاف {name} مؤقتًا",
+        "seek": "التنقل في {name}",
+        "download": "تنزيل {name}"
     }
 }

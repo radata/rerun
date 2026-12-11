@@ -64,14 +64,13 @@ describe('sweepTrialSequence', () => {
         vi.mocked(pendingActionPhrase).mockResolvedValue('send a first message to 12 founders')
     })
 
-    it('reads the trials still running, sandboxes left out', async () => {
+    it('reads the trials still running', async () => {
         const db = database()
 
         await sweepTrialSequence(db.client, DAY_ZERO_EVENING)
 
         const filters = db.chainsOn('workspaces')[0].map(call => [call.method, ...call.args])
         expect(filters).toContainEqual(['eq', 'subscription_status', 'trialing'])
-        expect(filters).toContainEqual(['eq', 'is_sandbox', false])
         expect(filters).toContainEqual(['gt', 'trial_ends_at', DAY_ZERO_EVENING.toISOString()])
         expect(filters).toContainEqual(['not', 'trial_started_at', 'is', null])
     })

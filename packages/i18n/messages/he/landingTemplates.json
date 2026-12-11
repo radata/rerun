@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "חינם",
-        "monthly": "{amount}/חודש",
-        "useForFree": "להשתמש בחינם",
-        "hire": "{count, plural, one {לגייס את העמית הזה · {price}} two {לגייס את שני העמיתים האלה · {price}} other {לגייס את # העמיתים האלה · {price}}}",
-        "hireCard": "לגייס · {price}"
+        "useForFree": "להשתמש בחינם"
     },
     "categories": {
         "agencies": "סוכנויות",

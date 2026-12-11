@@ -11,7 +11,9 @@ import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { appOfService, onlyOfferedPaidApps } from '@/lib/apps/catalog'
 import type { AppSlug } from '@/lib/apps/types'
 import { agentConnections, heldAccountsSignedOut } from '@/lib/apps/connections'
-import { deleteConnectedAccount } from '@/lib/composio/client'
+import { deleteConnectedAccountOf } from '@/lib/composio/project'
+import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
+import { hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
 import { staleAccountLabel } from '@/lib/composio/connected-account'
 import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { deleteConnectorToken } from '@/lib/vault/tokens'
@@ -85,6 +87,14 @@ export async function loadManifest(slugOrKey: string): Promise<ServiceManifest |
     return serviceManifestSchema.parse(data.manifest)
 }
 
+// The manifest as a workspace may use it: only the ways of connecting its edition offers, none at all
+// for an app it cannot connect.
+export async function loadWorkspaceManifest(slugOrKey: string, workspaceId: number | undefined): Promise<ServiceManifest | null> {
+    const manifest = await loadManifest(slugOrKey)
+    if (!manifest || workspaceId === undefined) return manifest
+    return manifestForEdition(manifest, await workspaceEdition(workspaceId))
+}
+
 // Client-safe view of a service's auth methods (never leaks mcpServers/envKeys).
 export function toAuthMethodSummaries(manifest: ServiceManifest): AuthMethodSummary[] {
     return manifest.authMethods.map(m => ({
@@ -142,8 +152,11 @@ const CONNECTED_SETUP: ReturnType<typeof predictInstall> = { outcome: 'active', 
 
 type CatalogRow = { slug: string; name: string; category: string; summary: string; icon: string | null; manifest: unknown; verified?: boolean }
 
-function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus>, similarity?: number): ServiceSearchResult {
-    const manifest = serviceManifestSchema.parse(s.manifest)
+// `edition`: the ways of connecting the workspace is offered, so a method of the other edition never
+// shows in what the result says about connecting.
+function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus>, edition: Edition, similarity?: number): ServiceSearchResult {
+    const full = serviceManifestSchema.parse(s.manifest)
+    const manifest = manifestForEdition(full, edition) ?? full
     const status = installed.get(s.slug) ?? null
     // A prediction of what an install would ask for, read next to a working connection, made a
     // coworker doubt it (RER-575).
@@ -172,15 +185,16 @@ function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus
 // service surfaces even with no shared keywords. Falls back to substring matching when
 // there's no query or no embedding key configured — nothing breaks before the backfill.
 export async function searchServices(agentId: string, query?: string, category?: string, actor?: Actor): Promise<{ results: ServiceSearchResult[] }> {
-    const [installed, { offered }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
-    const results = await searchCatalog(installed, query, category)
-    return { results: onlyOfferedPaidApps(results, offered) }
+    const [installed, { offered, workspaceId }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
+    const results = await searchCatalog(installed, await editionOf(workspaceId), query, category)
+    return { results: await onlyServedInWorkspace(onlyOfferedPaidApps(results, offered), workspaceId) }
 }
 
 // The whole catalog, a page at a time, each app marked as the coworker holds it.
 export async function browseServices(agentId: string, page: { category?: string; offset?: number; limit?: number }, actor?: Actor): Promise<{ results: ServiceSearchResult[] }> {
-    const [installed, { offered }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
-    return { results: onlyOfferedPaidApps(await listCatalogServices(page, installed), offered) }
+    const [installed, { offered, workspaceId }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
+    const [except, edition] = await Promise.all([hiddenSlugsOf(workspaceId), editionOf(workspaceId)])
+    return { results: onlyOfferedPaidApps(await listCatalogServices({ ...page, except, edition }, installed), offered) }
 }
 
 // The row a paid app's account is bound to (app_connection_agents): a coworker's own, and the Chief
@@ -194,11 +208,16 @@ async function appHolderOf(agentId: string, actor?: Actor): Promise<{ id: string
     return data
 }
 
-async function paidAppsOfferedTo(agentId: string, actor?: Actor): Promise<{ offered: AppSlug[]; workspace: { plan: string | null } | null }> {
+// No workspace (an agent out of reach): the classic cloud's view, which the sign-in itself narrows.
+async function editionOf(workspaceId: number | undefined): Promise<Edition> {
+    return workspaceId === undefined ? 'classic' : workspaceEdition(workspaceId)
+}
+
+async function paidAppsOfferedTo(agentId: string, actor?: Actor): Promise<{ offered: AppSlug[]; workspace: { plan: string | null } | null; workspaceId: number | undefined }> {
     const agent = await appHolderOf(agentId, actor)
     const supabase = createServiceRoleClient()
     const workspace = agent ? (await selectMaybeSingle(supabase, 'workspaces', ['id', 'plan'] as const, { id: agent.workspace_id })).data : null
-    return { offered: await paidAppsOffered(supabase, workspace), workspace }
+    return { offered: await paidAppsOffered(supabase, workspace), workspace, workspaceId: agent?.workspace_id }
 }
 
 // Vector shortlist shared by search and use-case suggestion: embed the query, let pgvector
@@ -275,23 +294,23 @@ async function literalMatches(
 // first and bypass the re-rank gate (they are exactly what the user typed), then the semantic
 // results fill in, deduped by slug. The `installed` map is the only per-agent input — pass an
 // empty map for the agent-less catalog browse.
-async function searchCatalog(installed: Map<string, AgentServiceStatus>, query?: string, category?: string): Promise<ServiceSearchResult[]> {
+async function searchCatalog(installed: Map<string, AgentServiceStatus>, edition: Edition, query?: string, category?: string): Promise<ServiceSearchResult[]> {
     const supabase = createServiceRoleClient()
     const q = (query ?? '').trim()
 
     if (!q) {
         const { rows } = await shortlistCandidates(supabase, q, category, CANDIDATE_COUNT)
-        return rows.map(s => toSearchResult(s, installed))
+        return rows.map(s => toSearchResult(s, installed, edition))
     }
 
     const [literal, semantic] = await Promise.all([
         literalMatches(supabase, q, category, LITERAL_MATCH_LIMIT),
-        semanticCatalog(supabase, installed, q, category),
+        semanticCatalog(supabase, installed, edition, q, category),
     ])
 
     const seen = new Set<string>()
     const merged: ServiceSearchResult[] = []
-    for (const s of literal.map(r => toSearchResult(r, installed))) {
+    for (const s of literal.map(r => toSearchResult(r, installed, edition))) {
         if (seen.has(s.slug)) continue
         seen.add(s.slug)
         merged.push(s)
@@ -309,6 +328,7 @@ async function searchCatalog(installed: Map<string, AgentServiceStatus>, query?:
 async function semanticCatalog(
     supabase: ReturnType<typeof createServiceRoleClient>,
     installed: Map<string, AgentServiceStatus>,
+    edition: Edition,
     q: string,
     category: string | undefined,
 ): Promise<ServiceSearchResult[]> {
@@ -322,35 +342,36 @@ async function semanticCatalog(
             // which case the semantic half is empty and only literal matches remain.
             const ranked = await rerankRelevant(q, vrows.map(r => ({ slug: r.slug, name: r.name, summary: r.summary })))
             const ordered = ranked.map(slug => bySlug.get(slug)).filter((r): r is CatalogRow & { similarity: number } => Boolean(r))
-            return ordered.map(s => toSearchResult(s, installed, s.similarity))
+            return ordered.map(s => toSearchResult(s, installed, edition, s.similarity))
         } catch {
             // Re-rank unavailable → degrade to the raw vector ranking with a
             // relative cutoff rather than black-holing the search.
             const cutoff = vrows[0].similarity * RELATIVE_MARGIN
-            return vrows.filter(s => s.similarity >= cutoff).map(s => toSearchResult(s, installed, s.similarity))
+            return vrows.filter(s => s.similarity >= cutoff).map(s => toSearchResult(s, installed, edition, s.similarity))
         }
     }
 
-    return rows.map(s => toSearchResult(s, installed))
+    return rows.map(s => toSearchResult(s, installed, edition))
 }
 
 // Semantic catalog search with no agent context. Same pipeline as searchServices, but `installed`
 // is always empty since there is no agent to install into.
-export async function searchCatalogServices(query?: string, category?: string): Promise<ServiceSearchResult[]> {
-    return searchCatalog(new Map(), query, category)
+export async function searchCatalogServices(query?: string, category?: string, edition: Edition = 'classic'): Promise<ServiceSearchResult[]> {
+    return searchCatalog(new Map(), edition, query, category)
 }
 
 // Paginated catalog browse without an agent context. No per-agent install state, so `installed`
 // is always false. Ordered by (category, name) for a stable, groupable infinite scroll; the
 // caller keeps loading pages until a short one comes back.
-export async function listCatalogServices(opts?: { category?: string; limit?: number; offset?: number }, installed: Map<string, AgentServiceStatus> = new Map()): Promise<ServiceSearchResult[]> {
+// `except`: the apps left out (hiddenSlugsOf), in the query so the page keeps its size.
+export async function listCatalogServices(opts?: { category?: string; limit?: number; offset?: number; except?: string[]; edition?: Edition }, installed: Map<string, AgentServiceStatus> = new Map()): Promise<ServiceSearchResult[]> {
     const supabase = createServiceRoleClient()
     const limit = opts?.limit ?? BROWSE_PAGE_SIZE
     const offset = opts?.offset ?? 0
 
-    const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { enabled: true, category: opts?.category || undefined }, [{ column: 'category' }, { column: 'name' }], limit, offset)
+    const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { enabled: true, category: opts?.category || undefined, slug: { notIn: opts?.except ?? [] } }, [{ column: 'category' }, { column: 'name' }], limit, offset)
 
-    return (data ?? []).map(s => toSearchResult(s, installed))
+    return (data ?? []).map(s => toSearchResult(s, installed, opts?.edition ?? 'classic'))
 }
 
 // Resolve full catalog metadata for a specific set of slugs. Seeds the agent-creation
@@ -360,7 +381,7 @@ export async function getCatalogServicesBySlugs(slugs: string[]): Promise<Servic
     if (slugs.length === 0) return []
     const supabase = createServiceRoleClient()
     const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { slug: { in: slugs }, enabled: true })
-    return (data ?? []).map(s => toSearchResult(s, new Map()))
+    return (data ?? []).map(s => toSearchResult(s, new Map(), 'classic'))
 }
 
 // The best replacements for each slug, strongest first. Disabled services drop out here rather
@@ -382,8 +403,9 @@ export async function getServiceAlternatives(slugs: string[]): Promise<Record<st
 }
 
 export async function getServiceDetails(agentId: string, slugOrKey: string, actor?: Actor): Promise<ServiceDetails> {
-    const manifest = await loadManifest(slugOrKey)
-    if (!manifest) throw new Error(`Service not found: ${slugOrKey}`)
+    const [full, workspaceId] = await Promise.all([loadManifest(slugOrKey), workspaceOfAgent(agentId, 'use', actor)])
+    if (!full) throw new Error(`Service not found: ${slugOrKey}`)
+    const served = workspaceId === undefined ? full : manifestForEdition(full, await workspaceEdition(workspaceId))
 
     // A registry entry alone proves nothing: needs_config and needs_auth entries are declared
     // on the agent but unusable, and reporting them as installed leaves the user with no way
@@ -401,7 +423,7 @@ export async function getServiceDetails(agentId: string, slugOrKey: string, acto
         const reg = await readRegistry(conn, engineAgentId)
         const entry = resolveRegistryEntry(reg, slugOrKey)?.entry
         label = entry && vaultAccountLabel(entry)
-        instances = entriesOfSlug(reg, manifest.slug).map(({ key, entry: other }) => {
+        instances = entriesOfSlug(reg, full.slug).map(({ key, entry: other }) => {
             const otherLabel = vaultAccountLabel(other)
             return { key, status: other.status, ...(otherLabel ? { label: otherLabel } : {}) }
         })
@@ -418,6 +440,11 @@ export async function getServiceDetails(agentId: string, slugOrKey: string, acto
         if (err instanceof AuthorizationError) throw err
         console.warn(`[services] could not read ${slugOrKey} on agent ${agentId}:`, err instanceof Error ? err.message : err)
     }
+
+    // An app the edition hides still opens for the coworker that holds it, to be removed or to hear
+    // why it no longer signs in (assertSignInOffered).
+    const manifest = served ?? (installStatus !== null ? full : null)
+    if (!manifest) throw new Error(`Service not found: ${slugOrKey}`)
 
     return {
         key: slugOrKey,
@@ -456,7 +483,7 @@ export async function installService(
     actor?: Actor,
     opts?: { newInstance?: boolean; pending?: boolean; ownEntry?: boolean },
 ): Promise<InstallResult> {
-    const manifest = await loadManifest(slugOrKey)
+    const manifest = await loadWorkspaceManifest(slugOrKey, await workspaceOfAgent(agentId, 'manage', actor))
     if (!manifest) throw new Error(`Service not found: ${slugOrKey}`)
     if (isPaidApp(manifest)) {
         const app = appOfService(manifest.slug)
@@ -695,7 +722,7 @@ export async function resetServiceConnection(agentId: string, key: string, actor
     // account at Composio (best-effort) and sending the entry back to its sign-in step.
     if (entry.composio?.serverName && entry.composio.toolkit) {
         if (entry.composio.connectedAccountId) {
-            await deleteConnectedAccount(entry.composio.connectedAccountId).catch(err => {
+            await deleteConnectedAccountOf(conn.workspaceId, entry.composio.connectedAccountId).catch(err => {
                 console.warn(`[composio] could not delete connected account ${entry.composio?.connectedAccountId}:`, err instanceof Error ? err.message : err)
             })
         }

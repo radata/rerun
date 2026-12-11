@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "对话",
-        "close": "关闭",
-        "empty": "还没有对话串。",
         "moreForGeneral": "常规的更多操作",
         "clear": "清空对话",
         "clearEmpty": "暂无可清空的内容",
@@ -139,7 +137,6 @@
         "tools": "能力",
         "monitoring": "监控",
         "logs": "日志",
-        "setup": "安装",
         "settings": "设置"
     },
     "teamPulse": {

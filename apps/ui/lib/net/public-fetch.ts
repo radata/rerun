@@ -2,6 +2,7 @@ import dns from 'node:dns'
 import { lookup } from 'node:dns/promises'
 import { BlockList, isIP, type LookupFunction } from 'node:net'
 import { Agent } from 'undici'
+import { discardBody } from './discard-body'
 
 const FETCH_TIMEOUT_MS = 10_000
 const MAX_REDIRECTS = 3
@@ -82,7 +83,7 @@ export async function fetchPublic(url: string, init: RequestInit = {}, { timeout
         const res = await fetch(current, { ...init, redirect: 'manual', signal: AbortSignal.timeout(timeoutMs), dispatcher: publicOnlyDispatcher } as RequestInit)
         const location = res.headers.get('location')
         if (!followsRedirects || res.status < 300 || res.status >= 400 || !location || hop >= maxRedirects) return res
-        await res.body?.cancel().catch(() => {})
+        discardBody(res)
         current = new URL(location, current).toString()
     }
 }

@@ -94,6 +94,7 @@
         "moreScopes": "A coworker needs {count, plural, one {a permission} other {# permissions}} {name} didn't grant. Connect again to allow {count, plural, one {it} other {them}}.",
         "notSetUp": "{name} is not set up yet.",
         "reconnect": "Reconnect",
+        "changeCredentials": "Change credentials",
         "everyone": "Every coworker",
         "everyoneHint": "Coworkers added later get it too.",
         "coworkers": "Coworkers",
@@ -154,7 +155,22 @@
         "addServers": "Add {count} servers",
         "incomplete": "Give each server a name and an address or a command",
         "partlyAdded": "{count, plural, one {# server added, the next one failed: {reason}} other {# servers added, the next one failed: {reason}}}",
-        "addHeader": "Add a header"
+        "addHeader": "Add a header",
+        "auth": {
+            "key": "API key",
+            "keyPlaceholder": "Paste the key",
+            "keyHint": "Sent with every call. No browser sign-in.",
+            "emptyKeyHint": "Leave empty to sign in from the browser if the server asks.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "In the address",
+                "bearerShort": "Bearer",
+                "queryShort": "In the URL"
+            },
+            "param": "Parameter name",
+            "useHeaders": "Use custom headers instead",
+            "useKey": "Use an API key instead"
+        }
     },
     "editMcp": {
         "title": "Server",

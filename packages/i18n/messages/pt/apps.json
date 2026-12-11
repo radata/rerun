@@ -247,7 +247,10 @@
         "slots": "concedido por {organization}",
         "given": "Concedido por {organization}",
         "full": "Todas as contas estão em uso",
+        "fullCoworkers": "Todas as vagas do Slack estão em uso",
         "askMore": "Peça a {organization} para adicionar uma conta",
-        "disconnectDescription": "Os coworkers dela perdem as ferramentas de {provider} na hora. A vaga fica livre para outra conta."
+        "askMoreCoworker": "Peça a {organization} mais uma vaga do Slack",
+        "disconnectDescription": "Os coworkers dela perdem as ferramentas de {provider} na hora. A vaga fica livre para outra conta.",
+        "disconnectDescriptionCoworker": "Ele sai do seu Slack na hora. A vaga fica livre para outro coworker."
     }
 }

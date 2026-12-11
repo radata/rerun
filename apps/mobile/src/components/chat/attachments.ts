@@ -1,14 +1,13 @@
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 
+import type { Caller } from '@/api/client'
 import { uploadChatFile } from '@/api/uploads'
 
 export const MAX_ATTACHMENTS = 5
 
 // A photo, a pasted screenshot or any file picked from the phone, still on the phone until sent.
 export type ComposerAttachment = { uri: string; name: string; mimeType: string; size?: number }
-
-type Caller = { accessToken: string; workspaceId: number }
 
 export const isImage = (attachment: { mimeType: string }) => attachment.mimeType.startsWith('image/')
 

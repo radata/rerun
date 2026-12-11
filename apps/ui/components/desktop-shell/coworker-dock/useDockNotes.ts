@@ -70,10 +70,13 @@ export function useDockNotes(published: CoworkerDockNote[] | undefined) {
     const showView = useCallback((view: DockPanelView) => setPanel(current => (current ? { ...current, view, note: null } : current)), [])
 
     const panelNotes = useMemo(() => (panel ? notes.filter(note => panel.filter === 'all' || entryOf(note) === panel.filter) : EMPTY), [notes, panel])
-    const openNote = panel?.note ? (notes.find(note => note.id === panel.note?.id) ?? panel.note) : null
+    const liveOpenNote = panel?.note ? notes.find(note => note.id === panel.note?.id) : undefined
+    const openNote = liveOpenNote ?? panel?.note ?? null
+    // Answered in the main window, or by a teammate: the detail reads its request again and leaves.
+    const openNoteGone = openNote !== null && liveOpenNote === undefined
     const bubbleNotes = useMemo(() => bubbles.flatMap(id => notes.filter(note => note.id === id)), [bubbles, notes])
 
-    return { notes, panel, panelNotes, openNote, bubbleNotes, dismissBubble, openPanel, togglePanel, closePanel, showNote, showView }
+    return { notes, panel, panelNotes, openNote, openNoteGone, bubbleNotes, dismissBubble, openPanel, togglePanel, closePanel, showNote, showView }
 }
 
 export type DockNotes = ReturnType<typeof useDockNotes>

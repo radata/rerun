@@ -1,6 +1,7 @@
 'use client'
 
 import { Kbd } from '@/components/ui/kbd'
+import { desktopAppName } from '@/lib/desktop-shell/client'
 import { doubleControlKey } from '@/lib/double-control'
 import { acceleratorKeycaps, modifierKeycaps, primaryModifierKeycap, readRecordedKeys, shortcutKeycaps, shortcutProblem, type ShortcutOwner } from '@/lib/desktop-shell/shortcut'
 import { cn } from '@/lib/utils'
@@ -113,7 +114,7 @@ export function ShortcutRecorder({ id, value, platform, allowDoubleControl = fal
         problem?.kind === 'needsModifier'
             ? t('needsModifier', { key: primaryModifierKeycap(platform) })
             : problem?.kind === 'permission'
-              ? t('permission', { key: controlKeycap })
+              ? t('permission', { app: desktopAppName(), key: controlKeycap })
             : problem?.kind === 'reserved'
               ? t('reserved', { keys: problem.keys, owner: problem.owner })
               : problem?.kind === 'taken'

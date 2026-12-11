@@ -14,7 +14,7 @@
         "groupByBox": "By box",
         "openLinksIn": "Open links in",
         "linksBrowser": "Browser",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "Language",
         "notifications": "Notifications",
         "pushOff": "Push off",
@@ -138,7 +138,7 @@
             "deny": "Declined. {agent} will not do it.",
             "reply": "Sent. {agent} is on it.",
             "failed": "Not sent: {reason}",
-            "signedOut": "Open Rerun to sign in again.",
+            "signedOut": "Open {brand} to sign in again.",
             "fallbackAgent": "Your coworker"
         }
     },
@@ -158,6 +158,6 @@
         "notifications.receipts.approve": "Notification shown after the person approved from the lock screen. {agent} is the coworker name.",
         "notifications.receipts.failed": "{reason} is the reason the hub gave, already translated.",
         "preferences.linksBrowser": "Option of the \"Open links in\" setting: links open in the phone's own web browser (Safari, Chrome).",
-        "preferences.linksRerun": "Option of the \"Open links in\" setting: links open inside the Rerun app. Rerun is the product name, keep it."
+        "preferences.linksRerun": "Option of the \"Open links in\" setting: links open inside the app. Keep {brand}: it becomes the product name."
     }
 }

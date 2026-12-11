@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "Connecter ChatGPT",
         "connectClaude": "Connecter Claude",
-        "creditsBody": "Vous avez épuisé vos crédits Rerun pour cette période. Vous payez déjà Claude ou ChatGPT ? Faites tourner vos coworkers sur cet abonnement, sans frais supplémentaires ici.",
-        "creditsTitle": "Crédits Rerun",
+        "creditsBody": "Vous avez épuisé vos crédits {brand} pour cette période. Vous payez déjà Claude ou ChatGPT ? Faites tourner vos coworkers sur cet abonnement, sans frais supplémentaires ici.",
+        "creditsTitle": "Crédits {brand}",
         "fallbackTitle": "Une erreur est survenue",
         "reconnect": "Reconnecter",
         "switchModel": "Changer de modèle",
@@ -345,7 +345,7 @@
         "openInBrowser": "Ouvrir dans le navigateur",
         "copyLink": "Copier le lien",
         "backToChat": "Revenir à la conversation",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "Répondre à ce passage…",

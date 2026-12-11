@@ -46,14 +46,13 @@ export default async function McpAuthorizePage({ searchParams }: { searchParams:
     )
 }
 
-// Only an admin issues a key. A sandbox is listed too: the workspace switcher leaves it out, but a key is
-// what an expert's sandbox exists for. A workspace that may not use the API is shown, refused, after the others.
+// Only an admin issues a key. A workspace that may not use the API is shown, refused, after the others.
 async function adminWorkspaces(supabase: SupabaseClient<Database>, userId: string): Promise<ConsentWorkspace[]> {
     const { data: memberships, error } = await selectMany(supabase, 'workspace_members', ['workspace_id'] as const, { user_id: userId, role: 'admin' })
     if (error) throw error
     const ids = (memberships ?? []).map(membership => membership.workspace_id)
     if (ids.length === 0) return []
-    const { data } = await selectMany(createServiceRoleClient(), 'workspaces', ['id', 'name', 'subscription_status', 'is_sandbox'] as const, { id: ids })
+    const { data } = await selectMany(createServiceRoleClient(), 'workspaces', ['id', 'name', 'subscription_status'] as const, { id: ids })
     return (data ?? [])
         .map(workspace => ({ id: workspace.id, name: workspace.name, entitled: isWorkspaceApiEntitled(workspace) }))
         .sort((a, b) => Number(b.entitled) - Number(a.entitled) || a.id - b.id)

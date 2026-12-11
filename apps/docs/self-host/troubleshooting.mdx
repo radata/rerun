@@ -259,6 +259,11 @@ previous release, systemd starts the same one again 5 minutes later, and keeps t
 minutes: `journalctl -u rerun-rollback` says `starting rerun again in 300 s`. To keep it stopped, run
 `systemctl stop rerun`: it also cancels the next start.
 
+The unit also sets `TMPDIR=/tmp`, and `rerun install-layout` gives the releases under `/opt/rerun` to
+root and moves `config.env` to `/etc/rerun/`: a coworker's command that deletes everything its user
+owns, `rm -rf /*` without sudo, loses the data folder but not the engine, which starts again and can
+take back a backup. An update then needs passwordless sudo for the service user, as it already did.
+
 Each update writes the unit of the release it installs. An engine from before December 2026 writes
 its own, older one, and the new unit only arrives with the update after it: its log gives `cgroup
 not delegated` as the reason. To get the unit at once, run `rerun install-layout` as root with
@@ -278,7 +283,7 @@ docker compose exec engine node dist/cli/bin.js doctor
 An engine you started by hand, on a [server](/self-host/servers), may stop at start or go out of reach after an update. `docker compose` is not concerned: it already requires a key.
 
 - Its log says `no RERUN_API_KEY: refusing to answer every call`. An engine without a key and without a pairing token would answer anyone who reaches it, so it only starts on `127.0.0.1`, `localhost` or `::1`. Start it with `-e RERUN_API_KEY=<a long random string>` and enter that key in **Servers**, or pair it again with **Add server**.
-- It runs outside Docker, has a key, and the app no longer reaches it. `RERUN_HOST` now defaults to `127.0.0.1`. Write `RERUN_HOST=0.0.0.0` in its `config.env` (in its data folder) and restart the service, or leave it on `127.0.0.1` behind a reverse proxy on the same machine.
+- It runs outside Docker, has a key, and the app no longer reaches it. `RERUN_HOST` now defaults to `127.0.0.1`. Write `RERUN_HOST=0.0.0.0` in its `config.env` (`/etc/rerun/config.env` once `rerun install-layout` has run, its data folder before) and restart the service, or leave it on `127.0.0.1` behind a reverse proxy on the same machine.
 
 ## Still stuck
 

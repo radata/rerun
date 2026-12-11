@@ -12,6 +12,17 @@ export const MAX_TEXT_WRITE_CHARS = 1_000_000
 // the whole file in memory twice, and these Boxes run on 512 MB.
 export const LEGACY_UPLOAD_MAX_BYTES = 25 * 1024 * 1024
 
+// The audio a browser and both phones play in place: the web's preview and the chat's player on both.
+const AUDIO_FILE_EXTENSIONS = new Set(['mp3', 'wav', 'ogg', 'm4a', 'flac'])
+
+export function fileExtension(name: string): string {
+    return name.includes('.') ? name.split('.').pop()!.toLowerCase() : ''
+}
+
+export function isAudioFileName(name: string): boolean {
+    return AUDIO_FILE_EXTENSIONS.has(fileExtension(name))
+}
+
 export const fileEntrySchema = z.object({
     name: z.string(),
     type: z.enum(['file', 'dir']),

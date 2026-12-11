@@ -30,3 +30,12 @@ export function threadsByMessage<T extends { createdAt: string }>(messageTimes: 
     }
     return { leading, after }
 }
+
+// The newest page of threads read again, over what General holds: the page stands for its own stretch
+// of time (a thread archived meanwhile leaves it), the older pages read by scrolling stay below it.
+export function withNewestPage<T extends { id: string; createdAt: string }>(held: readonly T[], page: { threads: readonly T[]; before: string | null }): T[] {
+    if (!page.before) return [...page.threads]
+    const edge = timeOf(page.before)
+    const fresh = new Set(page.threads.map(thread => thread.id))
+    return [...page.threads, ...held.filter(thread => !fresh.has(thread.id) && timeOf(thread.createdAt) < edge)]
+}

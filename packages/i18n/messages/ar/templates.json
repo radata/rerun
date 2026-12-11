@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" لم يعد متاحًا",
-        "buyFailed": "تعذّر شراء \"{title}\"",
         "alreadyOnBoard": "\"{title}\" موجود بالفعل على لوحتك",
         "alreadyOnBoardHint": "يُفتح زملاؤه حيث تركتهم.",
         "notImported": "تعذّر استيراد {name}.",
@@ -18,17 +17,6 @@
         "settingUp": "جارٍ إعداد \"{title}\"",
         "settingUpHint": "سيظهر زملاؤك على اللوحة بعد لحظات.",
         "setUpFailed": "تعذّر إعداد \"{title}\""
-    },
-    "price": {
-        "free": "مجاني",
-        "monthly": "{amount}/شهريًا",
-        "useForFree": "استخدم مجانًا",
-        "hire": "{count, plural, zero {وظّف · {price}} one {وظّف هذا الزميل · {price}} two {وظّف هذين الزميلين · {price}} few {وظّف هؤلاء الزملاء الـ # · {price}} many {وظّف هؤلاء الزملاء الـ # · {price}} other {وظّف هؤلاء الزملاء الـ # · {price}}}",
-        "hireCard": "وظّف · {price}",
-        "purchased": "تم الشراء",
-        "expired": "منتهٍ",
-        "install": "تثبيت",
-        "renew": "تجديد"
     },
     "connectors": {
         "none": "لا حاجة إلى تطبيقات",
@@ -50,7 +38,6 @@
         "more": "+{count} أخرى"
     },
     "detail": {
-        "price": "السعر",
         "coworkers": "الزملاء",
         "useCases": "حالات الاستخدام",
         "alsoDoes": "ما يفعله {coworker} أيضًا",
@@ -62,8 +49,7 @@
         "whatYouNeed": "ما ستحتاج إليه",
         "carousel": "الزملاء في هذا القالب",
         "securityTitle": "الأمان",
-        "securityBody": "أُزيلت بيانات الاعتماد والبيانات الخاصة من هذا القالب. تصل التطبيقات غير موصولة، وتأذن لها بعد الاستيراد.",
-        "cancelAnytime": "ألغِ في أي وقت من إعدادات الفوترة."
+        "securityBody": "أُزيلت بيانات الاعتماد والبيانات الخاصة من هذا القالب. تصل التطبيقات غير موصولة، وتأذن لها بعد الاستيراد."
     },
     "library": {
         "title": "مكتبة القوالب",
@@ -289,206 +275,6 @@
             "done": "تم"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "الزملاء ({count})",
-            "empty": "لم يُلتقط أي زميل بعد. التقط واحدًا من بيئة الاختبار ليتمكن الآخرون من تثبيت هذا الإعداد.",
-            "noRole": "لا دور بعد",
-            "connectors": "{count, plural, zero {لا موصّلات} one {موصّل واحد} two {موصّلان} few {# موصّلات} many {# موصّلًا} other {# موصّل}}",
-            "setup": {
-                "guided": "تثبيت موجَّه",
-                "none": "بلا تثبيت",
-                "missing": "إجابة التثبيت مفقودة"
-            },
-            "removeTitle": "إزالة {name}؟",
-            "removeDescription": "يُحذف أيضًا الأرشيف الملتقط من مجلده. إعادة إضافة الزميل تعني التقاطه مجددًا.",
-            "removeConfirm": "إزالة",
-            "removeLabel": "إزالة {name}",
-            "capture": "التقط من بيئة الاختبار",
-            "removeNote": "إزالة زميل تحذف أيضًا الأرشيف الملتقط من مجلده. إعادة إضافته تعني التقاطه مجددًا."
-        },
-        "list": {
-            "newTemplate": "قالب جديد",
-            "emptyTitle": "لا قوالب بعد",
-            "emptyDescription": "صِف إعداد زميل مرة واحدة، ونراجعه قبل أن يصل إلى السوق."
-        },
-        "row": {
-            "agents": "{count, plural, zero {لا زملاء} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}"
-        },
-        "tabs": {
-            "details": "التفاصيل",
-            "pricing": "التسعير",
-            "media": "الوسائط",
-            "faq": "الأسئلة الشائعة",
-            "agents": "الزملاء"
-        },
-        "dialog": {
-            "title": "قوالبي",
-            "description": "أنشئ مسودة قالب من بيئة الاختبار، ثم سلّمها. نراجعها قبل نشرها.",
-            "pickTitle": "اختر قالبًا",
-            "pickDescription": "أو ابدأ قالبًا جديدًا لتلتقط فيه زميلًا من بيئة الاختبار."
-        },
-        "toasts": {
-            "saved": "تم حفظ القالب.",
-            "submitted": "تم الإرسال. سنعاود التواصل معك."
-        },
-        "footer": {
-            "requirements": {
-                "title": "عنوان",
-                "tagline": "شعار نصي",
-                "description": "وصف",
-                "metaDescription": "وصف Meta من {min} إلى {max} حرفًا",
-                "agent": "زميل ملتقط واحد على الأقل",
-                "installAnswers": "إجابة تثبيت لكل زميل",
-                "payouts": "حساب Stripe يمكنه استلام الدفعات"
-            },
-            "live": "هذا القالب منشور في السوق. تواصل مع فريق Rerun لتغييره.",
-            "inReview": "نراجع هذا القالب حاليًا. اسحبه لمتابعة التعديل.",
-            "withdraw": "سحب",
-            "completeChecklist": "أكمل قائمة التحقق أولًا",
-            "saveFirst": "احفظ تغييراتك أولًا",
-            "sentBack": "أعدنا هذا القالب إليك",
-            "deleteTitle": "حذف هذا القالب نهائيًا؟",
-            "deleteDescription": "يُحذف القالب ووسائطه وكل زميل ملتقط لها. لا يمكن التراجع عن ذلك.",
-            "deleteTooltip": "حذف هذا القالب نهائيًا",
-            "deleteLabel": "حذف القالب",
-            "checklistLabel": "قائمة التحقق للإرسال: تم {met} من {total}",
-            "ready": "جاهز للإرسال",
-            "checklistHint": "ما يحتاج إليه القالب قبل أن نراجعه.",
-            "setUpPayouts": "إعداد الدفعات",
-            "save": "حفظ",
-            "submit": "إرسال للمراجعة"
-        }
-    },
-    "pricing": {
-        "title": "التسعير",
-        "models": {
-            "free": "مجاني",
-            "one_time": "شراء لمرة واحدة",
-            "recurring": "اشتراك شهري"
-        },
-        "helpers": {
-            "free": "يمكن لأي مشترك في Rerun تثبيته.",
-            "one_time": "يُدفع مرة واحدة. يحتفظ به المشتري إلى الأبد.",
-            "recurring": "يُدفع كل شهر. ينتهي الوصول عندما يلغي المشتري."
-        },
-        "modelHelp": "{helper} يحتاج المشترون مع ذلك إلى اشتراك Rerun نشط لتثبيت قالب.",
-        "priceLabel": "السعر (USD)",
-        "priceHelp": "الحد الأدنى {min}. تغييره لاحقًا لا يسري إلا على المشترين الجدد.",
-        "payoutsTitle": "الدفعات غير مفعّلة",
-        "payoutsBody": "يمكنك حفظ هذا السعر الآن، لكن لا يمكن إرسال قالب مدفوع للمراجعة حتى تُفعَّل دفعات Stripe.",
-        "setUpPayouts": "إعداد الدفعات",
-        "payout": {
-            "yourPrice": "سعرك{recurring, select, true { شهريًا} other {}}",
-            "fee": "رسوم Rerun ({fee})",
-            "earn": "ما تكسبه{recurring, select, true { شهريًا} other {}}",
-            "vat": "تُضاف ضريبة القيمة المضافة إلى سعرك عند الدفع ويدفعها المشتري، فلا تُقتطع من حصتك أبدًا. ما تكسبه هو نفسه أينما كان المشتري."
-        }
-    },
-    "payouts": {
-        "expired": "انتهت صلاحية رابط الإعداد، جارٍ إعادة فتح Stripe.",
-        "title": "الدفعات",
-        "subtitle": "أين تصل أموال قوالبك المدفوعة.",
-        "yourPrice": "سعرك",
-        "yourPriceValue": "تحدّده لكل قالب، دون ضريبة القيمة المضافة",
-        "commission": "عمولة Rerun",
-        "schedule": "جدول الدفعات",
-        "scheduleValue": "معيار Stripe",
-        "planNote": "يحتاج المشترون مع ذلك إلى اشتراك Rerun نشط لتثبيت قالب، فالشراء يفتح القالب ولا شيء غيره.",
-        "states": {
-            "not_started": {
-                "headline": "احصل على أجر مقابل قوالبك",
-                "body": "يحتفظ Rerun بـ {fee} من كل عملية بيع. يصل الباقي إلى حسابك البنكي عبر Stripe.",
-                "cta": "إعداد الدفعات"
-            },
-            "incomplete": {
-                "headline": "أكمل إعداد Stripe",
-                "body": "لا يزال Stripe يحتاج إلى بعض التفاصيل قبل أن يدفع لك.",
-                "cta": "إكمال الإعداد"
-            },
-            "pending_verification": {
-                "headline": "يتحقّق Stripe من بياناتك",
-                "body": "يستغرق ذلك عادةً بضع دقائق. يمكنك مواصلة كتابة القوالب في الأثناء.",
-                "cta": "التحقق من الحالة"
-            },
-            "restricted": {
-                "headline": "الدفعات متوقفة مؤقتًا",
-                "body": "قيّد Stripe هذا الحساب. تبقى قوالبك المنشورة متاحة، لكن لا يمكن لأحد شراؤها حتى تُحل المشكلة.",
-                "cta": "الإصلاح على Stripe"
-            },
-            "ready": {
-                "headline": "أنت جاهز لاستلام الدفعات",
-                "body": "سعّر قالبًا وسيُعرض للبيع بعد مراجعتنا له. يحتفظ Rerun بـ {fee} من كل عملية بيع.",
-                "cta": "فتح لوحة Stripe"
-            }
-        },
-        "stripeReported": "أفاد Stripe: {reason}",
-        "terms": "المتابعة تعني موافقتك على <link>شروط منشئي السوق</link>، بما في ذلك طريقة تسوية المبالغ المستردة والاعتراضات على الدفع.",
-        "sidebar": {
-            "payouts": "الدفعات",
-            "revenue": "الإيرادات"
-        },
-        "stateLabels": {
-            "not_started": "غير مُعَد",
-            "incomplete": "إجراء مطلوب",
-            "pending_verification": "قيد المراجعة",
-            "restricted": "مقيّد",
-            "ready": "جاهز"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "موقع إلكتروني للنشاط",
-                "mcc": "مجال نشاطك"
-            },
-            "external_account": "حساب بنكي",
-            "individual": {
-                "verification": {
-                    "document": "وثيقة هوية",
-                    "additional_document": "إثبات عنوان"
-                },
-                "id_number": "رقم هويتك الوطنية",
-                "address": {
-                    "line1": "عنوانك"
-                },
-                "dob": {
-                    "day": "تاريخ ميلادك"
-                }
-            },
-            "tos_acceptance": {
-                "date": "قبول شروط Stripe"
-            }
-        },
-        "saleKinds": {
-            "one_time": "لمرة واحدة",
-            "recurring": "شهري",
-            "refund": "استرداد"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 يومًا",
-            "12m": "12 شهرًا",
-            "all": "منذ البداية"
-        },
-        "noAccountTitle": "لا يوجد حساب دفعات بعد",
-        "noAccountDescription": "أعدّ الدفعات لتبدأ بيع قوالبك.",
-        "setUpPayouts": "إعداد الدفعات",
-        "title": "الإيرادات",
-        "openDashboard": "فتح لوحة Stripe",
-        "youEarned": "ما كسبته",
-        "noSales": "لا مبيعات في هذه الفترة.",
-        "recentSales": "المبيعات الأخيرة",
-        "date": "التاريخ",
-        "template": "القالب",
-        "type": "النوع",
-        "sales": "المبيعات",
-        "gross": "الإجمالي",
-        "fee": "رسوم Rerun",
-        "pending": "دفعة معلّقة",
-        "available": "متاح الآن",
-        "subscriptions": "{count, plural, zero {لا اشتراكات نشطة} one {اشتراك نشط واحد} two {اشتراكان نشطان} few {# اشتراكات نشطة} many {# اشتراكًا نشطًا} other {# اشتراك نشط}}",
-        "perMonth": "{amount}/شهريًا"
-    },
     "categories": {
         "agencies": "الوكالات",
         "ecommerce": "التجارة الإلكترونية",
@@ -512,26 +298,12 @@
         "place": "{count, plural, zero {ضع الزملاء} one {ضع زميلًا واحدًا} two {ضع زميلين} few {ضع # زملاء} many {ضع # زميلًا} other {ضع # زميل}}",
         "placeCaption": "{count, plural, zero {اسحبهم إلى لوحتك، جاهزين للعمل.} one {اسحبه إلى لوحتك، جاهزًا للعمل.} two {اسحبهما إلى لوحتك، جاهزين للعمل.} few {اسحبهم إلى لوحتك، جاهزين للعمل.} many {اسحبهم إلى لوحتك، جاهزين للعمل.} other {اسحبهم إلى لوحتك، جاهزين للعمل.}}",
         "trialInstall": "ابدأ التجربة المجانية وثبّت",
-        "trialThenSubscribe": "ابدأ التجربة المجانية، ثم اشترك بـ {price}/شهريًا",
-        "trialThenPay": "ابدأ التجربة المجانية، ثم ادفع {price}",
         "planInstall": "اشترك بـ {plan}/شهريًا وثبّت",
-        "planThenSubscribe": "اشترك بـ {plan}/شهريًا، ثم اشترك بـ {price}/شهريًا",
-        "planThenPay": "اشترك بـ {plan}/شهريًا، ثم ادفع {price}",
-        "subscribe": "اشترك بـ {price}/شهريًا",
-        "pay": "ادفع {price}",
-        "payCaption": "هذا القالب، يُفوتر بشكل منفصل.",
         "useTemplate": "استخدم هذا القالب",
         "nothingCaptured": "لم يُلتقط أي زميل في هذا القالب بعد.",
         "open": "فتح {name}",
         "alreadyOnBoard": "موجود بالفعل على لوحتك.",
-        "installAgain": "التثبيت مجددًا",
-        "sandboxCannotBuy": "انتقل إلى مساحة عمل لشراء القوالب.",
-        "trialBilledSeparately": "{terms} يُفوتر هذا القالب بشكل منفصل.",
-        "trialUsedBilledSeparately": "استُخدمت تجربتك المجانية. تُفوتر اليوم؛ ويُفوتر هذا القالب بشكل منفصل.",
-        "resubscribe": "أعد الاشتراك بـ {price}/شهريًا",
-        "lapsed": "انتهى اشتراكك. الزملاء الذين ثبّتهم هذا القالب معطّلون.",
-        "billedTo": "يُفوتر على {workspace}. اشتراكك في {brand} نشط بالفعل.",
-        "yours": "قالبك، بلا رسوم."
+        "installAgain": "التثبيت مجددًا"
     },
     "boardAlt": "لوحة زملاء {title}"
 }

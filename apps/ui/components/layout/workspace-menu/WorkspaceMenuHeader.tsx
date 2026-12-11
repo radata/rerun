@@ -24,7 +24,6 @@ type SessionWorkspace = NonNullable<ReturnType<typeof useSession>['workspace']>
 type WorkspaceMenuTranslator = ReturnType<typeof useTranslations<'layout.workspaceMenu'>>
 
 function workspaceSummary(workspace: SessionWorkspace, t: WorkspaceMenuTranslator): string {
-    if (workspace.is_sandbox) return t('summary.sandbox')
     const trialing = workspace.subscription_status === 'trialing'
     const agents = trialing ? activeAgentLimitFor(workspace.max_agents, workspace.subscription_status) : workspace.max_agents
     const seats = workspace.max_seats == null ? t('summary.unlimitedSeats') : t('summary.seats', { count: workspace.max_seats })
@@ -64,8 +63,6 @@ function useHoldMenuWhileEditing(nameRef: RefObject<HTMLElement | null>) {
     }, [nameRef])
 }
 
-// A sandbox has no settings, members nor billing of its own, but it runs on a machine of its own,
-// so it keeps its providers, its knowledge base and the API key the template tools require.
 export function WorkspaceMenuHeader({
     workspace,
     name,
@@ -100,7 +97,7 @@ export function WorkspaceMenuHeader({
     const { refreshWorkspace } = useSession()
     const managed = manager !== null
     const trialing = workspace.subscription_status === 'trialing'
-    const renamable = workspaceAdmin && !workspace.is_sandbox
+    const renamable = workspaceAdmin
     const nameRef = useRef<HTMLSpanElement>(null)
     useHoldMenuWhileEditing(nameRef)
 
@@ -151,7 +148,7 @@ export function WorkspaceMenuHeader({
     return (
         <div className="flex flex-col gap-2.5 p-0.5">
             {identityTrigger}
-            {!listInPlace && (showCredit || !workspace.is_sandbox) && (
+            {!listInPlace && (
                 <div className="flex flex-col gap-2.5 px-1 pb-1">
                     {showCredit && (
                         <CreditMeter
@@ -163,19 +160,17 @@ export function WorkspaceMenuHeader({
                             onAdd={workspaceAdmin && !managed ? () => openBilling(trialing ? undefined : 'credit_pack', 'workspace_menu') : undefined}
                         />
                     )}
-                    {!workspace.is_sandbox && (
-                        <div className="flex gap-1.5">
-                            {/* Open to every member: the dialog lands on the first page they may use. */}
-                            <DropdownMenuItem onSelect={() => openWorkspacePanel('workspace')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
-                                <SettingsIcon className="size-3.5" />
-                                {t('settings')}
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onSelect={() => openWorkspacePanel('members')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
-                                <UsersIcon className="size-3.5" />
-                                {t('members')}
-                            </DropdownMenuItem>
-                        </div>
-                    )}
+                    <div className="flex gap-1.5">
+                        {/* Open to every member: the dialog lands on the first page they may use. */}
+                        <DropdownMenuItem onSelect={() => openWorkspacePanel('workspace')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
+                            <SettingsIcon className="size-3.5" />
+                            {t('settings')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => openWorkspacePanel('members')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
+                            <UsersIcon className="size-3.5" />
+                            {t('members')}
+                        </DropdownMenuItem>
+                    </div>
                 </div>
             )}
         </div>

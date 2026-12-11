@@ -1,7 +1,6 @@
 {
     "loading": "Chargement...",
     "signIn": "Se connecter",
-    "purchaseCancelled": "Achat annulé",
     "help": {
         "label": "Aide",
         "contactSupport": "Contacter le support"
@@ -47,30 +46,14 @@
         "resize": "Redimensionner le panneau"
     },
     "paused": {
-        "title": "Workspace en pause.",
         "paymentFailed": "Paiement échoué, workspace en pause.",
-        "saved": "Vos coworkers et leurs données sont conservés.",
         "savedUntil": "Vos coworkers et leurs données sont conservés jusqu'au {date}.",
-        "updatePayment": "Mettre à jour le paiement",
-        "subscribe": "S'abonner pour restaurer"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox archivé après 30 jours d'inactivité.",
-        "requested": "Réactivation demandée.",
-        "declined": "Réactivation refusée.",
-        "declinedHint": "Contactez-nous si vous pensez qu'il s'agit d'une erreur.",
-        "savedUntil": "Vos coworkers et leurs données sont conservés jusqu'au {date}.",
-        "expired": "Ses données conservées ont expiré, une réactivation repart d'un sandbox vide.",
-        "requestedReason": "Nous examinons votre demande",
-        "request": "Demander la réactivation"
+        "updatePayment": "Mettre à jour le paiement"
     },
     "restoring": {
-        "title": "Restauration de votre workspace…",
-        "waitingApproved": "Réactivation approuvée, vous êtes le prochain.",
         "waitingPaid": "Paiement reçu, vous êtes le prochain.",
         "waitingHint": "Il revient tout seul en quelques minutes.",
         "failed": "Votre restauration demande une vérification de notre côté.",
-        "failedApproved": "Nous sommes prévenus et remettons votre sandbox en route à la main.",
         "failedPaid": "Paiement reçu. Nous sommes prévenus et remettons votre workspace en route à la main.",
         "steps": {
             "machine": "Machine attribuée",
@@ -83,7 +66,6 @@
         "defaultName": "Workspace",
         "rename": "Renommer le workspace",
         "summary": {
-            "sandbox": "Sandbox expert",
             "seats": "{count, plural, one {# siège} other {# sièges}}",
             "unlimitedSeats": "sièges illimités",
             "limits": "{agents} coworkers · {seats}",
@@ -110,13 +92,6 @@
         "computers": "Ordinateurs",
         "servers": "Serveurs",
         "newWorkspace": "Nouveau workspace",
-        "templates": "Templates",
-        "myTemplates": "Mes templates",
-        "newTemplate": "Nouveau template",
-        "expert": "Expert",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Préparation du sandbox…",
-        "publicProfile": "Profil public",
         "admin": "Admin",
         "adminPanel": "Panneau d'admin",
         "account": "Compte",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "Centre de contrôle",
         "description": "{named, select, yes {Accédez à un agent, un paramètre ou une conversation, ou demandez à {name}.} other {Accédez à un agent, un paramètre ou une conversation, ou demandez à votre Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Accédez à un coworker, un paramètre ou une conversation.",
         "back": "Retour",
         "askRerun": "{named, select, yes {Demander à {name}} other {Demander à votre Chief of Staff}}",
         "quotedQuery": "« {query} »",
@@ -383,5 +359,44 @@
             "display": "Affichage",
             "desktop": "App de bureau"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Sauvegarde nocturne en cours",
+            "description": "Vos coworkers dorment pendant que leurs données sont sauvegardées."
+        },
+        "updating": {
+            "title": "Mise à jour de votre machine",
+            "description": "Vos coworkers reçoivent le dernier moteur."
+        },
+        "restarting": {
+            "title": "Redémarrage de votre machine",
+            "description": "Vos coworkers se réveillent dans un instant."
+        },
+        "archived": {
+            "title": "Votre machine est archivée",
+            "description": "Vos coworkers et leurs données sont en sécurité. Réactivez-la pour les réveiller."
+        },
+        "restoring": {
+            "title": "Réactivation de votre machine",
+            "description": "Vos données reviennent, puis vos coworkers se réveillent."
+        },
+        "back": {
+            "title": "Votre machine est de retour",
+            "description": "Vos coworkers sont de nouveau réveillés."
+        },
+        "eta": "De retour dans environ {minutes, plural, one {# minute} other {# minutes}}",
+        "etaSoon": "De retour dans un instant",
+        "etaUnknown": "De retour dans quelques minutes",
+        "reactivate": "Réactiver",
+        "tile": {
+            "backup": "Endormi pendant la sauvegarde",
+            "updating": "Endormi pendant la mise à jour",
+            "restarting": "Se réveille après le redémarrage",
+            "archived": "Archivé avec la machine",
+            "restoring": "Se réveille"
+        },
+        "modelWaiting": "En attente de la machine",
+        "composer": "Vous pourrez envoyer votre message quand la machine sera de retour."
     }
 }

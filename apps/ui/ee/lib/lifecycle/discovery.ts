@@ -38,7 +38,6 @@ type Client = SupabaseClient<Database>
 export type WorkspaceRow = {
     id: number
     name: string | null
-    is_sandbox: boolean
     trial_ends_at: string | null
     subscription_status: string | null
     subscription_cancel_at: string | null
@@ -60,7 +59,6 @@ export type WorkspaceRow = {
 const WORKSPACE_COLUMNS = [
     'id',
     'name',
-    'is_sandbox',
     'trial_ends_at',
     'subscription_status',
     'subscription_cancel_at',
@@ -110,7 +108,7 @@ async function findOnboardedWorkspaces(supabase: Client, now: Date): Promise<Set
         supabase,
         'workspaces',
         ['id'] as const,
-        { onboarded_at: { gte: since(now, LIFECYCLE_SEQUENCES.agent_recommendations.maxAgeMs, lifecycleFloor()) }, is_sandbox: false },
+        { onboarded_at: { gte: since(now, LIFECYCLE_SEQUENCES.agent_recommendations.maxAgeMs, lifecycleFloor()) } },
         { column: 'onboarded_at', ascending: true },
         CANDIDATE_LIMIT,
     )
@@ -122,7 +120,7 @@ async function findOnboardedWorkspaces(supabase: Client, now: Date): Promise<Set
 // notice, which also meant their box was never torn down.
 async function findCandidateWorkspaces(supabase: Client, now: Date): Promise<Set<number>> {
     const trialsByLatestEnd = (upTo: Date) =>
-        selectMany(supabase, 'workspaces', ['id', 'trial_ends_at'] as const, { trial_ends_at: { lte: upTo.toISOString() }, is_sandbox: false }, { column: 'trial_ends_at', ascending: false }, CANDIDATE_LIMIT)
+        selectMany(supabase, 'workspaces', ['id', 'trial_ends_at'] as const, { trial_ends_at: { lte: upTo.toISOString() } }, { column: 'trial_ends_at', ascending: false }, CANDIDATE_LIMIT)
 
     const [endingSoon, ended] = await Promise.all([trialsByLatestEnd(new Date(now.getTime() + TRIAL_ENDING_LEAD_MS)), trialsByLatestEnd(now)])
     const endedSince = Date.parse(since(now, LIFECYCLE_SEQUENCES.trial_ended.maxAgeMs, lifecycleFloor()))
@@ -139,7 +137,7 @@ async function findEndingWorkspaces(supabase: Client, now: Date): Promise<Set<nu
         supabase,
         'workspaces',
         ['id', 'subscription_cancel_at'] as const,
-        { subscription_cancel_at: { gte: now.toISOString() }, is_sandbox: false },
+        { subscription_cancel_at: { gte: now.toISOString() } },
         { column: 'subscription_cancel_at', ascending: true },
         CANDIDATE_LIMIT,
     )
@@ -178,7 +176,7 @@ async function findReminderRequesters(supabase: Client, now: Date): Promise<Set<
         supabase,
         'workspaces',
         ['renewal_reminder_at', 'renewal_reminder_user_id'] as const,
-        { renewal_reminder_at: { gte: new Date(now.getTime() - LIFECYCLE_SEQUENCES.renewal_reminder_7d.maxAgeMs).toISOString() }, is_sandbox: false },
+        { renewal_reminder_at: { gte: new Date(now.getTime() - LIFECYCLE_SEQUENCES.renewal_reminder_7d.maxAgeMs).toISOString() } },
         { column: 'renewal_reminder_at', ascending: true },
         CANDIDATE_LIMIT,
     )
@@ -376,8 +374,12 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     ])
 
     // Trials, prices, nudges, what Rerun keeps and for how long: none of it is for the people of a
-    // workspace an organization runs. What concerns its organization is sent apart.
-    const recipients = users.filter(user => !isManagedWorkspace(workspaces.get(user.workspace_id)))
+    // workspace an organization runs. What concerns its organization is sent apart. An account whose
+    // workspace row is gone gets nothing either.
+    const recipients = users.filter(user => {
+        const workspace = workspaces.get(user.workspace_id)
+        return !!workspace && !isManagedWorkspace(workspace)
+    })
 
     const snapshots = recipients.map(user => {
         const workspace = workspaces.get(user.workspace_id)
@@ -387,7 +389,6 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             userId: user.id,
             workspaceId: user.workspace_id,
             isFounder: founders.get(user.workspace_id) === user.id,
-            isSandbox: workspace?.is_sandbox ?? true,
             signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null,
             onboardingCompletedAt: workspace?.onboarded_at ? new Date(workspace.onboarded_at) : null,
             trialEndsAt: workspace?.trial_ends_at ? new Date(workspace.trial_ends_at) : null,

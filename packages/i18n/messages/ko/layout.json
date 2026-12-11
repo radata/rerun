@@ -1,7 +1,6 @@
 {
     "loading": "불러오는 중…",
     "signIn": "로그인",
-    "purchaseCancelled": "구매가 취소되었어요",
     "help": {
         "label": "도움말",
         "contactSupport": "고객 지원 문의"
@@ -47,30 +46,14 @@
         "resize": "패널 크기 조정"
     },
     "paused": {
-        "title": "워크스페이스가 일시 중지되었어요.",
         "paymentFailed": "결제에 실패해 워크스페이스가 일시 중지되었어요.",
-        "saved": "동료와 데이터는 저장되어 있어요.",
         "savedUntil": "동료와 데이터는 {date}까지 저장돼요.",
-        "updatePayment": "결제 정보 업데이트",
-        "subscribe": "구독하고 복원"
-    },
-    "sandboxArchived": {
-        "title": "30일 동안 사용하지 않아 샌드박스가 보관되었어요.",
-        "requested": "재활성화를 요청했어요.",
-        "declined": "재활성화가 거절되었어요.",
-        "declinedHint": "잘못된 것 같다면 문의해 주세요.",
-        "savedUntil": "동료와 데이터는 {date}까지 저장돼요.",
-        "expired": "저장된 데이터가 만료되어, 재활성화하면 빈 샌드박스에서 시작해요.",
-        "requestedReason": "요청을 검토하고 있어요",
-        "request": "재활성화 요청"
+        "updatePayment": "결제 정보 업데이트"
     },
     "restoring": {
-        "title": "워크스페이스를 복원하는 중…",
-        "waitingApproved": "재활성화가 승인되었어요. 대기 순서 1번이에요.",
         "waitingPaid": "결제를 받았어요. 대기 순서 1번이에요.",
         "waitingHint": "몇 분 안에 자동으로 돌아와요.",
         "failed": "복원을 저희 쪽에서 확인해야 해요.",
-        "failedApproved": "알림을 받았고, 샌드박스를 직접 복구하고 있어요.",
         "failedPaid": "결제를 받았어요. 알림을 받았고, 워크스페이스를 직접 복구하고 있어요.",
         "steps": {
             "machine": "머신 할당됨",
@@ -83,7 +66,6 @@
         "defaultName": "워크스페이스",
         "rename": "워크스페이스 이름 바꾸기",
         "summary": {
-            "sandbox": "전문가 샌드박스",
             "seats": "{count, plural, other {좌석 #개}}",
             "unlimitedSeats": "좌석 무제한",
             "limits": "동료 {agents}명 · {seats}",
@@ -112,13 +94,6 @@
         "inviteFriends": "친구 초대",
         "freeMonth": "무료 1개월",
         "newWorkspace": "새 워크스페이스",
-        "templates": "템플릿",
-        "myTemplates": "내 템플릿",
-        "newTemplate": "새 템플릿",
-        "expert": "전문가",
-        "sandbox": "샌드박스",
-        "preparingSandbox": "샌드박스 준비 중…",
-        "publicProfile": "공개 프로필",
         "admin": "관리자",
         "adminPanel": "관리자 패널",
         "account": "계정",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "컨트롤 센터",
         "description": "{named, select, yes {에이전트, 설정, 대화로 이동하거나 {name}에게 물어보세요.} other {에이전트, 설정, 대화로 이동하거나 Chief of Staff에게 물어보세요.}}",
+        "descriptionWithoutAssistant": "동료, 설정, 대화로 이동하세요.",
         "back": "뒤로",
         "askRerun": "{named, select, yes {{name}에게 물어보기} other {Chief of Staff에게 물어보기}}",
         "quotedQuery": "“{query}”",
@@ -383,5 +359,44 @@
             "display": "화면 표시",
             "desktop": "데스크톱 앱"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "야간 백업 진행 중",
+            "description": "데이터를 저장하는 동안 동료들은 잠들어 있어요."
+        },
+        "updating": {
+            "title": "머신을 업데이트하는 중",
+            "description": "동료들이 최신 엔진을 받고 있어요."
+        },
+        "restarting": {
+            "title": "머신을 다시 시작하는 중",
+            "description": "동료들이 곧 깨어나요."
+        },
+        "archived": {
+            "title": "머신이 보관되었어요",
+            "description": "동료들과 데이터는 안전하게 보관돼요. 다시 활성화하면 깨울 수 있어요."
+        },
+        "restoring": {
+            "title": "머신을 다시 활성화하는 중",
+            "description": "데이터가 돌아오면 동료들이 깨어나요."
+        },
+        "back": {
+            "title": "머신이 돌아왔어요",
+            "description": "동료들이 다시 깨어났어요."
+        },
+        "eta": "약 {minutes, plural, other {#분}} 후 복귀해요",
+        "etaSoon": "곧 복귀해요",
+        "etaUnknown": "몇 분 안에 복귀해요",
+        "reactivate": "다시 활성화",
+        "tile": {
+            "backup": "백업 중 잠들어 있어요",
+            "updating": "업데이트 중 잠들어 있어요",
+            "restarting": "다시 시작한 뒤 깨어나는 중",
+            "archived": "머신과 함께 보관됨",
+            "restoring": "깨어나는 중"
+        },
+        "modelWaiting": "머신을 기다리는 중",
+        "composer": "머신이 돌아오면 메시지를 보낼 수 있어요."
     }
 }

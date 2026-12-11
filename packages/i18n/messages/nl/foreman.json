@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "Gesprekken",
-        "close": "Sluiten",
-        "empty": "Nog geen thread.",
         "moreForGeneral": "Meer voor General",
         "clear": "Gesprek wissen",
         "clearEmpty": "Nog niets om te wissen",
@@ -139,7 +137,6 @@
         "tools": "Mogelijkheden",
         "monitoring": "Monitoring",
         "logs": "Logs",
-        "setup": "Installeren",
         "settings": "Instellingen"
     },
     "teamPulse": {

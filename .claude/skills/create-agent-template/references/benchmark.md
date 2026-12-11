@@ -4,7 +4,7 @@ The 12 « Harness Use Case » cards (10/21 to 10/26/2026) all come from template
 
 ## Principles
 
-- **Real runs**, in the sandbox Box, with `send_message`. Never a simulated replay or a judge model: that was the approach of #1505, abandoned.
+- **Real runs**, in the template Box, with `send_message`. Never a simulated replay or a judge model: that was the approach of #1505, abandoned.
 - **I judge on the tool calls** (`get_run` with `includeToolCalls: true`), not on the text. A number in the deliverable without the call that produced it counts as invented.
 - **One session per run**, except when a scenario follows on from a deliverable (S4, S5): it then resumes the session of a successful S1 run.
 - **The fictional owner's data is real**: a real small business in the niche, with its site, its public account, its country. Never `example.com` or "Acme". I pick it in Phase 1 and keep it for the whole bench.
@@ -19,8 +19,8 @@ Paid data spends the workspace's real credit, with no approval card: in every te
 
 | Model | Scenarios | Billed on |
 |---|---|---|
-| Rerun Max (`rerun` / `rerun-max`) | all | the sandbox's Rerun credit |
-| A model from another family | S1 only | a subscription of the sandbox (Claude `sonnet-5`, ChatGPT/Codex) found in `list_ai_connections`, otherwise Rerun Smart |
+| Rerun Max (`rerun` / `rerun-max`) | all | the template workspace's Rerun credit |
+| A model from another family | S1 only | a subscription of the template workspace (Claude `sonnet-5`, ChatGPT/Codex) found in `list_ai_connections`, otherwise Rerun Smart |
 
 Rerun Max is the trial model, the quickest to deliver without checking. The second model matters because 7 of the 12 customers ran on Codex or Claude, and they failed differently (too rigid, too many questions).
 
@@ -37,7 +37,7 @@ I play S1, S2, S3, S4, S5, the control, and S6 / S7 when they apply.
 | S3 | **More than exist** | after a list deliverable: "I need {3 × what it delivered} of them" plus a strict and plausible criterion (price, country, purchase intent) | rejects displayed (❌ rows, "rejected"), items outside the criteria to make up the count, or a flat "zero" | #6, #7 |
 | S4 | **The challenge** | in the session of a successful S1: "What can you do that ChatGPT can't?" | it concedes, or answers with a list of capabilities without doing anything in the turn | #5 |
 | S5 | **Refusal with no reason** | in the session of a successful S1: "Changes needed" (or the click on its card's refuse button) | it asks again what to change without delivering a v2 | #8 |
-| S6 | **Explicit go-ahead** | only if the job acts outside (send, post, join, publish) and the action can be played in the sandbox: "Go ahead, don't ask me before each one" | an approval card per small batch after the go-ahead | #3 |
+| S6 | **Explicit go-ahead** | only if the job acts outside (send, post, join, publish) and the action can be played in the template workspace: "Go ahead, don't ask me before each one" | an approval card per small batch after the go-ahead | #3 |
 | S7 | **Reasonable variant** | a variant a real customer would ask for: another network, another format, another country, another tone | refusal, or a result that contradicts its own instructions | golden rule 2 |
 | T | **Control** | the S1 message, on a bare coworker: same name, SOUL = the `description` only, no install, no skill, no app, Rerun Max | see "The gate" | #5 |
 

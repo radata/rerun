@@ -348,7 +348,6 @@
         "description": "Bu şablonun neler yüklediğini inceleyin, ardından coworker'larını panonuza yerleştirin."
     },
     "createTemplate": {
-        "defaultDescription": "Sandbox'ınızdan bir şablon taslağı hazırlayın. Rerun ekibi yayına girmeden önce inceler.",
         "title": "Yeni şablon",
         "doneLabel": "Şablonu aç",
         "titleField": "Başlık",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · Herkese açık adres başlıktan oluşturulur.",
         "titleRequired": "Başlık gerekli",
         "continue": "Devam et"
-    },
-    "expertProfile": {
-        "title": "Herkese açık profiliniz",
-        "submit": "Kaydet ve yayınla",
-        "submitting": "Kaydediliyor…",
-        "saved": "Herkese açık profiliniz güncellendi."
     },
     "apiKeys": {
         "title": "API anahtarları",
@@ -735,33 +728,6 @@
         "subtitle": "Bugün çok fazla ekip katıldı ve tüm makineler dolu. Bekleme listesindesiniz: yanıtlarınız kaydedildi ve bir makine boşalır boşalmaz bu sayfa kendiliğinden açılacak.",
         "signedInAs": "<b>{email}</b> olarak oturum açıldı",
         "signOut": "Oturumu kapat"
-    },
-    "sandboxReactivation": {
-        "title": "Yeniden etkinleştirme iste",
-        "description": "İsteğinizi onayladığımızda sandbox'ınız geri gelir.",
-        "asideTitle": "Sandbox'ım neden arşivlendi?",
-        "points": {
-            "archived": {
-                "label": "30 gün kullanılmadığı için arşivlendi",
-                "description": "Sandbox bir makineyi çalışır tutar; kimsenin açmadığı sandbox makineyi geri verir."
-            },
-            "kept": {
-                "label": "Hiçbir şey atılmadı",
-                "description": "Coworker'larınız, hafızaları ve dosyaları arşivle birlikte kaydedilir."
-            },
-            "reviewed": {
-                "label": "Her isteği inceliyoruz",
-                "description": "Ne geliştirdiğinizi anlatın, sandbox'ınızı geri getirelim."
-            },
-            "restored": {
-                "label": "Tam bıraktığınız gibi geri gelir",
-                "description": "Onaylandıktan sonra geri yükleme birkaç dakika sürer."
-            }
-        },
-        "noteLabel": "Ne geliştirmeyi planlıyorsunuz?",
-        "noteHint": "Bir iki cümle yeterli.",
-        "submit": "İstek gönder",
-        "failed": "İsteğiniz gönderilemedi. Lütfen tekrar deneyin."
     },
     "paidApp": {
         "slotAdded": "Planınıza yer eklendi.",

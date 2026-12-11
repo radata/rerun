@@ -14,7 +14,6 @@
             "accessEnds": "アクセス終了日",
             "amount": "金額",
             "archivedOn": "アーカイブ日",
-            "archivedSince": "アーカイブ開始日",
             "coworker": "コワーカー",
             "coworkers": "コワーカー",
             "coworkersSaved": "保存済みのコワーカー",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "{brand}のトライアルが終了しました。ワークスペースは2時間後に一時停止されます",
         "paymentFailed": "お支払いが拒否されました：ワークスペースは{days, plural, =1 {1日} other {#日}}後に一時停止されます",
         "subscriptionEnding": "{daysLeft, plural, =1 {{brand}のサブスクリプションは明日終了します} other {{brand}のサブスクリプションは#日後に終了します}}",
-        "archiveExpiring": "{kind, select, sandbox {アーカイブされた{brand}のサンドボックスは{date}に削除されます} other {一時停止中の{brand}ワークスペースは{date}に削除されます}}",
-        "sandboxIdle": "{brand}のサンドボックスは、開かない場合{date}にアーカイブされます",
+        "archiveExpiring": "一時停止中の{brand}ワークスペースは{date}に削除されます",
         "renewalReminder": "{daysLeft, plural, =1 {{brand}のプランは明日更新されます} other {{brand}のプランは#日後に更新されます}}",
-        "creatorPitch": "Rerunで作ったコワーカーを販売しましょう",
         "organizationCreditOut": "{workspaceName}のクレジットがなくなりました",
         "organizationBillingWelcome": "{brand}で{organization}の準備ができました",
         "organizationBillingPaymentFailed": "{organization}のお支払いが拒否されました",
@@ -214,39 +211,13 @@
         "footnote": "ワークスペースを開くと、質問が自動で再表示されます。"
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {アーカイブされた{brand}のサンドボックスは{date}に削除されます} other {一時停止中の{brand}ワークスペースは{date}に削除されます}}",
-        "heading": "{kind, select, sandbox {アーカイブされたサンドボックスは{date}に削除されます} other {一時停止中のワークスペースは{date}に削除されます}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong>は<strong>{pausedOn}</strong>からアーカイブされています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。} other {<strong>{workspaceName}</strong>は<strong>{pausedOn}</strong>から一時停止されています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。}}",
-        "statusUnnamed": "{kind, select, sandbox {あなたのワークスペースは<strong>{pausedOn}</strong>からアーカイブされています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。} other {あなたのワークスペースは<strong>{pausedOn}</strong>から一時停止されています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。}}",
-        "deletion": "{kind, select, sandbox {<strong>{date}</strong>に保存データは完全に削除され、復元できなくなります。それまでにサンドボックスを開いて再開をリクエストすれば、離れたときのままの状態で戻ります。} other {<strong>{date}</strong>に保存データは完全に削除され、復元できなくなります。それまでに登録すれば、ワークスペースは離れたときのままの状態で戻ります。}}",
-        "button": "{kind, select, sandbox {サンドボックスを開く} other {ワークスペースを復元}}",
-        "footnote": "{kind, select, sandbox {このサンドボックスに関する最後のメールです。} other {このワークスペースに関する最後のメールです。}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "公開されている実績をもとに作成しました。プロフィールとサンドボックスを受け取りましょう。",
-        "previewApplication": "採用されました。サンドボックスを受け取って、テンプレート作りを始めましょう。",
-        "headingOutreach": "おめでとうございます、{firstName}さん",
-        "headingApplication": "ようこそ、{firstName}さん",
-        "introOutreach": "AIコワーカーを設計・導入するプロフェッショナルのディレクトリに、あなたのプロフィールが追加されました。掲載内容は公開されている実績をもとに事前に入力しています。",
-        "introApplication": "Rerun Creatorプログラムへのご応募を確認しました。ぜひ参加していただきたいと考えています。",
-        "cardAlt": "{firstName}さんのRerunエキスパートカード",
-        "sandbox": "下のリンクからクリエイターアカウントが作成され、サンドボックスが用意されます。無制限のワークスペースで、コワーカーを作り、テンプレートとして保存し、マーケットプレイスに公開できます。有料テンプレートの売上はクリエイターのものです。",
-        "button": "自分のBoxを受け取る",
-        "conditions": "サンドボックスを開く前に、プログラムの条件への同意をお願いします。1分ほどで終わります。公開中の掲載内容は、いつでもアプリから編集できます。",
-        "fallbackLink": "ボタンが機能しない場合は、こちらをブラウザに貼り付けてください：<link>{url}</link>",
-        "signoff": "Rerunチーム",
-        "unsubscribe": "プロフィールを削除"
-    },
-    "creatorPitch": {
-        "preview": "Rerunで作ったコワーカーを販売しましょう",
-        "headingNamed": "{firstName}さん、作ったものを販売しましょう",
-        "heading": "作ったものを販売しましょう",
-        "bodyWithAgent": "Rerunで<strong>{agentName}</strong>を作成しました。ほかの人も抱えている課題を解決できるなら、ワンクリックでインストールできるテンプレートにまとめられます。",
-        "bodyWithoutAgent": "Rerunで動くコワーカーを作成しました。そのうちの1つがほかの人も抱えている課題を解決できるなら、ワンクリックでインストールできるテンプレートにまとめられます。",
-        "creator": "Rerun Creatorなら価格はあなたが決め、決済と支払いは当社が担当します。購入者はすぐに動く構成を手に入れられます。",
-        "button": "Creatorになる",
-        "footnoteWithAgent": "{agentName}から始めるか、マーケットプレイス向けにゼロから作りましょう。",
-        "footnoteWithoutAgent": "既存のコワーカーから始めるか、マーケットプレイス向けにゼロから作りましょう。"
+        "preview": "一時停止中の{brand}ワークスペースは{date}に削除されます",
+        "heading": "一時停止中のワークスペースは{date}に削除されます",
+        "statusNamed": "<strong>{workspaceName}</strong>は<strong>{pausedOn}</strong>から一時停止されています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。",
+        "statusUnnamed": "あなたのワークスペースは<strong>{pausedOn}</strong>から一時停止されています。コワーカーとその知識はまだ保存されていますが、保存されるのは今週が最後です。",
+        "deletion": "<strong>{date}</strong>に保存データは完全に削除され、復元できなくなります。それまでに登録すれば、ワークスペースは離れたときのままの状態で戻ります。",
+        "button": "ワークスペースを復元",
+        "footnote": "このワークスペースに関する最後のメールです。"
     },
     "paymentFailed": {
         "heading": "お支払いが拒否されました",
@@ -266,13 +237,6 @@
         "body": "<strong>{workspace}</strong>のプラン更新前にお知らせするよう設定されています。プランは<strong>{date}</strong>に更新され、その際に登録済みのカードに請求されます。それまで、コワーカーはこれまでどおり動き続けます。",
         "button": "プランを確認",
         "footnote": "解約をご希望ですか？{date}までにワークスペースメニューの「請求」から解約すれば、カードに再度請求されることはありません。"
-    },
-    "sandboxIdle": {
-        "preview": "{brand}のサンドボックスは、開かない場合{date}にアーカイブされます",
-        "heading": "サンドボックスは{date}にアーカイブされます",
-        "unused": "{brand}のサンドボックスは<strong>{lastActive}</strong>以降開かれていません。サンドボックスはあなたのためにマシンを動かし続けるため、30日間使われないとアーカイブしてマシンを解放します。",
-        "openBefore": "<strong>{date}</strong>までにサンドボックスを開けば、何も変わりません。その日以降もコワーカーとデータは保存されますが、元に戻すには再開を当社にリクエストする必要があります。",
-        "button": "サンドボックスを開く"
     },
     "subscriptionEnding": {
         "preview": "{brand}のサブスクリプションは{date}に終了します",

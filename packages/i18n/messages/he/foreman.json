@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "שיחות",
-        "close": "לסגור",
-        "empty": "עדיין אין שרשורים.",
         "moreForGeneral": "עוד עבור כללי",
         "clear": "ניקוי השיחה",
         "clearEmpty": "אין עדיין מה לנקות",
@@ -139,7 +137,6 @@
         "tools": "יכולות",
         "monitoring": "ניטור",
         "logs": "יומנים",
-        "setup": "התקנה",
         "settings": "הגדרות"
     },
     "teamPulse": {

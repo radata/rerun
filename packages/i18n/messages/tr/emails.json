@@ -14,7 +14,6 @@
             "accessEnds": "Erişim bitişi",
             "amount": "Tutar",
             "archivedOn": "Arşivlenme tarihi",
-            "archivedSince": "Arşivlenme tarihi",
             "coworker": "Coworker",
             "coworkers": "Coworker'lar",
             "coworkersSaved": "Kayıtlı coworker'lar",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "{brand} denemeniz sona erdi, çalışma alanınız 2 saat içinde duraklatılacak",
         "paymentFailed": "Ödeme reddedildi: çalışma alanınız {days, plural, =1 {bir gün} other {# gün}} içinde duraklatılacak",
         "subscriptionEnding": "{daysLeft, plural, =1 {{brand} aboneliğiniz yarın bitiyor} other {{brand} aboneliğiniz # gün içinde bitiyor}}",
-        "archiveExpiring": "{kind, select, sandbox {Arşivlenen {brand} sandbox'ınız {date} tarihinde silinecek} other {Duraklatılan {brand} çalışma alanınız {date} tarihinde silinecek}}",
-        "sandboxIdle": "{brand} sandbox'ınızı açmazsanız {date} tarihinde arşivlenecek",
+        "archiveExpiring": "Duraklatılan {brand} çalışma alanınız {date} tarihinde silinecek",
         "renewalReminder": "{daysLeft, plural, =1 {{brand} planınız yarın yenileniyor} other {{brand} planınız # gün içinde yenileniyor}}",
-        "creatorPitch": "Rerun'da oluşturduğunuz coworker'ları satın",
         "organizationCreditOut": "{workspaceName} çalışma alanının kredisi kalmadı",
         "organizationBillingWelcome": "{organization}, {brand} üzerinde hazır",
         "organizationBillingPaymentFailed": "{organization} için ödeme reddedildi",
@@ -214,39 +211,13 @@
         "footnote": "Çalışma alanınıza geldiğinizde sorular kendiliğinden yeniden açılır."
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {Arşivlenen {brand} sandbox'ınız {date} tarihinde silinecek} other {Duraklatılan {brand} çalışma alanınız {date} tarihinde silinecek}}",
-        "heading": "{kind, select, sandbox {Arşivlenen sandbox'ınız {date} tarihinde silinecek} other {Duraklatılan çalışma alanınız {date} tarihinde silinecek}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong>, <strong>{pausedOn}</strong> tarihinden beri arşivde. Coworker'ları ve bildikleri her şey hâlâ kayıtlı ve bu, kayıtlı kalacakları son hafta.} other {<strong>{workspaceName}</strong>, <strong>{pausedOn}</strong> tarihinden beri duraklatılmış durumda. Coworker'ları ve bildikleri her şey hâlâ kayıtlı ve bu, kayıtlı kalacakları son hafta.}}",
-        "statusUnnamed": "{kind, select, sandbox {Çalışma alanınız <strong>{pausedOn}</strong> tarihinden beri arşivde. Coworker'ları ve bildikleri her şey hâlâ kayıtlı ve bu, kayıtlı kalacakları son hafta.} other {Çalışma alanınız <strong>{pausedOn}</strong> tarihinden beri duraklatılmış durumda. Coworker'ları ve bildikleri her şey hâlâ kayıtlı ve bu, kayıtlı kalacakları son hafta.}}",
-        "deletion": "{kind, select, sandbox {<strong>{date}</strong> tarihinde kayıtlı kopya kalıcı olarak silinir ve geri getirilemez. Tam bıraktığınız gibi geri almak için o tarihten önce sandbox'ınızı açıp yeniden etkinleştirilmesini isteyin.} other {<strong>{date}</strong> tarihinde kayıtlı kopya kalıcı olarak silinir ve geri getirilemez. O tarihten önce abone olursanız çalışma alanınız tam bıraktığınız gibi geri gelir.}}",
-        "button": "{kind, select, sandbox {Sandbox'ımı aç} other {Çalışma alanımı geri getir}}",
-        "footnote": "{kind, select, sandbox {Bu, bu sandbox hakkındaki son e-posta.} other {Bu, bu çalışma alanı hakkındaki son e-posta.}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "Herkese açık çalışmalarınızdan hazırlandı. Profilinizi ve sandbox'ınızı alın.",
-        "previewApplication": "Kabul edildiniz. Sandbox'ınızı alın ve şablon oluşturmaya başlayın.",
-        "headingOutreach": "Tebrikler, {firstName}",
-        "headingApplication": "Kabul edildiniz, {firstName}",
-        "introOutreach": "Profiliniz, yapay zeka coworker'ları tasarlayıp devreye alan profesyonellerden oluşan dizinimize az önce eklendi. İlanınızı herkese açık çalışmalarınızdan önceden doldurduk.",
-        "introApplication": "Rerun Creator programına başvurunuzu inceledik ve sizi aramızda görmekten mutluluk duyarız.",
-        "cardAlt": "Rerun Uzman kartı: {firstName}",
-        "sandbox": "Aşağıdaki bağlantı, creator hesabınızı oluşturur ve size bir sandbox verir: coworker oluşturduğunuz, onları şablon olarak kaydettiğiniz ve pazar yerinde yayınladığınız sınırsız bir çalışma alanı. Creator'lar yayınladıkları her ücretli şablonun gelirini alır.",
-        "button": "Box'ımı al",
-        "conditions": "Sandbox açılmadan önce program koşullarını kabul etmeniz istenecek. Bir dakika sürer. Herkese açık ilanınızı istediğiniz zaman uygulamadan düzenleyebilirsiniz.",
-        "fallbackLink": "Düğme çalışmazsa bunu tarayıcınıza yapıştırın: <link>{url}</link>",
-        "signoff": "Rerun Ekibi",
-        "unsubscribe": "Profilimi kaldır"
-    },
-    "creatorPitch": {
-        "preview": "Rerun'da oluşturduğunuz coworker'ları satın",
-        "headingNamed": "{firstName}, oluşturduğunuzu satın",
-        "heading": "Oluşturduğunuzu satın",
-        "bodyWithAgent": "Rerun'da <strong>{agentName}</strong> adlı coworker'ı oluşturdunuz. Başkalarının da yaşadığı bir sorunu çözüyorsa, onu tek tıkla kurulan bir şablona dönüştürebilirsiniz.",
-        "bodyWithoutAgent": "Rerun'da çalışan coworker'lar oluşturdunuz. İçlerinden biri başkalarının da yaşadığı bir sorunu çözüyorsa, onu tek tıkla kurulan bir şablona dönüştürebilirsiniz.",
-        "creator": "Bir Rerun Creator olarak fiyatı siz belirlersiniz, ödemeyi ve size yapılacak ödemeleri biz yönetiriz; alıcılar zaten çalışan bir kuruluma ulaşır.",
-        "button": "Creator olun",
-        "footnoteWithAgent": "{agentName} ile başlayın veya pazar yeri için sıfırdan bir şey oluşturun.",
-        "footnoteWithoutAgent": "Zaten sahip olduğunuz bir coworker ile başlayın veya pazar yeri için sıfırdan bir şey oluşturun."
+        "preview": "Duraklatılan {brand} çalışma alanınız {date} tarihinde silinecek",
+        "heading": "Duraklatılan çalışma alanınız {date} tarihinde silinecek",
+        "statusNamed": "<strong>{workspaceName}</strong>, <strong>{pausedOn}</strong> tarihinden beri duraklatılmış durumda. Coworker'ları ve bildikleri her şey hâlâ kayıtlı ve bu, kayıtlı kalacakları son hafta.",
+        "statusUnnamed": "Çalışma alanınız <strong>{pausedOn}</strong> tarihinden beri duraklatılmış durumda. Coworker'ları ve bildikleri her şey hâlâ kayıtlı ve bu, kayıtlı kalacakları son hafta.",
+        "deletion": "<strong>{date}</strong> tarihinde kayıtlı kopya kalıcı olarak silinir ve geri getirilemez. O tarihten önce abone olursanız çalışma alanınız tam bıraktığınız gibi geri gelir.",
+        "button": "Çalışma alanımı geri getir",
+        "footnote": "Bu, bu çalışma alanı hakkındaki son e-posta."
     },
     "paymentFailed": {
         "heading": "Ödemeniz reddedildi",
@@ -266,13 +237,6 @@
         "body": "<strong>{workspace}</strong> için plan yenilenmeden önce size hatırlatmamızı istediniz. Plan <strong>{date}</strong> tarihinde yenilenir ve kayıtlı kart o tarihte ücretlendirilir. O tarihe kadar coworker'larınız olduğu gibi çalışmaya devam eder.",
         "button": "Planımı gözden geçir",
         "footnote": "İptal mi etmek istiyorsunuz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, kartınız yeniden ücretlendirilmez."
-    },
-    "sandboxIdle": {
-        "preview": "{brand} sandbox'ınızı açmazsanız {date} tarihinde arşivlenecek",
-        "heading": "Sandbox'ınız {date} tarihinde arşivlenecek",
-        "unused": "{brand} sandbox'ınız <strong>{lastActive}</strong> tarihinden beri açılmadı. Bir sandbox sizin için çalışan bir makineyi ayakta tutar, bu yüzden 30 gün kullanılmayan bir sandbox makineyi boşaltmak için arşivlenir.",
-        "openBefore": "Sandbox'ınızı <strong>{date}</strong> tarihinden önce açarsanız hiçbir şey değişmez. O tarihten sonra coworker'ları ve verileri saklanır, ancak geri almak için yeniden etkinleştirmeyi bizden istemeniz gerekir.",
-        "button": "Sandbox'ımı aç"
     },
     "subscriptionEnding": {
         "preview": "{brand} aboneliğiniz {date} tarihinde bitiyor",

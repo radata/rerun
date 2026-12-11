@@ -78,6 +78,7 @@
         "moreScopes": "Un coworker are nevoie de {count, plural, one {o permisiune} few {# permisiuni} other {# de permisiuni}} pe care {name} nu le-a acordat. Conectați-vă din nou pentru a le permite.",
         "notSetUp": "{name} nu este încă configurat.",
         "reconnect": "Reconectați",
+        "changeCredentials": "Schimbați datele de autentificare",
         "everyone": "Toți coworkerii",
         "everyoneHint": "Și coworkerii adăugați ulterior îl primesc.",
         "coworkers": "Coworkeri",
@@ -138,7 +139,22 @@
         "addServers": "{count, plural, one {Adăugați # server} few {Adăugați # servere} other {Adăugați # de servere}}",
         "incomplete": "Dați fiecărui server un nume și o adresă sau o comandă",
         "partlyAdded": "{count, plural, one {# server adăugat, următorul a eșuat: {reason}} few {# servere adăugate, următorul a eșuat: {reason}} other {# de servere adăugate, următorul a eșuat: {reason}}}",
-        "addHeader": "Adăugați un antet"
+        "addHeader": "Adăugați un antet",
+        "auth": {
+            "key": "Cheie API",
+            "keyPlaceholder": "Lipiți cheia",
+            "keyHint": "Trimisă la fiecare apel. Fără conectare din browser.",
+            "emptyKeyHint": "Lăsați gol pentru a vă conecta din browser dacă serverul o cere.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "În adresă",
+                "bearerShort": "Bearer",
+                "queryShort": "În URL"
+            },
+            "param": "Numele parametrului",
+            "useHeaders": "Folosiți în schimb antete personalizate",
+            "useKey": "Folosește o cheie API"
+        }
     },
     "editMcp": {
         "title": "Server",

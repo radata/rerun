@@ -175,5 +175,57 @@
         "title": "Machine {duration} overbelast",
         "details": "in de afgelopen 24 uur{count, plural, =0 {} one { · # taak mislukt} other { · # taken mislukt}}",
         "dismiss": "Sluiten"
+    },
+    "rewind": {
+        "title": "Je Rewind {year} staat klaar",
+        "body": "Het verhaal van het jaar van je team, in ongeveer een minuut.",
+        "dismiss": "Verbergen",
+        "failed": "We konden je Rewind niet openen.",
+        "publicTitle": "Je Rewind openbaar maken?",
+        "publicBody": "Iedereen met de link ziet het verhaal van jouw jaar: uren, runs, coworkers en apps. Het geheugen van het jaar blijft privé. Je kunt de link altijd uitzetten.",
+        "publicConfirm": "Openbaar maken",
+        "cancel": "Annuleren",
+        "shareFailed": "De link kon niet worden bijgewerkt. Probeer het opnieuw.",
+        "downloadFailed": "De kaart kon niet worden gemaakt. Probeer het opnieuw."
+    },
+    "split": {
+        "pick": "Kies links een coworker."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nachtelijke back-up bezig",
+            "description": "Je coworkers slapen terwijl hun data wordt opgeslagen."
+        },
+        "updating": {
+            "title": "Je machine wordt bijgewerkt",
+            "description": "Je coworkers krijgen de nieuwste engine."
+        },
+        "restarting": {
+            "title": "Je machine wordt herstart",
+            "description": "Je coworkers worden zo wakker."
+        },
+        "archived": {
+            "title": "Je machine is gearchiveerd",
+            "description": "Je coworkers en hun data zijn veilig bewaard."
+        },
+        "restoring": {
+            "title": "Je machine wordt heractiveerd",
+            "description": "Je data komt terug, daarna worden je coworkers wakker."
+        },
+        "back": {
+            "title": "Je machine is terug",
+            "description": "Je coworkers zijn weer wakker."
+        },
+        "eta": "Over ongeveer {minutes, plural, one {# minuut} other {# minuten}} terug",
+        "etaSoon": "Zo terug",
+        "etaUnknown": "Over een paar minuten terug",
+        "tile": {
+            "backup": "Slaapt tijdens de back-up",
+            "updating": "Slaapt tijdens de update",
+            "restarting": "Wordt wakker na de herstart",
+            "archived": "Gearchiveerd met de machine",
+            "restoring": "Wordt wakker"
+        },
+        "composer": "Je kunt je bericht versturen zodra de machine terug is."
     }
 }

@@ -23,7 +23,9 @@ type RailPlace = { place: ThreadPlace; label: string; count: number | null; icon
  */
 export function ThreadsRail(props: ThreadsBodyProps) {
     const t = useTranslations('agent.agentChatsList')
-    const { place, onPlaceChange, needs, needsCount, markAllRead, chatsCount, fromCoworkersCount, routines, listed, archived, byDay, skeleton, loadMore, query, onQueryChange, scrollRef, onCreateNew, onClose } = props
+    const { place, onPlaceChange, needs, needsCount, markAllRead, chatsCount, fromCoworkersCount, routines, listed, archived, byDay, skeleton, loadMore, query, onQueryChange, scrollRef, onCreateNew, onClose, pinned } = props
+    const title = props.labels?.title ?? t('title')
+    const create = props.labels?.create ?? t('newThread')
     const [searchOpen, setSearchOpen] = useState(false)
     const [chipsRow, setChipsRow] = useState<HTMLDivElement | null>(null)
     const chipsFade = useScrollFade(chipsRow, { axis: 'x' })
@@ -62,16 +64,16 @@ export function ThreadsRail(props: ThreadsBodyProps) {
                     <>
                         <span className="me-auto flex items-center gap-2 ps-1 text-sm font-semibold">
                             <MessageCircle className="size-4 text-muted-foreground" />
-                            {t('title')}
+                            {title}
                         </span>
                         <Button aria-label={t('search')} variant="ghost" size="icon-sm" onClick={() => setSearchOpen(true)} className="shrink-0">
                             <SearchIcon className="size-4" />
                         </Button>
                     </>
                 )}
-                <Button size="sm" onClick={onCreateNew} aria-label={t('newThread')} className="shrink-0">
+                <Button size="sm" onClick={onCreateNew} aria-label={create} className="shrink-0">
                     <PlusIcon className="size-3.5" />
-                    <span className="max-sm:hidden">{t('newThread')}</span>
+                    <span className="max-sm:hidden">{create}</span>
                 </Button>
                 <Button aria-label={t('close')} variant="ghost" size="icon-sm" onClick={onClose} className="shrink-0">
                     <XIcon className="size-4" />
@@ -79,7 +81,7 @@ export function ThreadsRail(props: ThreadsBodyProps) {
             </div>
             <div className="flex min-h-0 flex-col sm:h-[min(440px,calc(100dvh-12rem))] sm:flex-row">
                 <ScrollFade className="hidden w-44 shrink-0 border-e border-border sm:block">
-                    <nav aria-label={t('title')} className="flex flex-col gap-0.5 p-2">
+                    <nav aria-label={title} className="flex flex-col gap-0.5 p-2">
                         {places.map(item => (
                             <RailItem key={item.place} item={item} active={shown === item.place} onClick={() => choose(item.place)} />
                         ))}
@@ -104,8 +106,9 @@ export function ThreadsRail(props: ThreadsBodyProps) {
                     <ScrollFade scrollRef={scrollRef} className="max-h-[420px] min-h-0 flex-1 px-2 pb-2 sm:max-h-none">
                         <div className="space-y-0.5">
                             {shown === 'needs' && (needsCount > 0 ? needs : <EmptyLine>{t('emptyNeeds')}</EmptyLine>)}
+                            {shown === 'chats' && pinned}
                             {shown !== 'needs' && listed === null && skeleton}
-                            {shown !== 'needs' && listed !== null && (listed.length > 0 ? byDay(listed) : <EmptyLine>{searched ? t('noMatch') : shown === 'chats' ? t('emptyChats') : t('emptyThreads')}</EmptyLine>)}
+                            {shown !== 'needs' && listed !== null && (listed.length > 0 ? byDay(listed) : !(shown === 'chats' && pinned) && <EmptyLine>{searched ? t('noMatch') : shown === 'chats' ? t('emptyChats') : t('emptyThreads')}</EmptyLine>)}
                             {shown !== 'needs' && listed !== null && loadMore}
                             {shown === 'chats' && listed !== null && archived}
                         </div>

@@ -23,7 +23,6 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendAgentRecommendationsEmail: vi.fn(),
     sendArchiveExpiringEmail: vi.fn(),
     sendAutomateAgentEmail: vi.fn(),
-    sendCreatorPitchEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
     sendSubscriptionEndingEmail: vi.fn(),
@@ -53,7 +52,6 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         userId: 'user-1',
         workspaceId: 1,
         isFounder: true,
-        isSandbox: false,
         signedUpAt: null,
         onboardingCompletedAt: null,
         trialEndsAt: null,
@@ -83,7 +81,6 @@ const user: UserRow = { id: 'user-1', workspace_id: 1, signed_up_at: null, email
 const workspace: WorkspaceRow = {
     id: 1,
     name: 'Acme',
-    is_sandbox: false,
     trial_ends_at: null,
     subscription_status: 'trialing',
     subscription_cancel_at: null,

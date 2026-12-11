@@ -18,7 +18,7 @@ type OrganizationUpdate = Database['public']['Tables']['organizations']['Update'
 const ICON_BUCKET = 'organization-icons'
 const IMMUTABLE_CACHE_CONTROL = '31536000'
 
-export type OrganizationBrandSettings = { fields: BrandFields; iconUrl: string | null; coworkerImages: OrganizationCoworkerImage[]; chiefOfStaffImageUrl: string | null }
+export type OrganizationBrandSettings = { fields: BrandFields; iconUrl: string | null; coworkerImages: OrganizationCoworkerImage[] }
 
 export function brandSettingsOf(organization: OrganizationRow): OrganizationBrandSettings {
     return {
@@ -33,7 +33,6 @@ export function brandSettingsOf(organization: OrganizationRow): OrganizationBran
         },
         iconUrl: organization.icon_url,
         coworkerImages: parseCoworkerImageLibrary(organization.coworker_images),
-        chiefOfStaffImageUrl: organization.chief_of_staff_image_url,
     }
 }
 
@@ -50,15 +49,14 @@ function fieldsOf(formData: FormData): BrandFields {
 
 // The library as the page left it: `coworkerImages` lists `{ id, name }` in order, an id of the saved
 // library, or a new one with the `url` uploadOrganizationCoworkerImageAction hosted it at.
-// `chiefOfStaffImage` is such a url, or `initials` to go back to them.
 const libraryDraftSchema = z.array(z.object({ id: z.string().min(1).max(64), name: z.string().trim().max(40), url: z.string().max(500).optional() })).max(COWORKER_IMAGE_LIMIT)
 
-function coworkerImagesOf({ supabase, organization }: OrganizationContext, formData: FormData): Pick<OrganizationUpdate, 'coworker_images' | 'chief_of_staff_image_url'> {
+function coworkerImagesOf({ supabase, organization }: OrganizationContext, formData: FormData): Pick<OrganizationUpdate, 'coworker_images'> {
     const hosted = (folder: OrganizationImageFolder, url: string) => {
         if (!isHostedOrganizationImage(supabase, organization.id, folder, url)) throw new AppError('invalidRequest')
         return url
     }
-    const changes: Pick<OrganizationUpdate, 'coworker_images' | 'chief_of_staff_image_url'> = {}
+    const changes: Pick<OrganizationUpdate, 'coworker_images'> = {}
     const library = formData.get('coworkerImages')
     if (typeof library === 'string') {
         const saved = new Map(parseCoworkerImageLibrary(organization.coworker_images).map(image => [image.id, image]))
@@ -68,9 +66,6 @@ function coworkerImagesOf({ supabase, organization }: OrganizationContext, formD
             return url ? [{ id: randomUuid(), name, url: hosted('library', url) }] : []
         })
     }
-    const chiefOfStaff = formData.get('chiefOfStaffImage')
-    if (chiefOfStaff === 'initials') changes.chief_of_staff_image_url = null
-    else if (typeof chiefOfStaff === 'string' && chiefOfStaff) changes.chief_of_staff_image_url = hosted('chief-of-staff', chiefOfStaff)
     return changes
 }
 
@@ -81,7 +76,7 @@ export async function updateOrganizationBrand(ctx: OrganizationContext, formData
 }
 
 // Every field, an empty one cleared: what the console's page and the API both write.
-export async function saveOrganizationBrand({ supabase, organization }: OrganizationContext, fields: BrandFields, icon: File | null = null, images: Pick<OrganizationUpdate, 'coworker_images' | 'chief_of_staff_image_url'> = {}): Promise<void> {
+export async function saveOrganizationBrand({ supabase, organization }: OrganizationContext, fields: BrandFields, icon: File | null = null, images: Pick<OrganizationUpdate, 'coworker_images'> = {}): Promise<void> {
     if (Object.keys(brandProblems(fields)).length > 0) throw new AppError('brandInvalid')
 
     const iconUrl = icon ? await hostIcon(supabase, organization.id, icon) : null

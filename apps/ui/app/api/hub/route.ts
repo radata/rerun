@@ -14,6 +14,7 @@ import { brandText } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { FOREMAN_READ_TOOL_NAMES } from '@/lib/foreman/engine-brief'
 import { foremanHubTokenRequired, verifyForemanHubToken } from '@/lib/foreman/hub-token'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -75,6 +76,7 @@ export async function POST(req: Request): Promise<Response> {
     let actor: Actor = workspaceActor(engine.workspaceId)
     // A check-in's token: only the tools that read pass, whoever it speaks for.
     let readOnly = false
+    if (isForeman && !(await workspaceHasChiefOfStaff(engine.workspaceId))) return new Response('This workspace has no Chief of Staff', { status: 404 })
     if (isForeman) {
         const foremanToken = req.headers.get(FOREMAN_HUB_TOKEN_HEADER)
         if (foremanToken) {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Icon } from '@/components/ui/icon'
 import { ShieldCheck } from '@/lib/icons'
@@ -15,7 +15,7 @@ import { CardCarousel, ScrollFade, Stripes } from '@rerun/ui/primitives'
 import { type LibraryTemplate } from '@/lib/templates/library'
 import { templateHeadline } from '@/lib/templates/library-view'
 import { coworkerUseCases, type UseCase } from '@/lib/templates/use-cases'
-import { priceLabel, templateCategoryLabel } from '@rerun/contracts'
+import { templateCategoryLabel } from '@rerun/contracts'
 import { cn } from '@/lib/utils'
 
 export function TemplateDetailPanel({
@@ -32,9 +32,7 @@ export function TemplateDetailPanel({
     onSelectUseCase?: (useCase: UseCase) => void
 }) {
     const t = useTranslations('templates.detail')
-    const tPrice = useTranslations('templates.price')
     const tCategory = useTranslations('templates.categories')
-    const locale = useLocale()
     const { headline, subline } = templateHeadline(template)
     return (
         // w-full min-w-0: the dialog hosting this panel is a grid, and an `auto` track grows to its content's
@@ -58,7 +56,6 @@ export function TemplateDetailPanel({
 
                     <div className="relative flex flex-col gap-2.5 overflow-hidden rounded-lg border border-border/60 bg-muted/30 p-3">
                         <Stripes />
-                        <MetaRow label={t('price')} value={priceLabel(template.pricing, tPrice, locale)} />
                         <MetaRow label={t('coworkers')} value={String(template.agentCount)} />
                         {template.connectors.length > 0 && <MetaRow label={t('apps')} value={String(template.connectors.length)} />}
                         <MetaRow label={t('setupTime')} value={t('minutes', { minutes: template.setupMinutes })} />

@@ -18,7 +18,6 @@ vi.mock('./workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn() }
 type Agent = { id: string; workspace_id: number; kind: 'coworker' | 'foreman'; template_id: string | null; disabled_at: string | null; disabled_reason: string | null; engine_agent_id: string | null; space_id: string | null }
 
 let workspace: { max_agents: number | null; subscription_status: string | null }
-let purchase: { status: string } | null
 let agents: Agent[]
 let db: FakeSupabase
 let agentsWriteError: { message: string } | null
@@ -40,11 +39,9 @@ beforeEach(() => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     workspace = { max_agents: 2, subscription_status: 'active' }
     agents = []
-    purchase = null
     agentsWriteError = null
     db = fakeSupabase((table, calls) => {
         if (table === 'workspaces') return { data: workspace }
-        if (table === 'template_purchases') return { data: purchase }
         if (table === 'agents' && writeMethodOf(calls)) return { error: agentsWriteError }
         if (table !== 'agents') return undefined
         const onlyCoworkers = calls.some(call => call.method === 'eq' && call.args[0] === 'kind' && call.args[1] === 'coworker')
@@ -230,22 +227,6 @@ describe('switching a coworker off by hand', () => {
         await expect(deactivateAgent('cos')).rejects.toThrow('Coworker not found')
         expect(db.writes('agents')).toEqual([])
         expect(patchAgent).not.toHaveBeenCalled()
-    })
-
-    it('stays off once the template subscription it came from has ended', async () => {
-        agents = [agent('a1', { template_id: 'tpl_1', disabled_at: '2026-09-01T00:00:00Z', disabled_reason: 'manual' })]
-        purchase = { status: 'canceled' }
-        await expect(activateAgent('a1')).rejects.toThrow('This coworker came from a template subscription that has ended.')
-        expect(db.writes('agents')).toEqual([])
-    })
-
-    it('switches back on when its template is still paid for, or was never sold', async () => {
-        agents = [agent('a1', { template_id: 'tpl_1', disabled_at: '2026-09-01T00:00:00Z', disabled_reason: 'manual' }), agent('a2', { template_id: 'tpl_free', disabled_at: '2026-09-01T00:00:00Z', disabled_reason: 'manual' })]
-        purchase = { status: 'past_due' }
-        await activateAgent('a1')
-        purchase = null
-        await activateAgent('a2')
-        expect(db.writes('agents')).toHaveLength(2)
     })
 
     it('needs a free slot to switch back on, like the plan limit', async () => {

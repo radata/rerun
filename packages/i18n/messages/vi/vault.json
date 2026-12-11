@@ -78,6 +78,7 @@
         "moreScopes": "Một coworker cần {count, plural, other {# quyền}} mà {name} chưa cấp. Hãy kết nối lại để cho phép.",
         "notSetUp": "{name} chưa được thiết lập.",
         "reconnect": "Kết nối lại",
+        "changeCredentials": "Đổi thông tin đăng nhập",
         "everyone": "Mọi coworker",
         "everyoneHint": "Các coworker thêm sau cũng sẽ có.",
         "coworkers": "Coworker",
@@ -138,7 +139,22 @@
         "addServers": "Thêm {count} máy chủ",
         "incomplete": "Hãy đặt tên và nhập địa chỉ hoặc lệnh cho mỗi máy chủ",
         "partlyAdded": "{count, plural, other {Đã thêm # máy chủ, máy chủ kế tiếp bị lỗi: {reason}}}",
-        "addHeader": "Thêm header"
+        "addHeader": "Thêm header",
+        "auth": {
+            "key": "Khóa API",
+            "keyPlaceholder": "Dán khóa",
+            "keyHint": "Được gửi kèm mỗi lệnh gọi. Không đăng nhập qua trình duyệt.",
+            "emptyKeyHint": "Để trống để đăng nhập từ trình duyệt nếu máy chủ yêu cầu.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "Trong địa chỉ",
+                "bearerShort": "Bearer",
+                "queryShort": "Trong URL"
+            },
+            "param": "Tên tham số",
+            "useHeaders": "Dùng header tùy chỉnh thay thế",
+            "useKey": "Dùng khóa API thay thế"
+        }
     },
     "editMcp": {
         "title": "Máy chủ",

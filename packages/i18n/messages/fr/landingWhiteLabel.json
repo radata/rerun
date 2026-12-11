@@ -5,8 +5,8 @@
         "lead": "Plateforme d’<keep><chip>agents</chip> IA</keep>",
         "tail": "en marque blanche pour agences.",
         "first": "Donnez à chaque client ses propres agents IA, dans une app à votre marque et à votre domaine.",
-        "sound": "Regarder avec le son",
-        "mute": "Couper le son",
+        "video": "Des agents IA en marque blanche, sous votre propre marque, Rerun Academy #3",
+        "play": "Lire la vidéo",
         "productHuntAlt": "Rerun White Label - Vendez des coworkers IA à vos clients, sous votre propre marque | Product Hunt",
         "sources": {
             "lead": "Fonctionne avec l’abonnement IA que vous payez déjà, ou celui de votre client",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "Comment fonctionne mon propre domaine ?",
-                "answer": "Votre organisation arrive avec une adresse en rerun.work. Vous pouvez ajouter jusqu’à 10 adresses à vous, chacune un sous-domaine comme app.youragency.com, avec deux enregistrements DNS que la console vous donne. Rerun s’occupe du HTTPS."
+                "answer": "Votre organisation arrive avec une adresse en teamhq.cloud, un domaine neutre qui ne nomme jamais Rerun. Vous pouvez ajouter jusqu’à 10 adresses à vous, chacune un sous-domaine comme app.youragency.com, avec deux enregistrements DNS que la console vous donne. Rerun s’occupe du HTTPS."
             },
             "visible": {
                 "question": "Le nom Rerun apparaît-il quelque part ?",
-                "answer": "Votre nom, votre icône, votre couleur, vos liens (support, centre d’aide, conditions, confidentialité, paiement), les images des agents et le fond de leur ordinateur sont tous à vous. Rerun apparaît encore à trois endroits : l’app mobile, l’adresse rerun.work de départ, et les e-mails envoyés avant que vous configuriez votre propre domaine d’envoi."
+                "answer": "Votre nom, votre icône, votre couleur, vos liens (support, centre d’aide, conditions, confidentialité, paiement), les images des agents et le fond de leur ordinateur sont tous à vous. Rerun n’apparaît plus qu’à un seul endroit : l’app mobile. L’adresse de départ, les pages publiées par vos clients et les e-mails envoyés avant que vous configuriez votre propre domaine d’envoi utilisent tous des domaines neutres, et les apps se connectent par des écrans qui ne nomment jamais Rerun."
             },
             "theme": {
                 "question": "Jusqu’où puis-je personnaliser l’apparence ?",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "De quelle adresse partent les e-mails envoyés à mes clients ?",
-                "answer": "Vérifiez un sous-domaine d’envoi avec trois enregistrements DNS et les codes de connexion et les invitations partent de hey@ ce domaine, sous votre nom. Tant qu’il n’est pas configuré, ils partent d’une adresse rerun.work partagée."
+                "answer": "Vérifiez un sous-domaine d’envoi avec trois enregistrements DNS et les codes de connexion et les invitations partent de hey@ ce domaine, sous votre nom. Tant qu’il n’est pas configuré, ils partent d’une adresse teamhq.cloud partagée."
             },
             "mobile": {
                 "question": "Mes clients ont-ils une app mobile ?",

@@ -38,7 +38,7 @@ import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i1
 type Result<T> = { ok: true; value: T } | (ActionFailure & { reason?: AppActionError['reason'] })
 
 // A paid app moves money and logs into somebody's account: hiding the button is not enough, every
-// action checks the app's flag on the server, the way template purchases check theirs.
+// action checks the app's flag on the server.
 async function run<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
     try {
         const app = appSlug.parse(slug)

@@ -1,8 +1,9 @@
 'use server'
 
-import type { Conversation } from '@rerun/contracts'
+import { THREAD_PAGE_SIZE, type Conversation } from '@rerun/contracts'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { historyCursorSchema } from '@/lib/chat/history-filter'
 import { pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { findForemanThreadId, listForemanConversations, readForemanEngineMessages } from '@/lib/foreman/conversation'
 
@@ -15,12 +16,12 @@ export async function findForemanThreadAction(engineSessionId: string): Promise<
     }
 }
 
-/** General and its threads, for the column: the list the app reads from /api/v1/foreman/conversations, plus the archived ones. */
-export async function listForemanConversationsAction(): Promise<Conversation[]> {
+/** General and a page of its threads, for the column, as the app reads them from /api/v1/foreman/conversations: those updated at or before `before`, and the thread on screen (`shown`) whatever its date. Null when the read failed. */
+export async function listForemanConversationsAction(before?: string, shown?: string): Promise<Conversation[] | null> {
     try {
-        return await listForemanConversations(await requireWorkspaceContext(), { withArchived: true })
+        return await listForemanConversations(await requireWorkspaceContext(), { before: historyCursorSchema.parse(before), limit: THREAD_PAGE_SIZE, with: shown })
     } catch {
-        return []
+        return null
     }
 }
 

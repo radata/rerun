@@ -14,7 +14,7 @@
         "groupByBox": "לפי Box",
         "openLinksIn": "לפתוח קישורים ב",
         "linksBrowser": "דפדפן",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "שפה",
         "notifications": "התראות",
         "pushOff": "התראות כבויות",
@@ -138,7 +138,7 @@
             "deny": "נדחה. {agent} לא יעשה את זה.",
             "reply": "נשלח. {agent} מטפל בזה.",
             "failed": "לא נשלח: {reason}",
-            "signedOut": "צריך לפתוח את Rerun כדי להתחבר שוב.",
+            "signedOut": "צריך לפתוח את {brand} כדי להתחבר שוב.",
             "fallbackAgent": "העמית שלך"
         }
     }

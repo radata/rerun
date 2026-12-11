@@ -12,7 +12,7 @@ vi.mock('@/lib/storage/private', () => ({ downloadPrivateFile }))
 
 const { installTemplate } = await import('./install')
 
-const TEMPLATE = { id: 'template-1', title: 'Ad Remaker', agents: [], agent_archives: [{ agentKey: 'ad-remaker', path: 'archives/ad-remaker.tar.gz', bytes: 1, capturedAt: '2026-10-01T00:00:00.000Z' }] }
+const TEMPLATE = { id: 'template-1', title: 'Ad Remaker', organization_id: null as string | null, agents: [], agent_archives: [{ agentKey: 'ad-remaker', path: 'archives/ad-remaker.tar.gz', bytes: 1, capturedAt: '2026-10-01T00:00:00.000Z' }] }
 const TARGET = { workspaceId: 13119, spaceId: 'space-1', actor: { kind: 'workspace' as const, workspaceId: 13119 } }
 
 describe('installTemplate', () => {
@@ -48,6 +48,15 @@ describe('installTemplate', () => {
         const outcome = await installTemplate({} as never, 'ad-remaker', TARGET)
 
         expect(outcome).toMatchObject({ imported: 1, agentIds: ['agent-new'], alreadyInstalled: false })
-        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ templateId: 'template-1', workspaceId: 13119, spaceId: 'space-1' }))
+        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ templateId: 'template-1', workspaceId: 13119, spaceId: 'space-1', rerunTexts: true }))
+    })
+
+    it('leaves the words of an organization’s own template as it wrote them', async () => {
+        selectMany.mockResolvedValue({ data: [] })
+        selectSingle.mockResolvedValue({ data: { ...TEMPLATE, organization_id: 'org-nordlys' } })
+
+        await installTemplate({} as never, 'ad-remaker', TARGET)
+
+        expect(importAgent).toHaveBeenCalledWith(expect.objectContaining({ rerunTexts: false }))
     })
 })

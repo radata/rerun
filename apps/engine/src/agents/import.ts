@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { createWriteStream, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { Readable } from 'node:stream'
@@ -7,7 +7,7 @@ import { extract } from 'tar'
 import { agentImportResultSchema, type AgentArchiveMcpAuth, type AgentImportResult, type McpServer } from '@rerun/contracts'
 import { agentDir, agentsDir, dataDir, skillsDir, soulPath, workspaceDir } from '../config/paths.js'
 import { newId, nowIso } from '../lib/ids.js'
-import { badRequest } from '../lib/errors.js'
+import { badRequest, isPathGone } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 import { capAt } from '../lib/stream.js'
 import { deleteAgentIndex, insertAgentIndex } from '../db/repos/agents.js'
@@ -27,6 +27,7 @@ import { readSecretFile } from '../secrets/files.js'
 import { writeAgentConfig } from './config-write.js'
 import { loadAgentFromDisk } from './loader.js'
 import { defaultSoul } from './soul.js'
+import { boxBrand, productText, refreshBrand } from '../brand/brand.js'
 
 // The mirror of `buildArchive`. What matters here is that the tarball is untrusted input: it
 // travelled through a bucket and arrives over HTTP, so extraction re-applies the capture's own
@@ -255,6 +256,9 @@ export type ImportAgentInput = {
     body: ReadableStream<Uint8Array>
     name: string
     displayName?: string
+    // The archive is one of Rerun's own templates: what it says of Rerun is said under the machine's
+    // brand. Never for an archive somebody else wrote (a shared coworker, an organization's template).
+    rerunTexts?: boolean
 }
 
 export async function importAgent(input: ImportAgentInput): Promise<AgentImportResult> {
@@ -280,6 +284,7 @@ export async function importAgent(input: ImportAgentInput): Promise<AgentImportR
         await mkdir(resolve(agentDir(id), 'memory'), { recursive: true })
         await writeAgentConfig(id, config)
         if (!existsSync(soulPath(id))) await writeFile(soulPath(id), defaultSoul(config), 'utf8')
+        if (input.rerunTexts) await brandImportedTexts(id)
         // Rewritten rather than left as extracted: tar restores the archived mode, and the copy's
         // `.env` deserves the same 0600 a freshly created agent gets.
         await writeAgentEnv(id, env)
@@ -316,6 +321,27 @@ export async function importAgent(input: ImportAgentInput): Promise<AgentImportR
         throw err
     } finally {
         await rm(scratch, { recursive: true, force: true })
+    }
+}
+
+// Rerun's own templates speak of Rerun. On an organization's machine, what its people read of such a copy
+// (its SOUL, its skills) names the organization instead.
+async function brandImportedTexts(id: string): Promise<void> {
+    await refreshBrand()
+    if (!boxBrand().whiteLabel) return
+    const skills = await readdir(skillsDir(id), { withFileTypes: true }).catch(err => {
+        if (isPathGone(err)) return []
+        throw err
+    })
+    const files = [soulPath(id), ...skills.filter(entry => entry.isDirectory()).map(entry => resolve(skillsDir(id), entry.name, 'SKILL.md'))]
+    for (const file of files) {
+        const text = await readFile(file, 'utf8').catch(err => {
+            if (isPathGone(err)) return null
+            throw err
+        })
+        if (text === null) continue
+        const branded = productText(text)
+        if (branded !== text) await writeFile(file, branded, 'utf8')
     }
 }
 

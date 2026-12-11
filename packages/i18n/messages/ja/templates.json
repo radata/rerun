@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "「{title}」は利用できなくなりました",
-        "buyFailed": "「{title}」を購入できませんでした",
         "alreadyOnBoard": "「{title}」はすでにボードにあります",
         "alreadyOnBoardHint": "コワーカーは前回の場所で開きます。",
         "notImported": "{name}をインポートできませんでした。",
@@ -18,17 +17,6 @@
         "settingUp": "「{title}」をセットアップ中",
         "settingUpHint": "まもなくボードにコワーカーが表示されます。",
         "setUpFailed": "「{title}」をセットアップできませんでした"
-    },
-    "price": {
-        "free": "無料",
-        "monthly": "{amount}/月",
-        "useForFree": "無料で使う",
-        "hire": "{count, plural, other {このコワーカー#人を採用 · {price}}}",
-        "hireCard": "採用 · {price}",
-        "purchased": "購入済み",
-        "expired": "期限切れ",
-        "install": "インストール",
-        "renew": "更新"
     },
     "connectors": {
         "none": "アプリ不要",
@@ -50,7 +38,6 @@
         "more": "ほか{count}件"
     },
     "detail": {
-        "price": "価格",
         "coworkers": "コワーカー",
         "useCases": "ユースケース",
         "alsoDoes": "{coworker}ができるその他のこと",
@@ -62,8 +49,7 @@
         "whatYouNeed": "必要なもの",
         "carousel": "このテンプレートのコワーカー",
         "securityTitle": "セキュリティ",
-        "securityBody": "このテンプレートから認証情報と個人データは削除されています。アプリは未接続の状態で届くので、インポート後に認可してください。",
-        "cancelAnytime": "請求設定からいつでも解約できます。"
+        "securityBody": "このテンプレートから認証情報と個人データは削除されています。アプリは未接続の状態で届くので、インポート後に認可してください。"
     },
     "library": {
         "title": "テンプレートライブラリ",
@@ -289,206 +275,6 @@
             "done": "完了"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "コワーカー（{count}）",
-            "empty": "まだキャプチャされたコワーカーはいません。このセットアップをインストールできるように、サンドボックスからキャプチャしてください。",
-            "noRole": "役割は未設定",
-            "connectors": "{count, plural, other {#件のコネクタ}}",
-            "setup": {
-                "guided": "ガイド付きインストール",
-                "none": "インストールなし",
-                "missing": "インストールの回答がありません"
-            },
-            "removeTitle": "{name}を削除しますか？",
-            "removeDescription": "フォルダからキャプチャしたアーカイブも削除されます。コワーカーを戻すには、もう一度キャプチャする必要があります。",
-            "removeConfirm": "削除",
-            "removeLabel": "{name}を削除",
-            "capture": "サンドボックスからキャプチャ",
-            "removeNote": "コワーカーを削除すると、そのフォルダからキャプチャしたアーカイブも削除されます。戻すにはもう一度キャプチャする必要があります。"
-        },
-        "list": {
-            "newTemplate": "新しいテンプレート",
-            "emptyTitle": "テンプレートはまだありません",
-            "emptyDescription": "コワーカーのセットアップを一度説明してください。マーケットプレイスに掲載する前に私たちが審査します。"
-        },
-        "row": {
-            "agents": "{count, plural, other {#件のエージェント}}"
-        },
-        "tabs": {
-            "details": "詳細",
-            "pricing": "価格",
-            "media": "メディア",
-            "faq": "FAQ",
-            "agents": "コワーカー"
-        },
-        "dialog": {
-            "title": "マイテンプレート",
-            "description": "サンドボックスからテンプレートの下書きを作り、提出してください。公開前に私たちが審査します。",
-            "pickTitle": "テンプレートを選択",
-            "pickDescription": "または、新しいテンプレートを作成して、サンドボックスからコワーカーをキャプチャしてください。"
-        },
-        "toasts": {
-            "saved": "テンプレートを保存しました。",
-            "submitted": "提出しました。追ってご連絡します。"
-        },
-        "footer": {
-            "requirements": {
-                "title": "タイトル",
-                "tagline": "キャッチコピー",
-                "description": "説明",
-                "metaDescription": "{min}〜{max}文字のメタディスクリプション",
-                "agent": "キャプチャ済みのコワーカー1人以上",
-                "installAnswers": "すべてのコワーカーのインストールの回答",
-                "payouts": "支払いを受け取れるStripeアカウント"
-            },
-            "live": "このテンプレートはマーケットプレイスで公開中です。変更するにはRerunチームにご連絡ください。",
-            "inReview": "このテンプレートは審査中です。編集を続けるには取り下げてください。",
-            "withdraw": "取り下げ",
-            "completeChecklist": "先にチェックリストを完了してください",
-            "saveFirst": "先に変更を保存してください",
-            "sentBack": "このテンプレートは差し戻されました",
-            "deleteTitle": "このテンプレートを完全に削除しますか？",
-            "deleteDescription": "テンプレート、そのメディア、キャプチャしたすべてのコワーカーが削除されます。この操作は元に戻せません。",
-            "deleteTooltip": "このテンプレートを完全に削除",
-            "deleteLabel": "テンプレートを削除",
-            "checklistLabel": "提出チェックリスト：{total}件中{met}件完了",
-            "ready": "提出できます",
-            "checklistHint": "審査の前にテンプレートに必要なもの。",
-            "setUpPayouts": "支払いを設定",
-            "save": "保存",
-            "submit": "審査に提出"
-        }
-    },
-    "pricing": {
-        "title": "価格",
-        "models": {
-            "free": "無料",
-            "one_time": "買い切り",
-            "recurring": "月額サブスクリプション"
-        },
-        "helpers": {
-            "free": "Rerunのプランを利用している人なら誰でもインストールできます。",
-            "one_time": "1回のみ請求されます。購入者はずっと使えます。",
-            "recurring": "毎月請求されます。購入者が解約するとアクセスは終了します。"
-        },
-        "modelHelp": "{helper}テンプレートをインストールするには、購入者にも有効なRerunプランが必要です。",
-        "priceLabel": "価格（USD）",
-        "priceHelp": "最低{min}。後から変更しても、適用されるのは新しい購入者のみです。",
-        "payoutsTitle": "支払いが有効になっていません",
-        "payoutsBody": "この価格は今保存できますが、Stripeの支払いが有効になるまで有料テンプレートを審査に提出することはできません。",
-        "setUpPayouts": "支払いを設定",
-        "payout": {
-            "yourPrice": "{recurring, select, true {月額の} other {}}あなたの価格",
-            "fee": "Rerun手数料（{fee}）",
-            "earn": "{recurring, select, true {月額の} other {}}あなたの収益",
-            "vat": "VATは決済時にあなたの価格に上乗せされて購入者が支払うため、あなたの取り分から差し引かれることはありません。購入者がどこにいても、収益は同じです。"
-        }
-    },
-    "payouts": {
-        "expired": "設定リンクの有効期限が切れたため、Stripeを再度開いています。",
-        "title": "支払い",
-        "subtitle": "有料テンプレートの売上の受取先。",
-        "yourPrice": "あなたの価格",
-        "yourPriceValue": "テンプレートごとに設定（VAT別）",
-        "commission": "Rerunの手数料",
-        "schedule": "支払いスケジュール",
-        "scheduleValue": "Stripeの標準",
-        "planNote": "テンプレートをインストールするには、購入者にも有効なRerunプランが必要です。購入で利用できるようになるのはテンプレートのみです。",
-        "states": {
-            "not_started": {
-                "headline": "テンプレートで収益を得る",
-                "body": "Rerunは各売上の{fee}を受け取ります。残りはStripe経由であなたの銀行口座に入金されます。",
-                "cta": "支払いを設定"
-            },
-            "incomplete": {
-                "headline": "Stripeの設定を完了してください",
-                "body": "支払いを行うには、Stripeにいくつか詳細情報が必要です。",
-                "cta": "設定を完了"
-            },
-            "pending_verification": {
-                "headline": "Stripeが情報を確認しています",
-                "body": "通常は数分で完了します。その間もテンプレートの下書きを続けられます。",
-                "cta": "ステータスを確認"
-            },
-            "restricted": {
-                "headline": "支払いが一時停止されています",
-                "body": "Stripeがこのアカウントを制限しました。公開済みのテンプレートは引き続き表示されますが、解決するまで誰も購入できません。",
-                "cta": "Stripeで解決"
-            },
-            "ready": {
-                "headline": "支払いの設定が完了しました",
-                "body": "テンプレートに価格を設定すると、審査後に販売が始まります。Rerunは各売上の{fee}を受け取ります。",
-                "cta": "Stripeダッシュボードを開く"
-            }
-        },
-        "stripeReported": "Stripeからの報告：{reason}",
-        "terms": "続行すると、返金とチャージバックの精算方法を含む<link>マーケットプレイスクリエイター規約</link>に同意したことになります。",
-        "sidebar": {
-            "payouts": "支払い",
-            "revenue": "収益"
-        },
-        "stateLabels": {
-            "not_started": "未設定",
-            "incomplete": "対応が必要",
-            "pending_verification": "確認中",
-            "restricted": "制限中",
-            "ready": "準備完了"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "事業のウェブサイト",
-                "mcc": "事業の業種"
-            },
-            "external_account": "銀行口座",
-            "individual": {
-                "verification": {
-                    "document": "本人確認書類",
-                    "additional_document": "住所の証明書類"
-                },
-                "id_number": "国民識別番号",
-                "address": {
-                    "line1": "住所"
-                },
-                "dob": {
-                    "day": "生年月日"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Stripe規約への同意"
-            }
-        },
-        "saleKinds": {
-            "one_time": "買い切り",
-            "recurring": "月額",
-            "refund": "返金"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30日間",
-            "12m": "12か月",
-            "all": "全期間"
-        },
-        "noAccountTitle": "支払いアカウントはまだありません",
-        "noAccountDescription": "テンプレートの販売を始めるには、支払いを設定してください。",
-        "setUpPayouts": "支払いを設定",
-        "title": "収益",
-        "openDashboard": "Stripeダッシュボードを開く",
-        "youEarned": "あなたの収益",
-        "noSales": "この期間の売上はありません。",
-        "recentSales": "最近の売上",
-        "date": "日付",
-        "template": "テンプレート",
-        "type": "種類",
-        "sales": "売上件数",
-        "gross": "総額",
-        "fee": "Rerun手数料",
-        "pending": "支払い保留中",
-        "available": "現在利用可能",
-        "subscriptions": "{count, plural, other {有効なサブスクリプション#件}}",
-        "perMonth": "{amount}/月"
-    },
     "categories": {
         "agencies": "エージェンシー",
         "ecommerce": "EC",
@@ -512,26 +298,12 @@
         "place": "{count, plural, other {コワーカー#人を配置}}",
         "placeCaption": "{count, plural, other {ボードにドラッグすれば、すぐに実行できます。}}",
         "trialInstall": "無料トライアルを開始してインストール",
-        "trialThenSubscribe": "無料トライアルを開始し、{price}/月で購読",
-        "trialThenPay": "無料トライアルを開始し、{price}を支払う",
         "planInstall": "{plan}/月で購読してインストール",
-        "planThenSubscribe": "{plan}/月で購読し、{price}/月で購読",
-        "planThenPay": "{plan}/月で購読し、{price}を支払う",
-        "subscribe": "{price}/月で購読",
-        "pay": "{price}を支払う",
-        "payCaption": "このテンプレートは別途請求されます。",
         "useTemplate": "このテンプレートを使う",
         "nothingCaptured": "このテンプレートにはまだコワーカーがキャプチャされていません。",
         "open": "{name}を開く",
         "alreadyOnBoard": "すでにボードにあります。",
-        "installAgain": "再インストール",
-        "sandboxCannotBuy": "テンプレートを購入するには、ワークスペースに切り替えてください。",
-        "trialBilledSeparately": "{terms}このテンプレートは別途請求されます。",
-        "trialUsedBilledSeparately": "無料トライアルは利用済みです。本日請求されます。このテンプレートは別途請求されます。",
-        "resubscribe": "{price}/月で再購読",
-        "lapsed": "サブスクリプションが終了しました。このテンプレートでインストールしたコワーカーは無効になっています。",
-        "billedTo": "{workspace}に請求されます。{brand}プランはすでに有効です。",
-        "yours": "あなたのテンプレートです。料金はかかりません。"
+        "installAgain": "再インストール"
     },
     "boardAlt": "{title}のコワーカーボード"
 }

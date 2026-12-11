@@ -11,7 +11,8 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { slugProblem } from '@/ee/lib/organizations/slugs'
 import { readOrganization, requireOrganizationWorkspace, toOrganizationRole, type OrganizationContext, type OrganizationRow } from '@/ee/services/organization-context.service'
 import { reserveBalanceMicros, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
-import { clearGivenSlots, resyncOrganizationAppItems } from '@/ee/services/organization-pro-apps.service'
+import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
+import { clearGivenSlots } from '@/ee/services/organization-pro-apps.service'
 import { removeStaffFromWorkspace } from '@/ee/services/organization-staff.service'
 import { inviteTeamMember, revokeTeamInvitation, setTeamMemberRole } from '@/ee/services/organization-team.service'
 import { assertMachineIdle } from '@/app/api/_services/workspace-deletion.service'
@@ -178,13 +179,12 @@ async function dropPendingInvitation(ctx: OrganizationContext, email: string): P
     if (data) await revokeTeamInvitation(ctx, data.id)
 }
 
-export type AttachRefusal = 'inOrganization' | 'sandbox' | 'lifetime' | 'subscription'
+export type AttachRefusal = 'inOrganization' | 'lifetime' | 'subscription'
 
 const ATTACH_COLUMNS = [
     'id',
     'name',
     'plan',
-    'is_sandbox',
     'organization_id',
     'organization_archived_at',
     'subscription_status',
@@ -212,9 +212,8 @@ const ATTACH_COLUMNS = [
 
 type AttachRow = Pick<Database['public']['Tables']['workspaces']['Row'], (typeof ATTACH_COLUMNS)[number]>
 
-export function attachRefusal(workspace: Pick<AttachRow, 'organization_id' | 'is_sandbox' | 'plan' | 'subscription_status' | 'stripe_subscription_id' | 'stripe_addons_subscription_id'>): AttachRefusal | null {
+export function attachRefusal(workspace: Pick<AttachRow, 'organization_id' | 'plan' | 'subscription_status' | 'stripe_subscription_id' | 'stripe_addons_subscription_id'>): AttachRefusal | null {
     if (workspace.organization_id) return 'inOrganization'
-    if (workspace.is_sandbox) return 'sandbox'
     if (isLifetimePlan(workspace)) return 'lifetime'
     // An access offered by hand is `active` with nothing at Stripe behind it.
     const offered = workspace.subscription_status === 'active' && !workspace.stripe_subscription_id
@@ -308,7 +307,7 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
     } satisfies WorkspaceUpdate
 
     // Over the row it was decided from: a checkout completed meanwhile, or the other tab, starts over.
-    const claim = supabase.from('workspaces').update<WorkspaceUpdate>(update).eq('id', workspaceId).is('organization_id', null).eq('is_sandbox', false).eq('plan', before.plan)
+    const claim = supabase.from('workspaces').update<WorkspaceUpdate>(update).eq('id', workspaceId).is('organization_id', null).eq('plan', before.plan)
     const unchanged = before.subscription_status === null ? claim.is('subscription_status', null) : claim.eq('subscription_status', before.subscription_status)
     const { data: claimed, error: claimError } = await unchanged.select('id')
     if (claimError) throw new Error(claimError.message)
@@ -323,6 +322,8 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
         throw err
     }
     await clearGivenSlots(supabase, workspaceId)
+    // A larger machine it brings along joins the bill, from the next invoice.
+    await resyncOrganizationItems(supabase, organization.id)
     await startRunning(before)
 }
 
@@ -354,6 +355,6 @@ export async function detachWorkspace(ctx: OrganizationContext, workspaceId: num
 
     await removeStaffFromWorkspace(supabase, workspaceId)
     // The accounts it gave this workspace leave its bill.
-    await resyncOrganizationAppItems(supabase, organization.id)
+    await resyncOrganizationItems(supabase, organization.id)
     await requestAgentActivationSync(await reconcileAgentActivation(workspaceId))
 }

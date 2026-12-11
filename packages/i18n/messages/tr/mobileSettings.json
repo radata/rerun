@@ -14,7 +14,7 @@
         "groupByBox": "Box'a göre",
         "openLinksIn": "Bağlantıları şurada aç",
         "linksBrowser": "Tarayıcı",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "Dil",
         "notifications": "Bildirimler",
         "pushOff": "Bildirim kapalı",
@@ -138,7 +138,7 @@
             "deny": "Reddedildi. {agent} bunu yapmayacak.",
             "reply": "Gönderildi. {agent} ilgileniyor.",
             "failed": "Gönderilmedi: {reason}",
-            "signedOut": "Yeniden oturum açmak için Rerun’u açın.",
+            "signedOut": "Yeniden oturum açmak için {brand}’u açın.",
             "fallbackAgent": "Coworker’ınız"
         }
     }

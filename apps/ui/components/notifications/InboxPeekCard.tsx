@@ -7,10 +7,10 @@ import { shortRelativeTime } from '@rerun/ui/time'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 import { CUE_MOTION, PendingHitlPill } from '@/components/chat/PendingHitlPill'
-import { isAnswerable, PeekReceipt, PeekRequest, PeekSkeleton, usePeekAnswer, type PendingRequest } from '@/components/notifications/PendingRequestPeekBody'
+import { isAnswerable, isPeekBusy, PeekReceipt, PeekRequest, PeekSkeleton, useCloseWhenAnswered, usePeekAnswer, type PendingRequest } from '@/components/notifications/PendingRequestPeekBody'
 import type { InboxPeek, PeekAnswerOutcome, PeekDecisionOutcome } from '@/hooks/useInboxPeek'
 import { usePendingInView } from '@/hooks/usePendingInView'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
@@ -34,13 +34,18 @@ type InboxPeekCardProps = {
     onOpenConversation?: () => void
     /** The side the card is pinned by: it rises from the board's pill, or drops from a line of a list. */
     anchor?: 'bottom' | 'top'
+    /** True while its answer is on its way or its receipt shows: the request is not read again under it. */
+    onBusyChange?: (busy: boolean) => void
 }
 
 /** A question, an approval, a credential request or a skill proposal, read and answered from the inbox without opening the conversation. */
-export function InboxPeekCard({ entry, peek, onAnswer, onDecide, onClose, onBack, onOpenConversation, anchor = 'bottom' }: InboxPeekCardProps) {
+export function InboxPeekCard({ entry, peek, onAnswer, onDecide, onClose, onBack, onOpenConversation, anchor = 'bottom', onBusyChange }: InboxPeekCardProps) {
     const t = useTranslations('notifications.inbox.peek')
     const locale = useLocale()
-    const { phase, notice, attempt, submit, submitDecision } = usePeekAnswer({ answer: onAnswer, decide: onDecide }, onClose)
+    const { phase, notice, attempt, submit, submitDecision, rearm } = usePeekAnswer({ answer: onAnswer, decide: onDecide }, onClose)
+    useCloseWhenAnswered(peek, phase, onClose, rearm)
+    const busy = isPeekBusy(phase)
+    useEffect(() => onBusyChange?.(busy), [busy, onBusyChange])
     const maxHeight = useRoomToGrow(anchor)
 
     const subtitle = [entry.title, entry.updatedAt && shortRelativeTime(entry.updatedAt, locale)].filter(Boolean).join(' · ')

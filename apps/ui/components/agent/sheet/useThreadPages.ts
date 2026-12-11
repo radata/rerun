@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 
 import { listAgentSessionsAction } from '@/app/api/_actions/session.actions'
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry } from '@rerun/contracts'
 import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
 import type { HistoryOptions, SessionHistoryFilter } from '@/lib/chat/history-filter'
 

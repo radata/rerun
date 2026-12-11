@@ -25,7 +25,7 @@
         "faq": {
             "1": {
                 "question": "這些功能都包含在同一個方案中嗎？",
-                "answer": "是的。Pro 方案包含本頁所有功能，同事與席位不限數量，每月還有 {monthlyCredits} Rerun 點數。只有 LinkedIn Pro、WhatsApp Pro、額外點數和另外標價的範本會另外計費。"
+                "answer": "是的。Pro 方案包含本頁所有功能，同事與席位不限數量，每月還有 {monthlyCredits} Rerun 點數。只有 LinkedIn Pro、WhatsApp Pro 和額外點數會另外計費。"
             },
             "2": {
                 "question": "付款前可以先試用嗎？",

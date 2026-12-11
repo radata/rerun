@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "{year} Rewind'iniz",
+        "close": "Kapat",
+        "previous": "Önceki",
+        "next": "Sonraki",
+        "soundOn": "Müziği çal",
+        "soundOff": "Müziği kapat"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "{workspace} ile bir yıl",
+        "firstDays": "{maker} ile ilk {days, plural, one {# gününüz} other {# gününüz}}",
+        "team": "Ekipte {count, plural, one {# coworker} other {# coworker}}"
+    },
+    "hours": {
+        "kicker": "Çalışılan süre",
+        "unit": "saat",
+        "weeks": "Bu, tam zamanlı {weeks, plural, one {# haftalık} other {# haftalık}} iş demek.",
+        "people": "Bu, yıl boyunca tam zamanlı çalışan {people} kişi demek.",
+        "runs": "Toplam {runs} çalıştırmada.",
+        "legend": "Bir figür, bir yıl boyunca tam zamanlı çalışan bir kişidir"
+    },
+    "night": {
+        "kicker": "Siz uyurken",
+        "unit": "23.00 ile 07.00 arasındaki çalıştırmalar",
+        "share": "Ekibinizin yaptığı her şeyin %{percent}'i.",
+        "midnight": "00.00",
+        "noon": "12.00"
+    },
+    "mvp": {
+        "kicker": "Yılın coworker'ı",
+        "runs": "{runs} çalıştırma · {hours} saat",
+        "busiest": "En yoğun gün: {date}, {runs} çalıştırma",
+        "rest": "Ekibin geri kalanı"
+    },
+    "marathon": {
+        "kicker": "Maraton",
+        "lead": "{coworker} harcadı",
+        "on": "tek bir görev için"
+    },
+    "apps": {
+        "kicker": "Stack'iniz",
+        "title": "{app} {calls} kez kullanıldı",
+        "calls": "{calls} çağrı"
+    },
+    "reading": {
+        "kicker": "Okuma ve yazma",
+        "pages": "web sayfası okundu",
+        "words": "kelime yazıldı",
+        "books": "Savaş ve Barış'ın {books, plural, one {# kopyası} other {# kopyası}} kadar uzun.",
+        "files": "{files} dosya teslim edildi"
+    },
+    "memory": {
+        "kicker": "En çok hatırladıkları",
+        "recalls": "{recalls} kez geri çağrıldı, coworker: {coworker}"
+    },
+    "persona": {
+        "kicker": "Ekibiniz",
+        "top": "{maker} çalışma alanlarının en iyi %{percent}'i",
+        "night-shift": {
+            "title": "Gece Vardiyası",
+            "line": "İşin çoğu ışıklar kapalıyken olur."
+        },
+        "lead-machine": {
+            "title": "Lead Makinesi",
+            "line": "Girişte potansiyel müşteri, çıkışta pipeline, her gün."
+        },
+        "conductor": {
+            "title": "Orkestra Şefi",
+            "line": "Bir orkestra gibi işi birbirine devreden coworker'lar."
+        },
+        "researcher": {
+            "title": "Araştırmacı",
+            "line": "Her şeyi oku, sonra yaz."
+        }
+    },
+    "share": {
+        "kicker": "Rewind'inizi paylaşın",
+        "download": "İndir",
+        "copyLink": "Bağlantıyı kopyala",
+        "share": "Paylaş",
+        "hours": "çalışılan saat",
+        "runs": "çalıştırma",
+        "mvp": "Yılın coworker'ı",
+        "apps": "En çok kullanılan uygulamalar",
+        "made": "{maker} ile hazırlandı",
+        "shareTitle": "{year} Rewind'imiz",
+        "copied": "Bağlantı kopyalandı",
+        "copyFailed": "Bağlantı kopyalanamadı.",
+        "shareFailed": "Bağlantı güncellenemedi. Lütfen tekrar deneyin.",
+        "downloadFailed": "Kart oluşturulamadı. Lütfen tekrar deneyin.",
+        "stopSharing": "Paylaşımı durdur",
+        "stopped": "Herkese açık bağlantı kapalı",
+        "publicTitle": "Rewind herkese açık yapılsın mı?",
+        "publicDescription": "Bağlantıya sahip olan herkes yılınızın hikâyesini görür: saatler, çalıştırmalar, coworker'lar ve uygulamalar. Yılın hafızası gizli kalır. Bağlantıyı istediğiniz zaman kapatabilirsiniz.",
+        "publicConfirm": "Herkese açık yap"
+    },
+    "corner": {
+        "title": "{year} Rewind'iniz hazır",
+        "dismiss": "Gizle",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace} çalışma alanı, {year} Rewind",
+        "description": "{hours, plural, one {# saat} other {# saat}} çalışma ve {runs, plural, one {# çalıştırma} other {# çalıştırma}}, bir hikâye olarak."
+    }
+}

@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "Gratis",
-        "monthly": "{amount}/mnd",
-        "useForFree": "Gratis gebruiken",
-        "hire": "{count, plural, one {Deze coworker aannemen · {price}} other {Deze # coworkers aannemen · {price}}}",
-        "hireCard": "Aannemen · {price}"
+        "useForFree": "Gratis gebruiken"
     },
     "categories": {
         "agencies": "Bureaus",

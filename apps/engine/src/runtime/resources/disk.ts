@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { existsSync, rmSync, statSync } from 'node:fs'
+import { statSync, truncateSync } from 'node:fs'
 import { rm } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { resolve } from 'node:path'
@@ -13,7 +13,8 @@ const execFileAsync = promisify(execFile)
 const MIB = 1024 ** 2
 
 // Space set aside beside the code, outside the data-dir (so never archived): the first thing given
-// back when the disk fills, which leaves the engine room to write its databases and say so.
+// back when the disk fills, which leaves the engine room to write its databases and say so. The file
+// is the engine's, in a folder that belongs to root (RER-979): it is emptied and taken again, never removed.
 export const RESERVE_BYTES = 512 * MIB
 
 // What a full disk throws: SQLite, Node, and the commands a coworker runs. Other things say ENOSPC too
@@ -51,8 +52,12 @@ export async function ensureReserve(path: string, run: (file: string, args: stri
 }
 
 export function releaseReserve(path: string): boolean {
-    if (!existsSync(path)) return false
-    rmSync(path, { force: true })
+    try {
+        if (statSync(path).size === 0) return false
+    } catch {
+        return false
+    }
+    truncateSync(path, 0)
     return true
 }
 

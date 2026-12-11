@@ -3,7 +3,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { chromium, type BrowserContext, type Page, type Response as PageResponse } from 'patchright'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { bestEffort, siteAllows } from '@rerun/contracts'
+import { bestEffort, siteAllows, type AgentConfig } from '@rerun/contracts'
 import { resolveInWorkspace } from '../sandbox.js'
 import { HostBreaker, hostOf, isFailureStatus, withHostBreaker, type HostAttempt } from '../host-breaker.js'
 import { detectBotWall, type BotWall } from '../bot-wall.js'
@@ -197,33 +197,78 @@ async function launchPersistentContext(profileDir: string, options: LaunchOption
     }
 }
 
+// The language and time zone sites see. Without them Chromium takes the box's, and a site picks its
+// language from the machine's address: LinkedIn in Finnish for an English speaker whose box runs in
+// Helsinki (RER-1008).
+export type BrowserRegion = { language: string; timeZone: string | null }
+
+const LANGUAGE_TAG = /^[a-z]{2}(-[A-Z]{2})?$/
+// Rerun's `zh` is Simplified Chinese, a pack Chromium names with its region.
+const CHROMIUM_LANGUAGE: Record<string, string> = { zh: 'zh-CN' }
+
+// The workspace's language, which the hub writes on every coworker. It is null in a workspace that
+// never left English, and on the Chief of Staff, who speaks each person's language rather than the
+// workspace's: their browser asks for English.
+export function browserRegionOf(config: Pick<AgentConfig, 'language' | 'timezone'>): BrowserRegion {
+    const tag = config.language && LANGUAGE_TAG.test(config.language) ? config.language : 'en'
+    return { language: CHROMIUM_LANGUAGE[tag] ?? tag, timeZone: config.timezone ?? null }
+}
+
+// Set on the process, not emulated page by page: workers, the browser's own screens and the
+// translate bar a person sees during a takeover all speak the same language as the page, and a site
+// that compares them finds nothing amiss. LANG stays the engine's: a box generates no locale, and a
+// name like `fr.UTF-8` would drop Chromium to ASCII, while LANGUAGE alone picks the language.
+function regionLaunchOptions({ language, timeZone }: BrowserRegion): Pick<LaunchOptions, 'env' | 'args'> {
+    return { env: { LANGUAGE: language.replace('-', '_'), ...(timeZone ? { TZ: timeZone } : {}) }, args: [`--lang=${language}`] }
+}
+
+type Preferences = { partition?: unknown; intl?: unknown }
+
 // Chromium keeps a page zoom per site in the profile. A coworker never zooms a page on purpose: a zoom
 // comes from a person who pinched or Ctrl+scrolled during a takeover, and it pushed a site's sign-in
 // button off the screen for every visit that followed (RER-324). Each launch starts at 100%.
-async function clearPageZoom(profileDir: string): Promise<void> {
+function clearPageZoom(preferences: Preferences): boolean {
+    const partition = preferences.partition
+    if (typeof partition !== 'object' || partition === null || !('per_host_zoom_levels' in partition)) return false
+    delete partition.per_host_zoom_levels
+    return true
+}
+
+// A profile keeps the Accept-Language of its first launch. Forgotten, it comes again from --lang at
+// every launch, the same list a new profile or a fresh session sends.
+function forgetLanguages(preferences: Preferences, region: BrowserRegion | undefined): boolean {
+    const intl = preferences.intl
+    if (!region || typeof intl !== 'object' || intl === null || !('accept_languages' in intl || 'selected_languages' in intl)) return false
+    delete (intl as Record<string, unknown>).accept_languages
+    delete (intl as Record<string, unknown>).selected_languages
+    return true
+}
+
+async function prepareProfile(profileDir: string, region: BrowserRegion | undefined): Promise<void> {
     const file = resolve(profileDir, 'Default/Preferences')
-    let preferences: { partition?: unknown } | null
+    let preferences: Preferences | null
     try {
         preferences = JSON.parse(await readFile(file, 'utf8'))
     } catch {
         return
     }
-    const partition = preferences?.partition
-    if (typeof partition !== 'object' || partition === null || !('per_host_zoom_levels' in partition)) return
-    delete partition.per_host_zoom_levels
-    await writeFileAtomic(file, JSON.stringify(preferences))
+    if (typeof preferences !== 'object' || preferences === null) return
+    const zoomCleared = clearPageZoom(preferences)
+    const languagesForgotten = forgetLanguages(preferences, region)
+    if (zoomCleared || languagesForgotten) await writeFileAtomic(file, JSON.stringify(preferences))
 }
 
-export async function launchContext(profileDir: string, display: string | null, extra: LaunchOptions = {}, guards: ContextGuards = {}): Promise<BrowserContext> {
+export async function launchContext(profileDir: string, display: string | null, extra: LaunchOptions = {}, guards: ContextGuards = {}, region?: BrowserRegion): Promise<BrowserContext> {
+    const regional = region ? regionLaunchOptions(region) : {}
     const options: LaunchOptions = {
         channel: 'chromium',
         headless: !display,
         ...extra,
-        env: { ...process.env, ...(display ? { DISPLAY: display } : {}), ...extra.env },
-        args: [SOFTWARE_WEBGL_ARG, ...(extra.args ?? [])],
+        env: { ...process.env, ...(display ? { DISPLAY: display } : {}), ...regional.env, ...extra.env },
+        args: [SOFTWARE_WEBGL_ARG, ...(regional.args ?? []), ...(extra.args ?? [])],
     }
     await mkdir(profileDir, { recursive: true })
-    await clearPageZoom(profileDir)
+    await prepareProfile(profileDir, region)
     const context = await launchPersistentContext(profileDir, options)
     await context.route('**/*', publicRequestsOnly(guards))
     if (guards.allowedSites?.length) keepTabsOnAllowedSites(context, guards.allowedSites)
@@ -391,7 +436,7 @@ async function readInNewBrowser(ctx: RunContext, visit: Visit, allowedSites: rea
         try {
             if (fresh) await dropFreshProfile()
             screen = await holdDisplay(id)
-            context = await launchContext(profileDir, screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath, agentId: id, allowedSites })
+            context = await launchContext(profileDir, screen.display, { env: { RERUN_AGENT_ID: id, RERUN_RUN_CLASS: ctx.unattended ? 'background' : 'interactive' } }, { blockHeavyResources: !visit.screenshotPath, agentId: id, allowedSites }, browserRegionOf(ctx.agent.config))
             return await readPage(ctx, context.pages()[0] ?? (await context.newPage()), visit)
         } catch (e) {
             return navigationFailed(e)

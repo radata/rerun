@@ -2,9 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { triageCheckin } from '@/lib/foreman/checkin-triage'
+import { workspaceBrand } from '@/lib/brand/workspace'
+import { RERUN_BRAND } from '@rerun/contracts'
 
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn() }))
 vi.mock('@/lib/foreman/checkin-triage', () => ({ triageCheckin: vi.fn() }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const { POST } = await import('./route')
 
@@ -16,13 +19,19 @@ const request = (body: unknown, token: string | null = 'engine-key') => new Requ
 beforeEach(() => {
     vi.clearAllMocks()
     workspaceId++
-    vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId, isSandbox: false } : null))
+    vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId } : null))
     vi.mocked(triageCheckin).mockResolvedValue({ checkin: true, probability: 0.74 })
 })
 
 describe('POST /api/foreman/triage', () => {
     it('refuses a caller without the key of a box', async () => {
         expect((await POST(request({ digest }, null))).status).toBe(401)
+        expect(triageCheckin).not.toHaveBeenCalled()
+    })
+
+    it("refuses the box of a white label workspace, which has no Chief of Staff to wake", async () => {
+        vi.mocked(workspaceBrand).mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
+        expect((await POST(request({ digest }))).status).toBe(404)
         expect(triageCheckin).not.toHaveBeenCalled()
     })
 

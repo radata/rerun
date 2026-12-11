@@ -1,5 +1,5 @@
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
-import { ENGINE_SESSION_NOT_FOUND, FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
+import { ENGINE_SESSION_NOT_FOUND, FOREMAN_AGENT_ID, MESSAGE_PAGE_TURNS, mobileApi } from '@rerun/contracts'
 import { createUIMessageStream, createUIMessageStreamResponse, type UIMessage, type UIMessageChunk } from 'ai'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -286,7 +286,7 @@ describe('the Chief of Staff on the engine', () => {
         const general = (await expectContract(mobileApi.getForemanConversation, await callRoute(GET, mobileApi.getForemanConversation, { query: { paged: '1' } }))) as { sessionId: string; messages: UIMessage[]; olderCursor: string | null }
         expect(general.sessionId).toBe('fm-general')
         expect(general.olderCursor).toBeNull()
-        expect(engine.getSessionMessagePage).toHaveBeenCalledWith(expect.anything(), FOREMAN_AGENT_ID, 'eng-fm-1', { turns: 30 })
+        expect(engine.getSessionMessagePage).toHaveBeenCalledWith(expect.anything(), FOREMAN_AGENT_ID, 'eng-fm-1', { turns: MESSAGE_PAGE_TURNS })
     })
 
     it('opens empty when the conversation cannot be read', async () => {

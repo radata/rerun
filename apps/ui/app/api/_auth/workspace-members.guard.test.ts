@@ -73,7 +73,6 @@ const LISTS_ALLOWED: Record<string, { reads: number; why: string }> = {
     'app/api/_services/account-deletion.service.ts': { reads: 1, why: 'the workspaces of the account being deleted, the ones it only runs for an organization left out' },
     'app/api/_services/default-workspace.service.ts': { reads: 1, why: 'where one account is moved to, its own workspaces first' },
     'app/api/_services/workspace-deletion.service.ts': { reads: 1, why: 'where the person deleting it lands, their own workspaces first' },
-    'app/api/_services/sandbox.service.ts': { reads: 1, why: "the caller's own sandbox, which no organization holds" },
     'app/api/_services/workspace.service.ts': { reads: 1, why: "the caller's own switcher, with the client workspaces they opened" },
     'app/(authflow)/(onboarding)/welcome/page.tsx': { reads: 1, why: "the caller's own switcher" },
     'app/(authflow)/(onboarding)/auth/mcp/page.tsx': { reads: 1, why: "the caller's own admin workspaces, to pick the one a key is issued for" },

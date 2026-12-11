@@ -84,7 +84,7 @@ import { saveSecretsToVault } from '@/app/api/_services/vault-install.service'
 import type { Actor } from '@/app/api/_auth/access'
 import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineSchedule, EngineTrigger, EngineSkill, EngineSkillFilePayload, EngineSkillSummary, EngineSkillWithSource, EngineToolCall, EngineToolFamily, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
 import type { CoworkerLook, ReasoningEffort, StatsQuery, UsageTimeRange } from '@rerun/contracts'
-import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, statsQuerySchema } from '@rerun/contracts'
+import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, statsQuerySchema } from '@rerun/contracts'
 import { engineSessionOf } from '@/lib/foreman/conversation'
 import { connectorMcpServerNames, connectorSkillOwners, connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
 import { agentVariableUsage, type AgentVariableItem } from '@/lib/services/agent-variables'
@@ -96,6 +96,7 @@ import { selectMany } from '@/supabase/supabase-helpers'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { AGENT_MODEL_FIELDS, agentConfigNeeds } from '@/lib/workspace/feature-tools'
 import { requireContextWith, requireCoworkerConfigContext, requireFeatureContext } from '@/lib/workspace/features.server'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 export async function deleteAgentAction(id: string) {
     await requireFeatureContext('createCoworkers')
@@ -473,7 +474,7 @@ async function connectorSkillError(conn: EngineConnection, engineAgentId: string
     return owner ? refusal('connectorSkillReadOnly', { slug, service: owner }) : null
 }
 
-export async function listSkillsAction(agentId: string): Promise<EngineSkillWithSource[]> {
+export async function listSkillsAction(agentId: string): Promise<EngineSkillWithSource[] | null> {
     try {
         await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
@@ -481,7 +482,7 @@ export async function listSkillsAction(agentId: string): Promise<EngineSkillWith
         const fromConnector = connectorSkillSlugs(registry)
         return skills.map(s => ({ ...s, fromConnector: fromConnector.has(s.slug) }))
     } catch {
-        return []
+        return null
     }
 }
 
@@ -618,6 +619,7 @@ export async function listMemoriesAction(agentId: string): Promise<EngineMemory[
 export async function createMemoryAction(agentId: string, params: { content: string; kind?: string; tags?: string[] }): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
+        if (params.content.trim().length > MAX_MEMORY_CHARS) return { success: false, ...refusal('memoryTooLong', { max: MAX_MEMORY_CHARS }) }
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineCreateMemory(conn, engineAgentId, params)
         return { success: true }
@@ -684,16 +686,15 @@ export async function listWorkspaceRoutinesAction(): Promise<WorkspaceRoutines> 
     const workspaceId = actor.workspaceId
     const [{ data: agents }, visible] = await Promise.all([selectMany(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id', 'disabled_at'] as const, { workspace_id: workspaceId, kind: 'coworker' }), visibleAgentIds(actor)])
     const runnable = keepVisible(agents ?? [], visible, agent => agent.id).filter(agent => agent.engine_agent_id && !agent.disabled_at)
-
     // A workspace with no coworker and no machine has no routine to list, and nothing to fail on.
     const conn = await getWorkspaceConnection(workspaceId).catch(err => {
         if (runnable.length === 0) return null
         throw err
     })
     if (!conn) return { routines: [], canRename: false }
-    // The Chief of Staff's own routines sit with the coworkers', for a person at the screen.
+    // The Chief of Staff's own routines sit with the coworkers', for a person at the screen, where there is one.
     const owners = runnable.map(agent => ({ id: agent.id, engineAgentId: agent.engine_agent_id as string }))
-    if (actor.kind === 'user' && (await supportsForemanCoworker(conn))) owners.push({ id: FOREMAN_AGENT_ID, engineAgentId: FOREMAN_AGENT_ID })
+    if (actor.kind === 'user' && (await supportsForemanCoworker(conn)) && (await workspaceHasChiefOfStaff(workspaceId))) owners.push({ id: FOREMAN_AGENT_ID, engineAgentId: FOREMAN_AGENT_ID })
     if (owners.length === 0) return { routines: [], canRename: false }
 
     const now = new Date()

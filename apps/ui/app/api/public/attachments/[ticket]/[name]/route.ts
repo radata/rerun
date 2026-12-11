@@ -1,7 +1,7 @@
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { readAttachmentTicketFromEnv } from '@/lib/apps/attachments'
 import { fetchRawFile } from '@/lib/engine/client'
-import { discardBody } from '@/lib/files/box-file'
+import { discardBody } from '@/lib/net/discard-body'
 import { fileResponseHeaders } from '@/lib/files/content-type'
 import { LinkupError, downloadAttachment } from '@/lib/apps/linkup/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'

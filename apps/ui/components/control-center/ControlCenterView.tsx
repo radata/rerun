@@ -10,6 +10,8 @@ import { highlightParts, stepFilter, type SearchFilter } from '@/lib/control-cen
 import { ArrowLeftIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useForemanName } from '@/hooks/useForemanName'
+import { useBrand } from '@/components/brand/BrandProvider'
+import { hasChiefOfStaff } from '@rerun/contracts'
 import { Orb } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge, useScrollFade } from '@rerun/ui/primitives'
@@ -79,6 +81,7 @@ function measureOrbAnchor(): OrbAnchor | null {
 export function ControlCenterView({ open, onOpenChange, anchorToOrb = false, ...panel }: ControlCenterPanelProps & { open: boolean; onOpenChange: (open: boolean) => void; anchorToOrb?: boolean }) {
     const t = useTranslations('layout.controlCenter')
     const foremanName = useForemanName()
+    const chiefOfStaff = hasChiefOfStaff(useBrand())
     const [anchor, setAnchor] = useState<OrbAnchor | null>(null)
     const [wasOpen, setWasOpen] = useState(false)
     if (wasOpen !== open) {
@@ -89,7 +92,7 @@ export function ControlCenterView({ open, onOpenChange, anchorToOrb = false, ...
     const header = (
         <DialogHeader className="sr-only">
             <DialogTitle>{t('title')}</DialogTitle>
-            <DialogDescription>{t('description', foremanName)}</DialogDescription>
+            <DialogDescription>{chiefOfStaff ? t('description', foremanName) : t('descriptionWithoutAssistant')}</DialogDescription>
         </DialogHeader>
     )
 

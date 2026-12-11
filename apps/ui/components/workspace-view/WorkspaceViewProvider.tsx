@@ -31,7 +31,7 @@ export function useWorkspaceView(): { view: WorkspaceView; canSwitch: boolean } 
     const { workspace } = useSession()
     const waitlisted = useForemanStore(s => s.waitlisted)
     const placing = useBoardStore(s => s.placement !== null || s.placingAgentId !== null)
-    const onboarding = !!workspace && !workspace.onboarded_at && !workspace.is_sandbox
+    const onboarding = !!workspace && !workspace.onboarded_at
     const organization = isManagedWorkspace(workspace)
     const view = resolveWorkspaceView({ organization, preference, onboarding, waitlisted, placing })
     return { view, canSwitch: !organization }

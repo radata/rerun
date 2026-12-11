@@ -78,6 +78,7 @@
         "moreScopes": "有同事需要 {name} 未授予的 {count, plural, other {# 项权限}}。重新连接即可授予。",
         "notSetUp": "{name} 尚未设置。",
         "reconnect": "重新连接",
+        "changeCredentials": "更改凭据",
         "everyone": "所有同事",
         "everyoneHint": "之后添加的同事也会获得。",
         "coworkers": "同事",
@@ -138,7 +139,22 @@
         "addServers": "添加 {count} 个服务器",
         "incomplete": "请为每个服务器填写名称以及地址或命令",
         "partlyAdded": "{count, plural, other {已添加 # 个服务器，下一个失败：{reason}}}",
-        "addHeader": "添加请求头"
+        "addHeader": "添加请求头",
+        "auth": {
+            "key": "API 密钥",
+            "keyPlaceholder": "粘贴密钥",
+            "keyHint": "随每次调用发送。无需在浏览器中登录。",
+            "emptyKeyHint": "留空则在服务器要求时从浏览器登录。",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "在地址中",
+                "bearerShort": "Bearer",
+                "queryShort": "在 URL 中"
+            },
+            "param": "参数名称",
+            "useHeaders": "改用自定义请求头",
+            "useKey": "改用 API 密钥"
+        }
     },
     "editMcp": {
         "title": "服务器",

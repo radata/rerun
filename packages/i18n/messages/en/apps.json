@@ -16,8 +16,10 @@
         "linkedin.code.description": "{where} is one of the linkedin.code.where.* phrases.",
         "whatsapp.link.onPhone": "{phone} is the phone number being linked.",
         "slotPrice.monthly": "Price of one account slot per month. {price} is already formatted (\"$9\").",
-        "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts.",
-        "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account."
+        "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts and its Slack slots.",
+        "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account.",
+        "managed.askMoreCoworker": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a Slack Pro slot, which lets one more coworker join the workspace's Slack.",
+        "managed.disconnectDescriptionCoworker": "Confirmation shown before taking an AI coworker out of the client's Slack, in a workspace an agency runs. The Slack Pro slot it held stays given by the agency, free for another coworker."
     },
     "menu": {
         "label": "Apps"
@@ -267,7 +269,10 @@
         "slots": "given by {organization}",
         "given": "Given by {organization}",
         "full": "Every account is in use",
+        "fullCoworkers": "Every Slack slot is in use",
         "askMore": "Ask {organization} to add an account",
-        "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its place stays free for another account."
+        "askMoreCoworker": "Ask {organization} for another Slack slot",
+        "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its place stays free for another account.",
+        "disconnectDescriptionCoworker": "It leaves your Slack right away. Its slot stays free for another coworker."
     }
 }

@@ -247,7 +247,10 @@
         "slots": "{organization} tarafından verildi",
         "given": "{organization} tarafından verildi",
         "full": "Tüm hesaplar kullanımda",
+        "fullCoworkers": "Tüm Slack yerleri kullanımda",
         "askMore": "{organization} kuruluşundan hesap eklemesini isteyin",
-        "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yeri başka bir hesap için boş kalır."
+        "askMoreCoworker": "{organization} kuruluşundan bir Slack yeri daha isteyin",
+        "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yeri başka bir hesap için boş kalır.",
+        "disconnectDescriptionCoworker": "Slack'inizden hemen ayrılır. Yeri başka bir coworker için boş kalır."
     }
 }

@@ -49,7 +49,7 @@ export async function sweepAccessEnding(supabase: SupabaseClient<Database>, now:
         supabase,
         'workspaces',
         ['id', 'subscription_cancel_at'] as const,
-        { subscription_cancel_at: { gte: now.toISOString(), lte: new Date(now.getTime() + ACCESS_ENDING_LEAD_MS).toISOString() }, is_sandbox: false, ...(only ? { id: only } : {}) },
+        { subscription_cancel_at: { gte: now.toISOString(), lte: new Date(now.getTime() + ACCESS_ENDING_LEAD_MS).toISOString() }, ...(only ? { id: only } : {}) },
         { column: 'subscription_cancel_at', ascending: true },
     )
     const workspaces: EndingWorkspace[] = data ?? []

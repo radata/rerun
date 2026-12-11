@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, zero {لا مهام} one {مهمة واحدة} two {مهمتان} few {# مهام} many {# مهمة} other {# مهمة}}",
             "noApps": "لا حاجة إلى تطبيقات",
             "apps": "التطبيقات: {list}",
-            "run": "شغّل الزميل",
-            "priceMonthly": "{price}/شهريًا"
+            "run": "شغّل الزميل"
         }
     },
     "coworker": {

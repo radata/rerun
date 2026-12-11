@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "Seus coworkers funcionam com IA",
-        "body": "Para fazer suas tarefas, o Rerun envia suas mensagens, fotos, mensagens de voz, arquivos e site a provedores de IA: OpenAI, Anthropic e Google via OpenRouter, e qualquer provedor que você mesmo conectar.",
-        "noTraining": "Os provedores do Rerun não treinam com seus dados.",
+        "body": "Para fazer suas tarefas, o {brand} envia suas mensagens, fotos, mensagens de voz, arquivos e site a provedores de IA: OpenAI, Anthropic e Google via OpenRouter, e qualquer provedor que você mesmo conectar.",
+        "noTraining": "Os provedores do {brand} não treinam com seus dados.",
         "privacy": "Política de Privacidade",
         "notNow": "Agora não",
         "agree": "Aceitar e continuar"

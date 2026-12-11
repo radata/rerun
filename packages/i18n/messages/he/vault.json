@@ -78,6 +78,7 @@
         "moreScopes": "עמית צריך {count, plural, one {הרשאה} other {# הרשאות}} ש-{name} לא העניק. התחבר מחדש כדי לאשר {count, plural, one {אותה} other {אותן}}.",
         "notSetUp": "{name} עדיין לא הוגדר.",
         "reconnect": "להתחבר מחדש",
+        "changeCredentials": "שינוי פרטי ההתחברות",
         "everyone": "כל העמיתים",
         "everyoneHint": "גם עמיתים שיתווספו בהמשך יקבלו גישה.",
         "coworkers": "עמיתים",
@@ -138,7 +139,22 @@
         "addServers": "{count, plural, one {להוסיף שרת אחד} two {להוסיף שני שרתים} other {להוסיף # שרתים}}",
         "incomplete": "לכל שרת צריך שם וכתובת או פקודה",
         "partlyAdded": "{count, plural, one {שרת אחד נוסף, הבא נכשל: {reason}} two {שני שרתים נוספו, הבא נכשל: {reason}} other {# שרתים נוספו, הבא נכשל: {reason}}}",
-        "addHeader": "הוספת כותרת"
+        "addHeader": "הוספת כותרת",
+        "auth": {
+            "key": "מפתח API",
+            "keyPlaceholder": "הדביקו את המפתח",
+            "keyHint": "נשלח עם כל קריאה. ללא התחברות דרך הדפדפן.",
+            "emptyKeyHint": "השאירו ריק כדי להתחבר מהדפדפן אם השרת מבקש.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "בכתובת",
+                "bearerShort": "Bearer",
+                "queryShort": "ב-URL"
+            },
+            "param": "שם הפרמטר",
+            "useHeaders": "להשתמש בכותרות מותאמות אישית במקום",
+            "useKey": "שימוש במפתח API במקום"
+        }
     },
     "editMcp": {
         "title": "שרת",

@@ -69,6 +69,12 @@ export function invalidateLoadedAgentContexts() {
     for (const agentId of snapshots.keys()) void load(agentId)
 }
 
+// The machine came back: every picker still showing an agent whose model it could not read asks again,
+// instead of waiting on its spinner for the next mount.
+export function reloadUnreadAgentContexts() {
+    for (const [agentId, set] of listeners) if (set.size && !snapshots.get(agentId)?.context?.model.loaded) void load(agentId)
+}
+
 // A turn of the Chief of Staff that changed what a coworker runs on: every picker showing it reads it
 // again, or the app keeps the model it loaded with until a reload (RER-284).
 export function reReadAgentsChangedBy(parts: readonly { type: string }[]) {

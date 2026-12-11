@@ -17,7 +17,7 @@ export type FilterValue<T> =
     | T
     | T[]
     | { in: T[] }
-    // NOT IN, which like SQL leaves out the rows where the column is null.
+    // NOT IN, which like SQL leaves out the rows where the column is null. Empty: no filter.
     | { notIn: T[] }
     | { eq: T }
     | { neq: T }
@@ -188,7 +188,8 @@ function applyFilters<T extends TableName>(query: any, filters: Filters<T>) {
             if ('in' in value) {
                 query = query.in(key, value.in)
             } else if ('notIn' in value) {
-                query = query.not(key, 'in', `(${(value.notIn as unknown[]).map(quoteOrValue).join(',')})`)
+                const excluded = value.notIn as unknown[]
+                if (excluded.length > 0) query = query.not(key, 'in', `(${excluded.map(quoteOrValue).join(',')})`)
             } else if ('eq' in value) {
                 query = query.eq(key, value.eq)
             } else if ('neq' in value) {

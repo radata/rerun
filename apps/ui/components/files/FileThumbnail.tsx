@@ -1,7 +1,8 @@
 'use client'
 
 import type { FileEntry } from '@/app/api/_actions/workspace-file.actions'
-import { fileExtension, filePreviewKind, fileTypeIcon, THUMB_IMAGE_MAX_BYTES, THUMB_TEXT_MAX_BYTES } from '@/lib/files/preview'
+import { filePreviewKind, fileTypeIcon, THUMB_IMAGE_MAX_BYTES, THUMB_TEXT_MAX_BYTES } from '@/lib/files/preview'
+import { fileExtension } from '@rerun/contracts'
 import { LinkIcon } from '@/lib/icons'
 import type { LucideIcon } from '@/lib/icons'
 import { useEffect, useRef } from 'react'

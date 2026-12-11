@@ -25,7 +25,7 @@
         "faq": {
             "1": {
                 "question": "これらの機能はすべて1つのプランに含まれますか？",
-                "answer": "はい。Proにはこのページのすべての機能が含まれ、コワーカー数とシート数は無制限、毎月{monthlyCredits} Rerunクレジットが付きます。別途請求されるのは、LinkedIn Pro、WhatsApp Pro、追加クレジット、個別に価格が設定されたテンプレートだけです。"
+                "answer": "はい。Proにはこのページのすべての機能が含まれ、コワーカー数とシート数は無制限、毎月{monthlyCredits} Rerunクレジットが付きます。別途請求されるのは、LinkedIn Pro、WhatsApp Pro、追加クレジットだけです。"
             },
             "2": {
                 "question": "支払いの前に試せますか？",

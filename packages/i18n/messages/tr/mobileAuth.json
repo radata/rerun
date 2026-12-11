@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "Coworker'larınız yapay zekayla çalışır",
-        "body": "Görevlerinizi yapmak için Rerun mesajlarınızı, fotoğraflarınızı, sesli mesajlarınızı, dosyalarınızı ve web sitenizi yapay zeka sağlayıcılarına gönderir: OpenRouter üzerinden OpenAI, Anthropic ve Google ile kendi bağladığınız tüm sağlayıcılar.",
-        "noTraining": "Rerun'un sağlayıcıları verilerinizle model eğitmez.",
+        "body": "Görevlerinizi yapmak için {brand} mesajlarınızı, fotoğraflarınızı, sesli mesajlarınızı, dosyalarınızı ve web sitenizi yapay zeka sağlayıcılarına gönderir: OpenRouter üzerinden OpenAI, Anthropic ve Google ile kendi bağladığınız tüm sağlayıcılar.",
+        "noTraining": "{brand}'un sağlayıcıları verilerinizle model eğitmez.",
         "privacy": "Gizlilik Politikası",
         "notNow": "Şimdi değil",
         "agree": "Kabul et ve devam et"

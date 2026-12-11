@@ -1,7 +1,5 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
 import { agentKindPolicy } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
-import { templatePurchaseAccess } from '@/lib/templates/entitlement'
 import { cancelRun as engineCancelRun, listRuns as engineListRuns, patchAgent as enginePatchAgent } from '@/lib/engine/client'
 import { SWITCHED_OFF_BY_HAND, canSwitchBackOnReason } from '@/lib/board/types'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
@@ -95,13 +93,10 @@ export const NO_FREE_SLOT_ERROR = 'No free coworker slot on your plan. Start Pro
 // trial's limit into a scheduling game.
 export async function activateAgent(agentId: string): Promise<void> {
     const supabase = createServiceRoleClient()
-    const { data: agent } = await selectSingle(supabase, 'agents', ['workspace_id', 'template_id', 'disabled_at', 'disabled_reason'] as const, { id: agentId })
+    const { data: agent } = await selectSingle(supabase, 'agents', ['workspace_id', 'disabled_at', 'disabled_reason'] as const, { id: agentId })
     if (!agent) throw new AppError('coworkerNotFound')
     if (!agent.disabled_at) return
     if (!canSwitchBackOnReason(agent.disabled_reason)) throw new AppError('templateSubscriptionEnded')
-    // The revocation only flags the coworkers still on: one already off, by hand or for want of a
-    // slot, keeps its own reason when the subscription it came from ends.
-    if (agent.template_id && (await subscriptionEnded(supabase, agent.workspace_id, agent.template_id))) throw new AppError('templateSubscriptionEnded')
     if (!(await hasFreeAgentSlot(agent.workspace_id))) throw new AppError('noFreeCoworkerSlot')
 
     await writeAgentSwitch(agentId, { disabled_at: null, disabled_reason: null })
@@ -120,11 +115,6 @@ async function writeAgentSwitch(agentId: string, update: Pick<AgentUpdate, 'disa
     if (!error) return
     console.error('[activation] could not switch', agentId, error.message)
     throw new AppError('generic')
-}
-
-async function subscriptionEnded(supabase: SupabaseClient<Database>, workspaceId: number, templateId: string): Promise<boolean> {
-    const access = await templatePurchaseAccess(supabase, workspaceId, templateId)
-    return access === 'lapsed' || access === 'refunded'
 }
 
 // Someone switching a coworker off by hand: it keeps its SOUL, skills, files and place on the board,

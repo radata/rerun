@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { OgReadyMarker } from '@/components/og/OgReadyMarker'
 import { EMAIL_CARD_BACKGROUND, EMAIL_CARD_HEIGHT, EMAIL_CARD_WIDTH } from '@/lib/og/email-card-size'
 import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryRow } from '@/lib/templates/library'
-import { loadLibraryCreators } from '@/lib/templates/library-creators'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -29,8 +28,7 @@ export default async function TemplateEmailCardRenderPage({ params }: { params: 
     if (!data) notFound()
 
     const row = data as unknown as LibraryRow
-    const creators = await loadLibraryCreators(supabase, row.creator_id ? [row.creator_id] : [])
-    const template = toLibraryTemplates([row], null, undefined, creators)[0]
+    const template = toLibraryTemplates([row])[0]
     if (!template) notFound()
 
     return (

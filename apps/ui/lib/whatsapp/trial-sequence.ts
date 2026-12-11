@@ -239,7 +239,6 @@ export async function sweepTrialSequence(supabase: Client, now: Date, only?: num
         ['id', 'trial_started_at', 'trial_ends_at', 'subscription_cancel_at'] as const,
         {
             subscription_status: 'trialing',
-            is_sandbox: false,
             trial_started_at: { notNull: true },
             trial_ends_at: { gt: now.toISOString() },
             ...(only ? { id: only } : {}),

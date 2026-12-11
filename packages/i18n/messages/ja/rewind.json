@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "{year}年のRewind",
+        "close": "閉じる",
+        "previous": "前へ",
+        "next": "次へ",
+        "soundOn": "音楽を再生",
+        "soundOff": "音楽をミュート"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "{workspace}の1年",
+        "firstDays": "{maker}との最初の{days, plural, other {#日間}}",
+        "team": "チームのコワーカー: {count, plural, other {#人}}"
+    },
+    "hours": {
+        "kicker": "作業時間",
+        "unit": "時間",
+        "weeks": "フルタイム勤務の{weeks, plural, other {#週間}}分に相当します。",
+        "people": "1年を通してフルタイムで働く{people}人分に相当します。",
+        "runs": "合計{runs}回の実行。",
+        "legend": "1人のアイコンは、1年間フルタイムで働く1人分です"
+    },
+    "night": {
+        "kicker": "あなたが眠っている間に",
+        "unit": "午後11時から午前7時の実行",
+        "share": "チームの全作業の{percent}%です。",
+        "midnight": "午前0時",
+        "noon": "正午"
+    },
+    "mvp": {
+        "kicker": "今年のコワーカー",
+        "runs": "{runs}回の実行 · {hours}時間",
+        "busiest": "最も忙しかった日: {date}、{runs}回の実行",
+        "rest": "チームのほかのメンバー"
+    },
+    "marathon": {
+        "kicker": "マラソン",
+        "lead": "{coworker}は",
+        "on": "を1つのタスクに費やしました"
+    },
+    "apps": {
+        "kicker": "あなたのスタック",
+        "title": "{app}は{calls}回使われました",
+        "calls": "{calls}回の呼び出し"
+    },
+    "reading": {
+        "kicker": "読むことと書くこと",
+        "pages": "読んだウェブページ",
+        "words": "書いた単語",
+        "books": "『戦争と平和』{books, plural, other {#冊}}分の長さです。",
+        "files": "納品したファイル: {files}件"
+    },
+    "memory": {
+        "kicker": "いちばんよく覚えていること",
+        "recalls": "{coworker}が{recalls}回思い出しました"
+    },
+    "persona": {
+        "kicker": "あなたのチームは",
+        "top": "{maker}ワークスペースの上位{percent}%",
+        "night-shift": {
+            "title": "夜勤チーム",
+            "line": "仕事の大半は、明かりが消えてから進みます。"
+        },
+        "lead-machine": {
+            "title": "リード獲得マシン",
+            "line": "見込み客が入り、パイプラインが出てくる。毎日。"
+        },
+        "conductor": {
+            "title": "指揮者",
+            "line": "コワーカー同士が、オーケストラのように仕事を受け渡します。"
+        },
+        "researcher": {
+            "title": "リサーチャー",
+            "line": "すべてを読んで、書き留める。"
+        }
+    },
+    "share": {
+        "kicker": "Rewindをシェア",
+        "download": "ダウンロード",
+        "copyLink": "リンクをコピー",
+        "share": "シェア",
+        "hours": "作業時間",
+        "runs": "実行",
+        "mvp": "今年のコワーカー",
+        "apps": "よく使ったアプリ",
+        "made": "{maker}で作成",
+        "shareTitle": "{year}年のRewind",
+        "copied": "リンクをコピーしました",
+        "copyFailed": "リンクをコピーできませんでした。",
+        "shareFailed": "リンクを更新できませんでした。もう一度お試しください。",
+        "downloadFailed": "カードを作成できませんでした。もう一度お試しください。",
+        "stopSharing": "シェアを停止",
+        "stopped": "公開リンクをオフにしました",
+        "publicTitle": "Rewindを公開しますか?",
+        "publicDescription": "リンクを知っている人は誰でも、1年のストーリーを見られます。作業時間、実行、コワーカー、アプリが対象です。1年のメモリは非公開のままです。リンクはいつでもオフにできます。",
+        "publicConfirm": "公開する"
+    },
+    "corner": {
+        "title": "{year}年のRewindができました",
+        "dismiss": "非表示",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace}の{year}年のRewind",
+        "description": "{hours, plural, other {#時間}}の作業と{runs, plural, other {#回}}の実行を、ストーリーでお届けします。"
+    }
+}

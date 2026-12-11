@@ -3,21 +3,18 @@ import {
     type TemplateCategory,
     type TemplateConnector,
     type TemplateImage,
-    type TemplatePricing,
-    type TemplatePricingModel,
     type TemplateStatus,
     templateImageSchema,
 } from '@rerun/contracts'
 import { z } from 'zod'
 import { agentsFromRow, connectorsFromRow } from './document'
 import { archiveAgentNames, archivesFromRow } from './archives'
-import type { PurchaseAccess } from './entitlement'
 
 // What the in-app library shows of a template: the editorial lists, plus everything a card
 // needs. The long description is included so the detail panel does not need a second read.
-// `agent_archives` and `creator_id` are read for a derived boolean each, never handed to the
-// client: one holds the private bucket paths, the other the author's identity. Both sit outside
-// the anon grant, which is why the library reads through the service-role client.
+// `agent_archives` is read for the agent names only, never handed to the client: it holds the
+// private bucket paths. It sits outside the anon grant, which is why the library reads through the
+// service-role client.
 export const LIBRARY_COLUMNS = [
     'id',
     'slug',
@@ -34,10 +31,6 @@ export const LIBRARY_COLUMNS = [
     'agents',
     'connectors',
     'agent_archives',
-    'creator_id',
-    'pricing_model',
-    'price_amount_cents',
-    'price_currency',
     'published_at',
     'card_image_dark_url',
     'card_image_light_url',
@@ -59,21 +52,9 @@ export type LibraryRow = {
     agents: unknown
     connectors: unknown
     agent_archives: unknown
-    creator_id: string | null
-    pricing_model: string
-    price_amount_cents: number
-    price_currency: string
     published_at: string | null
     card_image_dark_url: string | null
     card_image_light_url: string | null
-}
-
-// The public fiche that signs a template. Only a published expert profile signs: anything else,
-// and every template without an author, is credited to the Rerun team, which is what null says.
-export type LibraryCreator = {
-    slug: string
-    name: string
-    avatarUrl: string | null
 }
 
 export type LibraryTemplate = {
@@ -95,17 +76,6 @@ export type LibraryTemplate = {
     // editorial only and cannot be imported into a space yet. Names only: the bucket paths the
     // archives also hold never leave the server.
     archiveAgentNames: string[]
-    // Whether the viewer authored it. That is what earns a non-published template a place in the
-    // list, so the card can show its status the way an admin's does.
-    isMine: boolean
-    creator: LibraryCreator | null
-    pricing: TemplatePricing
-    // What the current workspace holds. `lapsed` is a recurring purchase that ended, which the
-    // library has to tell apart from never having bought it.
-    access: PurchaseAccess
-    // The one question every surface asks: can this be placed on a board right now. A free
-    // template and one the viewer authored are owned too, so nobody has to re-derive that.
-    owned: boolean
     publishedAt: string | null
     // The stored board captures, one per theme. Written by the card renderer after a write, so a
     // freshly saved template shows its previous pair for a few seconds.
@@ -115,15 +85,9 @@ export type LibraryTemplate = {
 
 const galleryFromRow = z.array(templateImageSchema).catch([])
 
-// `creatorsByUser` is keyed on the account id, which is resolved here and dropped: only the fiche
-// it leads to reaches the client.
-export function toLibraryTemplates(rows: LibraryRow[], viewerId?: string | null, accessByTemplate?: Map<string, PurchaseAccess>, creatorsByUser?: Map<string, LibraryCreator>): LibraryTemplate[] {
+export function toLibraryTemplates(rows: LibraryRow[]): LibraryTemplate[] {
     const templates = rows.map(row => {
         const agents = agentsFromRow.parse(row.agents)
-        const isMine = !!viewerId && row.creator_id === viewerId
-        const pricing: TemplatePricing = { model: row.pricing_model as TemplatePricingModel, amountCents: row.price_amount_cents, currency: row.price_currency }
-        const access = accessByTemplate?.get(row.id) ?? 'none'
-
         return {
             id: row.id,
             slug: row.slug,
@@ -140,11 +104,6 @@ export function toLibraryTemplates(rows: LibraryRow[], viewerId?: string | null,
             agents,
             connectors: connectorsFromRow.parse(row.connectors),
             archiveAgentNames: archiveAgentNames(archivesFromRow.parse(row.agent_archives), agents),
-            isMine,
-            creator: (row.creator_id && creatorsByUser?.get(row.creator_id)) || null,
-            pricing,
-            access,
-            owned: pricing.model === 'free' || isMine || access === 'active',
             publishedAt: row.published_at,
             cardImageDarkUrl: row.card_image_dark_url,
             cardImageLightUrl: row.card_image_light_url,
@@ -166,11 +125,11 @@ export const EMPTY_LIBRARY_FILTERS: LibraryFilters = { connectorSlugs: [], statu
 
 export function filterTemplates(templates: LibraryTemplate[], filters: LibraryFilters): LibraryTemplate[] {
     return templates.filter(t => {
-        // With no status asked for, an admin sees what a visitor sees: what is published, plus
-        // their own work. For everybody else the read returned nothing else in the first place.
+        // With no status asked for, an admin sees what a visitor sees: what is published. For
+        // everybody else the read returned nothing else in the first place.
         if (filters.statuses.length > 0) {
             if (!filters.statuses.includes(t.status as TemplateStatus)) return false
-        } else if (t.status !== 'published' && !t.isMine) return false
+        } else if (t.status !== 'published') return false
         return filters.connectorSlugs.length === 0 || filters.connectorSlugs.some(slug => t.connectors.some(c => c.slug === slug))
     })
 }

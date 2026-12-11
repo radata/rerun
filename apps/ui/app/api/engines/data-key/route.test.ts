@@ -14,7 +14,7 @@ const ask = (token?: string) =>
 describe('GET /api/engines/data-key', () => {
     beforeEach(() => {
         vi.stubEnv('ENGINE_DATA_SEAL_KEY', 'master-one')
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'box-key' ? { workspaceId: 7, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'box-key' ? { workspaceId: 7 } : null))
         vi.mocked(dataKeyCallerMatches).mockResolvedValue(true)
     })
 

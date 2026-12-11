@@ -16,10 +16,8 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'agent_idle',
     'onboarding_resume',
     'agent_recommendations',
-    'creator_pitch',
     'trial_started',
     'payment_failed',
-    'sandbox_idle_warning',
 ] as const
 
 export type LifecycleSequenceKey = (typeof LIFECYCLE_SEQUENCE_KEYS)[number]
@@ -81,16 +79,12 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     agent_idle: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },
     onboarding_resume: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
     agent_recommendations: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 11 },
-    creator_pitch: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 3 * DAY, maxAgeMs: 30 * DAY, rank: 12 },
     // Fired inline when the trial starts, never by the sweeper: it is a receipt, and a receipt that
     // arrives fifteen minutes late is a worse receipt.
     trial_started: { category: 'billing', scope: 'workspace', urgent: true, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 99 },
     // Fired inline from the Stripe webhook when a renewal is declined: the workspace is paused on the
     // next teardown sweep. In no unique index, since a workspace can miss more than one renewal.
     payment_failed: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: DAY, rank: 99 },
-    // Sent by the sandbox idle sweep, which counts its two days of grace from this send. Once per
-    // idle episode, so in no unique index: a sandbox reopened and left again is owed a new notice.
-    sandbox_idle_warning: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: DAY, rank: 99 },
 }
 
 // How far ahead of the deadline each countdown rung fires. Read by `decide.ts` and by the copy, so
@@ -113,13 +107,13 @@ export const TRIAL_ENDING_LEAD_MS = DAY
 // nearly every trial with a running agent, and a trial of a few days has room for one reminder, not a
 // drip. Their rungs, templates and tests stay so that switching one back on is a one-line change.
 // The activation group joined them on 01/10/2026, with every agent notification email.
-export const PAUSED_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['team_invite', 'automate_agent', 'creator_pitch', 'agent_idle', 'onboarding_resume', 'agent_recommendations'])
+export const PAUSED_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['team_invite', 'automate_agent', 'agent_idle', 'onboarding_resume', 'agent_recommendations'])
 
 // The activation group: at most one of them per person, ever, the day after they arrive.
 export const ACTIVATION_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['agent_idle', 'onboarding_resume', 'agent_recommendations'])
 
 // Sent inline by their own caller, never by the sweeper: no discovery query and no rung.
-const INLINE_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['trial_started', 'payment_failed', 'sandbox_idle_warning'])
+const INLINE_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['trial_started', 'payment_failed'])
 
 // The order the sweeper walks.
 export const LIFECYCLE_LADDER: LifecycleSequenceKey[] = LIFECYCLE_SEQUENCE_KEYS.filter(key => !INLINE_LIFECYCLE_SEQUENCES.has(key) && !PAUSED_LIFECYCLE_SEQUENCES.has(key)).sort((a, b) => LIFECYCLE_SEQUENCES[a].rank - LIFECYCLE_SEQUENCES[b].rank)

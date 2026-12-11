@@ -75,6 +75,7 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         // natively and take none. Fable 5.2 needs Claude Code 2.1.321: the binary is the one the Agent SDK
         // ships inside the engine release.
         models: [
+            model('claude-sonnet-5-5', 4),
             model('claude-opus-5-5', 5),
             model('claude-fable-5-2', 6),
             model('claude-fable-5-1', 6),
@@ -83,7 +84,6 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
             model('claude-opus-4-8[1m]', 4),
             model('claude-opus-4-7[1m]', 4),
             model('claude-opus-4-6[1m]', 3),
-            model('claude-sonnet-5-5', 4),
             model('claude-sonnet-5[1m]', 4),
             model('claude-sonnet-4-6[1m]', 3),
             model('claude-sonnet-4-6', 3),

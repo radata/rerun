@@ -13,7 +13,7 @@ import type { CatalogModel } from '@/lib/engine/models'
 import type { BoxConnection } from '@/lib/engine/types'
 import { GripVerticalIcon, PlusIcon, StarIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { RERUN_CONNECTION_ID } from '@rerun/contracts'
+import { beamAngle, RERUN_CONNECTION_ID } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -31,13 +31,6 @@ const BUCKETS: Bucket[] = ['available', 'hidden']
 const isBucket = (id: string): id is Bucket => id === 'available' || id === 'hidden'
 
 const MODEL_GRID = 'grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-1.5'
-
-// Seeded by the model id so the server render and the drag overlay land on the same angle.
-function beamAngle(modelId: string) {
-    let hash = 0
-    for (const char of modelId) hash = (hash * 31 + char.charCodeAt(0)) | 0
-    return Math.abs(hash) % 360
-}
 
 // The lone model of a source with nothing to choose from (Rerun's tiers, a custom endpoint's only model).
 function ChipFace({ model }: { model: CatalogModel }) {

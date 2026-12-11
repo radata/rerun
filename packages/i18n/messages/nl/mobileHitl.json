@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "Antwoord hieronder, of",
-        "typeOnWeb": "Typ het in Rerun op het web, nooit in deze chat.",
+        "typeOnWeb": "Typ het in {brand} op het web, nooit in deze chat.",
         "needsYou": "{name} heeft je nodig"
     },
     "steps": {

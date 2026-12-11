@@ -8,7 +8,6 @@ import { useTranslations } from 'next-intl'
 import { TemplateCardThumbnail } from '@/components/templates/TemplateCardThumbnail'
 import { TemplateConnectorLogos } from '@/components/templates/TemplateConnectorLogos'
 import { TemplateCreatorAvatar } from '@/components/templates/TemplateCreatorAvatar'
-import { TemplatePriceBadge } from '@/components/templates/TemplatePriceBadge'
 import { templateCardImage } from '@/lib/templates/card-image'
 import type { LibraryTemplate } from '@/lib/templates/library'
 import { templateHeadline } from '@/lib/templates/library-view'
@@ -46,9 +45,6 @@ export function TemplateTile({ template, selected = false, showStatus = false, o
                         </Badge>
                     </span>
                 )}
-                <span className="absolute top-2 end-2 flex rounded-full bg-background/70 backdrop-blur empty:hidden">
-                    <TemplatePriceBadge pricing={template.pricing} access={template.access} />
-                </span>
             </TemplateCardThumbnail>
 
             {/* One line each, so every card is the same height and none leaves a hole: the
@@ -58,8 +54,8 @@ export function TemplateTile({ template, selected = false, showStatus = false, o
 
             <span className="mt-2.5 flex items-center justify-between gap-3 px-0.5">
                 <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                    <TemplateCreatorAvatar creator={template.creator} size={16} />
-                    <span dir="auto" className="truncate">{template.creator?.name ?? t('rerunTeam')}</span>
+                    <TemplateCreatorAvatar size={16} />
+                    <span dir="auto" className="truncate">{t('rerunTeam')}</span>
                 </span>
                 <TemplateConnectorLogos connectors={template.connectors} />
             </span>

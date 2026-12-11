@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "Conversaciones",
-        "close": "Cerrar",
-        "empty": "Aún no hay hilos.",
         "moreForGeneral": "Más para General",
         "clear": "Vaciar conversación",
         "clearEmpty": "Aún no hay nada que vaciar",
@@ -139,7 +137,6 @@
         "tools": "Capacidades",
         "monitoring": "Monitoreo",
         "logs": "Registros",
-        "setup": "Instalación",
         "settings": "Ajustes"
     },
     "teamPulse": {

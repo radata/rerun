@@ -37,9 +37,6 @@
         "paused": "Abonați-vă mai întâi pentru a restabili spațiul de lucru",
         "restoring": "Disponibil după restabilirea spațiului de lucru",
         "paymentFailed": "Actualizați mai întâi plata pentru a restabili spațiul de lucru",
-        "sandboxArchived": "Disponibil după reactivarea sandboxului",
-        "sandboxNone": "Sandboxul de expert nu are așa ceva",
-        "adminsOnly": "Doar administratorii",
-        "sandboxSingleBox": "Un sandbox are un singur Box"
+        "adminsOnly": "Doar administratorii"
     }
 }

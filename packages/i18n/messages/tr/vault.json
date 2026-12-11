@@ -78,6 +78,7 @@
         "moreScopes": "Bir coworker, {name} uygulamasının vermediği {count, plural, one {bir izne} other {# izne}} ihtiyaç duyuyor. {count, plural, one {İzin vermek} other {İzinleri vermek}} için yeniden bağlanın.",
         "notSetUp": "{name} henüz kurulmadı.",
         "reconnect": "Yeniden bağlan",
+        "changeCredentials": "Kimlik bilgilerini değiştir",
         "everyone": "Tüm coworker'lar",
         "everyoneHint": "Sonradan eklenen coworker'lar da erişim alır.",
         "coworkers": "Coworker'lar",
@@ -138,7 +139,22 @@
         "addServers": "{count} sunucu ekle",
         "incomplete": "Her sunucuya bir ad ve bir adres ya da komut verin",
         "partlyAdded": "{count, plural, one {# sunucu eklendi, sonraki başarısız oldu: {reason}} other {# sunucu eklendi, sonraki başarısız oldu: {reason}}}",
-        "addHeader": "Başlık ekle"
+        "addHeader": "Başlık ekle",
+        "auth": {
+            "key": "API anahtarı",
+            "keyPlaceholder": "Anahtarı yapıştırın",
+            "keyHint": "Her çağrıyla gönderilir. Tarayıcıda oturum açma yok.",
+            "emptyKeyHint": "Sunucu isterse tarayıcıdan oturum açmak için boş bırakın.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "Adreste",
+                "bearerShort": "Bearer",
+                "queryShort": "URL'de"
+            },
+            "param": "Parametre adı",
+            "useHeaders": "Bunun yerine özel başlıklar kullan",
+            "useKey": "Bunun yerine API anahtarı kullan"
+        }
     },
     "editMcp": {
         "title": "Sunucu",

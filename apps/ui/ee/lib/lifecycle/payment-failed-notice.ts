@@ -97,8 +97,8 @@ async function messageOwner(supabase: SupabaseClient<Database>, workspaceId: num
  */
 export async function sendPaymentFailedNotice(supabase: SupabaseClient<Database>, workspaceId: number, invoice: DeclinedInvoice, now: Date = new Date()): Promise<void> {
     try {
-        const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'is_sandbox', 'trial_ends_at', 'organization_id', 'first_paid_at'] as const, { id: workspaceId })
-        if (!workspace || workspace.is_sandbox || isManagedWorkspace(workspace)) return
+        const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'trial_ends_at', 'organization_id', 'first_paid_at'] as const, { id: workspaceId })
+        if (!workspace || isManagedWorkspace(workspace)) return
 
         const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
         const owner = members?.[0]

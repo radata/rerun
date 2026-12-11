@@ -22,7 +22,7 @@ const { beforeEach, describe, expect, it } = await import('vitest')
 const { CLOUDFLARE, showing, resetBrowserFakes } = await import('./__fixtures__/fake-chromium.js')
 const { agentId, ctxWith, navigate, navigateWhole } = await import('./__fixtures__/browser-calls.js')
 const { workspaceDir } = await import('../../config/paths.js')
-const { launchContext } = await import('./browser.js')
+const { browserRegionOf, launchContext } = await import('./browser.js')
 
 beforeEach(() => resetBrowserFakes(fakes))
 
@@ -66,6 +66,61 @@ describe('browser_navigate', () => {
             expect(existsSync(resolve(fresh, 'Default/Preferences'))).toBe(false)
             expect(preferencesOf(broken)).toBe('{not json')
             expect(pw.launches.map(launch => launch.dir)).toEqual(expect.arrayContaining([fresh, broken]))
+        })
+    })
+
+    // A box in Helsinki opened LinkedIn in Finnish for an English speaker: Chromium took the box's
+    // language and the site the machine's address (RER-1008).
+    describe('language and time zone', () => {
+        const optionsOfLastLaunch = () => pw.launches.at(-1)!.options
+        const profileWith = (preferences: object) => {
+            const dir = mkdtempSync(resolve(tmpdir(), 'rerun-language-'))
+            mkdirSync(resolve(dir, 'Default'))
+            writeFileSync(resolve(dir, 'Default/Preferences'), JSON.stringify(preferences))
+            return dir
+        }
+        const preferencesOf = (dir: string) => JSON.parse(readFileSync(resolve(dir, 'Default/Preferences'), 'utf8'))
+
+        it('opens sites in the language and time zone of the workspace', async () => {
+            await navigate(ctxWith(agentId, { language: 'fr', timezone: 'Europe/Paris' }), { url: 'https://example.com/' })
+            expect(optionsOfLastLaunch().env).toMatchObject({ LANGUAGE: 'fr', TZ: 'Europe/Paris' })
+            expect((optionsOfLastLaunch().env as Record<string, string | undefined>).LANG).toBe(process.env.LANG)
+            expect(optionsOfLastLaunch().args).toContain('--lang=fr')
+        })
+
+        it('speaks English and keeps the time of the machine when the workspace sets neither', async () => {
+            await navigate(ctxWith(), { url: 'https://example.com/' })
+            expect(optionsOfLastLaunch().env).toMatchObject({ LANGUAGE: 'en' })
+            expect((optionsOfLastLaunch().env as Record<string, string | undefined>).LANG).toBe(process.env.LANG)
+            expect((optionsOfLastLaunch().env as Record<string, string | undefined>).TZ).toBe(process.env.TZ)
+            expect(optionsOfLastLaunch().args).toContain('--lang=en')
+        })
+
+        it('names Simplified Chinese as Chromium does, and falls back to English on a tag it cannot read', () => {
+            expect(browserRegionOf({ language: 'zh', timezone: null })).toEqual({ language: 'zh-CN', timeZone: null })
+            expect(browserRegionOf({ language: 'zh-TW', timezone: 'Asia/Taipei' })).toEqual({ language: 'zh-TW', timeZone: 'Asia/Taipei' })
+            expect(browserRegionOf({ language: 'French', timezone: null })).toEqual({ language: 'en', timeZone: null })
+        })
+
+        it('forgets the languages a profile kept from its first launch, and keeps the rest of it', async () => {
+            const dir = profileWith({ intl: { accept_languages: 'fi-FI,fi', selected_languages: 'fi-FI,fi', other: 1 }, partition: { per_host_zoom_levels: { x: {} } }, profile: { name: 'Coworker' } })
+
+            await launchContext(dir, ':9', { viewport: null }, {}, { language: 'fr', timeZone: null })
+
+            expect(preferencesOf(dir)).toEqual({ intl: { other: 1 }, partition: {}, profile: { name: 'Coworker' } })
+        })
+
+        it('leaves a profile that kept no language as it is', async () => {
+            const dir = profileWith({ profile: { name: 'Coworker' } })
+            await launchContext(dir, ':9', { viewport: null }, {}, { language: 'en', timeZone: null })
+            expect(readFileSync(resolve(dir, 'Default/Preferences'), 'utf8')).toBe(JSON.stringify({ profile: { name: 'Coworker' } }))
+        })
+
+        it('lets a new profile take its languages from --lang', async () => {
+            const fresh = mkdtempSync(resolve(tmpdir(), 'rerun-language-'))
+            await launchContext(fresh, ':9', { viewport: null }, {}, { language: 'de', timeZone: null })
+            expect(existsSync(resolve(fresh, 'Default/Preferences'))).toBe(false)
+            expect(optionsOfLastLaunch().args).toEqual(['--enable-unsafe-swiftshader', '--lang=de'])
         })
     })
 

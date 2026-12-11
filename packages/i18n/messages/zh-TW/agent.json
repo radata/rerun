@@ -30,10 +30,6 @@
         "title": "討論串",
         "newThread": "新討論串",
         "close": "關閉",
-        "filters": {
-            "all": "全部",
-            "needs": "需要您處理"
-        },
         "places": {
             "needsYou": "需要您處理",
             "chats": "聊天",
@@ -51,6 +47,7 @@
         "emptyChats": "還沒有聊天。",
         "emptyThreads": "還沒有討論串。",
         "running": "執行中",
+        "notOpened": "尚未開啟",
         "startedBy": "由 {name} 啟動",
         "moreFor": "{title} 的更多選項",
         "loadOlderFailed": "無法載入較早的討論串，請再試一次",
@@ -105,16 +102,15 @@
             "monitoring": "監控",
             "logs": "記錄",
             "settings": "一般",
-            "tools": "能力",
-            "setup": "安裝"
+            "tools": "能力"
         }
     },
     "openChatsTabs": {
         "closeTab": "關閉 {title}",
         "closeTabMenu": "關閉分頁",
+        "closeOtherTabs": "關閉其他分頁",
         "newThread": "新討論串",
-        "general": "一般",
-        "moreTabs": "{count, plural, other {還有 # 個開啟的討論串}}"
+        "general": "一般"
     },
     "resumeChat": {
         "continue": "<verb>繼續</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "記錄",
             "description": "活動與執行記錄"
         },
-        "setup": {
-            "label": "安裝",
-            "description": "有人第一次安裝這位同事時，它會做的事"
-        },
         "settings": {
             "label": "設定",
             "description": "設定這位同事"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "更新付款資訊後，{name} 會從停下的地方繼續。",
             "updatePayment": "更新付款資訊",
             "subscribe": "訂閱以恢復"
-        },
-        "sandboxArchived": {
-            "title": "{name} 已隨您的沙箱封存",
-            "requestReactivation": "從看板申請重新啟用，{name} 就會從停下的地方繼續。"
         },
         "restoring": {
             "title": "{name} 正在回來的路上",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "這位同事尚未設定",
         "setUp": "立即設定"
-    },
-    "agentPanelSetup": {
-        "unreachable": "無法連線到這位同事的引擎。",
-        "saveFailed": "無法儲存",
-        "intro": "這位同事的副本會在沒有任何憑證、也沒有連結任何東西的情況下，出現在別人的帳號中。對方第一次開啟時，它會自行執行這些說明。",
-        "saved": "已儲存",
-        "saving": "儲存中...",
-        "save": "儲存"
     },
     "agentPanelSettings": {
         "unreachable": "無法連線到這位同事的引擎。",
@@ -1219,7 +1199,7 @@
             "description": "同事的每次執行都會記錄在這裡，讓您逐步檢查它做了什麼以及原因。"
         },
         "tokens": "{total} 個 token",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "寫入快取 {total}",
         "stepCount": "{count, plural, other {# 個步驟}}",
         "step": "步驟 {number}",
         "noSteps": "此次執行沒有記錄任何步驟。",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "使用者偏好簡潔的回答。",
             "kindPlaceholder": "類型（例如 preference）",
             "tagsPlaceholder": "標籤，以逗號,分隔",
-            "save": "儲存記憶"
+            "save": "儲存記憶",
+            "tooLong": "{count, number} / {max, number} 個字元。請將這段文字拆成多則記憶。"
         },
         "empty": {
             "noMatches": "沒有符合的項目",

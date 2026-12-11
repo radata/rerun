@@ -123,7 +123,7 @@ describe('ModelSelector pins', REIMPORT_TIMEOUT, () => {
     })
 
     it('takes off a pin the credit greyed since, and offers no pin on the other greyed rows', async () => {
-        mocks.workspace = { id: 1, plan: 'lifetime', subscription_status: 'active', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
+        mocks.workspace = { id: 1, plan: 'lifetime', subscription_status: 'active', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
         const RERUN_MAX = { connectionId: 'rerun', model: 'rerun-max' }
         mocks.loadModelPinsAction.mockResolvedValue([RERUN_MAX])
         mocks.toggleModelPinAction.mockResolvedValue({ success: true, pins: [] })

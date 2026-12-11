@@ -2,6 +2,7 @@ import { errorMessage, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/con
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { getAgent } from '../../agents/registry.js'
+import { boxBrand } from '../../brand/brand.js'
 import { createSession } from '../../db/repos/sessions.js'
 import { startHeadlessRun } from '../../runtime/headless-run.js'
 import type { AgentRun } from '../../runtime/loop.js'
@@ -13,8 +14,10 @@ import { beginSubRun, endSubRun, followSubRun, renderSubRunOutcome, snapshotSubR
 type CallProgress = SubRunProgress & { agentName: string; sessionId?: string }
 
 // The Chief of Staff lives outside the agent index but answers a call like any coworker: under its
-// fixed id, as the workspace's assistant, run with what a coworker holds (no account tools).
+// fixed id, as the workspace's assistant, run with what a coworker holds (no account tools). An
+// organization's machine has no Chief of Staff to call.
 export function withForeman(index: AgentRow[]): AgentRow[] {
+    if (boxBrand().whiteLabel) return index
     return [...index, { id: FOREMAN_AGENT_ID, name: FOREMAN_DISPLAY_NAME, status: 'idle', createdAt: '' }]
 }
 

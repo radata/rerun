@@ -9,7 +9,6 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { TemplateFormValues } from '@/lib/templates/edit-schema'
 import { META_DESCRIPTION_LIMIT, META_DESCRIPTION_MIN, META_TITLE_LIMIT, TITLE_LIMIT } from '@/lib/templates/limits'
-import { cn } from '@/lib/utils'
 import { useTemplateAuthoring } from './actions-context'
 import { EnumSelect } from './EnumSelect'
 import { PrefillButton } from './PrefillButton'
@@ -19,7 +18,7 @@ export function TemplateMetaSection() {
     const tCategory = useTranslations('templates.categories')
     const categoryLabels = Object.fromEntries(TEMPLATE_CATEGORIES.map(category => [category, tCategory(category)]))
     const { control, setValue, watch } = useFormContext<TemplateFormValues>()
-    const { scope, actions } = useTemplateAuthoring()
+    const { actions } = useTemplateAuthoring()
     const title = watch('title')
 
     return (
@@ -44,7 +43,7 @@ export function TemplateMetaSection() {
                 </CardAction>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
-                <div className={cn('grid gap-4', scope === 'admin' && 'sm:grid-cols-2')}>
+                <div className="grid gap-4 sm:grid-cols-2">
                     <Controller
                         control={control}
                         name="title"
@@ -59,21 +58,19 @@ export function TemplateMetaSection() {
                             />
                         )}
                     />
-                    {scope === 'admin' && (
-                        <Controller
-                            control={control}
-                            name="slug"
-                            render={({ field, fieldState }) => (
-                                <Input
-                                    label={t('slug')}
-                                    placeholder="outbound-sdr"
-                                    {...field}
-                                    helperText={fieldState.error?.message ?? `/templates/${field.value || '…'}`}
-                                    aria-invalid={!!fieldState.error}
-                                />
-                            )}
-                        />
-                    )}
+                    <Controller
+                        control={control}
+                        name="slug"
+                        render={({ field, fieldState }) => (
+                            <Input
+                                label={t('slug')}
+                                placeholder="outbound-sdr"
+                                {...field}
+                                helperText={fieldState.error?.message ?? `/templates/${field.value || '…'}`}
+                                aria-invalid={!!fieldState.error}
+                            />
+                        )}
+                    />
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">

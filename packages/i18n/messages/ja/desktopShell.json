@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version}の準備ができました",
+        "ready": "{brand} {version}の準備ができました",
         "description": "新しいバージョンを使うには、アプリを再起動してください。",
         "restart": "再起動"
     },
@@ -34,18 +34,18 @@
             "expired": "このコードは有効期限が切れています。最初からやり直してください。",
             "invalid": "このコードは無効です。最初からやり直してください。",
             "state-mismatch": "このサインインは別のウィンドウから開始されました。最初からやり直してください。",
-            "network": "Rerunに接続できませんでした。接続を確認してください。",
+            "network": "{brand}に接続できませんでした。接続を確認してください。",
             "cancelled": "サインインはキャンセルされました。"
         }
     },
     "settings": {
         "openAtLogin": "ログイン時に起動",
-        "openAtLoginMac": "Mac起動時に、Rerunがメニューバーで起動します。",
-        "openAtLoginOther": "パソコン起動時に、Rerunが通知領域で起動します。",
+        "openAtLoginMac": "Mac起動時に、{app}がメニューバーで起動します。",
+        "openAtLoginOther": "パソコン起動時に、{app}が通知領域で起動します。",
         "closeToTray": "閉じても実行を続ける",
-        "closeToTrayHint": "ウィンドウを閉じてもRerunは通知領域に残るため、通知は引き続き届きます。",
+        "closeToTrayHint": "ウィンドウを閉じても{app}は通知領域に残るため、通知は引き続き届きます。",
         "updates": "アップデート",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "アップデートを確認中…",
         "downloading": "アップデートをダウンロード中… {percent}%",
         "updateFailed": "アップデートを確認できませんでした。",
@@ -65,7 +65,7 @@
             "needsModifier": "{key}などの修飾キーを追加してください",
             "reserved": "{keys}は{owner, select, spotlight {Spotlight} finder {Finder検索} inputSources {入力ソース} appSwitcher {アプリ切り替え} screenshot {スクリーンショット} windowMenu {ウィンドウメニュー} system {システム} other {すべてのアプリ}}で使用されています",
             "taken": "{keys}は別のアプリで使用されています",
-            "permission": "システム設定の「プライバシーとセキュリティ」>「アクセシビリティ」でRerunを許可してから、もう一度{key}を2回タップしてください"
+            "permission": "システム設定の「プライバシーとセキュリティ」>「アクセシビリティ」で{app}を許可してから、もう一度{key}を2回タップしてください"
         },
         "quickAskVoice": "音声クイック質問",
         "quickAskVoiceOn": "どのアプリからでもChief of Staffに話しかけられます。",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "画面の端に、すべてのアプリの前面にコワーカーを表示します。",
         "links": "リンクを開く場所",
         "linksHint": "チャット内のリンクを開く場所です。アプリへのサインインには常にブラウザを使用します。",
-        "linksInApp": "Rerun内",
+        "linksInApp": "{brand}内",
         "linksInBrowser": "ブラウザ"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Chief of Staffに送信しました",
         "nothingHeard": "音声が聞き取れませんでした。Spaceを押したまま話してください。",
         "transcriptionFailed": "テキストに変換できませんでした。もう一度試すか、入力してください。",
-        "micDeniedTitle": "Rerunがマイクを使用できません",
-        "micDeniedBody": "システム設定で、Rerunにマイクの使用を許可してください。",
+        "micDeniedTitle": "{app}がマイクを使用できません",
+        "micDeniedBody": "システム設定で、{app}にマイクの使用を許可してください。",
         "openSettings": "設定を開く",
         "typeInstead": "テキストで入力",
         "toggleHint": "Enterで送信、Escでキャンセル",
-        "cancel": "キャンセル"
+        "cancel": "キャンセル",
+        "unavailable": "このワークスペースではクイック質問を利用できません。"
     },
     "server": {
         "otherServer": "別のRerunサーバーを使用"
@@ -117,7 +118,7 @@
         "allNotifications": "すべての通知",
         "allCoworkers": "すべてのコワーカー",
         "nothingWaiting": "対応待ちの項目はありません。",
-        "openInRerun": "Rerunで開く",
+        "openInRerun": "{brand}で開く",
         "replyTo": "{name}に返信",
         "send": "送信",
         "markRead": "既読にする",

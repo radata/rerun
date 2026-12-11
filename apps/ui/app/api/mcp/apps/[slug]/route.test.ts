@@ -46,7 +46,7 @@ async function refusal(response: Response): Promise<string> {
 describe('POST /api/mcp/apps/[slug] for a coworker with no account attached', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID } : null))
     })
 
     it('says the workspace already has an account and how to get it attached', async () => {
@@ -101,7 +101,7 @@ async function answer(request: Request) {
 describe('POST /api/mcp/apps/[slug] and the tools it does not load', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID } : null))
     })
 
     it('lists the everyday tools and the directory, not a tool of a scope', async () => {
@@ -159,7 +159,7 @@ describe('POST /api/mcp/apps/[slug] and the tools it does not load', () => {
 describe('POST /api/mcp/apps/[slug] past the recommended pace of the account', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(runAction).mockResolvedValue({ name: 'Jane Doe' })
     })
 
@@ -205,7 +205,7 @@ describe('POST /api/mcp/apps/[slug] for a coworker that holds several accounts',
 
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(runAction).mockResolvedValue({ sent: true })
     })
 
@@ -279,7 +279,7 @@ describe('POST /api/mcp/apps/[slug] for a coworker that holds several accounts',
 describe('POST /api/mcp/apps/[slug] when Linkup says the account stopped working', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID } : null))
     })
 
     const sendMessage = () => rpc('tools/call', { name: 'send_message', arguments: { profile_url: 'https://www.linkedin.com/in/bob', message_text: 'Hi' } })

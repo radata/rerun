@@ -7,7 +7,7 @@ Bug reports, fixes and docs are welcome. This page is the short version of `CONT
 
 ## Run it from source
 
-You need Node 22, pnpm 8 (`corepack enable`), Docker for the local Supabase, and an OpenRouter key. Work from `dev`, the branch a plain `git clone` lands on.
+You need Node 22, pnpm 8 (`corepack enable`), Docker for the local Supabase, and an OpenRouter key. Not the standalone pnpm, which embeds Node 18: it skips the native bindings and `pnpm install` stops to say so. Work from `dev`, the branch a plain `git clone` lands on.
 
 <Steps>
   <Step title="Install and start Supabase">

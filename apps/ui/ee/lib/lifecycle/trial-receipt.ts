@@ -32,8 +32,8 @@ const SEQUENCE_KEY = 'trial_started' as const
  */
 export async function sendTrialStartedReceipt(supabase: SupabaseClient<Database>, workspaceId: number, trialEndsAt: string, trialDays: number, hasCard: boolean): Promise<void> {
     try {
-        const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'is_sandbox', 'organization_id'] as const, { id: workspaceId })
-        if (!workspace || workspace.is_sandbox || isManagedWorkspace(workspace)) return
+        const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'organization_id'] as const, { id: workspaceId })
+        if (!workspace || isManagedWorkspace(workspace)) return
 
         const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
         const owner = members?.[0]

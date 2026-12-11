@@ -11,6 +11,7 @@ import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ENGINE_SESSION_NOT_FOUND, findPendingHitl, needsHuman, sessionStatusSchema, type ConversationReply, type ConversationReplyResult, type MessageAuthor, type SessionStatus } from '@rerun/contracts'
+import { discardBody } from '@/lib/net/discard-body'
 
 const alreadyAnswered = () => new ApiError(409, refusal('requestAlreadyAnswered'))
 
@@ -63,7 +64,7 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
         if (response.status === 404 && body.includes(ENGINE_SESSION_NOT_FOUND)) throw new ApiError(404, refusal('conversationNotFound'))
         throw new ApiError(502, refusal('boxDidNotAnswer'))
     }
-    void response.body?.cancel().catch(() => {})
+    discardBody(response)
 
     await recordMessageSent(session.sessionId, actor, text)
     return { runId: response.headers.get('x-run-id') }

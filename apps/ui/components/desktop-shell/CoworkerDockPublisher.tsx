@@ -16,7 +16,8 @@ import { markInboxItemRead, openForemanConversation, openInboxItem } from '@/lib
 import { sidebarSections } from '@/lib/workspace-view'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
-import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 const hasDock = () => desktopShell('coworkerDock') !== null
@@ -35,7 +36,7 @@ function Publisher() {
     const { items } = useInboxItems()
     const { needsMachineReason } = useWorkspaceAccess()
     const { workspace } = useSession()
-    const foremanVisible = useForemanStore(selectForemanVisible)
+    const foremanVisible = useForemanVisible()
     const foremanFeed = useForemanStore(s => s.dock)
     const foremanActivity = useForemanStore(s => s.activity)
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())

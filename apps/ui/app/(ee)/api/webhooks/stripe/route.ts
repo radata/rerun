@@ -11,14 +11,6 @@ import {
 import { reportPlanInvoicePaid, reportSubscriptionCancelRequested } from '@/ee/services/billing-analytics.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
-import {
-    applyTemplateSubscription,
-    recordTemplatePurchase,
-    recordTemplateRenewal,
-    refundTemplatePurchase,
-    revokeTemplateSubscription,
-} from '@/ee/services/template-purchase.service'
-import { isTemplateCheckoutSession } from '@/ee/lib/billing/marketplace'
 import { isCreditCheckoutSession, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
 import { isOrganizationCreditCheckoutSession, recordOrganizationCreditCheckoutSession, refundOrganizationCreditPurchase } from '@/ee/services/organization-credit-purchase.service'
 import { deliverLifetimeCheckout, isLifetimeCheckoutSession, refundLifetimePurchase } from '@/ee/services/lifetime-deal.service'
@@ -34,16 +26,14 @@ import { deliverOrganizationCheckout } from '@/ee/services/organization-signup.s
 import type Stripe from 'stripe'
 import { claimStripeEvent, markStripeEventProcessed, releaseStripeEvent, unclaimedResponse } from './idempotency'
 
-// Stripe webhook. Keeps the workspace's subscription snapshot in sync after payment events, and
-// records marketplace purchases. The signature is verified against STRIPE_WEBHOOK_SECRET using the
+// Stripe webhook. Keeps the workspace's subscription snapshot in sync after payment events. The signature is verified against STRIPE_WEBHOOK_SECRET using the
 // raw request body, so this route must read req.text() (never req.json()).
 //
-// A workspace's plan and its template subscriptions live on the same Stripe customer and arrive
-// through the same `customer.subscription.*` events, so every subscription case routes on the kind of
-// the subscription (`routeSubscription`) before touching anything: an organization's, which bills no
-// workspace at all, the one that holds a lifetime workspace's slots, a template's, or the plan's. The
-// billing service repeats that check, deliberately: a purchase must never be able to rewrite a
-// workspace's billing state.
+// Every subscription case routes on the kind of the subscription (`routeSubscription`) before touching
+// anything: an organization's, which bills no workspace at all, the one that holds a lifetime
+// workspace's slots, or the plan's. A template subscription left from the retired marketplace has no
+// handler, so it is ignored. The billing service repeats that check, deliberately: nothing but a plan
+// may rewrite a workspace's billing state.
 export async function POST(req: Request) {
     const secret = process.env.STRIPE_WEBHOOK_SECRET
     if (!secret) return Response.json({ error: 'STRIPE_WEBHOOK_SECRET is not configured' }, { status: 500 })
@@ -68,10 +58,6 @@ export async function POST(req: Request) {
                 const session = event.data.object
                 if (isOrganizationCheckoutSession(session)) {
                     await deliverOrganizationCheckout(session)
-                    break
-                }
-                if (isTemplateCheckoutSession(session)) {
-                    if (session.payment_status === 'paid') await recordTemplatePurchase(session)
                     break
                 }
                 if (isOrganizationCreditCheckoutSession(session)) {
@@ -128,7 +114,6 @@ export async function POST(req: Request) {
                 await routeSubscription(event.data.object, {
                     organization: applyOrganizationSubscription,
                     lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: true }),
-                    template: applyTemplateSubscription,
                     plan: async subscription => {
                         const settled = await enforceTrialCardClaim(subscription)
                         if (settled) await applySubscriptionToWorkspace(settled)
@@ -140,7 +125,6 @@ export async function POST(req: Request) {
                 await routeSubscription(event.data.object, {
                     organization: applyOrganizationSubscription,
                     lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: false }),
-                    template: applyTemplateSubscription,
                     // An update is a lifecycle event, not a purchase: it may refresh the workspace's own
                     // subscription, never replace it. Anything else on the customer is a leftover whose
                     // retries and cancellation must not touch a workspace that is paid and current.
@@ -159,7 +143,6 @@ export async function POST(req: Request) {
                 await routeSubscription(event.data.object, {
                     organization: endOrganizationSubscription,
                     lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: false }),
-                    template: revokeTemplateSubscription,
                     plan: markSubscriptionCanceled,
                 })
                 break
@@ -173,16 +156,13 @@ export async function POST(req: Request) {
                     plan: finishPendingPlanChange,
                 })
                 break
-            // The ledger line of every template subscription cycle, first invoice included: a
-            // checkout only ever fires once, renewals only show up here.
-            // Each step runs whatever the others do: a template ledger that keeps failing must not
-            // hold back the plan's own stamp through every retry. All of them are safe to replay.
+            // Each step runs whatever the others do: a credit ledger that keeps failing must not hold
+            // back the plan's own stamp through every retry. All of them are safe to replay.
             case 'invoice.paid': {
                 const invoice = event.data.object
                 if (await recordOrganizationInvoice(invoice, 'paid')) break
                 await runEach([
                     () => recordCreditInvoice(invoice),
-                    () => recordTemplateRenewal(invoice),
                     () => reportPlanInvoicePaid(invoice),
                     // The only place a real charge is observed, and therefore the only place the
                     // "this workspace has paid" guardrail can be stamped.
@@ -198,12 +178,11 @@ export async function POST(req: Request) {
                 if (!subscription) break
                 // markSubscriptionPastDue leaves the slots of a lifetime workspace alone on its own.
                 const markPastDue = (pastDue: Stripe.Subscription) => markSubscriptionPastDue(pastDue, invoice)
-                await routeSubscription(subscription, { template: applyTemplateSubscription, lifetime_addons: markPastDue, plan: markPastDue })
+                await routeSubscription(subscription, { lifetime_addons: markPastDue, plan: markPastDue })
                 break
             }
             case 'charge.refunded':
                 await runEach([
-                    () => refundTemplatePurchase(event.data.object),
                     () => refundCreditPurchase(event.data.object),
                     () => refundOrganizationCreditPurchase(event.data.object),
                     () => refundLifetimePurchase(event.data.object),

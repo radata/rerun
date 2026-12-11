@@ -134,6 +134,20 @@ describe('the conversations left open on a coworker', () => {
         expect(kept()).toMatchObject({ openIds: [A, B], memo: { pending: [{ type: 'select', sessionId: B }] } })
     })
 
+    it('keeps every conversation picked, however many, and closes none', async () => {
+        const many = Array.from({ length: 15 }, (_, n) => `dddddddd-dddd-4ddd-8ddd-dddddddddd${String(n).padStart(2, '0')}`)
+        keep([])
+        mockFetch.mockRejectedValue(new Error('offline'))
+        mockChange.mockRejectedValue(new Error('offline'))
+        const { result } = await open()
+        await settled()
+        for (const id of many) await act(async () => result.current.select(id))
+        expect(result.current.openIds).toEqual(many)
+        await act(async () => onAppState('background'))
+        expect(kept().openIds).toEqual(many)
+        expect(kept().memo.pending).toEqual(many.map(sessionId => ({ type: 'select', sessionId })))
+    })
+
     it('never writes over what the phone kept while the account is being read', async () => {
         keep([A])
         mockAuth.me = null

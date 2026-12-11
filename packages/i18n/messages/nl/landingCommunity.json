@@ -10,7 +10,7 @@
         },
         "program": {
             "title": "Word Rerun-expert",
-            "description": "Doe mee aan het Rerun Expert Program: kom in de gids, bouw klantagents in een gratis sandbox, houd 95% van je templateverkoop en verdien 20% terugkerend."
+            "description": "Doe mee aan het Rerun Expert Program: kom in de gids, word gekoppeld aan klanten en verdien 20% terugkerend op elke klant die je aanbrengt."
         }
     },
     "jsonLd": {
@@ -134,8 +134,6 @@
             "title": "Doe mee aan het <mark></mark>Rerun Expert Program",
             "promises": {
                 "listed": "Kom in de expertgids en word gekoppeld aan klanten",
-                "workspace": "Krijg een gratis workspace om alles te bouwen wat je wilt",
-                "templates": "Bouw of importeer Coworkers, verkoop ze als templates en houd 95% van elke verkoop",
                 "revenue": "Verdien 20% terugkerend op elk klantabonnement dat je binnenbrengt"
             },
             "findExpert": "Vind een expert",
@@ -151,7 +149,7 @@
         "cta": {
             "label": "Expertprogramma",
             "title": "Word Rerun-expert",
-            "subtitle": "Eén keer aanmelden. We bekijken elke aanmelding met de hand en mailen je de volgende stap."
+            "subtitle": "Eén keer aanmelden. We bekijken elke aanmelding met de hand, en een profiel dat past komt online in de expertgids."
         },
         "valueProps": {
             "badge": "Waarom Rerun",
@@ -179,7 +177,7 @@
                     "desc": "Coworkers draaien 24/7 op de eigen machine van de klant, op een schema of een trigger. Geen babysitten, geen noodtelefoontje om 2 uur 's nachts."
                 },
                 "improving": {
-                    "title": "De Coworker die je verkocht wordt steeds beter",
+                    "title": "De Coworker die je opleverde wordt steeds beter",
                     "desc": "Hij schrijft op wat hij over de klant leert, zodat het werk dat je leverde vanzelf scherper wordt in plaats van slecht te verouderen."
                 }
             }
@@ -187,19 +185,11 @@
         "benefits": {
             "badge": "Wat je krijgt",
             "title": "Groei sneller als Rerun-expert.",
-            "subtitle": "Eén aanmelding, vier manieren om betaald te krijgen voor werk dat je al doet.",
+            "subtitle": "Eén aanmelding, twee manieren om betaald te krijgen voor het werk dat je al doet.",
             "items": {
                 "listed": {
                     "title": "Kom in de expertgids",
                     "desc": "Een openbaar profiel dat klanten bekijken, filteren op skill en budget en met één klik benaderen. Elke briefing komt direct in je inbox."
-                },
-                "sandbox": {
-                    "title": "Bouw gratis in je sandbox",
-                    "desc": "Expertaccounts krijgen een sandbox zonder Coworker-limiet en zonder rekening. Bouw een prototype, geef een demo en draag de afgewerkte Coworker over aan de klant."
-                },
-                "templates": {
-                    "title": "Houd 95% van je templateverkoop",
-                    "desc": "Verpak een Coworker als template, publiceer hem op de marketplace en word betaald telkens als iemand hem installeert. Jij bepaalt de prijs, houdt 95% van elke verkoop en wij regelen de uitbetaling."
                 },
                 "revenue": {
                     "title": "Verdien 20% op elke klant die je aanbrengt",
@@ -230,16 +220,6 @@
                     "regular": "Je jaagt zelf op leads",
                     "expert": "Inkomende briefings naar jou gestuurd op skill en budget"
                 },
-                "sandbox": {
-                    "label": "Sandbox",
-                    "regular": "Coworker-limieten en een rekening op elke workspace",
-                    "expert": "Onbeperkt en gratis, om klant-Coworkers te bouwen en te demonstreren"
-                },
-                "marketplace": {
-                    "label": "Template-marketplace",
-                    "regular": "Templates bekijken en installeren",
-                    "expert": "Publiceer je Coworkers en houd 95% van elke verkoop"
-                },
                 "revenue": {
                     "label": "Omzetdeling",
                     "regular": "Geen",
@@ -266,11 +246,11 @@
             "button": "Aanmelden als expert",
             "sent": {
                 "title": "Aanmelding ontvangen",
-                "description": "We bekijken elke aanmelding met de hand. Past het, dan krijg je een e-mail met een link om je creator-account en je sandbox te claimen.",
+                "description": "We bekijken elke aanmelding met de hand. Past het, dan komt je profiel online in de expertgids.",
                 "close": "Sluiten"
             },
             "title": "Aanmelden voor het Expert Program",
-            "description": "Vertel ons wie je bent. We mailen je de volgende stap.",
+            "description": "Vertel ons wie je bent. We bekijken elke aanmelding met de hand.",
             "fields": {
                 "name": "Naam of studio",
                 "namePlaceholder": "Ada Lovelace",

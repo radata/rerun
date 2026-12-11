@@ -156,6 +156,7 @@ function DockCard({ panel, layer, dock, nameOf, onOpenNote, onOpenFilter, onMark
                 {note ? (
                     <DockNoteDetail
                         note={note}
+                        gone={dock.openNoteGone}
                         name={nameOf(note.agentId)}
                         onBack={() => dock.showNote(null)}
                         onClose={dock.closePanel}

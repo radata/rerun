@@ -1,8 +1,6 @@
 import { mobileApi, type ForemanIntakeRequest, type OnboardingState, type TemplateCategory } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export async function fetchOnboardingState(caller: Caller): Promise<OnboardingState> {
     return hub(mobileApi.getOnboarding, caller)

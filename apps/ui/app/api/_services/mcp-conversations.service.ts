@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type SessionHistoryEntry } from '@rerun/contracts'
 
 import { assertRunInReach, keepVisible, runSessionsInReach, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
@@ -11,7 +11,8 @@ import { DEFAULT_CONVERSATION_MESSAGES, MAX_CONVERSATION_MESSAGES } from '@/lib/
 import { projectRun } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
 import { resolveRunTarget } from './chat.service'
-import { archiveConversation, deleteConversation, listAgentSessions, listArchivedAgentSessions, readSessionTranscript, restoreConversation, searchConversationsAs, type SessionHistoryEntry } from './conversation.service'
+import { archiveConversation, deleteConversation, readSessionTranscript, restoreConversation, searchConversationsAs } from './conversation.service'
+import { listAgentSessions, listArchivedAgentSessions } from './session-history.service'
 import { dispatchPublishTool } from './mcp-publish.service'
 import { readTeamStatus } from './team-status.service'
 

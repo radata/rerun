@@ -7,10 +7,14 @@ import { IDLE_DOCK_FEED, type ForemanDockFeed } from '@/lib/foreman/dock-feed'
 import type { ForemanSurface } from '@/lib/foreman/surface'
 import { rememberForemanOpen } from '@/lib/foreman-open'
 import { useBoardStore } from '@/stores/board.store'
+import { useSimpleDetailsStore } from '@/stores/simple-details.store'
 import type { ForemanTab } from '@rerun/ui/foreman'
 
 // A screen of its card: one a coworker's card has too, or its check-ins, which only it has.
 export type ForemanCardScreen = AgentViewTab | 'checkins'
+
+// An engine from before `foreman.agent` refuses the Chief of Staff's activity and settings.
+export const FOREMAN_AGENT_SCREENS = ['monitoring', 'settings'] as const satisfies readonly AgentViewTab[]
 import { randomUuid } from '@/lib/random-uuid'
 
 export type ForemanFunnel = 'unknown' | 'companion'
@@ -282,6 +286,22 @@ function applyOpen(set: (partial: Partial<ForemanState>) => void, open: boolean)
         useBoardStore.getState().selectSpace(null)
     }
     set({ open, yieldedToSheet: false })
+}
+
+/**
+ * Puts its card in front of the user, on one of its screens or on the card itself (`null`): in the Simple
+ * view the card is the column beside the chat, which takes the middle back from a coworker; elsewhere it
+ * takes the column's place, which opens if it was parked.
+ */
+export function showForemanCardScreen(screen: ForemanCardScreen | null, simpleView: boolean) {
+    const store = useForemanStore.getState()
+    store.setCardScreen(screen)
+    if (simpleView) {
+        store.openInCenter()
+        return useSimpleDetailsStore.getState().setWanted(true)
+    }
+    if (store.open !== true) applyOpen(useForemanStore.setState, true)
+    store.setTab('routines')
 }
 
 /** No Chief of Staff on an engine yet (no machine, or a workspace still owing its onboarding): neither column nor orb. */

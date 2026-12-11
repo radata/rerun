@@ -201,7 +201,7 @@ describe('ModelSelector on a plan without Rerun credit', REIMPORT_TIMEOUT, () =>
     })
 
     it('greys the Rerun models of a lifetime workspace', async () => {
-        mocks.workspace = { id: 1, plan: 'lifetime', subscription_status: 'active', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
+        mocks.workspace = { id: 1, plan: 'lifetime', subscription_status: 'active', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
         await mount('lifetime')
         await openPicker()
         expect(rerunRows().length).toBeGreaterThan(0)
@@ -211,7 +211,7 @@ describe('ModelSelector on a plan without Rerun credit', REIMPORT_TIMEOUT, () =>
 
     // RER-502: a client of an agency has no plan, only an agency that gave it no credit.
     it('says so in the words of a workspace its organization never gave credit', async () => {
-        mocks.workspace = { id: 1, plan: 'organization', organization_id: 'org-nordlys', subscription_status: 'active', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
+        mocks.workspace = { id: 1, plan: 'organization', organization_id: 'org-nordlys', subscription_status: 'active', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
         await mount('managed')
         await openPicker()
         const [row] = rerunRows()

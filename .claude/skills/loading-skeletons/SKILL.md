@@ -25,9 +25,8 @@ The counter-example not to reproduce: `SkeletonRows` (stacked `h-4 w-full` bars)
 
 - **A local function at the bottom of the component's file**, this is the default case:
   - `components/agent/AgentPanelMonitoring.tsx` → `MonitoringSkeleton` (the 2×`h-32` + 2×`h-56` grid of the `MonitorCard`s)
-  - `components/templates/expert/ExpertTemplateList.tsx` → `ExpertTemplateListSkeleton` (`h-9 w-14` thumbnail + title + badge, modeled on `ExpertTemplateRow`)
-  - `components/templates/TemplateLibraryDialog.tsx` → `TemplateCardSkeleton` (`h-28` cover, title, 2-line tagline, meta bar), rendered in the **same** responsive grid as the real cards
-- **A neighboring file** when it is big: `components/templates/expert/MyTemplateEditorSkeleton.tsx` (the editor's 4 `Card`s + the agents block + the footer).
+  - `components/vault/VaultPanel.tsx` → `VaultSkeleton` (the page of an account beside the column, or the list on a phone)
+- **A neighboring file** when it is big or shared by a few surfaces of one domain: `components/templates/TemplateTileSkeleton.tsx` (the board, the agent's name, the title, the byline and its apps, rendered in the **same** responsive grid as the real tiles), `components/routines/RoutinesSkeleton.tsx`.
 - **`components/ui/skeleton.tsx`** only if **several** surfaces really share the same shape.
 
 ## The shared catalog (reuse if and only if the shape fits)
@@ -49,7 +48,7 @@ The counter-example not to reproduce: `SkeletonRows` (stacked `h-4 w-full` bars)
 ## The boundary: what is not a content load
 
 - **A button mid-action** → `<Button loading>` from `@rerun/ui/primitives` (renders a `DotLoader`). `components/ui/button.tsx` is only a re-export, so the prop is available everywhere. Do not hand-build a `Loader2Icon` inside a button.
-  - Trap: `useTransition` gives **one** shared `pending`. If several buttons live in the same component, keep the running action in a state (`running === 'submit'`) so only the right one spins. See `components/templates/expert/TemplateSubmitFooter.tsx`.
+  - Trap: `useTransition` gives **one** shared `pending`. If several buttons live in the same component, keep the running action in a state (`running === 'submit'`) so only the right one spins. See `components/vault/CoworkerVaultSection.tsx` (`busy`).
 - **An inline status in the chat** (`ToolCallBlock`, `CompactionBlock`) → `Spinner`.
 - **The app's full-screen loading** → `AnimatedLogo` + `Shimmer`.
 - An "in progress" text in a dropzone (`Uploading…`) stays text.

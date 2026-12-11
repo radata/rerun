@@ -7,7 +7,7 @@ import type { ThreadFeed } from '@/hooks/useAgentThreads'
 
 type MessageFeed = { olderLeft: boolean; loadingOlder: boolean; olderFailed: boolean; loadOlder: () => Promise<void>; retryOlder: () => void }
 
-// How far back a link to a message reads the threads of its time: 20 pages, as for its turns.
+// How far back a link to a message reads the threads of its time: 20 pages of threads.
 const SEEK_PAGE_LIMIT = 20
 
 /**

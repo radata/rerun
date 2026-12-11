@@ -14,7 +14,7 @@
         "groupByBox": "依 Box",
         "openLinksIn": "連結開啟方式",
         "linksBrowser": "瀏覽器",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "語言",
         "notifications": "通知",
         "pushOff": "推播已關閉",
@@ -138,7 +138,7 @@
             "deny": "已拒絕。{agent} 不會執行。",
             "reply": "已傳送。{agent} 正在處理。",
             "failed": "未傳送：{reason}",
-            "signedOut": "請開啟 Rerun 重新登入。",
+            "signedOut": "請開啟 {brand} 重新登入。",
             "fallbackAgent": "您的同事"
         }
     }

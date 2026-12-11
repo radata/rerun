@@ -26,6 +26,7 @@ vi.mock('../lib/logger.js', () => ({
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { reconcileWrite } = await import('./reconcile.js')
+const { MAX_MEMORY_CHARS } = await import('@rerun/contracts')
 
 import type { LoadedAgent } from '../agents/types.js'
 
@@ -91,6 +92,16 @@ describe('reconcileWrite', () => {
         expect(input.prompt).toContain('- [m1] (fact) the office is in lyon')
         expect(input.prompt).toContain('- [m2] (fact) the ceo is alice')
         expect(input.abortSignal).toBeInstanceOf(AbortSignal)
+    })
+
+    // A memory written before the cap (5 MB pasted in Knowledge) made every reconcile fail at the provider (RER-980).
+    it('clips a candidate longer than the cap', async () => {
+        store.recallMemory.mockResolvedValue([candidate('m1', 'a'.repeat(5_000_000))])
+        structured.generateStructured.mockResolvedValue({ updateId: null })
+        await reconcileWrite(agent, 'the office is in paris', 'fact', [])
+        const { prompt } = structured.generateStructured.mock.calls[0][0]
+        expect(prompt.length).toBeLessThan(2 * MAX_MEMORY_CHARS)
+        expect(prompt).toContain(`… [${5_000_000 - MAX_MEMORY_CHARS} more characters not shown]`)
     })
 
     it('writes a new memory when the model returns null', async () => {

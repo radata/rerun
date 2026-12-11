@@ -232,7 +232,6 @@ const AGENT_TAB_HINTS: Record<AgentFocusTab, string> = {
     tools: 'the tools it is allowed to use',
     monitoring: 'its usage and cost',
     logs: 'its run history',
-    setup: 'its install script, only for a template author',
     settings: 'its name, model and SOUL',
 }
 
@@ -418,7 +417,7 @@ export const FOREMAN_CLIENT_TOOL_DEFS = [
     {
         name: 'open_template_card',
         description:
-            'Open the full card of a template in front of the user, with its coworkers, its apps and its install button. Use it for a template you cannot install yourself: a paid one, which install_template refuses on purpose, or one the user asked to read in detail before deciding.',
+            'Open the full card of a template in front of the user, with its coworkers, its apps and its install button. Use it for a template the user wants to read in detail before deciding.',
         inputSchema: {
             type: 'object',
             properties: { slug: { type: 'string', description: 'Slug of the template to open.' } },
@@ -428,7 +427,7 @@ export const FOREMAN_CLIENT_TOOL_DEFS = [
     {
         name: 'open_vault',
         description:
-            'Open the Vault in front of the user, on one of its entries when you pass entryId: that is where they sign in to an entry that waits on it (status needs_auth or needs_config), connect again one that expired, or add a paid app. You cannot sign in for them, so say in one line what to do there and wait. Without entryId it opens on the list.',
+            'Open the Vault in front of the user, on one of its entries when you pass entryId: that is where they sign in to an entry that waits on it (status needs_auth or needs_config), connect again one that expired, type a new key or password for an app account with Change credentials, or add a paid app. You cannot sign in for them, so say in one line what to do there and wait. Without entryId it opens on the list.',
         inputSchema: {
             type: 'object',
             properties: { entryId: { type: 'string', description: 'The id of an entry or of a paid account, from list_vault.' } },
@@ -453,13 +452,6 @@ export const FOREMAN_CLIENT_TOOL_DEFS = [
         },
     },
 ] as const
-
-// The clients of an organization have no bill of their own to open.
-export function withoutBillingPanel(def: ForemanToolDef): ForemanToolDef {
-    if (def.name !== 'open_settings') return def
-    const panels = SETTINGS_PANELS.filter(panel => panel !== 'billing')
-    return { ...def, description: openSettingsDescription(panels), inputSchema: { type: 'object', properties: { panel: { type: 'string', enum: panels } }, required: ['panel'] } }
-}
 
 export type ForemanClientToolName = (typeof FOREMAN_CLIENT_TOOL_DEFS)[number]['name']
 

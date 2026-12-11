@@ -7,9 +7,9 @@ import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useLayoutEffect, useState } from 'react'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+import type { ThreadRow } from '@rerun/contracts'
 import { StateDot } from '@/components/agent/sheet/OpenChatsTabs'
-import { PeekReceipt, PeekRequest, PeekSkeleton, usePeekAnswer } from '@/components/notifications/PendingRequestPeekBody'
+import { isPeekBusy, PeekReceipt, PeekRequest, PeekSkeleton, useHeldRevision, usePeekAnswer } from '@/components/notifications/PendingRequestPeekBody'
 import { useInboxPeek } from '@/hooks/useInboxPeek'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
@@ -126,9 +126,7 @@ function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread:
     const t = useTranslations('notifications.inbox.peek')
     const reducedMotion = usePrefersReducedMotion()
     const [expanded, setExpanded] = useState(false)
-    // The thread moves when it is answered too: read again only once the answer and its receipt are
-    // over, so neither loses the request it is about.
-    const [readAt, setReadAt] = useState(thread.updatedAt)
+    const [readAt, followRevision] = useHeldRevision(thread.updatedAt)
     const { peek, answer, decide } = useInboxPeek({ agentId: owner.agentId, sessionId: thread.id, engineSessionId: null }, peekable, readAt)
     const fold = useCallback(() => setExpanded(false), [])
     // The body that folds away keeps the receipt it was showing: the row is ready for the next request at once.
@@ -142,7 +140,7 @@ function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread:
     const sending = phase.step === 'sending'
     const pending = peek.state === 'ready' ? peek.peek.pending : null
     const proposalId = peek.state === 'ready' ? (peek.peek.proposal?.id ?? null) : null
-    if (!sending && !sent && readAt !== thread.updatedAt) setReadAt(thread.updatedAt)
+    followRevision(isPeekBusy(phase))
 
     // The row outlives its requests: the one it waits on now, null once it waits on none. What was
     // left of the previous one (a card left open, an answer that came too late) goes with it, so the

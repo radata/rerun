@@ -145,6 +145,7 @@ function App() {
                                         <Stack.Screen name="model" options={sheetOptions(scheme, [0.6, 1])} />
                                         <Stack.Screen name="desktop" options={{ presentation: 'fullScreenModal' }} />
                                         <Stack.Screen name="browser" options={{ presentation: 'fullScreenModal' }} />
+                                        <Stack.Screen name="rewind" options={{ presentation: 'fullScreenModal' }} />
                                         <Stack.Screen name="settings" options={sheetOptions(scheme, [1])} />
                                         <Stack.Screen name="new-coworker" options={sheetOptions(scheme, [1])} />
                                         <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />

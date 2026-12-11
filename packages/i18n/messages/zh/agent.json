@@ -30,10 +30,6 @@
         "title": "对话",
         "newThread": "新对话",
         "close": "关闭",
-        "filters": {
-            "all": "全部",
-            "needs": "待您处理"
-        },
         "places": {
             "needsYou": "待您处理",
             "chats": "聊天",
@@ -51,6 +47,7 @@
         "emptyChats": "还没有聊天。",
         "emptyThreads": "还没有对话。",
         "running": "运行中",
+        "notOpened": "尚未打开",
         "startedBy": "由 {name} 发起",
         "moreFor": "{title} 的更多操作",
         "loadOlderFailed": "无法加载更早的对话，请重试",
@@ -105,16 +102,15 @@
             "monitoring": "监控",
             "logs": "日志",
             "settings": "常规",
-            "tools": "能力",
-            "setup": "安装"
+            "tools": "能力"
         }
     },
     "openChatsTabs": {
         "closeTab": "关闭 {title}",
         "closeTabMenu": "关闭标签页",
+        "closeOtherTabs": "关闭其他标签页",
         "newThread": "新对话",
-        "general": "常规",
-        "moreTabs": "{count, plural, other {还有 # 个打开的对话}}"
+        "general": "常规"
     },
     "resumeChat": {
         "continue": "<verb>继续</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "日志",
             "description": "活动和运行日志"
         },
-        "setup": {
-            "label": "安装",
-            "description": "有人首次安装此同事时它要做的事"
-        },
         "settings": {
             "label": "设置",
             "description": "配置此同事"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "更新付款方式后，{name} 会从中断的地方继续。",
             "updatePayment": "更新付款方式",
             "subscribe": "订阅以恢复"
-        },
-        "sandboxArchived": {
-            "title": "{name} 已随您的沙盒归档",
-            "requestReactivation": "在看板上申请重新激活，{name} 会从中断的地方继续。"
         },
         "restoring": {
             "title": "{name} 正在恢复",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "此同事尚未设置",
         "setUp": "立即设置"
-    },
-    "agentPanelSetup": {
-        "unreachable": "无法连接此同事的引擎。",
-        "saveFailed": "保存失败",
-        "intro": "此同事的副本到达他人账号时没有任何凭据，也没有连接任何内容。对方首次打开时，它会自行执行这些说明。",
-        "saved": "已保存",
-        "saving": "正在保存...",
-        "save": "保存"
     },
     "agentPanelSettings": {
         "unreachable": "无法连接此同事的引擎。",
@@ -1219,7 +1199,7 @@
             "description": "同事的每次运行都会记录在这里，您可以逐步查看它做了什么以及原因。"
         },
         "tokens": "{total} 个 token",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "写入缓存 {total}",
         "stepCount": "{count, plural, other {# 个步骤}}",
         "step": "第 {number} 步",
         "noSteps": "此次运行没有记录步骤。",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "用户喜欢简洁的回答。",
             "kindPlaceholder": "类型（例如 preference）",
             "tagsPlaceholder": "标签，用逗号分隔",
-            "save": "保存记忆"
+            "save": "保存记忆",
+            "tooLong": "{count, number} / {max, number} 个字符。请将这段文字拆分成多条记忆。"
         },
         "empty": {
             "noMatches": "没有匹配项",

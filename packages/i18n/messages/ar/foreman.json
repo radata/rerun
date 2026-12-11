@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "المحادثات",
-        "close": "إغلاق",
-        "empty": "لا توجد سلاسل بعد.",
         "moreForGeneral": "المزيد لـ عام",
         "clear": "مسح المحادثة",
         "clearEmpty": "لا شيء لمسحه بعد",
@@ -139,7 +137,6 @@
         "tools": "القدرات",
         "monitoring": "المراقبة",
         "logs": "السجلات",
-        "setup": "التثبيت",
         "settings": "الإعدادات"
     },
     "teamPulse": {

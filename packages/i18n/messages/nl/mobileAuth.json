@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "Je coworkers draaien op AI",
-        "body": "Om je taken uit te voeren, stuurt Rerun je berichten, foto's, spraakberichten, bestanden en website naar AI-providers: OpenAI, Anthropic en Google via OpenRouter, en elke provider die je zelf koppelt.",
-        "noTraining": "De providers van Rerun trainen niet op je gegevens.",
+        "body": "Om je taken uit te voeren, stuurt {brand} je berichten, foto's, spraakberichten, bestanden en website naar AI-providers: OpenAI, Anthropic en Google via OpenRouter, en elke provider die je zelf koppelt.",
+        "noTraining": "De providers van {brand} trainen niet op je gegevens.",
         "privacy": "Privacybeleid",
         "notNow": "Niet nu",
         "agree": "Akkoord en doorgaan"

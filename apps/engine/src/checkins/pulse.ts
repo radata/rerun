@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { getAgent } from '../agents/registry.js'
+import { boxBrand } from '../brand/brand.js'
 import { checkinsEnabled, env } from '../config/env.js'
 import { listMembers } from '../db/repos/members.js'
 import { getSystemDb } from '../db/systemDb.js'
@@ -55,7 +56,8 @@ let taking = false
 // Called on every tick of the scheduler; does something once a day at most. The owner is the first
 // person who ever wrote on the box, and without a time zone for them there is no daytime to wait for.
 export async function runPulseIfDue(now = new Date()): Promise<void> {
-    if (taking || !checkinsEnabled()) return
+    // The Chief of Staff is Rerun's own: an organization's machine has none to wake.
+    if (taking || !checkinsEnabled() || boxBrand().whiteLabel) return
     taking = true
     try {
         const foreman = await getAgent(FOREMAN_AGENT_ID)

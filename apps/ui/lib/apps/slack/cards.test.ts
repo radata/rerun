@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { answeredCard, decodeCardAction, encodeCardAction, slackCardOf } from './cards'
 
-const base = { toolCallId: 'call-1', summary: 'Send the follow-up email', conversationId: 'row-1', conversationUrl: 'https://app.rerun.test/?agent=a&session=row-1' }
+const base = { toolCallId: 'call-1', summary: 'Send the follow-up email', conversationId: 'row-1', conversationUrl: 'https://app.rerun.test/?agent=a&session=row-1', brandName: 'Rerun' }
 type Block = { type: string; elements?: { value?: string; text?: { text?: string }; style?: string }[]; text?: { text?: string } }
 const blocks = (card: ReturnType<typeof slackCardOf>) => (card?.blocks ?? []) as Block[]
 const buttons = (card: ReturnType<typeof slackCardOf>) => blocks(card).find(block => block.type === 'actions')?.elements ?? []
@@ -38,6 +38,22 @@ describe('slackCardOf', () => {
         const secret = slackCardOf({ ...base, toolName: 'request_secret', input: { key: 'API_KEY' } })
         expect(secret?.text).toContain('only Rerun')
         expect(slackCardOf({ ...base, toolName: 'web_search', input: {} })).toBeNull()
+    })
+
+    it('names the app an agency runs for its client, never Rerun', () => {
+        const nordlys = { ...base, brandName: 'Nordlys' }
+        const cards = [
+            slackCardOf({ ...nordlys, toolName: 'request_approval', input: { approvals: [{ action: 'Send it' }] } }),
+            slackCardOf({ ...nordlys, toolName: 'request_spend', input: { purpose: 'Enrich 200 leads' } }),
+            slackCardOf({ ...nordlys, toolName: 'ask_user', input: { question: 'Which list?', options: ['Hot', 'All'] } }),
+            slackCardOf({ ...nordlys, toolName: 'ask_user', input: { questions: [{ question: 'A?' }, { question: 'B?' }] } }),
+            slackCardOf({ ...nordlys, toolName: 'request_secret', input: { key: 'API_KEY' } }),
+        ]
+        for (const card of cards) {
+            expect(JSON.stringify(card)).toContain('Nordlys')
+            expect(JSON.stringify(card)).not.toContain('Rerun')
+        }
+        expect(JSON.stringify(cards[1])).toContain('Only a member of the Nordlys workspace can approve a spend')
     })
 })
 

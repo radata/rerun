@@ -70,11 +70,11 @@ function resolveRow(table: string, calls: readonly SupabaseCall[]) {
     if (table === 'api_keys') return { data: API_KEYS[eqValue(calls, 'key_hash') as string] ?? null }
     if (table === 'agents') {
         const row = AGENTS[eqValue(calls, 'id') as string]
-        return { data: row ? { ...row, engine_agent_id: 'engine-agent', template_id: null, disabled_at: null, disabled_reason: null, workspaces: { subscription_status: 'active', is_sandbox: false } } : null }
+        return { data: row ? { ...row, engine_agent_id: 'engine-agent', template_id: null, disabled_at: null, disabled_reason: null, workspaces: { subscription_status: 'active' } } : null }
     }
     if (table === 'spaces') return { data: SPACES[eqValue(calls, 'id') as string] ?? null }
     if (table === 'workspace_members') return { data: MEMBERS[`${eqValue(calls, 'user_id')}:${eqValue(calls, 'workspace_id')}`] ?? null }
-    if (table === 'workspaces') return { data: { subscription_status: 'active', is_sandbox: false } }
+    if (table === 'workspaces') return { data: { subscription_status: 'active' } }
     return undefined
 }
 

@@ -3,7 +3,6 @@
     "contactShort": "Contato",
     "pay": "Pagar",
     "removeAsk": "Peça a {manager} para remover alguém",
-    "templateUnavailable": "Não disponível neste workspace",
     "paused": {
         "title": "Este workspace está pausado.",
         "body": "Fale com {manager} para reativá-lo.",

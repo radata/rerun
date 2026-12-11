@@ -10,6 +10,7 @@ import { InboxClearAllDialog, InboxMarkAllMenu } from '@/components/notification
 import { InboxPeekCard } from '@/components/notifications/InboxPeekCard'
 import { InboxQuickReply } from '@/components/notifications/InboxQuickReply'
 import { InboxRowMenu } from '@/components/notifications/InboxRowMenu'
+import { useHeldRevision } from '@/components/notifications/PendingRequestPeekBody'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useInboxAnnouncer } from '@/hooks/useInboxAnnouncer'
 import { inboxCount, useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
@@ -87,9 +88,20 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
 
     // The notification says what arrived; its row in the list, once loaded, carries the session it belongs to.
     const rowOf = useCallback(
-        (notification: AnnouncedNotification) => items.find(i => i.agentId === notification.agentId && i.engineSessionId !== null && i.engineSessionId === notification.engineSessionId),
+        (notification: AnnouncedNotification) => items.find(i => !i.mention && i.agentId === notification.agentId && i.engineSessionId !== null && i.engineSessionId === notification.engineSessionId),
         [items]
     )
+    // A request answered elsewhere takes its announcement with it, once its row has been seen waiting:
+    // the row of a fresh announcement may not be loaded yet.
+    const announcedRequest = current && current.bundled === 1 && PEEK_STATUSES.has(current.notification.status) ? current.notification : null
+    const announcedWaits = announcedRequest ? PEEK_STATUSES.has(rowOf(announcedRequest)?.status ?? '') : false
+    const seenWaiting = useRef<string | null>(null)
+    useEffect(() => {
+        if (!announcedRequest) return
+        if (announcedWaits) seenWaiting.current = announcedRequest.id
+        else if (seenWaiting.current === announcedRequest.id) dismiss()
+    }, [announcedRequest, announcedWaits, dismiss])
+
     const entryOf = useCallback(
         (notification: AnnouncedNotification): InboxEntry => ({
             ...(notification.mention && { actor: { name: notification.mention.authorName, avatarUrl: items.find(item => item.mention?.id === notification.mention?.id)?.actor?.avatarUrl ?? null } }),
@@ -185,6 +197,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
             <InboxPeek
                 key={peek.entry.id}
                 peek={peek}
+                items={items}
                 anchor={trigger === 'row' ? 'top' : 'bottom'}
                 onClose={() => setView(null)}
                 onBack={() => setView('hub')}
@@ -279,7 +292,20 @@ export function InboxSurface({ items, keepOpen = false, ...props }: Omit<InboxSu
     )
 }
 
-function InboxPeek({ peek, anchor, onClose, onBack, onOpenConversation }: { peek: Peek; anchor: 'bottom' | 'top'; onClose: () => void; onBack: () => void; onOpenConversation: () => void }) {
-    const { peek: state, answer, decide } = useInboxPeek(peek.target)
-    return <InboxPeekCard entry={peek.entry} peek={state} anchor={anchor} onAnswer={answer} onDecide={decide} onClose={onClose} onBack={onBack} onOpenConversation={onOpenConversation} />
+// The live row of the conversation a card shows: an announcement only knows the engine's session. A
+// teammate's mention in that same conversation is a row of its own, which never moves with the request.
+function rowOfTarget(items: InboxItem[], { agentId, sessionId, engineSessionId }: InboxPeekTarget) {
+    const conversations = items.filter(item => !item.sessionIds && !item.mention)
+    return (sessionId !== null ? conversations.find(item => item.id === sessionId) : undefined) ?? (engineSessionId !== null ? conversations.find(item => item.agentId === agentId && item.engineSessionId === engineSessionId) : undefined)
+}
+
+function InboxPeek({ peek, items, anchor, onClose, onBack, onOpenConversation }: { peek: Peek; items: InboxItem[]; anchor: 'bottom' | 'top'; onClose: () => void; onBack: () => void; onOpenConversation: () => void }) {
+    // The request is read again each time its row moves or leaves the list, so one answered elsewhere
+    // (the chat, another tab, a teammate) closes the card.
+    const row = rowOfTarget(items, peek.target)
+    const [busy, setBusy] = useState(false)
+    const [readAt, followRevision] = useHeldRevision(row ? `${row.status}@${row.updatedAt}` : 'gone')
+    followRevision(busy)
+    const { peek: state, answer, decide } = useInboxPeek(peek.target, true, readAt)
+    return <InboxPeekCard entry={peek.entry} peek={state} anchor={anchor} onAnswer={answer} onDecide={decide} onClose={onClose} onBack={onBack} onOpenConversation={onOpenConversation} onBusyChange={setBusy} />
 }

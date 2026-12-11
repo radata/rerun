@@ -13,7 +13,8 @@ import { SlackApiError, createApp, exchangeOAuthCode, revokeToken } from '@/lib/
 import { SlackConfigTokenMissing, adoptConfigToken, freshConfigToken } from '@/lib/apps/slack/config-token'
 import { openAppSecrets, removeSlackApp, sealAppSecrets } from '@/lib/apps/slack/connections'
 import { requestSlackIcon } from '@/lib/apps/slack/icon-request'
-import { SLACK_BOT_SCOPES, coworkerManifest, hubPublicUrl, slackPaths } from '@/lib/apps/slack/manifest'
+import { SLACK_BOT_SCOPES, coworkerManifest, slackPaths } from '@/lib/apps/slack/manifest'
+import { slackHubUrl } from '@/lib/apps/slack/profile'
 import { openOAuthState, sealOAuthState, type SlackOAuthState } from '@/lib/apps/slack/oauth-state'
 import { addTrialSlot } from '@/lib/apps/stripe-slots'
 import { resumeLifetimeAddons } from '@/ee/services/lifetime-addons.service'
@@ -94,7 +95,7 @@ async function coworkerOf(supabase: Client, agentId: string): Promise<CoworkerRo
 }
 
 async function manifestFor(workspaceId: number, connectionId: string, coworker: CoworkerRow) {
-    return coworkerManifest({ connectionId, name: coworker.name, role: coworker.description, brandName: (await workspaceBrand(workspaceId)).name, hubUrl: hubPublicUrl() })
+    return coworkerManifest({ connectionId, name: coworker.name, role: coworker.description, brandName: (await workspaceBrand(workspaceId)).name, hubUrl: await slackHubUrl(workspaceId) })
 }
 
 function authorizeUrlOf(baseUrl: string, state: string): string {
@@ -146,7 +147,11 @@ export async function addCoworkerToSlack(agentId: string): Promise<AddToSlackOut
 
     const state = await readSlotState(supabase, workspace.id, SLUG)
     assertCanConnect(state, SLUG)
-    if (allowanceOf(state) === 'buy_slot') throw new AppActionError('needs_slot', 'slackSlotsTaken')
+    if (allowanceOf(state) === 'buy_slot') {
+        // A client workspace never buys a slot: the organization that runs it gives them.
+        if (state.organization) throw new AppActionError('needs_slot', 'slackSlotsTakenManaged', { organization: (await workspaceBrand(workspace.id)).name })
+        throw new AppActionError('needs_slot', 'slackSlotsTaken')
+    }
     const configToken = await configTokenOrRefusal(supabase, workspace.id)
     await claimLoginAttempt(supabase, workspace.id, SLUG)
 
@@ -197,13 +202,15 @@ export type SlackAuthorization = SlackAuthorizationOutcome & { workspaceId: numb
  * the slot settled the way a LinkedIn account's is. Runs from the callback route with the sealed
  * state as its only authority.
  */
-export async function finishSlackAuthorization({ state: sealedState, code, error: slackError }: { state: string | null; code: string | null; error: string | null }): Promise<SlackAuthorization> {
+// `origin` is where Slack sent the browser back: the code is only traded against that same address,
+// Rerun's or an agency's, whichever the app's manifest named when it was created.
+export async function finishSlackAuthorization({ state: sealedState, code, error: slackError, origin }: { state: string | null; code: string | null; error: string | null; origin: string }): Promise<SlackAuthorization> {
     const state = openOAuthState(sealedState)
     if (!state) return { status: 'invalid', code: 'slackLinkExpired', agentName: null, workspaceId: null }
-    return { ...(await settleSlackAuthorization(state, code, slackError)), workspaceId: state.workspaceId }
+    return { ...(await settleSlackAuthorization(state, code, slackError, origin)), workspaceId: state.workspaceId }
 }
 
-async function settleSlackAuthorization(state: SlackOAuthState, code: string | null, slackError: string | null): Promise<SlackAuthorizationOutcome> {
+async function settleSlackAuthorization(state: SlackOAuthState, code: string | null, slackError: string | null, origin: string): Promise<SlackAuthorizationOutcome> {
     const supabase = createServiceRoleClient()
     const { data: row } = await selectMaybeSingle(supabase, 'app_connections', ['id', 'status', 'label', 'provider_account_id', 'provider_credentials'] as const, { id: state.connectionId, workspace_id: state.workspaceId, app_slug: SLUG })
     if (!row || (row.status !== 'connecting' && row.status !== 'needs_reconnect')) return { status: 'invalid', code: 'slackLinkExpired', agentName: row?.label ?? null }
@@ -214,7 +221,7 @@ async function settleSlackAuthorization(state: SlackOAuthState, code: string | n
 
     let grant: Awaited<ReturnType<typeof exchangeOAuthCode>>
     try {
-        grant = await exchangeOAuthCode(secrets.clientId, secrets.clientSecret, code, slackPaths(hubPublicUrl(), row.id).oauthRedirect)
+        grant = await exchangeOAuthCode(secrets.clientId, secrets.clientSecret, code, slackPaths(origin, row.id).oauthRedirect)
     } catch (err) {
         console.warn('[apps:slack] the OAuth code was refused', err instanceof SlackApiError ? err.code : err)
         return { status: 'refused', code: 'connectionFailedRetry', agentName: row.label }

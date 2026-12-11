@@ -168,7 +168,36 @@
             "confirm": "Herstarten"
         },
         "restarting": "De machine wordt herstart",
-        "summary": "{state}, schijf {percent}%"
+        "summary": "{state}, schijf {percent}%",
+        "size": {
+            "title": "Machinegrootte",
+            "description": "Waar {name} op draait: geheugen, processors en schijf.",
+            "rows": {
+                "organization": "Je organisatie betaalt",
+                "machine": "De machine"
+            },
+            "cost": {
+                "more": "{amount} meer per maand, vanaf vandaag",
+                "less": "{amount} minder per maand, vanaf de volgende factuur"
+            },
+            "grows": "Herstart één keer, in minder dan een minuut",
+            "shrinks": "Verhuist naar een nieuwe machine, een paar minuten offline",
+            "keeps": "Bestanden, coworkers en chats blijven.",
+            "move": "Naar {size}",
+            "tooFull": "Bevat {used} GB, te veel voor {disk} GB.",
+            "resizing": "Grootte wordt aangepast, over een paar minuten klaar",
+            "changeSize": "Grootte wijzigen"
+        },
+        "perf": {
+            "title": "Machine",
+            "now": "Nu",
+            "day": "Afgelopen 24 uur",
+            "overloaded": "{duration} overbelast in de afgelopen 24 uur{count, plural, =0 {} one { · # taak mislukt} other { · # taken mislukt}}",
+            "calm": "Geen overbelasting in de afgelopen 24 uur",
+            "notRunning": "Cijfers verschijnen zodra de machine draait",
+            "ago": "24 u geleden",
+            "nowTick": "Nu"
+        }
     },
     "danger": {
         "archive": "Archiveren",
@@ -335,13 +364,6 @@
             "name": "Naam van afbeelding",
             "namePlaceholder": "Naam",
             "remove": "{name} verwijderen",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Te zien in elke workspace die je beheert.",
-            "chiefOfStaffInitials": "Zonder afbeelding toont hij zijn initialen.",
-            "upload": "Uploaden",
-            "replace": "Vervangen",
-            "useInitials": "Initialen gebruiken",
             "problems": {
                 "type": "{name} is geen PNG-, JPEG- of WebP-afbeelding.",
                 "tooLarge": "{name} is groter dan {max} MB."
@@ -401,6 +423,22 @@
             "records": "Voeg deze records toe waar je het domein hebt gekocht",
             "seen": "We zien dat het hierheen wijst",
             "https": "Het opent via HTTPS"
+        },
+        "pages": {
+            "title": "Gepubliceerde pagina's",
+            "add": "Je domein gebruiken",
+            "address": "jouw-pagina.{hostname}",
+            "shared": "Gedeeld domein",
+            "own": "Je domein",
+            "removeDescription": "Pagina's gaan terug naar het gedeelde domein. Hun links onder je domein werken dan niet meer.",
+            "dialog": {
+                "title": "Pagina's publiceren onder je domein",
+                "description": "Elke pagina die je klanten publiceren krijgt onder dit domein een eigen adres.",
+                "domain": "Domein",
+                "invalid": "Vul een domein in dat met pages. begint, zoals pages.acme.com",
+                "apex": "Gebruik een subdomein, zoals pages.{hostname}",
+                "submit": "Domein toevoegen"
+            }
         },
         "email": {
             "title": "E-mails",
@@ -567,7 +605,6 @@
         "admin": "Admin",
         "search": "Zoeken",
         "inbox": "Inbox",
-        "chief": "Chief of Staff",
         "credits": "Credits",
         "creditsLeft": "{amount} over",
         "tier": "Gebalanceerd",
@@ -581,7 +618,6 @@
         "optionSmall": "De 38 kleine teams",
         "optionHiring": "De 7 met vacatures",
         "lines": {
-            "chief": "Ochtendcheck gedaan.",
             "nova": "Het concept is klaar: 900 woorden, drie secties.",
             "ledger": "Facturen van oktober",
             "pulse": "Prospects in Lyon goedkeuren",
@@ -731,6 +767,8 @@
         "monthly": "{amount} per maand",
         "perWorkspace": "{amount} per workspace, excl. btw",
         "perWorkspaceAndApps": "{workspace} per workspace en {apps} voor Pro-apps, excl. btw",
+        "perWorkspaceAndMachines": "{workspace} per workspace en {machines} voor grotere machines, excl. btw",
+        "perWorkspaceAppsAndMachines": "{workspace} per workspace, {apps} voor Pro-apps en {machines} voor grotere machines, excl. btw",
         "renews": "Wordt verlengd op {date}",
         "pastDue": "Je laatste betaling is mislukt",
         "endsOn": "Eindigt op {date}",
@@ -1196,11 +1234,17 @@
         "discard": "Verwerpen",
         "fewer": "Eén account minder voor {app}",
         "more": "Eén account meer voor {app}",
+        "fewerCoworker": "Eén coworker minder voor {app}",
+        "moreCoworker": "Eén coworker meer voor {app}",
         "workspace": {
             "connected": "{accounts} van {slots, plural, one {# account} other {# accounts}} gekoppeld",
             "none": "Nog geen account gekoppeld",
-            "hint": "{price} per account per maand, bovenop je white label-factuur. Je klant koppelt tot dit aantal accounts, onder jouw merk.",
-            "hintManual": "{price} per account per maand, bovenop de factuur van je contract. Je klant koppelt tot dit aantal accounts, onder jouw merk."
+            "coworkers": "{coworkers} van {slots, plural, one {# coworker} other {# coworkers}} in Slack",
+            "noCoworker": "Nog geen coworker in Slack",
+            "price": "{price} per account per maand",
+            "pricePerCoworker": "{price} per coworker per maand",
+            "hint": "Elke maand bovenop je white label-factuur. Je klant gebruikt maximaal wat je geeft, onder jouw merk.",
+            "hintManual": "Elke maand bovenop de factuur van je contract. Je klant gebruikt maximaal wat je geeft, onder jouw merk."
         }
     }
 }

@@ -10,7 +10,7 @@
         },
         "program": {
             "title": "Trở thành chuyên gia Rerun",
-            "description": "Tham gia Rerun Expert Program: có tên trong danh bạ, xây agent cho khách trong sandbox miễn phí, giữ 95% doanh thu bán mẫu và nhận 20% định kỳ."
+            "description": "Tham gia Rerun Expert Program: có tên trong danh bạ, được kết nối với khách hàng và nhận 20% định kỳ cho mỗi khách bạn giới thiệu."
         }
     },
     "jsonLd": {
@@ -134,8 +134,6 @@
             "title": "Tham gia <mark></mark>Rerun Expert Program",
             "promises": {
                 "listed": "Có tên trong danh bạ chuyên gia và được kết nối với khách hàng",
-                "workspace": "Nhận một workspace miễn phí để xây mọi thứ bạn muốn",
-                "templates": "Xây hoặc nhập coworker rồi bán dưới dạng mẫu, giữ 95% mỗi lần bán",
                 "revenue": "Nhận 20% định kỳ trên mọi gói của khách hàng bạn mang về"
             },
             "findExpert": "Tìm chuyên gia",
@@ -151,7 +149,7 @@
         "cta": {
             "label": "Chương trình chuyên gia",
             "title": "Trở thành chuyên gia Rerun",
-            "subtitle": "Đăng ký một lần. Chúng tôi xem xét thủ công từng hồ sơ và trả lời qua email kèm bước tiếp theo."
+            "subtitle": "Đăng ký một lần. Chúng tôi xem xét thủ công từng hồ sơ, và hồ sơ phù hợp sẽ xuất hiện trong danh bạ chuyên gia."
         },
         "valueProps": {
             "badge": "Vì sao chọn Rerun",
@@ -179,7 +177,7 @@
                     "desc": "Coworker chạy 24/7 trên máy của chính khách hàng, theo lịch hoặc theo trigger. Không cần trông chừng, không cuộc gọi khẩn lúc 2 giờ sáng."
                 },
                 "improving": {
-                    "title": "Coworker bạn đã bán ngày càng giỏi hơn",
+                    "title": "Coworker bạn đã bàn giao ngày càng giỏi hơn",
                     "desc": "Nó ghi lại những gì học được về khách hàng, nên công việc bạn đã giao tự sắc bén hơn thay vì xuống cấp."
                 }
             }
@@ -187,19 +185,11 @@
         "benefits": {
             "badge": "Bạn nhận được gì",
             "title": "Phát triển nhanh hơn với tư cách chuyên gia Rerun.",
-            "subtitle": "Một lần đăng ký, bốn cách để được trả tiền cho công việc bạn vẫn đang làm.",
+            "subtitle": "Một hồ sơ, hai cách được trả tiền cho công việc bạn vốn đang làm.",
             "items": {
                 "listed": {
                     "title": "Có tên trong danh bạ chuyên gia",
                     "desc": "Một hồ sơ công khai để khách hàng duyệt, lọc theo kỹ năng và ngân sách, rồi liên hệ chỉ một cú nhấp. Mọi yêu cầu gửi đến đều vào thẳng hộp thư của bạn."
-                },
-                "sandbox": {
-                    "title": "Xây miễn phí trong sandbox của bạn",
-                    "desc": "Tài khoản chuyên gia có sandbox không giới hạn coworker và không có hóa đơn. Làm thử, demo, rồi bàn giao coworker hoàn chỉnh cho khách hàng."
-                },
-                "templates": {
-                    "title": "Giữ 95% doanh thu bán mẫu",
-                    "desc": "Đóng gói một coworker thành mẫu, đăng lên marketplace và nhận tiền mỗi khi có người cài đặt. Bạn đặt giá, giữ 95% mỗi lần bán, và chúng tôi lo việc chi trả."
                 },
                 "revenue": {
                     "title": "Nhận 20% trên mỗi khách hàng bạn mang về",
@@ -230,16 +220,6 @@
                     "regular": "Bạn tự đi tìm khách tiềm năng",
                     "expert": "Yêu cầu gửi đến được chuyển cho bạn theo kỹ năng và ngân sách"
                 },
-                "sandbox": {
-                    "label": "Sandbox",
-                    "regular": "Giới hạn coworker và hóa đơn trên mỗi workspace",
-                    "expert": "Không giới hạn và miễn phí, để xây và demo coworker cho khách hàng"
-                },
-                "marketplace": {
-                    "label": "Marketplace mẫu",
-                    "regular": "Duyệt và cài đặt mẫu",
-                    "expert": "Đăng coworker của bạn và giữ 95% mỗi lần bán"
-                },
                 "revenue": {
                     "label": "Chia sẻ doanh thu",
                     "regular": "Không có",
@@ -266,11 +246,11 @@
             "button": "Ứng tuyển làm chuyên gia",
             "sent": {
                 "title": "Đã nhận hồ sơ",
-                "description": "Chúng tôi xem xét thủ công từng hồ sơ. Nếu phù hợp, bạn sẽ nhận được email kèm liên kết để kích hoạt tài khoản creator và sandbox của bạn.",
+                "description": "Chúng tôi xem xét thủ công từng hồ sơ. Nếu phù hợp, hồ sơ của bạn sẽ xuất hiện trong danh bạ chuyên gia.",
                 "close": "Đóng"
             },
             "title": "Ứng tuyển Expert Program",
-            "description": "Hãy cho chúng tôi biết bạn là ai. Chúng tôi sẽ trả lời qua email với bước tiếp theo.",
+            "description": "Hãy cho chúng tôi biết bạn là ai. Chúng tôi xem xét thủ công từng hồ sơ.",
             "fields": {
                 "name": "Tên hoặc studio",
                 "namePlaceholder": "Ada Lovelace",

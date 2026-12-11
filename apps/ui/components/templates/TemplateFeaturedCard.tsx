@@ -4,7 +4,6 @@ import { templateCategoryLabel } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { TemplateCardBoard, useBoardOnHover } from '@rerun/ui/iso-grid'
 import { Badge } from '@rerun/ui/primitives'
-import { TemplateCardPrice } from '@/components/templates/TemplateCardPrice'
 import { TemplateCardThumbnail } from '@/components/templates/TemplateCardThumbnail'
 import { templateStatusLabel, templateStatusTone } from '@/lib/templates/status'
 import { templateCardImage } from '@/lib/templates/card-image'
@@ -86,7 +85,6 @@ export function TemplateFeaturedCard({ template, selected, showStatus, onSelect 
                             {t('minutes', { minutes: template.setupMinutes })}
                         </span>
                     </span>
-                    <TemplateCardPrice pricing={template.pricing} access={template.access} />
                 </span>
             </span>
         </button>

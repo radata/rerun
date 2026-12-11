@@ -1,6 +1,7 @@
 import type { BoardAgent } from '@rerun/contracts'
 
 import { fetchBoardAgents } from '@/api/board'
+import type { Caller } from '@/api/client'
 import { useAuth } from '@/auth/AuthProvider'
 import { loadHub, useHub } from '@/data/hub-store'
 import { cachedBoard } from '@/data/local-cache'
@@ -19,6 +20,6 @@ export function useWorkspaceAgents(): BoardAgent[] | null {
 
 // Read again for a coworker that joined the workspace while the app is open: the list is otherwise
 // only read when a screen opens or the app comes back to the foreground.
-export function reloadWorkspaceAgents(caller: { accessToken: string; workspaceId: number }): void {
+export function reloadWorkspaceAgents(caller: Caller): void {
     void loadHub(agentsKey(caller.workspaceId), () => fetchBoardAgents(caller), undefined, { again: true }).catch(() => {})
 }

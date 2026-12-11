@@ -277,6 +277,51 @@ describe('buildSystemPrompt shared schema', () => {
     })
 })
 
+describe('buildSystemPrompt capabilities a person switched off', () => {
+    const offSection = (prompt: string) => prompt.match(/<capabilities_off>[\s\S]*?<\/capabilities_off>/)?.[0] ?? ''
+
+    it('names the shell, and says where to switch it back on', async () => {
+        const off = offSection(await buildSystemPrompt(agentWith({ tools: { shell: false } })))
+
+        expect(off).toContain('so their tools are not in this run: shell.')
+        expect(off).toContain('switch it back on in your Capabilities')
+        expect(off).toContain('Never report it as an outage or a bug')
+    })
+
+    // Read only, then one switch turned back on: read only is gone, the families it took stay off.
+    it('names every family the read only preset left off once a switch brought the coworker out of it', async () => {
+        const left = { shell: false, sharedDb: false, schedule: false, trigger: false, delegate: false, callAgent: false, hub: false, computer: false, remoteComputers: false, paidData: false }
+        const prompt = await buildSystemPrompt(agentWith({ tools: left, readOnly: false }))
+
+        expect(prompt).not.toContain('<read_only>')
+        expect(offSection(prompt)).toMatch(/not in this run: shell, sharedDb, schedule, trigger, delegate, callAgent, .*hub/)
+    })
+
+    it('says nothing of createAgent, off until a person switches it on', async () => {
+        expect(await buildSystemPrompt(agentWith())).not.toContain('<capabilities_off>')
+    })
+
+    it('leaves a read-only coworker to its own note', async () => {
+        const prompt = await buildSystemPrompt(agentWith({ tools: { shell: false }, readOnly: true }))
+
+        expect(prompt).toContain('<read_only>')
+        expect(prompt).not.toContain('<capabilities_off>')
+    })
+
+    it('names a family switched off on top of read only, and none of those read only takes', async () => {
+        const off = offSection(await buildSystemPrompt(agentWith({ tools: { shell: false, web: false }, readOnly: true })))
+
+        expect(off).toContain('so their tools are not in this run: web.')
+    })
+
+    // The engine takes these away from a delegate itself: nobody switched them off.
+    it('says nothing to a delegate', async () => {
+        const prompt = await buildSystemPrompt(agentWith({ ephemeral: true, tools: { delegate: false, cards: false, askUser: false, hub: false, schedule: false, callAgent: false }, selfImprovement: { enabled: false } }))
+
+        expect(prompt).not.toContain('<capabilities_off>')
+    })
+})
+
 describe('buildSystemPrompt for the foreman', () => {
     const foreman = (overrides: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) =>
         agentWith({ kind: 'foreman', name: 'Foreman', ...overrides }, { id: 'foremangaps', soul: 'Soul fallback.', brief: { instructions: '  You are the Foreman. Charter from the hub.  ', tools: [] }, ...extra })
@@ -485,6 +530,17 @@ describe('recallContext', () => {
         const history: ModelMessage[] = [{ role: 'user', content: [{ type: 'text', text: 'earlier' }, contextTextPart('<relevant_memories>\n- (fact) Works for Acme Corp since 2020\n</relevant_memories>')] }]
 
         expect(await recallContext(agentWith({ tools: { memory: true } }), 'who do I work for', history)).toBe('<relevant_memories>\n- (fact) Works for Acme\n</relevant_memories>')
+    })
+
+    // A memory written before the cap, 5 MB pasted in the Knowledge panel, made the prompt go past what
+    // the provider takes on every turn that recalled it (RER-980).
+    it('clips a memory longer than the cap', async () => {
+        const { MAX_MEMORY_CHARS } = await import('@rerun/contracts')
+        sources.memories = [{ id: 'm1', content: `${'a'.repeat(MAX_MEMORY_CHARS)}${'b'.repeat(5_000_000)}`, kind: 'note', tags: [], createdAt: '', strength: 1 }]
+
+        const context = await recallContext(agentWith({ tools: { memory: true } }), 'the knowledge base')
+
+        expect(context).toBe(`<relevant_memories>\n- (note) ${'a'.repeat(MAX_MEMORY_CHARS)}… [5000000 more characters not shown]\n</relevant_memories>`)
     })
 
     it('adds nothing when the recall fails', async () => {

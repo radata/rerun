@@ -175,5 +175,57 @@
         "title": "机器累计饱和 {duration}",
         "details": "近 24 小时内{count, plural, =0 {} other { · # 个任务失败}}",
         "dismiss": "关闭"
+    },
+    "rewind": {
+        "title": "您的 {year} Rewind 已准备好",
+        "body": "一分钟左右，看完团队的这一年。",
+        "dismiss": "隐藏",
+        "failed": "无法打开您的 Rewind。",
+        "publicTitle": "公开您的 Rewind？",
+        "publicBody": "任何拿到链接的人都能看到您这一年的故事：工作时长、运行次数、同事和应用。年度记忆仍保持私密。您可以随时关闭链接。",
+        "publicConfirm": "公开",
+        "cancel": "取消",
+        "shareFailed": "无法更新链接，请重试。",
+        "downloadFailed": "无法生成卡片，请重试。"
+    },
+    "split": {
+        "pick": "请在左侧选择一位同事。"
+    },
+    "machineState": {
+        "backup": {
+            "title": "正在进行夜间备份",
+            "description": "备份数据时，你的同事在休眠。"
+        },
+        "updating": {
+            "title": "正在更新你的机器",
+            "description": "你的同事将获得最新引擎。"
+        },
+        "restarting": {
+            "title": "正在重启你的机器",
+            "description": "你的同事稍后就会醒来。"
+        },
+        "archived": {
+            "title": "你的机器已归档",
+            "description": "你的同事和他们的数据都安全保存。"
+        },
+        "restoring": {
+            "title": "正在重新激活你的机器",
+            "description": "数据恢复后，你的同事就会醒来。"
+        },
+        "back": {
+            "title": "你的机器已恢复",
+            "description": "你的同事已重新醒来。"
+        },
+        "eta": "约 {minutes, plural, other {# 分钟}}后恢复",
+        "etaSoon": "稍后恢复",
+        "etaUnknown": "几分钟内恢复",
+        "tile": {
+            "backup": "备份期间休眠",
+            "updating": "更新期间休眠",
+            "restarting": "重启后正在醒来",
+            "archived": "随机器一起归档",
+            "restoring": "正在醒来"
+        },
+        "composer": "机器恢复后，你就可以发送消息了。"
     }
 }

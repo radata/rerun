@@ -9,7 +9,8 @@ import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { EngineRequestError, supportsForemanCoworker, supportsVault, supportsVaultInstance, supportsVaultRename } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { attachVaultItem, deleteVaultItem, detachVaultItem, getVaultItem, getVaultItemMcpStatuses, getVaultItemUsage, instanceVaultItem, listVaultItems, patchVaultItem, putVaultItemHealth } from '@/lib/engine/vault-client'
-import { ComposioApiError, getConnectedAccount } from '@/lib/composio/client'
+import { ComposioApiError } from '@/lib/composio/client'
+import { findConnectedAccount } from '@/lib/composio/project'
 import { judgeConnection, type ConnectionVerdict } from '@/lib/services/connection-test'
 import { instanceRenames, nextServiceInstance } from '@/lib/services/instances'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
@@ -22,6 +23,7 @@ import { findWorkspaceEngine, NoEngineError } from './workspace-engine.service'
 import { alertLostVaultEntry, closeVaultAlert } from './vault-alert.service'
 import { sitsInABox } from '@/lib/agents/in-box'
 import { auditByOf, recordAudit, type AuditAuthor } from './audit.service'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 // The workspace's Vault, seen from the hub: who may do what (plan, section 4.5) and the box's ids of
 // coworkers turned into the hub's. Every value stays on the box; nothing here reads one.
@@ -70,10 +72,12 @@ export async function vaultContext(actor?: Actor): Promise<VaultContext> {
     const engine = await findWorkspaceEngine(resolved.workspaceId)
     if (!engine) throw new NoEngineError()
     if (!(await supportsVault(engine.conn))) throw new VaultUnavailableError()
-    const [{ data }, withForeman] = await Promise.all([
+    const [{ data }, foremanCoworker, chiefOfStaff] = await Promise.all([
         selectAll(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id', 'name', 'space_id'] as const, { workspace_id: resolved.workspaceId, kind: 'coworker' }),
         supportsForemanCoworker(engine.conn),
+        workspaceHasChiefOfStaff(resolved.workspaceId),
     ])
+    const withForeman = foremanCoworker && chiefOfStaff
     const coworkers = (data ?? []).filter(sitsInABox).flatMap(row => (row.engine_agent_id ? [{ id: row.id, engineAgentId: row.engine_agent_id, name: row.name, spaceId: row.space_id }] : []))
     if (withForeman) coworkers.unshift(FOREMAN_VAULT_COWORKER)
     return { actor: resolved, conn: engine.conn, coworkers, byEngineId: new Map(coworkers.map(c => [c.engineAgentId, c])) }
@@ -413,7 +417,7 @@ export async function testVaultEntry(itemId: string, actor?: Actor): Promise<Vau
     const servers = item.mcpServers.filter(server => server.url)
     if (item.kind === 'secret' || servers.length === 0) throw new AppError('vaultTestNothingToDial', { name: item.name })
 
-    const verdict = (await composioVerdict(item)) ?? (await serverVerdict(ctx, item, servers))
+    const verdict = (await composioVerdict(ctx.actor.workspaceId, item)) ?? (await serverVerdict(ctx, item, servers))
     const now = new Date().toISOString()
     const previous = item.health
     // Lost: it passed a test since it was last signed in, or it was signed in and Composio no longer
@@ -442,11 +446,11 @@ export async function testVaultEntry(itemId: string, actor?: Actor): Promise<Vau
 type TestVerdict = ConnectionVerdict & { error?: string }
 
 // The hub's Composio proxy lists an app's tools whatever its account: only Composio tells a revoked one.
-async function composioVerdict(item: VaultItemSummary): Promise<TestVerdict | null> {
+async function composioVerdict(workspaceId: number, item: VaultItemSummary): Promise<TestVerdict | null> {
     const accountId = item.composio?.connectedAccountId
     if (!accountId) return null
     try {
-        const account = await getConnectedAccount(accountId)
+        const { account } = await findConnectedAccount(workspaceId, accountId)
         if (account.status === 'ACTIVE') return null
         return { outcome: 'refused', problem: 'rejected', host: null, error: `Composio account ${account.status}` }
     } catch (err) {

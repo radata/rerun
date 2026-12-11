@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "ChatGPT verbinden",
         "connectClaude": "Claude verbinden",
-        "creditsBody": "Du hast dein Rerun-Guthaben für diesen Zeitraum aufgebraucht. Zahlst du schon für Claude oder ChatGPT? Lass deine Coworker mit diesem Plan laufen, ohne Zusatzkosten hier.",
-        "creditsTitle": "Rerun-Guthaben",
+        "creditsBody": "Du hast dein {brand}-Guthaben für diesen Zeitraum aufgebraucht. Zahlst du schon für Claude oder ChatGPT? Lass deine Coworker mit diesem Plan laufen, ohne Zusatzkosten hier.",
+        "creditsTitle": "{brand}-Guthaben",
         "fallbackTitle": "Etwas ist schiefgelaufen",
         "reconnect": "Neu verbinden",
         "switchModel": "Modell wechseln",
@@ -345,7 +345,7 @@
         "openInBrowser": "Im Browser öffnen",
         "copyLink": "Link kopieren",
         "backToChat": "Zurück zur Unterhaltung",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "Auf diese Stelle antworten…",

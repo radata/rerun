@@ -213,20 +213,6 @@
             "finalizing": "Đang hoàn tất gói đăng ký"
         }
     },
-    "templatePurchase": {
-        "title": "Cảm ơn bạn đã mua hàng",
-        "waiting": "Đang hoàn tất đơn mua của bạn, chỉ mất một chút thôi.",
-        "timeout": "Thanh toán của bạn đã thành công. Mục này hiện lâu hơn bình thường, hãy làm mới trang sau ít phút.",
-        "fallbackTitle": "mẫu của bạn",
-        "readyOne": "Bạn đã sở hữu \"{title}\". Sẵn sàng đặt coworker của mẫu này chưa?",
-        "readyMany": "Bạn đã sở hữu \"{title}\". Sẵn sàng đặt {count} coworker của mẫu này chưa?",
-        "needsPlan": "Bạn đã sở hữu \"{title}\". Cần có gói {brand} đang hoạt động để cài đặt mẫu này.",
-        "finalizing": "Đang hoàn tất đơn mua",
-        "close": "Đóng",
-        "placeOne": "Đặt coworker của mẫu",
-        "placeMany": "Đặt {count} coworker",
-        "subscribe": "Đăng ký"
-    },
     "checkout": {
         "trialEndFallback": "khi kết thúc dùng thử",
         "badge": {

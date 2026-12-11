@@ -18,9 +18,9 @@ const { approveMcpAuthorization } = await import('./actions')
 const CALLBACK = 'https://claude.ai/api/mcp/auth_callback'
 const WORKSPACE_ID = 7
 
-type Workspace = { subscription_status: string | null; is_sandbox: boolean; organization_id: string | null }
+type Workspace = { subscription_status: string | null; organization_id: string | null }
 
-function database(role: 'admin' | 'member' | null, workspace: Workspace = { subscription_status: 'active', is_sandbox: false, organization_id: null }): FakeSupabase {
+function database(role: 'admin' | 'member' | null, workspace: Workspace = { subscription_status: 'active', organization_id: null }): FakeSupabase {
     const db = fakeSupabase((table: string, calls: readonly SupabaseCall[]) => {
         if (table === 'workspace_members') return { data: role ? { role, organization_staff: false } : null }
         if (table === 'workspaces') return { data: { id: WORKSPACE_ID, ...workspace } }
@@ -77,7 +77,7 @@ describe('approveMcpAuthorization', () => {
     })
 
     it('refuses a workspace whose plan has no API access', async () => {
-        const db = database('admin', { subscription_status: 'canceled', is_sandbox: false, organization_id: null })
+        const db = database('admin', { subscription_status: 'canceled', organization_id: null })
 
         await expect(approveMcpAuthorization(authorization(), WORKSPACE_ID, { type: 'full' })).resolves.toMatchObject({ ok: false, code: 'apiNeedsSubscription' })
         expect(db.writes('api_keys')).toEqual([])

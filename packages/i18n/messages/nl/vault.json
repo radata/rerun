@@ -78,6 +78,7 @@
         "moreScopes": "Een coworker heeft {count, plural, one {een toestemming} other {# toestemmingen}} nodig die {name} niet heeft gegeven. Verbind opnieuw om {count, plural, one {die} other {ze}} toe te staan.",
         "notSetUp": "{name} is nog niet ingesteld.",
         "reconnect": "Opnieuw verbinden",
+        "changeCredentials": "Inloggegevens wijzigen",
         "everyone": "Elke coworker",
         "everyoneHint": "Coworkers die later bijkomen, krijgen het ook.",
         "coworkers": "Coworkers",
@@ -138,7 +139,22 @@
         "addServers": "{count} servers toevoegen",
         "incomplete": "Geef elke server een naam en een adres of commando",
         "partlyAdded": "{count, plural, one {# server toegevoegd, de volgende mislukte: {reason}} other {# servers toegevoegd, de volgende mislukte: {reason}}}",
-        "addHeader": "Header toevoegen"
+        "addHeader": "Header toevoegen",
+        "auth": {
+            "key": "API-sleutel",
+            "keyPlaceholder": "Plak de sleutel",
+            "keyHint": "Wordt met elke aanroep meegestuurd. Geen inlog via de browser.",
+            "emptyKeyHint": "Laat leeg om via de browser in te loggen als de server erom vraagt.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "In het adres",
+                "bearerShort": "Bearer",
+                "queryShort": "In de URL"
+            },
+            "param": "Parameternaam",
+            "useHeaders": "Gebruik in plaats daarvan eigen headers",
+            "useKey": "Gebruik in plaats daarvan een API-sleutel"
+        }
     },
     "editMcp": {
         "title": "Server",

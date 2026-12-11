@@ -39,6 +39,7 @@ import { participantIdOf, recordSessionParticipant } from './notification-audien
 import { readMembersNotificationPrefs, writeNotificationPrefs } from './notification-prefs.service'
 import { loadPresence } from './presence.service'
 import { authenticateEngineToken } from './workspace-engine.service'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { resolveWorkspaceMemberEmail, resolveWorkspaceOwner } from './workspace-owner.service'
 import { emitWebhookEvent, workspaceHasWebhooks } from '@/lib/webhooks/emit'
@@ -62,6 +63,8 @@ export async function recordNotification(token: string, payload: NotificationPay
 
     const engine = await authenticateEngineToken(token)
     if (!engine) return { ok: false, status: 401, error: 'Unauthorized' }
+    // A white label workspace has no Chief of Staff to hear from, even on a machine that still runs one.
+    if (agentKindOfEngineId(payload.agentId) === 'foreman' && !(await workspaceHasChiefOfStaff(engine.workspaceId))) return { ok: true }
 
     const agent = await notifyingAgent(supabase, engine.workspaceId, payload.agentId)
     // The Chief of Staff's conversations are each member's own: without its row, nothing says whose
@@ -88,7 +91,7 @@ export async function recordNotification(token: string, payload: NotificationPay
         return { ok: true }
     }
     if (isQuietCompletion(notification)) {
-        if (!engine.isSandbox) await resolveIncidents(supabase, resolvedIncidentKeysFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId }))
+        await resolveIncidents(supabase, resolvedIncidentKeysFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId }))
         if (agent) after(() => alertOnRunEnd(engine.workspaceId, { agent, event: notification.event, failed: false, engineSessionId: notification.sessionId ?? null, metadata: notification.metadata ?? null }))
         return { ok: true }
     }
@@ -131,19 +134,19 @@ export async function recordNotification(token: string, payload: NotificationPay
     if (agent && isRunCompletion(notification.event) && (notification.kind === 'error' || notification.kind === 'done')) after(() => alertOnRunEnd(engine.workspaceId, { agent, event: notification.event, failed: notification.kind === 'error', engineSessionId: notification.sessionId ?? null, metadata: notification.metadata ?? null }))
 
     // A run of the Chief of Staff says nothing about whether the team the workspace hired is put to use.
-    if (!engine.isSandbox && agent?.kind !== 'foreman') await reportChatRun(engine.workspaceId, agent?.id ?? notification.agentId, notification)
+    if (agent?.kind !== 'foreman') await reportChatRun(engine.workspaceId, agent?.id ?? notification.agentId, notification)
 
     // Best-effort: a delivery failure must never fail the webhook, the notification is already
-    // stored. A sandbox workspace keeps its in-app notifications but never emails anyone.
-    if (!engine.isSandbox) await emailIncidents(supabase, { workspaceId: engine.workspaceId, notificationId: stored.id, agentId: address, boardAgentId: agent?.space_id ? agent.id : null, agentName: agent?.name ?? 'your coworker', notification, recipients, members: audience.members })
+    // stored.
+    await emailIncidents(supabase, { workspaceId: engine.workspaceId, notificationId: stored.id, agentId: address, boardAgentId: agent?.space_id ? agent.id : null, agentName: agent?.name ?? 'your coworker', notification, recipients, members: audience.members })
     const provider = typeof notification.metadata?.provider === 'string' ? notification.metadata.provider : null
     // Both after the response: they ask the machine that is waiting for it.
-    if (!engine.isSandbox && notification.kind === 'error' && notification.metadata?.errorCode === RUN_ERROR_CODES.unauthorized) after(() => alertSignedOutAccounts(engine.workspaceId, provider))
-    if (!engine.isSandbox && notification.kind === 'done' && isRunCompletion(notification.event) && provider && provider !== RERUN_CONNECTION_ID) after(() => closeReconnectedAccounts(engine.workspaceId, provider))
+    if (notification.kind === 'error' && notification.metadata?.errorCode === RUN_ERROR_CODES.unauthorized) after(() => alertSignedOutAccounts(engine.workspaceId, provider))
+    if (notification.kind === 'done' && isRunCompletion(notification.event) && provider && provider !== RERUN_CONNECTION_ID) after(() => closeReconnectedAccounts(engine.workspaceId, provider))
     // A conversation started in Slack answers there too, from the coworker's own app.
     const conversationId = audience.conversationId
     if (agent && conversationId) after(() => relayToSlack(supabase, { workspaceId: engine.workspaceId, agent: { id: agent.id, engine_agent_id: payload.agentId }, conversationId, notification }).catch(err => console.error('[apps:slack] the answer did not reach Slack', err)))
-    if (!engine.isSandbox && !isSilentRoutineEnd(notification)) {
+    if (!isSilentRoutineEnd(notification)) {
         const sourceKey = incidentKeyFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId })
         await pushNotification(supabase, { workspaceId: engine.workspaceId, agentId: address, agentName: agent?.name ?? 'your coworker', conversationId: audience.conversationId, sourceKey, notification, recipients, members: audience.members, notificationIds: Object.fromEntries(Object.keys(recipients).map(userId => [userId, stored.id])) })
     }
@@ -216,8 +219,8 @@ async function mirrorSession(supabase: ServiceRoleClient, workspaceId: number, a
 // A session the engine opened on its own for the Chief of Staff is a routine of its own, or a
 // check-in that decided to speak: either way it becomes a thread of the member who reads it, the
 // second one waiting to be read. What its runs say then takes the way of every coworker's.
-async function openForemanSession(engine: { workspaceId: number; isSandbox: boolean }, payload: NotificationPayload): Promise<void> {
-    if (isCheckinAnnouncement(payload)) return openCheckinThread(engine.workspaceId, payload, { push: !engine.isSandbox })
+async function openForemanSession(engine: { workspaceId: number }, payload: NotificationPayload): Promise<void> {
+    if (isCheckinAnnouncement(payload)) return openCheckinThread(engine.workspaceId, payload)
     if (!payload.sessionId) return
     // A coworker that called it on someone's behalf: the thread is that member's, while they still are one.
     const authorId = typeof payload.metadata?.authorId === 'string' ? payload.metadata.authorId : null

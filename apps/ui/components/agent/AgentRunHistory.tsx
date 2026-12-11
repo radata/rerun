@@ -6,6 +6,8 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
+import { type UsageFormat, useUsageFormat } from '@/components/usage/usage-directory'
+import type { TokenCounts } from '@/components/usage/usage-model'
 import type { EngineRun } from '@/lib/engine/types'
 import { ArrowLeftIcon, Loader2Icon } from '@/lib/icons'
 import { formatDate, formatNumber } from '@rerun/i18n/format'
@@ -22,19 +24,18 @@ export async function adoptRunSession(agentId: string, engineSessionId: string, 
 
 type RunHistoryTranslator = ReturnType<typeof useTranslations<'agent.agentRunHistory'>>
 
-function usageTokens(usageJson: string | null | undefined): number | undefined {
-    if (!usageJson) return undefined
+function usageTokens(usageJson: string | null | undefined): TokenCounts & { totalTokens?: number } {
+    if (!usageJson) return {}
     try {
-        const u = JSON.parse(usageJson) as { totalTokens?: number; inputTokens?: number; outputTokens?: number }
-        return u.totalTokens ?? ((u.inputTokens ?? 0) + (u.outputTokens ?? 0) || undefined)
+        return (JSON.parse(usageJson) as (TokenCounts & { totalTokens?: number }) | null) ?? {}
     } catch {
-        return undefined
+        return {}
     }
 }
 
-function runMeta(run: { stepCount?: number | null; usageJson?: string | null }, locale: string, t: RunHistoryTranslator): string {
+function runMeta(run: { stepCount?: number | null; usageJson?: string | null }, locale: string, t: RunHistoryTranslator, tokenSplit: UsageFormat['tokenSplit']): string {
     const tokens = usageTokens(run.usageJson)
-    const usage = tokens ? t('tokens', { total: formatNumber(tokens, locale) }) : ''
+    const usage = tokenSplit(tokens) ?? (tokens.totalTokens ? t('tokens', { total: formatNumber(tokens.totalTokens, locale) }) : '')
     const steps = typeof run.stepCount === 'number' ? t('stepCount', { count: run.stepCount }) : ''
     return [steps, usage].filter(Boolean).join(' · ')
 }
@@ -51,6 +52,7 @@ type RunHistoryListProps = {
 export function RunHistoryList({ title, loadRuns, emptyIcon: EmptyIcon, emptyLabel, onBack, onSelectRun }: RunHistoryListProps) {
     const t = useTranslations('agent.agentRunHistory')
     const locale = useLocale()
+    const { tokenSplit } = useUsageFormat()
     const [runs, setRuns] = useState<EngineRun[]>([])
     const [loading, setLoading] = useState(true)
     const [openingRunId, setOpeningRunId] = useState<string | null>(null)
@@ -93,7 +95,7 @@ export function RunHistoryList({ title, loadRuns, emptyIcon: EmptyIcon, emptyLab
                                 disabled={openingRunId !== null}
                                 onClick={() => handleSelect(r)}
                                 title={r.startedAt ? formatDate(r.startedAt, locale) : r.id}
-                                description={runMeta(r, locale, t)}
+                                description={runMeta(r, locale, t, tokenSplit)}
                                 meta={openingRunId === r.id ? <Loader2Icon className="size-3.5 shrink-0 animate-spin text-muted-foreground" /> : <RunStatusBadge status={r.status} />}
                             />
                         ))}

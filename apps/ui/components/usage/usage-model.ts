@@ -20,6 +20,9 @@ export type UsageRow = {
     provider: string | null
     inputTokens: number
     outputTokens: number
+    // The part of `inputTokens` the provider served from its prompt cache, and what it wrote there.
+    cachedInputTokens: number
+    cacheWriteTokens: number
     costMicros: number | null
     starterKey: string
     starterKind: RunStarterKind | null
@@ -61,6 +64,8 @@ export function toUsageRow(run: WorkspaceUsageRun): UsageRow {
         provider: run.provider,
         inputTokens: run.inputTokens,
         outputTokens: run.outputTokens,
+        cachedInputTokens: run.cachedInputTokens ?? 0,
+        cacheWriteTokens: run.cacheWriteTokens ?? 0,
         costMicros: run.costMicros,
         starterKey: starterKeyOf(run.starterKind, run.starterId),
         starterKind: run.starterKind,
@@ -83,15 +88,16 @@ export const isUnpriced = (row: UsageRow) => row.status === 'done' && row.costMi
 export const spendOf = (row: UsageRow) => row.costMicros ?? 0
 export const tokensOf = (row: UsageRow) => row.inputTokens + row.outputTokens
 
-export type Totals = { runs: number; input: number; output: number; cost: number; unpriced: number; unattributed: number; running: number }
+export type Totals = { runs: number; input: number; cached: number; output: number; cost: number; unpriced: number; unattributed: number; running: number }
 
-export const EMPTY_TOTALS: Totals = { runs: 0, input: 0, output: 0, cost: 0, unpriced: 0, unattributed: 0, running: 0 }
+export const EMPTY_TOTALS: Totals = { runs: 0, input: 0, cached: 0, output: 0, cost: 0, unpriced: 0, unattributed: 0, running: 0 }
 
 export function totalsOf(rows: UsageRow[]): Totals {
     return rows.reduce<Totals>(
         (t, row) => ({
             runs: t.runs + 1,
             input: t.input + row.inputTokens,
+            cached: t.cached + row.cachedInputTokens,
             output: t.output + row.outputTokens,
             cost: t.cost + spendOf(row),
             unpriced: t.unpriced + (isUnpriced(row) ? 1 : 0),
@@ -262,11 +268,12 @@ export function bucketize(rows: UsageRow[], starts: number[], granularity: Granu
 
 // --- Runs list and export ---
 
-export type SortKey = 'when' | 'input' | 'output' | 'cost'
+export type SortKey = 'when' | 'input' | 'cached' | 'output' | 'cost'
 
 const SORT_VALUE: Record<SortKey, (row: UsageRow) => number> = {
     when: row => row.startedAt,
     input: row => row.inputTokens,
+    cached: row => row.cachedInputTokens,
     output: row => row.outputTokens,
     cost: row => row.costMicros ?? -1,
 }
@@ -278,11 +285,39 @@ export function sortRows(rows: UsageRow[], key: SortKey, desc: boolean): UsageRo
 
 export type CsvLabels = { coworker: (row: UsageRow) => string; starter: (row: UsageRow) => string; model: (row: UsageRow) => string }
 
-// Cost is empty, never 0, for a run Rerun could not price.
+// Cost is empty, never 0, for a run Rerun could not price. The cache columns come last, so a sheet
+// that read the columns by position before them still reads the same ones.
 export function usageCsv(rows: UsageRow[], labels: CsvLabels): string {
-    const header = ['started_at', 'status', 'coworker', 'started_by', 'model', 'provider', 'input_tokens', 'output_tokens', 'cost_usd']
+    const header = ['started_at', 'status', 'coworker', 'started_by', 'model', 'provider', 'input_tokens', 'output_tokens', 'cost_usd', 'cached_input_tokens', 'cache_write_tokens']
     const lines = rows.map(row =>
-        [new Date(row.startedAt).toISOString(), row.status, labels.coworker(row), labels.starter(row), labels.model(row), row.provider, row.inputTokens, row.outputTokens, row.costMicros === null ? null : (row.costMicros / 1_000_000).toFixed(6)].map(csvCell).join(',')
+        [
+            new Date(row.startedAt).toISOString(),
+            row.status,
+            labels.coworker(row),
+            labels.starter(row),
+            labels.model(row),
+            row.provider,
+            row.inputTokens,
+            row.outputTokens,
+            row.costMicros === null ? null : (row.costMicros / 1_000_000).toFixed(6),
+            row.cachedInputTokens,
+            row.cacheWriteTokens,
+        ]
+            .map(csvCell)
+            .join(',')
     )
     return [header.join(','), ...lines].join('\n')
+}
+
+export type TokenCounts = { inputTokens?: number | null; cachedInputTokens?: number | null; outputTokens?: number | null }
+
+// Input and output apart, the cached tokens shown as the part of the input they are. Null when the
+// run recorded neither, so the caller can fall back on a bare total.
+export function splitTokens(counts: TokenCounts, format: (n: number) => string): { input: string; cached: string | null; output: string } | null {
+    if (counts.inputTokens == null && counts.outputTokens == null) return null
+    return {
+        input: format(counts.inputTokens ?? 0),
+        cached: counts.cachedInputTokens ? format(counts.cachedInputTokens) : null,
+        output: format(counts.outputTokens ?? 0),
+    }
 }

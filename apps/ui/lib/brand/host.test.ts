@@ -82,11 +82,41 @@ describe('the addresses', () => {
 })
 
 describe('what only Rerun’s address has', () => {
-    it.each(['/auth/callback', '/auth/desktop', '/i/clement', '/redeem', '/creator/join/x', '/welcome', '/render/lab', '/api/oauth/mobile/start', '/api/oauth/host/start', '/api/webhooks/stripe', '/api/engines/pair', '/experts/x/card.png'])('%s', path => {
+    it.each(['/auth/callback', '/auth/desktop', '/i/clement', '/redeem', '/welcome', '/render/lab', '/api/oauth/mobile/start', '/api/oauth/host/start', '/api/webhooks/stripe', '/api/webhooks/slacker', '/api/engines/pair', '/experts/x/card.png'])('%s', path => {
         expect(isRerunOnlyPath(path)).toBe(true)
     })
 
-    it.each(['/', '/auth', '/auth/confirm', '/invite/tok', '/organization', '/organization/invite/tok', '/unsubscribe', '/api/oauth/claim', '/api/mcp/oauth/callback', '/api/oauth/composio/callback', '/api/chat', '/authors', '/inbox', '/redeemed'])('%s is not', path => {
+    it.each(['/', '/auth', '/auth/confirm', '/invite/tok', '/organization', '/organization/invite/tok', '/unsubscribe', '/api/oauth/claim', '/api/mcp/oauth/callback', '/api/oauth/composio/callback', '/api/chat', '/authors', '/inbox', '/redeemed', '/api/webhooks/slack/conn-1', '/api/webhooks/slack/conn-1/interactions', '/api/apps/slack/oauth/callback'])('%s is not', path => {
         expect(isRerunOnlyPath(path)).toBe(false)
+    })
+})
+
+describe('the former root of the organizations', () => {
+    beforeEach(() => {
+        vi.stubEnv('ORGANIZATION_ROOT_DOMAIN', 'teamhq.cloud')
+        vi.stubEnv('ORGANIZATION_LEGACY_ROOT_DOMAINS', 'rerun.work')
+        vi.stubEnv('WHITE_LABEL_PUBLISH_HOST', 'sharedpage.space')
+    })
+
+    it('names the address an organization had there', () => {
+        expect(classifyHost('nordlys.rerun.work')).toEqual({ kind: 'legacy', slug: 'nordlys' })
+        expect(classifyHost('nordlys.teamhq.cloud')).toEqual({ kind: 'organization', slug: 'nordlys' })
+        expect(classifyHost('a.nordlys.rerun.work')).toEqual({ kind: 'unknown' })
+    })
+
+    it('keeps the former edge name for the domains pointed at it', async () => {
+        const { edgeHostnames } = await import('./host')
+        expect(edgeHostnames()).toEqual(['edge.teamhq.cloud', 'edge.rerun.work'])
+    })
+
+    it('reads a white label page and nothing else under its shared host', () => {
+        expect(classifyHost('q1-report-k3m9xqw7pt.sharedpage.space')).toEqual({ kind: 'published', slug: 'q1-report-k3m9xqw7pt' })
+        expect(classifyHost('www.sharedpage.space')).toEqual({ kind: 'unknown' })
+        expect(classifyHost('a.b.sharedpage.space')).toEqual({ kind: 'unknown' })
+    })
+
+    it('has no former root once organizations are off', () => {
+        mocks.enabled = false
+        expect(classifyHost('nordlys.rerun.work')).toEqual({ kind: 'rerun' })
     })
 })

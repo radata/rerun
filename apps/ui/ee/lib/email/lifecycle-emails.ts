@@ -7,11 +7,9 @@ import {
     AgentRecommendations,
     ArchiveExpiring,
     AutomateAgent,
-    CreatorPitch,
     OnboardingResume,
     PaymentFailed,
     RenewalReminder,
-    SandboxIdle,
     SubscriptionEnding,
     TeamInvite,
     TrialEnded,
@@ -161,14 +159,10 @@ export function sendSubscriptionEndingEmail(
 
 export function sendArchiveExpiringEmail(
     recipient: Recipient,
-    input: { workspaceName: string | null; pausedLabel: string; deletionLabel: string; agentCount: number; billingUrl: string; sandbox?: boolean; boardUrl?: string },
+    input: { workspaceName: string | null; pausedLabel: string; deletionLabel: string; agentCount: number; billingUrl: string; boardUrl?: string },
 ): Promise<SendEmailResult> {
-    const subject = translatorFor(recipient)('subjects.archiveExpiring', { kind: input.sandbox ? 'sandbox' : 'workspace', date: input.deletionLabel })
+    const subject = translatorFor(recipient)('subjects.archiveExpiring', { date: input.deletionLabel })
     return deliver(recipient, 'workspace_archive_expiring', subject, React.createElement(ArchiveExpiring, { ...input, ...frameOf(recipient) }))
-}
-
-export function sendSandboxIdleEmail(recipient: Recipient, input: { lastActiveLabel: string; archiveLabel: string; agentCount: number; sandboxUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
-    return deliver(recipient, 'sandbox_idle_warning', translatorFor(recipient)('subjects.sandboxIdle', { date: input.archiveLabel }), React.createElement(SandboxIdle, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendRenewalReminderEmail(
@@ -179,6 +173,3 @@ export function sendRenewalReminderEmail(
     return deliver(recipient, 'renewal_reminder_7d', subject, React.createElement(RenewalReminder, { ...input, ...frameOf(recipient) }))
 }
 
-export function sendCreatorPitchEmail(recipient: Recipient, input: { firstName: string | null; agentName: string | null; creatorUrl: string }): Promise<SendEmailResult> {
-    return deliver(recipient, 'creator_pitch', translatorFor(recipient)('subjects.creatorPitch'), React.createElement(CreatorPitch, { ...input, ...frameOf(recipient) }))
-}

@@ -41,6 +41,7 @@ Rerun backs up the machine of every paid workspace each night: the coworkers, th
 
 - It is taken during the night of your time zone, at 02:00 UTC until Rerun knows it. The coworkers pause while it is taken, usually less than a minute, and a coworker in the middle of a run is never cut off: the backup waits for the run to end.
 - When your coworkers work through the whole night, the backup is taken the next day, at the first moment none of them is running.
+- While it is taken, the board says so in a card in its middle, with when your coworkers come back (from how long the last backup took), and the Home of the mobile app shows the same in a banner. A message you write meanwhile stays in the composer: you send it once the machine is back. An engine update and a restart show the same way, without a time when Rerun cannot tell it.
 - A drive a coworker mounts on the machine (pCloud, Google Drive, Dropbox…) is not in the backup: its files stay on that service.
 - Each backup is kept for 7 days, and the one of the night from Saturday to Sunday for 4 weeks.
 - A workspace in its trial or paused is not backed up. A paused workspace is saved once, for 90 days: see [Cancelling](/billing#cancelling).
@@ -122,6 +123,8 @@ Skills keep a coworker sharp without bloating its prompt: only a one-line index 
 
 Durable facts the coworker writes down and recalls later, listed in its **Knowledge** screen. Memories fade if nothing uses them, and each recall extends their life, so what matters stays and what does not quietly retires.
 
+A memory holds 20,000 characters at most, whether you add it from **Knowledge**, the coworker writes it or a client calls [`write_memory`](/api/tools/memory-and-files). Split a longer text into several memories, or keep a whole document as a file the coworker reads from its **Files**.
+
 Correct a coworker once and it remembers the correction.
 
 ## Brain
@@ -156,23 +159,9 @@ A conversation with a coworker. A run belongs to a session.
 
 Every coworker has one **General** conversation. Every other one is a thread: open one with **New thread**, and find them in the coworker's **Threads**. Its left column sorts them: **Needs you** the ones waiting on you (it opens there when one waits), **Chats** your conversations, **From coworkers** the ones another coworker opened with yours, then under **Automations** one line per scheduled task or trigger, with how many times it ran and a red dot when its last run failed. Each lists its threads newest first, grouped by day, older ones loading as you scroll. The magnifier next to **New thread** searches the titles, routine names and first messages of every thread of the coworker, the ones not loaded yet included. On a phone the column turns into a row of chips above the list. Scheduled and triggered runs each open their own thread, so an automated run never pollutes your chat.
 
-The threads you leave open on a coworker, up to 8, are the same on the web and in the [desktop app](/desktop-app), on every computer you use: one you open or close on one is open or closed on the others the next time you open that coworker. The [iPhone and Android app](/iphone-app) has no tabs, it lists every thread of the coworker instead; a thread you open or start there is open on your computers too. When the conversation you picked last is on another device, the coworker opens on **General** with **Continue** and that conversation's title above the message box: click it to go on where you left off, or **Dismiss** it. They are yours alone: your teammates keep their own. Three of them show as tabs, the newest and the one you are in; the others wait behind **+N** beside them, with a dot when one of them needs you.
+The threads you leave open on a coworker are the same on the web and in the [desktop app](/desktop-app), on every computer you use: one you open or close on one is open or closed on the others the next time you open that coworker. The [iPhone and Android app](/iphone-app) has no tabs, it lists every thread of the coworker instead; a thread you open or start there is open on your computers too. When the conversation you picked last is on another device, the coworker opens on **General** with **Continue** and that conversation's title above the message box: click it to go on where you left off, or **Dismiss** it. They are yours alone: your teammates keep their own. Each one is a tab next to **General**, with a dot when it needs you; when they do not all fit, the row of tabs scrolls sideways. Drag a tab left or right to change its place: the order follows you on every computer, and **General** always stays first. A tab stays open until you close it. Closing a tab deletes nothing: see [Close, archive and delete a conversation](#close-archive-and-delete-a-conversation).
 
 Rename a thread wherever you use Rerun, and the new name shows on every device. On the web and in the [desktop app](/desktop-app), double-click its tab, or right-click the tab and pick **Rename**; in the coworker's **Threads**, open the **…** menu of its row and pick **Rename**. In the [iPhone and Android app](/iphone-app), open the thread and pick **Rename** in its **…** menu. **General** keeps its name, and a new thread can be renamed once it has its first message.
-
-### Archive and delete a thread
-
-Closing a tab only takes the thread off your tabs: it stays in **Threads**. To set a finished thread aside, archive it. In the coworker's **Threads**, hover its row and click the archive button (on a touch screen it always shows), or pick **Archive** in its **…** menu; a thread that is still running reads **Stop and archive**. An archived thread:
-
-- leaves **Threads**, **Needs you** and the line under the coworker, and its tab closes on every device;
-- stops its run, and never runs again until you restore it: no message, no answer to one of its cards, no job of a linked computer waking it. A message sent to it is refused, with **Restore** to bring it back and send the message again;
-- keeps everything said in it.
-
-The toast at the bottom of the list offers **Undo** for a few seconds. Archived threads fold into **Archived** at the bottom of **Threads**: open it, then the **…** menu of a row for **Restore**.
-
-**Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never archived nor deleted.
-
-The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the **…** menu of an open thread. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
 
 ### Write while it works
 
@@ -209,6 +198,34 @@ Press <kbd>Enter</kbd> and the answer opens in a card above the message box, whi
 
 The question runs on the model picked for the conversation and is paid like a message on that model, with the conversation it reads: from your Rerun credits when it runs on Rerun. A question holds up to 4,000 characters, and the coworker reads the most recent part of a long conversation. On a self-hosted install, it needs an engine updated since it shipped.
 
+## Close, archive and delete a conversation
+
+Closing a conversation tab deletes nothing: it only hides the thread from your tabs. The thread, its messages and its history stay in the coworker's **Threads** (in **Conversations** for the [Chief of Staff](/chief-of-staff)): to reopen a closed thread, click it there or find it with the search, and it opens again as a tab. Closing a tab:
+
+- closes it on all your devices, and only for you: your teammates keep their own tabs;
+- asks first when the thread is still working, and its run keeps going in the background;
+- leaves a thread waiting on you in **Needs you** until you answer it.
+
+A tab stays open until you close it, however many you open: the row of tabs scrolls when it is full. To close them all at once, right-click the tab to keep and pick **Close other tabs**: every other thread closes, except one still working. **General** is always open.
+
+In short: close a tab to hide a thread you may open again, archive it to stop it and set it aside until you **Restore** it, delete it to erase it for good.
+
+### Archive a conversation
+
+To set a finished thread aside, archive it. In the coworker's **Threads**, hover its row and click the archive button (on a touch screen it always shows), or pick **Archive** in its **…** menu; a thread that is still running reads **Stop and archive**. An archived thread:
+
+- leaves **Threads**, **Needs you** and the line under the coworker, and its tab closes on every device;
+- stops its run, and never runs again until you restore it: no message, no answer to one of its cards, no job of a linked computer waking it. A message sent to it is refused, with **Restore** to bring it back and send the message again;
+- keeps everything said in it.
+
+The toast at the bottom of the list offers **Undo** for 6 seconds. Archived threads fold into **Archived** at the bottom of **Threads**: open it, then the **…** menu of a row for **Restore**.
+
+### Delete a conversation
+
+**Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never archived nor deleted.
+
+The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the **…** menu of an open thread. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
+
 ## Routine
 
 A recurring instruction, on a schedule and in a timezone, or a one-off at a given date. When it fires, the coworker runs with no user message and follows the instruction. Routines live in the coworker's **Routines** screen. See [Automations](/agents/automations).
@@ -241,6 +258,6 @@ The keys do nothing while you type in a field or when a window is open, and <kbd
 
 The other way to see the workspace: the Chief of Staff and your coworkers on the left, the chat in the middle, and the coworker's card on the right, which opens when you click the coworker at the top left of the chat. The speech bubble button at the top right lists all its conversations. You pick one of the two at the end of the onboarding questions, and switch anytime from the workspace pill, on the **View** row: **Board** or **Classic**. The choice is kept on each device. The board is the only view while your onboarding runs. A workspace an [organization](/organizations#what-your-clients-see) runs for its client has the Classic view only.
 
-The list on the left reads your coworkers by Box, the Chief of Staff above them all. Create a Box from the button beside **Coworkers**, fold one away by clicking its name, and rename it, choose who can access it or delete it from its **…** menu or a right click. Drag a Box by its name to reorder the list, which takes managing every Box of the workspace, as an admin does, and drag a coworker to rank it in its Box or to move it into another one you manage: the order is the same for everyone in the workspace. A coworker's own **…** menu, or a right click on it, opens its conversations or its card, duplicates it, moves it to another Box or deletes it; deleting asks you to type its name first. A mark on the corner of each coworker's picture tells where it stands, and the line under its name says it in words: a pulsing green dot and **Working** while it works, an orange speech bubble and **Your turn** when it asked you something, a number on a coloured badge and **Done** for the results nobody has opened yet, a red triangle and **Something went wrong** when its last run failed. The triangle goes away once a later run of that coworker ends well, once you open the conversation that failed, or with **Clear the error** in its **…** menu. A coworker at rest, asleep or paused has no mark. The name of one that needs you (a question, an unopened result, an error) is set in bold. The Chief of Staff gets the same marks.
+The list on the left reads your coworkers by Box, the Chief of Staff above them all. Create a Box from the button beside **Coworkers**, fold one away by clicking its name, and rename it, choose who can access it or delete it from its **…** menu or a right click. Drag a Box by its name to reorder the list, which takes managing every Box of the workspace, as an admin does, and drag a coworker to rank it in its Box or to move it into another one you manage: the order is the same for everyone in the workspace. A coworker's own **…** menu, or a right click on it, opens its conversations or its card, duplicates it, moves it to another Box or deletes it; deleting asks you to type its name first. A mark on the corner of each coworker's picture tells where it stands, and the line under its name says it in words: a pulsing green dot and **Working** while it works, an orange speech bubble and **Your turn** when it asked you something, a number on a coloured badge and **Done** for the conversations with a result you have not opened yet (one per conversation; under **Only when I am needed** in your [notification settings](/agents/human-in-the-loop#choose-what-reaches-you), only a coworker set to **All activity** shows one), a red triangle and **Something went wrong** when its last run failed. The triangle goes away once a later run of that coworker ends well, once you open the conversation that failed, or with **Clear the error** in its **…** menu. A coworker at rest, asleep or paused has no mark. The name of one that needs you (a question, an unopened result, an error) is set in bold. In its list of conversations, each one its number counts carries a dot and a bold title, and clicking a coworker that shows a number opens the newest of them. The Chief of Staff gets the same marks.
 
 Drag the list's right edge to make it wider or narrower, between 240 and 420 pixels (and never more than 35% of the window). The browser keeps the width you chose; double-click the edge to bring it back to 288 pixels.

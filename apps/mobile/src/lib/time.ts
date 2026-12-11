@@ -18,11 +18,11 @@ export function messageTime(iso: string, locale: string): string {
     return clock(locale).format(new Date(iso))
 }
 
-export type RelativeDayWords = { today: string; yesterday: string }
+type RelativeDayWords = { today: string; yesterday: string }
 
 // Hermes has no Intl.RelativeTimeFormat: "Today" and "Yesterday" come from the pack, the rest from the
 // date formatter it does have.
-export function messageDayLabel(iso: string, locale: string, words: RelativeDayWords, now: Date = new Date()): string {
+function messageDayLabel(iso: string, locale: string, words: RelativeDayWords, now: Date = new Date()): string {
     const date = new Date(iso)
     const daysAgo = calendarDaysBetween(date, now)
     if (daysAgo <= 0) return words.today
@@ -36,7 +36,7 @@ function capitalized(text: string, locale: string): string {
     return text.charAt(0).toLocaleUpperCase(locale === 'en' ? 'en-US' : locale) + text.slice(1)
 }
 
-export function messageStamp(iso: string, locale: string, words: RelativeDayWords): string {
+function messageStamp(iso: string, locale: string, words: RelativeDayWords): string {
     return `${messageDayLabel(iso, locale, words)} ${messageTime(iso, locale)}`
 }
 

@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "ربط ChatGPT",
         "connectClaude": "ربط Claude",
-        "creditsBody": "لقد استنفدت رصيد Rerun لهذه الفترة. تدفع بالفعل مقابل Claude أو ChatGPT؟ شغّل زملاءك على تلك الخطة، دون أي تكلفة إضافية هنا.",
-        "creditsTitle": "رصيد Rerun",
+        "creditsBody": "لقد استنفدت رصيد {brand} لهذه الفترة. تدفع بالفعل مقابل Claude أو ChatGPT؟ شغّل زملاءك على تلك الخطة، دون أي تكلفة إضافية هنا.",
+        "creditsTitle": "رصيد {brand}",
         "fallbackTitle": "حدث خطأ ما",
         "reconnect": "إعادة الربط",
         "switchModel": "تغيير النموذج",
@@ -345,7 +345,7 @@
         "openInBrowser": "فتح في المتصفح",
         "copyLink": "نسخ الرابط",
         "backToChat": "العودة إلى المحادثة",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "رد على هذا المقطع…",

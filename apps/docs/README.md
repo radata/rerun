@@ -21,7 +21,7 @@ Search is disabled in local preview unless you run `npx mint login`. Everything 
 - `docs.json`: site config: name, colors, navigation (four tabs: Documentation, Templates, Self-hosting, API), navbar, footer
 - `*.mdx`: pages, referenced by path (without extension) in `docs.json` navigation
 - `agents/`: building and configuring a coworker
-- `templates/`: installing, authoring and selling templates
+- `templates/`: installing and creating templates
 - `self-host/`: running Rerun on your own server
 - `api/`: the MCP server and the webhook endpoint, with `api/tools/` holding the tool reference
 - `snippets/`: reusable MDX fragments, imported with `import X from '/snippets/x.mdx'`, and `media.jsx`, the `<Shot>` and `<Loop>` components every screenshot and video goes through (see `AGENTS.md`)

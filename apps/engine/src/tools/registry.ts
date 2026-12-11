@@ -41,7 +41,7 @@ import { untrustedSourceOf } from '../security/tool-sources.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog, mcpToolsAreDeferred, type McpCatalogEntry } from './mcp-search.js'
 import { mcpCallTool } from './mcp-wire.js'
 import { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup } from './tool-search.js'
-import { onDemandFamilyNote, type CapabilityKey } from './catalog.js'
+import { onDemandFamilyNote, switchedOffFamilies, type CapabilityKey } from './catalog.js'
 import { productText } from '../brand/brand.js'
 import { CLI_PROVIDERS } from '../agents/providers.js'
 import { closeAgentDb } from '../db/agentDb.js'
@@ -230,7 +230,9 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const heldNames = new Set(heldToolsOf(heldBackTools).map(held => held.name))
     const heldMcpNames = new Set(heldBackMcp?.map(entry => entry.name) ?? [])
     const inList = (name: string): boolean => Object.hasOwn(tools, name) && !heldNames.has(name) && !heldMcpNames.has(name)
-    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools), bridged ? {} : toolCallTool(heldBackTools, inList, name => heldMcpNames.has(name)))
+    const offFamilyOf = new Map(switchedOffFamilies(config).flatMap(({ name: family, tools: names }) => names.map(name => [name, family] as const)))
+    const switchedOff = (name: string): string | null => offFamilyOf.get(name) ?? null
+    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools), bridged ? {} : toolCallTool(heldBackTools, inList, name => heldMcpNames.has(name), switchedOff))
 
     const sent = Object.keys(tools).length - heldOwn - (heldBackMcp?.length ?? 0)
     if (!bridged && sent > MAX_SENT_TOOLS) ctx.logger.warn({ agent: ctx.agent.id, sent }, 'more tools sent than a chat completions provider takes')
@@ -238,7 +240,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // A CLI runs a tool held back through its bridge, where the call tool runs it itself: the tool it
     // runs is cut already, so the call tool is left uncut, or a long result would be cut twice and lose
     // the path of the whole one.
-    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList))
+    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList, switchedOff))
 
     return {
         tools: capped,

@@ -14,7 +14,7 @@
         "agentsFallBack": "{agents} sẽ chuyển sang model mặc định của workspace.",
         "automationsFallBack": "{count, plural, other {# tự động hóa}} sẽ chuyển sang model mặc định của workspace.",
         "agentsAndAutomationsFallBack": "{agents} và {count, plural, other {# tự động hóa}} sẽ chuyển sang model mặc định của workspace.",
-        "holdsDefault": "Nó giữ model mặc định của workspace, model này sẽ bị xóa: mọi coworker chưa chọn model nào sẽ chuyển sang Rerun.",
+        "holdsDefault": "Nó giữ model mặc định của workspace, model này sẽ bị xóa: mọi coworker chưa chọn model nào sẽ chuyển sang {brand}.",
         "nothingRuns": "Thông tin xác thực đã bị xóa. Không có gì chạy trên nó."
     },
     "list": {
@@ -29,8 +29,8 @@
         "apiKeysPitch": "Trả tiền trực tiếp cho nhà cung cấp, theo token.",
         "addApiKey": "Thêm khóa API",
         "via": "Qua {name}",
-        "creditsUsedUpPickModel": "Credit Rerun đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy chọn model khác để chúng tiếp tục.",
-        "creditsUsedUpAddSource": "Credit Rerun đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy thêm một gói hoặc khóa API để chúng tiếp tục.",
+        "creditsUsedUpPickModel": "Credit {brand} đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy chọn model khác để chúng tiếp tục.",
+        "creditsUsedUpAddSource": "Credit {brand} đã hết cho đến khi có lại {backOn}, nên các coworker chưa có model riêng bị tạm dừng. Hãy thêm một gói hoặc khóa API để chúng tiếp tục.",
         "defaultBroken": "Các coworker chưa có model riêng đã dừng. Hãy sửa {name} hoặc chọn model khác.",
         "signInAgain": "Đăng nhập lại",
         "addKey": "Thêm khóa"
@@ -60,8 +60,8 @@
     "credit": {
         "title": "Credit của tháng này",
         "percent": "{percent}%",
-        "usedUp": "Các coworker chạy trên Rerun bị tạm dừng cho đến khi credit có lại {backOn}. Hãy chọn model mặc định khác để chúng tiếp tục.",
-        "included": "Đi kèm gói Rerun của bạn. Không cần khóa, không cần thiết lập."
+        "usedUp": "Các coworker chạy trên {brand} bị tạm dừng cho đến khi credit có lại {backOn}. Hãy chọn model mặc định khác để chúng tiếp tục.",
+        "included": "Đi kèm gói {brand} của bạn. Không cần khóa, không cần thiết lập."
     },
     "reconnect": {
         "signInRejected": "Phiên đăng nhập này đã bị từ chối. Các coworker dùng nó sẽ dừng cho đến khi bạn đăng nhập lại.",
@@ -139,7 +139,7 @@
     "claude": {
         "claudeTokenIsApiKey": "Đây là khóa API của Anthropic. Hãy thêm nó như một kết nối Anthropic (API).",
         "claudeTokenIsCode": "Đây là mã từ Claude. Hãy bấm Lấy token trước, rồi dán mã vào đây.",
-        "approve": "Phê duyệt Rerun trên Claude",
+        "approve": "Phê duyệt {brand} trên Claude",
         "open": "Mở Claude",
         "openAgain": "Mở Claude lại",
         "pasteStep": "Dán mã",
@@ -158,7 +158,7 @@
         "enterStep": "Nhập mã trên OpenAI",
         "copied": "Đã sao chép",
         "copyAdminMessage": "Sao chép tin nhắn gửi họ",
-        "adminMessage": "Chào bạn! Bạn có thể bật \"Device code authorization for Codex\" trong cài đặt workspace ChatGPT của chúng ta được không? Mình cần nó để kết nối gói ChatGPT của mình với Rerun.",
+        "adminMessage": "Chào bạn! Bạn có thể bật \"Device code authorization for Codex\" trong cài đặt workspace ChatGPT của chúng ta được không? Mình cần nó để kết nối gói ChatGPT của mình với {brand}.",
         "copyCode": "Sao chép mã",
         "openOpenAI": "Mở OpenAI",
         "enterHint": "Nhập mã trên trang của OpenAI và phê duyệt. Màn hình này tự nhận được.",

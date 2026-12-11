@@ -182,15 +182,12 @@ export const templateDocumentObject = z.object({
     gallery: z.array(templateImageSchema).default([]),
     videoUrl: z.string().default(''),
     ogImageUrl: z.string().default(''),
-    // The account that owns the template. null means Rerun itself authored it. The credited
-    // expert is derived from it (`users.expert_profile_id`), so the marketplace fiche and the account
-    // stay two separate objects.
+    // Carried back as it is read until its column is dropped: every template is credited to Rerun.
     creatorId: z.string().uuid().nullable().default(null),
     metaTitle: z.string().default(''),
     metaDescription: z.string().default(''),
     setupMinutes: z.number().int().positive().default(5),
-    // The author writes both, we provision the Stripe objects from them at approval. The price and
-    // product ids stay out of the document: it round-trips through the author's own editor.
+    // Carried back as they are read until their columns are dropped: no template is sold any more.
     pricingModel: z.enum(TEMPLATE_PRICING_MODELS).default('free'),
     priceAmountCents: z.number().int().min(0).max(MAX_TEMPLATE_PRICE_CENTS).default(0),
     featured: z.boolean().default(false),

@@ -5,8 +5,8 @@
         "lead": "Beyaz etiketli <keep>AI <chip>Agent'lar</chip></keep>",
         "tail": "platformu, ajanslar için.",
         "first": "Her müşteriye kendi AI agent'larını verin: markanızı ve alan adınızı taşıyan bir uygulamada.",
-        "sound": "Sesli izle",
-        "mute": "Sesi kapat",
+        "video": "Kendi markanızla beyaz etiketli AI agent'lar, Rerun Academy #3",
+        "play": "Videoyu oynatın",
         "productHuntAlt": "Rerun White Label - Müşterilerinize kendi markanızla yapay zeka coworker'ları satın | Product Hunt",
         "sources": {
             "lead": "Zaten ödediğiniz AI aboneliğiyle ya da müşterinizinkiyle çalışır",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "Kendi alan adım nasıl çalışır?",
-                "answer": "Organizasyonunuz rerun.work ile biten bir adresle gelir. Her biri app.youragency.com gibi bir alt alan adı olan 10 adede kadar kendi adresinizi, konsolun verdiği iki DNS kaydıyla ekleyebilirsiniz. HTTPS'i Rerun halleder."
+                "answer": "Organizasyonunuz teamhq.cloud ile biten bir adresle gelir; bu, Rerun'ı hiçbir zaman anmayan tarafsız bir alan adıdır. Her biri app.youragency.com gibi bir alt alan adı olan 10 adede kadar kendi adresinizi, konsolun verdiği iki DNS kaydıyla ekleyebilirsiniz. HTTPS'i Rerun halleder."
             },
             "visible": {
                 "question": "Rerun adı bir yerde görünüyor mu?",
-                "answer": "Adınız, simgeniz, renginiz, bağlantılarınız (destek, yardım merkezi, koşullar, gizlilik, ödeme), agent'ların görselleri ve bilgisayarlarının arka planı tamamen sizindir. Rerun yine de üç yerde görünür: mobil uygulamada, başlangıçta aldığınız rerun.work adresinde ve kendi gönderim alan adınızı kurmadan önce gönderilen e-postalarda."
+                "answer": "Adınız, simgeniz, renginiz, bağlantılarınız (destek, yardım merkezi, koşullar, gizlilik, ödeme), agent'ların görselleri ve bilgisayarlarının arka planı tamamen sizindir. Rerun yalnızca tek bir yerde görünür: mobil uygulamada. Başlangıçta aldığınız adres, müşterilerinizin yayınladığı sayfalar ve kendi gönderim alan adınızı kurmadan önce gönderilen e-postalar tarafsız alan adları kullanır; uygulamalar da Rerun'ı hiç anmayan ekranlar üzerinden bağlanır."
             },
             "theme": {
                 "question": "Görünümü ne kadar özelleştirebilirim?",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "Müşterilerime giden e-postalar hangi adresten gelir?",
-                "answer": "Üç DNS kaydıyla bir gönderim alt alan adını doğrulayın, giriş kodları ve davetler o alan adının hey@ adresinden, sizin adınızla çıkar. Kurulana kadar ortak bir rerun.work adresinden çıkar."
+                "answer": "Üç DNS kaydıyla bir gönderim alt alan adını doğrulayın, giriş kodları ve davetler o alan adının hey@ adresinden, sizin adınızla çıkar. Kurulana kadar ortak bir teamhq.cloud adresinden çıkar."
             },
             "mobile": {
                 "question": "Müşterilerim mobil uygulama alır mı?",

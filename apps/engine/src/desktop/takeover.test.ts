@@ -12,8 +12,9 @@ vi.mock('node:dns/promises', () => ({
 type FakeContext = EventEmitter & { pages: () => Array<{ url: () => string; goto: (url: string) => Promise<void> }>; newPage: () => Promise<unknown>; close: () => Promise<void>; closed: boolean }
 
 const state = vi.hoisted(() => ({
-    launches: [] as Array<{ dir: string; display: string | null; extra: Record<string, unknown>; guards: Record<string, unknown> }>,
+    launches: [] as Array<{ dir: string; display: string | null; extra: Record<string, unknown>; guards: Record<string, unknown>; region: unknown }>,
     allowedSites: {} as Record<string, string[]>,
+    regions: {} as Record<string, { language: string | null; timezone: string | null }>,
     contexts: [] as unknown[],
     url: 'about:blank',
     launchError: null as Error | null,
@@ -27,8 +28,8 @@ const state = vi.hoisted(() => ({
 }))
 
 vi.mock('../tools/builtin/browser.js', () => ({
-    launchContext: async (dir: string, display: string | null, extra: Record<string, unknown>, guards: Record<string, unknown>) => {
-        state.launches.push({ dir, display, extra, guards })
+    launchContext: async (dir: string, display: string | null, extra: Record<string, unknown>, guards: Record<string, unknown>, region: unknown) => {
+        state.launches.push({ dir, display, extra, guards, region })
         state.beforeLaunch?.()
         if (state.launchError) throw state.launchError
         const page = {
@@ -45,6 +46,7 @@ vi.mock('../tools/builtin/browser.js', () => ({
         state.contexts.push(context)
         return context
     },
+    browserRegionOf: (config: { language: string | null; timezone: string | null }) => ({ regionOf: config }),
     dropProfileCaches: async (id: string) => {
         state.cachesDropped.push(id)
     },
@@ -65,7 +67,7 @@ vi.mock('./session.js', () => ({
     },
 }))
 vi.mock('../lib/logger.js', () => ({ logger: { info() {}, warn() {} } }))
-vi.mock('../agents/loader.js', () => ({ readAgentConfig: async (agentId: string) => ({ browserAllowedSites: state.allowedSites[agentId] ?? [] }) }))
+vi.mock('../agents/loader.js', () => ({ readAgentConfig: async (agentId: string) => ({ browserAllowedSites: state.allowedSites[agentId] ?? [], ...(state.regions[agentId] ?? { language: null, timezone: null }) }) }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { withKeyedLock } = await import('../lib/lock.js')
@@ -86,6 +88,7 @@ beforeEach(() => {
     state.onGoto = null
     state.beforeLaunch = null
     state.allowedSites = {}
+    state.regions = {}
 })
 
 afterEach(async () => {
@@ -115,6 +118,13 @@ describe('takeover', () => {
         state.allowedSites = {}
         await startTakeover('a1')
         expect(state.launches[1]!.guards).toEqual({ agentId: 'a1', allowedSites: [] })
+    })
+
+    // The person signs in on the page the coworker read, in the same language (RER-1008).
+    it('opens the window in the language and time zone of the coworker, read when it opens', async () => {
+        state.regions = { a1: { language: 'fr', timezone: 'Europe/Paris' } }
+        await startTakeover('a1', 'https://www.linkedin.com/login')
+        expect(state.launches[0]!.region).toEqual({ regionOf: expect.objectContaining({ language: 'fr', timezone: 'Europe/Paris' }) })
     })
 
     it('leaves the window blank rather than on the engine itself (RER-782)', async () => {

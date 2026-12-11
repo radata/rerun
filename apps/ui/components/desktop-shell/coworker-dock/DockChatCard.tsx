@@ -74,6 +74,7 @@ export function DockChatCard({ coworker, panel, layer, dock, nameOf, onOpenChat,
                 {note ? (
                     <DockNoteDetail
                         note={note}
+                        gone={dock.openNoteGone}
                         name={nameOf(note.agentId)}
                         onBack={() => dock.showNote(null)}
                         onClose={dock.closePanel}

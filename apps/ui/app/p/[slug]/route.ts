@@ -1,4 +1,4 @@
-import { publishedSiteOrigin } from '@/lib/published/host'
+import { publishedOriginOf } from '@/lib/published/origin'
 import { PUBLISHED_BUCKET } from '@/lib/services/publish'
 import { loadPublished } from '@/lib/published/gate'
 import { createClient } from '@/supabase/server'
@@ -26,7 +26,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     const entry = await loadPublished(slug)
     if (!entry) return new Response('Not found', { status: 404 })
 
-    const origin = publishedSiteOrigin(slug)
+    const origin = await publishedOriginOf(entry)
     if (origin) return Response.redirect(`${origin}/`, 302)
 
     if (entry.kind === 'site') return new Response('Not found', { status: 404 })

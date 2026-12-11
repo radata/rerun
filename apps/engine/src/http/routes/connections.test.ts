@@ -276,13 +276,17 @@ describe('box default model', () => {
 
     // The top model of a family is not in every plan: a box adopting it on connect failed its first
     // run with "Fable 5.1 requires usage credits". A plugged subscription starts one step below.
-    it.each([
-        ['claude', 'claude-opus-5-5', { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat-secret' }],
-        ['codex', 'gpt-6-sol', { CODEX_OAUTH_TOKEN: 'codex-secret' }],
-    ] as const)('adopts a %s subscription one step below the top tier', async (provider, model, keys) => {
-        const res = await post('/', { name: provider, provider, models: DEFAULT_CONNECTION_MODELS[provider], keys })
+    it('adopts a codex subscription one step below the top tier', async () => {
+        const res = await post('/', { name: 'codex', provider: 'codex', models: DEFAULT_CONNECTION_MODELS.codex, keys: { CODEX_OAUTH_TOKEN: 'codex-secret' } })
         const created = (await res.json()) as Summary
-        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model })
+        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'gpt-6-sol' })
+    })
+
+    // Opus spent a Pro plan's 5-hour limit in minutes for a new customer (RER-988).
+    it('adopts Sonnet 5.5 on a new Claude subscription', async () => {
+        const res = await post('/', { name: 'claude', provider: 'claude', models: DEFAULT_CONNECTION_MODELS.claude, keys: { CLAUDE_CODE_OAUTH_TOKEN: 'sk-ant-oat-secret' } })
+        const created = (await res.json()) as Summary
+        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'claude-sonnet-5-5' })
     })
 
     // The reading is taken against the credential that just arrived, before the default is written:

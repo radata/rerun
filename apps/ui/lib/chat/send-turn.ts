@@ -8,6 +8,7 @@ import type { Database } from '@/app/api/database.types'
 import { cancelRun, reconnectRun } from '@/lib/engine/client'
 import { QUEUED_RETRY_DELAYS_MS, startChat, type ChatParams } from '@/lib/chat/start-chat'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { discardBody } from '@/lib/net/discard-body'
 
 export type EngineBusy = { code?: string; sessionId?: string; runId?: string; startedAt?: string | null; authorId?: string | null }
 
@@ -124,7 +125,7 @@ export async function sendTurn(turn: Turn): Promise<Response> {
                 // cancelled, and the message starts over on the General that won.
                 if (err instanceof GeneralAlreadyOpenError && attempt === 0) {
                     console.warn(`[CHAT GENERAL RACE] ${turn.log} orphan=${resolvedEngineSessionId} general=${err.general.engineSessionId}`)
-                    void engineRes.body.cancel().catch(() => {})
+                    discardBody(engineRes)
                     const orphanRunId = engineRes.headers.get('x-run-id')
                     if (orphanRunId) bestEffort(cancelRun(target.conn, target.engineAgentId, orphanRunId), 'orphan run not cancelled', { run: orphanRunId })
                     conversationId = err.general.id

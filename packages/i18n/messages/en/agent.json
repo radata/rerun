@@ -13,6 +13,7 @@
         "agentChatsList.filters.needs": "Filter chip: threads waiting on the user's answer.",
         "agentChatsList.moreFor": "Accessible name of the three-dot button opening the actions of one conversation; {title} is its title.",
         "openChatsTabs.closeTabMenu": "Right-click menu item on the tab of an open conversation.",
+        "openChatsTabs.closeOtherTabs": "Right-click menu item on the tab of an open conversation: closes every other open conversation tab, keeping this one.",
         "sessionRename.rename": "Menu item: give this conversation another title.",
         "sessionRename.label": "Accessible name of the field where the title of a conversation is typed.",
         "agentComputerThumbnail.computer": "Label above the preview of the coworker's virtual computer screen.",
@@ -25,6 +26,7 @@
         "agentPanelMemories.dormant": "Badge on a memory the coworker no longer recalls by itself.",
         "agentPanelMemories.form.kindPlaceholder": "Free-text category of a memory; keep the lowercase look.",
         "agentPanelMemories.form.tagsPlaceholder": "Tags field: comma-separated values.",
+        "agentPanelMemories.form.tooLong": "Under the text of a new memory once it is over the limit. {count} is its length, {max} the most a memory holds, both in characters.",
         "agentPanelMemories.recalled": "{query} is what the user searched for.",
         "agentPanelMonitoring.ranges.24h.short": "Short label of a time-range button (24 hours).",
         "agentPanelScheduled.editor.testRun": "Button: run the scheduled task once now, to test it.",
@@ -43,7 +45,6 @@
         "coworkerLook.stickerPicker.dropHint": "Under the area where a picture is dropped; {size} is a number of pixels, like 64.",
         "coworkerLook.stickerPicker.counts": "Footer of the sticker picker: how many icons and emoji it offers.",
         "coworkerLook.stickerPicker.remove": "Button that takes the sticker off the coworker's character.",
-        "agentPanelSetup.intro": "Shown to the author of a coworker template, above the install instructions.",
         "agentPanelSkills.appBadge": "Badge on a skill provided by a connected app.",
         "agentPanelSkills.newSkill": "Button that creates a new skill.",
         "agentPanelSkills.upload": "Button opening a menu to import skills from files.",
@@ -57,7 +58,6 @@
         "agentTabs.memories.label": "Tab of what the coworker has learned and remembers.",
         "agentTabs.scheduled.label": "Tab of recurring tasks the coworker runs on a schedule.",
         "agentTabs.services.label": "Tab of the third-party apps (Gmail, Slack...) connected to the coworker.",
-        "agentTabs.setup.label": "Tab where a template author writes what happens when someone installs the coworker.",
         "agentTabs.tools.label": "Tab of built-in abilities the user can switch on or off (web search, browser...).",
         "agentView.tabs.scheduled": "Tab listing the scheduled tasks (routines) of the coworker.",
         "agentView.tabs.settings": "Tab of the coworker settings screen holding the general settings (name, model...).",
@@ -141,10 +141,6 @@
         "title": "Threads",
         "newThread": "New thread",
         "close": "Close",
-        "filters": {
-            "all": "All",
-            "needs": "Needs you"
-        },
         "places": {
             "needsYou": "Needs you",
             "chats": "Chats",
@@ -162,6 +158,7 @@
         "emptyChats": "No chat yet.",
         "emptyThreads": "No thread yet.",
         "running": "Running",
+        "notOpened": "Not opened yet",
         "startedBy": "Started by {name}",
         "moreFor": "More for {title}",
         "loadOlderFailed": "Couldn't load older threads. Try again",
@@ -216,16 +213,15 @@
             "monitoring": "Monitoring",
             "logs": "Logs",
             "settings": "General",
-            "tools": "Capabilities",
-            "setup": "Install"
+            "tools": "Capabilities"
         }
     },
     "openChatsTabs": {
         "closeTab": "Close {title}",
         "closeTabMenu": "Close tab",
+        "closeOtherTabs": "Close other tabs",
         "newThread": "New thread",
-        "general": "General",
-        "moreTabs": "{count, plural, one {# more open thread} other {# more open threads}}"
+        "general": "General"
     },
     "resumeChat": {
         "continue": "<verb>Continue</verb> <name>{title}</name>",
@@ -1049,10 +1045,6 @@
             "label": "Logs",
             "description": "Activity and run logs"
         },
-        "setup": {
-            "label": "Install",
-            "description": "What this coworker does the first time someone installs it"
-        },
         "settings": {
             "label": "Settings",
             "description": "Configure this coworker"
@@ -1077,10 +1069,6 @@
             "updatePaymentToResume": "Update your payment and {name} picks up exactly where it stopped.",
             "updatePayment": "Update payment",
             "subscribe": "Subscribe to restore"
-        },
-        "sandboxArchived": {
-            "title": "{name} is archived with your sandbox",
-            "requestReactivation": "Request a reactivation from the board and {name} picks up exactly where it stopped."
         },
         "restoring": {
             "title": "{name} is on its way back",
@@ -1166,14 +1154,6 @@
     "agentPanelChat": {
         "notSetUp": "This coworker has not been set up yet",
         "setUp": "Set it up"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Could not reach the engine for this coworker.",
-        "saveFailed": "Failed to save",
-        "intro": "A copy of this agent arrives on someone else's account with no credentials and nothing connected. These instructions are what it runs, on its own, the first time they open it.",
-        "saved": "Saved",
-        "saving": "Saving...",
-        "save": "Save"
     },
     "agentPanelSettings": {
         "unreachable": "Could not reach the engine for this coworker.",
@@ -1330,7 +1310,7 @@
             "description": "Every run of your coworker is recorded here, so you can inspect step by step what it did and why."
         },
         "tokens": "{total} tokens",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "{total} written to cache",
         "stepCount": "{count, plural, one {# step} other {# steps}}",
         "step": "Step {number}",
         "noSteps": "No steps recorded for this run.",
@@ -1357,7 +1337,8 @@
             "contentPlaceholder": "The user prefers concise answers.",
             "kindPlaceholder": "kind (e.g. preference)",
             "tagsPlaceholder": "tags, comma,sep",
-            "save": "Save memory"
+            "save": "Save memory",
+            "tooLong": "{count, number} / {max, number} characters. Split this text into several memories."
         },
         "empty": {
             "noMatches": "No matches",

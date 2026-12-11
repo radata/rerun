@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
-import { createWriteStream, existsSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, statfsSync, symlinkSync } from 'node:fs'
+import { createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, statfsSync, symlinkSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
 import { basename, relative, resolve } from 'node:path'
 import { Readable, Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { fileURLToPath } from 'node:url'
 import { dataDir } from '../../config/paths.js'
 import { readBuildInfo } from '../../runtime/build-info.js'
 import { BUILD_INFO_FILE } from '../../runtime/layout.js'
@@ -77,9 +78,37 @@ export async function downloadArtifact(url: string, dest: string, sha256: string
     return bytes
 }
 
+async function fileSha256(path: string): Promise<string> {
+    const hash = createHash('sha256')
+    await pipeline(createReadStream(path), hash)
+    return hash.digest('hex')
+}
+
 // GNU tar: present on every Debian, and the archive is built by the same tar.
 export function extractArtifact(tarball: string, dir: string): void {
     run('tar', ['-xzf', tarball, '-C', dir, '--no-same-owner', '--no-same-permissions'])
+}
+
+// Run as root: the tarball sat in a folder the service user writes, so it is hashed again here
+// before anything of it lands under the root-owned releases.
+export async function placeRelease(root: string, tarball: string, artifact: Artifact): Promise<'placed' | 'already-on-disk'> {
+    const target = releaseDir(root, artifact.commit)
+    if (existsSync(target)) return 'already-on-disk'
+    const digest = await fileSha256(tarball)
+    if (digest !== artifact.sha256) throw new Error(`artifact checksum mismatch: expected ${artifact.sha256}, got ${digest}`)
+    mkdirSync(releasesDir(root), { recursive: true })
+    const tmp = resolve(releasesDir(root), `.tmp-${artifact.commit}`)
+    rmSync(tmp, { recursive: true, force: true })
+    mkdirSync(tmp)
+    try {
+        extractArtifact(tarball, tmp)
+        verifyRelease(tmp, artifact)
+        renameSync(tmp, target)
+    } catch (err) {
+        rmSync(tmp, { recursive: true, force: true })
+        throw err
+    }
+    return 'placed'
 }
 
 // The artifact's own build-info has to agree with what the hub announced and with this machine.
@@ -116,6 +145,18 @@ export function switchCurrent(root: string, dir: string): string | null {
     if (old && old !== next) replaceSymlink(previousLink(root), relative(base, old))
     replaceSymlink(currentLink(root), relative(base, next))
     return old
+}
+
+// Only a release from RER-979 on carries it: one before writes the release folders as the service
+// user, and fails on a tree that belongs to root.
+export const ROOT_OWNED_RELEASE_MARKER = 'dist/cli/commands/release-root.js'
+
+// Once `current` points at a release older than RER-979, the tree goes back to the service user, so
+// that release's updater can write it again; the next update onto a newer one gives it back to root.
+export function handBackToOlderRelease(root: string, user: string): boolean {
+    if (existsSync(resolve(currentLink(root), ROOT_OWNED_RELEASE_MARKER))) return false
+    asRoot(['chown', '-R', user, root])
+    return true
 }
 
 export function rollbackRelease(root: string): string {
@@ -159,7 +200,7 @@ export function dropPreviousRelease(root: string): string[] {
     return pruneReleases(root)
 }
 
-const RELEASE_LAYOUT_ENTRIES = new Set(['releases', 'current', 'previous', 'current.tmp', 'previous.tmp'])
+const RELEASE_LAYOUT_ENTRIES = new Set(['releases', 'current', 'previous', 'current.tmp', 'previous.tmp', 'reserve'])
 
 // A box born as a git checkout keeps that checkout beside `releases/` until a release has booted and
 // served: then the checkout, its node_modules, the pnpm store and the corepack cache only cost disk.
@@ -205,10 +246,70 @@ export function trimRootFilesystem(): void {
 
 export type LayoutOptions = { service: string; user: string; config: string; node: string }
 
+// Outside the data-dir, which the service user owns: a coworker's `rm` there would take the engine's
+// key and its listening address with it (RER-979).
+export const configFile = (service: string): string => `/etc/${service}/config.env`
+
+// Where installers before RER-979 wrote it; a link to configFile stays there, so an older release
+// rolled back to still finds it.
+export const legacyConfigFile = (): string => resolve(dataDir(), 'config.env')
+
 // The installer runs as root and names the account the service runs under; an update runs as that
 // account itself.
 export function defaultLayoutOptions(): LayoutOptions {
-    return { service: process.env.RERUN_SERVICE ?? 'rerun', user: process.env.RERUN_SERVICE_USER ?? userInfo().username, config: resolve(dataDir(), 'config.env'), node: process.execPath }
+    const service = process.env.RERUN_SERVICE ?? 'rerun'
+    return { service, user: process.env.RERUN_SERVICE_USER ?? userInfo().username, config: configFile(service), node: process.execPath }
+}
+
+// Resolved through symlinks by Node, so this is the bin.js of the release that is running.
+export const CLI_ENTRY = fileURLToPath(new URL('../bin.js', import.meta.url))
+
+// sudo starts from a clean environment: the variables the command reads are passed on by hand.
+export function layoutEnv(options: LayoutOptions = defaultLayoutOptions()): Record<string, string> {
+    return { RERUN_DATA_DIR: dataDir(), RERUN_SERVICE: options.service, RERUN_SERVICE_USER: options.user }
+}
+
+// The release folders belong to root (RER-979), so whatever writes there is this CLI again, as root.
+export function runCliAsRoot(args: string[], env: Record<string, string> = layoutEnv()): void {
+    asRoot(['env', ...Object.entries(env).map(([key, value]) => `${key}=${value}`), process.execPath, CLI_ENTRY, ...args])
+}
+
+const MOVE_CONFIG_SCRIPT = [
+    'set -eu',
+    'legacy="$1"; config="$2"; user="$3"',
+    '[ "$legacy" != "$config" ] || exit 0',
+    'if [ ! -f "$config" ] && [ -f "$legacy" ]; then',
+    '    mkdir -p "$(dirname "$config")"',
+    '    cp "$legacy" "$config.tmp"',
+    '    mv -f "$config.tmp" "$config"',
+    'fi',
+    '[ -f "$config" ] || exit 0',
+    'chown root:"$(id -gn "$user")" "$config"',
+    'chmod 640 "$config"',
+    'if [ -d "$(dirname "$legacy")" ]; then ln -sfn "$config" "$legacy"; fi',
+].join('\n')
+
+export function moveConfigOutOfDataDir(legacy: string, config: string, user: string): void {
+    asRoot(['sh', '-c', MOVE_CONFIG_SCRIPT, 'sh', legacy, config, user])
+}
+
+// Everything under the root but the reserve, which the engine empties and takes again itself, and the
+// data-dir of an install that put it there.
+const LOCK_RELEASES_SCRIPT = [
+    'set -eu',
+    'root="$1"; user="$2"; data="$3"; reserve="$root/reserve"',
+    'chown root:root "$root"',
+    'chmod 755 "$root"',
+    'find "$root" -mindepth 1 \\( -path "$reserve" -o -path "$data" \\) -prune -o \\( ! -user root -o ! -group root \\) -exec chown -h root:root {} +',
+    'find "$root" -mindepth 1 \\( -path "$reserve" -o -path "$data" \\) -prune -o ! -type l -perm /022 -exec chmod go-w {} +',
+    '[ -e "$reserve" ] || : > "$reserve"',
+    'chown "$user" "$reserve"',
+    'chmod 600 "$reserve"',
+].join('\n')
+
+export function lockReleaseTree(root: string, user: string, data: string = dataDir()): void {
+    if (!existsSync(releasesDir(root))) throw new Error(`${root} holds no releases/: refusing to change its owner`)
+    asRoot(['sh', '-c', LOCK_RELEASES_SCRIPT, 'sh', root, user, resolve(data)])
 }
 
 export type LayoutFile = { path: string; content: string; mode: string }
@@ -235,6 +336,7 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 '[ "${MONITOR_SERVICE_RESULT:-}" != timeout ] || exit 0',
                 `ROOT="${root}"`,
                 `SERVICE="${options.service}"`,
+                `SERVICE_USER="${options.user}"`,
                 'PREVIOUS=$(readlink "$ROOT/previous" 2>/dev/null || true)',
                 'CURRENT=$(readlink "$ROOT/current" 2>/dev/null || true)',
                 // Nothing to go back to: the same release tries again once the window has passed, instead of
@@ -247,6 +349,8 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 'fi',
                 'ln -sfn "$PREVIOUS" "$ROOT/current.tmp"',
                 'mv -Tf "$ROOT/current.tmp" "$ROOT/current"',
+                // The same rule as handBackToOlderRelease.
+                `[ -e "$ROOT/current/${ROOT_OWNED_RELEASE_MARKER}" ] || chown -R "$SERVICE_USER" "$ROOT"`,
                 // Gone on purpose: a second failure must not swap back and forth forever.
                 'rm -f "$ROOT/previous"',
                 'echo "rolled $SERVICE back to $PREVIOUS"',
@@ -271,6 +375,8 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 `User=${options.user}`,
                 `WorkingDirectory=${current}`,
                 `EnvironmentFile=-${options.config}`,
+                // Unset, a coworker's `rm -rf $TMPDIR/*` is `rm -rf /*` (RER-979).
+                'Environment=TMPDIR=/tmp',
                 `ExecStart=${options.node} ${releaseBin(current)} run`,
                 // A command of a coworker that fills the memory is killed alone, the engine and its other runs stay.
                 'OOMPolicy=continue',

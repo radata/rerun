@@ -121,7 +121,8 @@ export const PROVIDER_OVERLOADED = /overloaded|rate.?limit|too many requests|at 
 
 // A conversation that no longer fits the model. Sending it again hits the same wall, so the way out
 // is a larger model or a fresh conversation. Shared with the engine's `classifyProviderError`.
-export const CONTEXT_WINDOW = /context.?window|too many tokens|prompt is too long/i
+// The last one is `codex app-server` refusing a turn over 1,048,576 characters (JSON-RPC -32602).
+export const CONTEXT_WINDOW = /context.?window|too many tokens|prompt is too long|input exceeds the maximum length/i
 
 // The machine of the workspace, not the model: its memory or its disk ran out (the engine's own
 // sentences, SQLite, the kernel), or it was too busy to finish a request in time. A bare ENOSPC is not

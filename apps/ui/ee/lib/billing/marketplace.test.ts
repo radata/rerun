@@ -1,6 +1,6 @@
 import type Stripe from 'stripe'
 import { describe, expect, it } from 'vitest'
-import { isTemplateCheckoutSession, isTemplateSubscription, stripeTimestampIso, subscriptionPeriodEndIso } from './marketplace'
+import { isTemplateSubscription, stripeTimestampIso, subscriptionPeriodEndIso } from './marketplace'
 
 function subscription(fields: { metadata?: Record<string, string>; items?: { price: string | null; end?: number }[]; current_period_end?: number }): Stripe.Subscription {
     return {
@@ -33,14 +33,6 @@ describe('isTemplateSubscription', () => {
         for (const planPrice of ['price_base', 'price_base_legacy', 'price_seat']) {
             expect(isTemplateSubscription(subscription({ items: [{ price: 'price_template' }, { price: planPrice }] }))).toBe(false)
         }
-    })
-})
-
-describe('isTemplateCheckoutSession', () => {
-    it('only recognises a session tagged as a template purchase', () => {
-        expect(isTemplateCheckoutSession({ metadata: { kind: 'template_purchase' } } as unknown as Stripe.Checkout.Session)).toBe(true)
-        expect(isTemplateCheckoutSession({ metadata: { kind: 'plan_card_setup' } } as unknown as Stripe.Checkout.Session)).toBe(false)
-        expect(isTemplateCheckoutSession({ metadata: null } as unknown as Stripe.Checkout.Session)).toBe(false)
     })
 })
 

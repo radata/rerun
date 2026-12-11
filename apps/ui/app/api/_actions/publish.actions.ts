@@ -80,7 +80,7 @@ export async function openPublishedFrameAction(slug: string): Promise<string | n
         if (actor.kind !== 'user') return null
         const entry = await loadPublished(slug)
         if (!entry || entry.workspace_id !== workspaceId) return null
-        return memberTicketUrl(entry, actor.userId, { framed: true })
+        return await memberTicketUrl(entry, actor.userId, { framed: true })
     } catch {
         return null
     }

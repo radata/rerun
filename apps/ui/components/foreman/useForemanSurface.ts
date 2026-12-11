@@ -53,3 +53,10 @@ export function useForemanSurface() {
             .catch(() => useForemanStore.getState().setFunnel('companion'))
     }, [identity])
 }
+
+// Where no Chief of Staff column is mounted (a white label workspace), what the column asked on
+// opening is still asked: the onboarding funnel and the waitlist read it.
+export function ForemanSurfaceSync() {
+    useForemanSurface()
+    return null
+}

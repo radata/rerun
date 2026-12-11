@@ -2,7 +2,6 @@
 
 import { useAgentTabs } from '@/components/agent/agent-tabs'
 import { useBoxViewer, useManageableSpaceIds } from '@/hooks/useBoxAccess'
-import { useIsTemplateAuthor } from '@/hooks/useIsTemplateAuthor'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
@@ -23,7 +22,8 @@ import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { selectHasEntries, useChangelogStore } from '@/stores/changelog.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useDesktopStore } from '@/stores/desktop.store'
-import { selectForemanOpen, selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
@@ -116,8 +116,8 @@ export function ControlCenter() {
     const support = useSupport()
     const workspaceAdmin = useIsWorkspaceAdmin()
     const { needsMachineReason, manager } = useWorkspaceAccess()
-    const isTemplateAuthor = useIsTemplateAuthor()
-    const assistantReady = useForemanStore(s => selectForemanVisible(s) && s.funnel === 'companion')
+    const foremanVisible = useForemanVisible()
+    const assistantReady = useForemanStore(s => s.funnel === 'companion') && foremanVisible
     const assistantOpen = useForemanStore(selectForemanOpen)
     const hasChangelog = useChangelogStore(selectHasEntries)
     const { resolvedTheme, setTheme } = useTheme()
@@ -153,7 +153,7 @@ export function ControlCenter() {
     // the center is open it only closes it, and the browser goes on to open its own search.
     // ⌘K goes to the assistant's composer, the pill of the parked one or the column's, except where
     // it already means something: an open agent panel (new conversation) and the Brain (its search).
-    // Without an assistant to write to (a phone, the onboarding) it toggles the center as ⌘F does.
+    // Without an assistant to write to (a phone, the onboarding, an organization's workspace) it toggles the center as ⌘F does.
     // The chats of closed panels stay mounted and listen for ⌘K on the document, hence the
     // stopPropagation.
     // Ctrl tapped twice (⌃ on a Mac too) goes to the same place as ⌘K, from anywhere: alone, Ctrl
@@ -163,7 +163,7 @@ export function ControlCenter() {
         const goToChiefOfStaff = () => {
             const center = useControlCenterStore.getState()
             const foreman = useForemanStore.getState()
-            if (foreman.pillAvailable || (selectForemanOpen(foreman) && foreman.funnel === 'companion')) {
+            if (foremanVisible && (foreman.pillAvailable || (selectForemanOpen(foreman) && foreman.funnel === 'companion'))) {
                 if (center.open) center.setOpen(false)
                 foreman.requestComposerFocus()
                 return
@@ -210,7 +210,7 @@ export function ControlCenter() {
             window.removeEventListener('pointerdown', onPointer, true)
             window.removeEventListener('wheel', onPointer, true)
         }
-    }, [available])
+    }, [available, foremanVisible])
 
     useEffect(() => {
         if (selectedAgentId) useControlCenterStore.getState().rememberAgent(selectedAgentId)
@@ -367,7 +367,7 @@ export function ControlCenter() {
     }
 
     function rootSections(): ControlSection[] {
-        const commands = buildControlCommands({ features, isSandbox: workspace?.is_sandbox ?? false, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, workspaceAdmin, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { sandbox: tReasons('sandboxNone'), admin: tReasons('adminsOnly'), singleBox: tReasons('sandboxSingleBox') }).map(command => ({
+        const commands = buildControlCommands({ features, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, workspaceAdmin, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { admin: tReasons('adminsOnly') }).map(command => ({
             ...command,
             label: command.id === 'toggle_theme' ? t(darkTheme ? 'commands.toggle_theme_light' : 'commands.toggle_theme_dark') : t(`commands.${command.id}`, foremanName),
         }))
@@ -437,7 +437,7 @@ export function ControlCenter() {
         const board = useBoardStore.getState()
         // Same gate as the panel's rail: the agent's own status ranks `working` above what waits on a human.
         const hasToHandle = sessions.some(session => session.agentId === agent.id && ATTENTION_STATUSES.has(session.status))
-        const tabs = agentTabs.filter(tab => (tab.id !== 'actions' || hasToHandle) && (tab.id !== 'setup' || isTemplateAuthor))
+        const tabs = agentTabs.filter(tab => tab.id !== 'actions' || hasToHandle)
         const tabRows = searchItems(tabs, text).map((tab): ControlRow => ({ id: `tab-${tab.id}`, label: tab.label, detail: tab.description, leading: { kind: 'icon', icon: tab.icon }, onSelect: run(() => board.focusAgentOnBoard(agent.id, tab.id)) }))
 
         const actions: (ControlRow & { keywords?: string[] })[] = []

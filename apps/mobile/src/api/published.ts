@@ -1,8 +1,6 @@
 import { mobileApi, type PublishedLink } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 // The link as it stands now: null once it was unpublished.
 export async function fetchPublishedLink(caller: Caller, slug: string): Promise<PublishedLink | null> {

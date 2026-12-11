@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "Các coworker của bạn chạy bằng AI",
-        "body": "Để thực hiện công việc của bạn, Rerun gửi tin nhắn, ảnh, tin nhắn thoại, tệp và trang web của bạn tới các nhà cung cấp AI: OpenAI, Anthropic và Google thông qua OpenRouter, cùng mọi nhà cung cấp bạn tự kết nối.",
-        "noTraining": "Các nhà cung cấp của Rerun không dùng dữ liệu của bạn để huấn luyện.",
+        "body": "Để thực hiện công việc của bạn, {brand} gửi tin nhắn, ảnh, tin nhắn thoại, tệp và trang web của bạn tới các nhà cung cấp AI: OpenAI, Anthropic và Google thông qua OpenRouter, cùng mọi nhà cung cấp bạn tự kết nối.",
+        "noTraining": "Các nhà cung cấp của {brand} không dùng dữ liệu của bạn để huấn luyện.",
         "privacy": "Chính sách quyền riêng tư",
         "notNow": "Để sau",
         "agree": "Đồng ý và tiếp tục"

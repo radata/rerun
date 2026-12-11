@@ -4,7 +4,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 
 import { buildControlCommands, pushRecentAgent, type ControlGates } from './commands'
 
-const OPEN: ControlGates = { isSandbox: false, workspaceAdmin: true, apiEntitled: true, needsMachineReason: null, assistantReady: true, hasChangelog: true, darkTheme: false, supportAvailable: true }
+const OPEN: ControlGates = { workspaceAdmin: true, apiEntitled: true, needsMachineReason: null, assistantReady: true, hasChangelog: true, darkTheme: false, supportAvailable: true }
 
 function find(gates: Partial<ControlGates>, id: string) {
     return buildControlCommands({ ...OPEN, ...gates }).find(command => command.id === id)
@@ -22,11 +22,6 @@ describe('buildControlCommands', () => {
         expect(find({ needsMachineReason: reason }, 'billing')?.disabledReason).toBeNull()
     })
 
-    it('disables what a sandbox does not have', () => {
-        for (const id of ['workspace', 'members', 'billing', 'new_box']) expect(find({ isSandbox: true }, id)?.disabledReason).toBeTruthy()
-        expect(find({ isSandbox: true }, 'ai_providers')?.disabledReason).toBeNull()
-    })
-
     it('disables what only an admin runs for a member, leaving the members list open', () => {
         for (const id of ['workspace', 'billing', 'api_keys']) expect(find({ workspaceAdmin: false }, id)?.disabledReason).toBe('Admins only')
         for (const id of ['members', 'ai_providers', 'new_agent', 'new_box']) expect(find({ workspaceAdmin: false }, id)?.disabledReason).toBeNull()
@@ -42,8 +37,8 @@ describe('buildControlCommands', () => {
         expect(find({ hasChangelog: false }, 'whats_new')).toBeUndefined()
     })
 
-    it('keeps support reachable from a sandbox or a workspace without a machine', () => {
-        expect(find({ isSandbox: true, needsMachineReason: 'Subscribe to restore your workspace first' }, 'contact_support')).toMatchObject({ disabledReason: null, paid: false })
+    it('keeps support reachable from a workspace without a machine', () => {
+        expect(find({ needsMachineReason: 'Subscribe to restore your workspace first' }, 'contact_support')).toMatchObject({ disabledReason: null, paid: false })
     })
 
     it('names the theme it switches to', () => {

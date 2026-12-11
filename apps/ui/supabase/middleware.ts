@@ -21,7 +21,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 // Every page of the app needs an account. These are the ones a visitor without a session may open:
 // the sign-in itself, and the doors that bring someone to it with something to join (a workspace or a
-// team invitation, a creator invite, an AppSumo code, a friend's referral link) or to leave (an
+// team invitation, an AppSumo code, a friend's referral link) or to leave (an
 // unsubscribe link). Everything outside the matcher of proxy.ts (published pages, the OG renders, the public and
 // mobile APIs) never gets here.
 // The start and the callbacks of an app's sign-in check for themselves who they are for: the browser an
@@ -30,7 +30,7 @@ const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/m
 // Pages under the sign-in that a signed-in browser opens on purpose, to hand an app a sign-in: the
 // desktop app's, and the consent an MCP client (Claude, ChatGPT) asks for.
 const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH]
-const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/creator/join', '/unsubscribe', REFERRAL_PATH]
+const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/unsubscribe', REFERRAL_PATH]
 
 export function isPublicPath(pathname: string): boolean {
     return PUBLIC_PATHS.some(path => pathname === path || pathname.startsWith(`${path}/`))
@@ -156,9 +156,9 @@ function isPage(request: NextRequest): boolean {
     return request.method === 'GET' && !request.nextUrl.pathname.startsWith('/api/')
 }
 
-const INVITE_PATHS = ['/invite/', '/organization/invite/', '/creator/join', '/redeem', '/offer/']
+const INVITE_PATHS = ['/invite/', '/organization/invite/', '/redeem', '/offer/']
 
-// Whoever signs up through a workspace invite or a creator invite joins something that already
+// Whoever signs up through a workspace invite joins something that already
 // exists, and is not asked for a phone number, nor is whoever comes to redeem a code they paid
 // AppSumo for, or to claim a partner's offer they just paid for. These pages set the cookie on their
 // way to /auth, but the Google callback and the email button clear it as they redirect back, so the

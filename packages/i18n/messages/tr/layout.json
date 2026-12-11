@@ -1,7 +1,6 @@
 {
     "loading": "Yükleniyor...",
     "signIn": "Oturum aç",
-    "purchaseCancelled": "Satın alma iptal edildi",
     "help": {
         "label": "Yardım",
         "contactSupport": "Destekle iletişime geç"
@@ -47,30 +46,14 @@
         "resize": "Paneli boyutlandır"
     },
     "paused": {
-        "title": "Çalışma alanı duraklatıldı.",
         "paymentFailed": "Ödeme başarısız, çalışma alanı duraklatıldı.",
-        "saved": "Coworker'larınız ve verileri kayıtlı.",
         "savedUntil": "Coworker'larınız ve verileri şu tarihe kadar kayıtlı: {date}.",
-        "updatePayment": "Ödemeyi güncelle",
-        "subscribe": "Geri yüklemek için abone olun"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox, 30 gün kullanılmadığı için arşivlendi.",
-        "requested": "Yeniden etkinleştirme istendi.",
-        "declined": "Yeniden etkinleştirme reddedildi.",
-        "declinedHint": "Bunun bir hata olduğunu düşünüyorsanız bizimle iletişime geçin.",
-        "savedUntil": "Coworker'larınız ve verileri şu tarihe kadar kayıtlı: {date}.",
-        "expired": "Kayıtlı verilerinin süresi doldu, yeniden etkinleştirme boş bir sandbox ile başlar.",
-        "requestedReason": "İsteğinizi inceliyoruz",
-        "request": "Yeniden etkinleştirme iste"
+        "updatePayment": "Ödemeyi güncelle"
     },
     "restoring": {
-        "title": "Çalışma alanınız geri yükleniyor…",
-        "waitingApproved": "Yeniden etkinleştirme onaylandı, sıradaki ilk sizsiniz.",
         "waitingPaid": "Ödeme alındı, sıradaki ilk sizsiniz.",
         "waitingHint": "Birkaç dakika içinde kendiliğinden geri gelir.",
         "failed": "Geri yüklemenizin bizim tarafımızda kontrol edilmesi gerekiyor.",
-        "failedApproved": "Uyarı aldık, sandbox'ınızı elle geri getiriyoruz.",
         "failedPaid": "Ödeme alındı. Uyarı aldık, çalışma alanınızı elle geri getiriyoruz.",
         "steps": {
             "machine": "Makine atandı",
@@ -83,7 +66,6 @@
         "defaultName": "Çalışma alanı",
         "rename": "Çalışma alanını yeniden adlandır",
         "summary": {
-            "sandbox": "Uzman sandbox'ı",
             "seats": "{count, plural, one {# kullanıcı} other {# kullanıcı}}",
             "unlimitedSeats": "sınırsız kullanıcı",
             "limits": "{agents} coworker · {seats}",
@@ -110,13 +92,6 @@
         "computers": "Bilgisayarlar",
         "servers": "Sunucular",
         "newWorkspace": "Yeni çalışma alanı",
-        "templates": "Şablonlar",
-        "myTemplates": "Şablonlarım",
-        "newTemplate": "Yeni şablon",
-        "expert": "Uzman",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Sandbox hazırlanıyor…",
-        "publicProfile": "Herkese açık profil",
         "admin": "Yönetici",
         "adminPanel": "Yönetim paneli",
         "account": "Hesap",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "Kontrol merkezi",
         "description": "{named, select, yes {Bir ajana, bir ayara veya bir konuşmaya gidin ya da {name} ile konuşun.} other {Bir ajana, bir ayara veya bir konuşmaya gidin ya da Chief of Staff'ınıza sorun.}}",
+        "descriptionWithoutAssistant": "Bir coworker’a, bir ayara veya bir konuşmaya gidin.",
         "back": "Geri",
         "askRerun": "{named, select, yes {{name} ile konuşun} other {Chief of Staff'ınıza sorun}}",
         "quotedQuery": "“{query}”",
@@ -383,5 +359,44 @@
             "display": "Görünüm",
             "desktop": "Masaüstü uygulaması"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Gece yedeklemesi sürüyor",
+            "description": "Verileri kaydedilirken coworker'larınız uyuyor."
+        },
+        "updating": {
+            "title": "Makineniz güncelleniyor",
+            "description": "Coworker'larınız en yeni altyapıyı alıyor."
+        },
+        "restarting": {
+            "title": "Makineniz yeniden başlatılıyor",
+            "description": "Coworker'larınız birazdan uyanacak."
+        },
+        "archived": {
+            "title": "Makineniz arşivlendi",
+            "description": "Coworker'larınız ve verileri güvende. Uyandırmak için yeniden etkinleştirin."
+        },
+        "restoring": {
+            "title": "Makineniz yeniden etkinleştiriliyor",
+            "description": "Verileriniz geri geliyor, ardından coworker'larınız uyanıyor."
+        },
+        "back": {
+            "title": "Makineniz geri döndü",
+            "description": "Coworker'larınız yeniden uyanık."
+        },
+        "eta": "Yaklaşık {minutes, plural, one {# dakika} other {# dakika}} içinde geri dönecek",
+        "etaSoon": "Birazdan geri dönecek",
+        "etaUnknown": "Birkaç dakika içinde geri dönecek",
+        "reactivate": "Yeniden etkinleştir",
+        "tile": {
+            "backup": "Yedekleme sırasında uyuyor",
+            "updating": "Güncelleme sırasında uyuyor",
+            "restarting": "Yeniden başlatmanın ardından uyanıyor",
+            "archived": "Makineyle birlikte arşivlendi",
+            "restoring": "Uyanıyor"
+        },
+        "modelWaiting": "Makine bekleniyor",
+        "composer": "Makine geri döndüğünde mesajınızı gönderebilirsiniz."
     }
 }

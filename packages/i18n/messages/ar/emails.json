@@ -14,7 +14,6 @@
             "accessEnds": "ينتهي الوصول",
             "amount": "المبلغ",
             "archivedOn": "تاريخ الأرشفة",
-            "archivedSince": "مؤرشف منذ",
             "coworker": "الزميل",
             "coworkers": "الزملاء",
             "coworkersSaved": "الزملاء المحفوظون",
@@ -54,10 +53,8 @@
         "trialEndedNoCard": "انتهت تجربة {brand}، وستتوقف مساحة العمل خلال ساعتين",
         "paymentFailed": "رُفضت الدفعة: ستتوقف مساحة العمل خلال {days, plural, =1 {يوم واحد} =2 {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {ينتهي اشتراكك في {brand} غدًا} zero {ينتهي اشتراكك في {brand} اليوم} one {ينتهي اشتراكك في {brand} غدًا} two {ينتهي اشتراكك في {brand} خلال يومين} few {ينتهي اشتراكك في {brand} خلال # أيام} many {ينتهي اشتراكك في {brand} خلال # يومًا} other {ينتهي اشتراكك في {brand} خلال # يوم}}",
-        "archiveExpiring": "{kind, select, sandbox {تُحذف بيئتك التجريبية المؤرشفة في {brand} في {date}} other {تُحذف مساحة العمل المتوقفة في {brand} في {date}}}",
-        "sandboxIdle": "تُؤرشف بيئتك التجريبية في {brand} في {date} ما لم تفتحها",
+        "archiveExpiring": "تُحذف مساحة العمل المتوقفة في {brand} في {date}",
         "renewalReminder": "{daysLeft, plural, =1 {تتجدد خطة {brand} غدًا} zero {تتجدد خطة {brand} اليوم} one {تتجدد خطة {brand} غدًا} two {تتجدد خطة {brand} خلال يومين} few {تتجدد خطة {brand} خلال # أيام} many {تتجدد خطة {brand} خلال # يومًا} other {تتجدد خطة {brand} خلال # يوم}}",
-        "creatorPitch": "بِع الزملاء الذين تبنيهم على Rerun",
         "organizationCreditOut": "نفدت أرصدة {workspaceName}",
         "organizationBillingWelcome": "{organization} جاهزة على {brand}",
         "organizationBillingPaymentFailed": "تم رفض الدفع لمنظمة {organization}",
@@ -214,39 +211,13 @@
         "footnote": "تظهر الأسئلة مجددًا تلقائيًا عند وصولك إلى مساحة العمل."
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {تُحذف بيئتك التجريبية المؤرشفة في {brand} في {date}} other {تُحذف مساحة العمل المتوقفة في {brand} في {date}}}",
-        "heading": "{kind, select, sandbox {تُحذف بيئتك التجريبية المؤرشفة في {date}} other {تُحذف مساحة العمل المتوقفة في {date}}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong> مؤرشفة منذ <strong>{pausedOn}</strong>. لا يزال زملاؤها وكل ما يعرفونه محفوظين، وهذا آخر أسبوع سيبقون فيه كذلك.} other {<strong>{workspaceName}</strong> متوقفة منذ <strong>{pausedOn}</strong>. لا يزال زملاؤها وكل ما يعرفونه محفوظين، وهذا آخر أسبوع سيبقون فيه كذلك.}}",
-        "statusUnnamed": "{kind, select, sandbox {مساحة العمل الخاصة بك مؤرشفة منذ <strong>{pausedOn}</strong>. لا يزال زملاؤها وكل ما يعرفونه محفوظين، وهذا آخر أسبوع سيبقون فيه كذلك.} other {مساحة العمل الخاصة بك متوقفة منذ <strong>{pausedOn}</strong>. لا يزال زملاؤها وكل ما يعرفونه محفوظين، وهذا آخر أسبوع سيبقون فيه كذلك.}}",
-        "deletion": "{kind, select, sandbox {في <strong>{date}</strong>، تُحذف النسخة المحفوظة نهائيًا ولا يمكن استعادتها. افتح بيئتك التجريبية واطلب إعادة تفعيلها قبل ذلك لتستعيدها كما تركتها تمامًا.} other {في <strong>{date}</strong>، تُحذف النسخة المحفوظة نهائيًا ولا يمكن استعادتها. اشترك قبل ذلك وستعود مساحة العمل كما تركتها تمامًا.}}",
-        "button": "{kind, select, sandbox {افتح بيئتي التجريبية} other {استعد مساحة عملي}}",
-        "footnote": "{kind, select, sandbox {هذه آخر رسالة بشأن هذه البيئة التجريبية.} other {هذه آخر رسالة بشأن مساحة العمل هذه.}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "مبني من أعمالك العامة. احصل على ملفك الشخصي وبيئتك التجريبية.",
-        "previewApplication": "تم قبولك. احصل على بيئتك التجريبية وابدأ بناء القوالب.",
-        "headingOutreach": "تهانينا يا {firstName}",
-        "headingApplication": "تم قبولك يا {firstName}",
-        "introOutreach": "أُضيف ملفك الشخصي للتو إلى دليلنا للمحترفين الذين يصممون الزملاء بالذكاء الاصطناعي وينشرونهم. ملأنا قائمتك مسبقًا من أعمالك العامة.",
-        "introApplication": "راجعنا طلبك للانضمام إلى برنامج Rerun Creator ويسعدنا انضمامك إلينا.",
-        "cardAlt": "بطاقة Rerun Expert الخاصة بـ {firstName}",
-        "sandbox": "ينشئ الرابط أدناه حساب المبدع الخاص بك ويمنحك بيئة تجريبية: مساحة عمل بلا حدود تبني فيها الزملاء، وتحفظهم كقوالب، وتنشرهم في السوق. يحتفظ المبدعون بالإيرادات من كل قالب مدفوع ينشرونه.",
-        "button": "احصل على Box الخاص بي",
-        "conditions": "سيُطلب منك قبول شروط البرنامج قبل فتح البيئة التجريبية. يستغرق ذلك دقيقة. تبقى قائمتك العامة ملكك لتعدّلها من التطبيق متى شئت.",
-        "fallbackLink": "إذا لم يعمل الزر، فالصق هذا في متصفحك: <link>{url}</link>",
-        "signoff": "فريق Rerun",
-        "unsubscribe": "احذف ملفي الشخصي"
-    },
-    "creatorPitch": {
-        "preview": "بِع الزملاء الذين تبنيهم على Rerun",
-        "headingNamed": "{firstName}، بِع ما بنيته",
-        "heading": "بِع ما بنيته",
-        "bodyWithAgent": "بنيت <strong>{agentName}</strong> في Rerun. إذا كان يحل مشكلة يواجهها آخرون أيضًا، فيمكنك تحويله إلى قالب يثبّتونه بنقرة واحدة.",
-        "bodyWithoutAgent": "بنيت زملاء يعملون في Rerun. إذا كان أحدهم يحل مشكلة يواجهها آخرون أيضًا، فيمكنك تحويله إلى قالب يثبّتونه بنقرة واحدة.",
-        "creator": "بصفتك مبدعًا في Rerun، تحدد السعر، ونتولى نحن الدفع والمدفوعات، ويحصل المشترون على إعداد يعمل بالفعل.",
-        "button": "كن مبدعًا",
-        "footnoteWithAgent": "ابدأ بـ {agentName}، أو ابنِ شيئًا للسوق من الصفر.",
-        "footnoteWithoutAgent": "ابدأ من زميل لديك بالفعل، أو ابنِ شيئًا للسوق من الصفر."
+        "preview": "تُحذف مساحة العمل المتوقفة في {brand} في {date}",
+        "heading": "تُحذف مساحة العمل المتوقفة في {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> متوقفة منذ <strong>{pausedOn}</strong>. لا يزال زملاؤها وكل ما يعرفونه محفوظين، وهذا آخر أسبوع سيبقون فيه كذلك.",
+        "statusUnnamed": "مساحة العمل الخاصة بك متوقفة منذ <strong>{pausedOn}</strong>. لا يزال زملاؤها وكل ما يعرفونه محفوظين، وهذا آخر أسبوع سيبقون فيه كذلك.",
+        "deletion": "في <strong>{date}</strong>، تُحذف النسخة المحفوظة نهائيًا ولا يمكن استعادتها. اشترك قبل ذلك وستعود مساحة العمل كما تركتها تمامًا.",
+        "button": "استعد مساحة عملي",
+        "footnote": "هذه آخر رسالة بشأن مساحة العمل هذه."
     },
     "paymentFailed": {
         "heading": "رُفضت دفعتك",
@@ -266,13 +237,6 @@
         "body": "طلبت منا تذكيرك قبل تجديد خطة <strong>{workspace}</strong>. تتجدد في <strong>{date}</strong>، وتُخصم البطاقة المسجلة حينها. حتى ذلك التاريخ يواصل زملاؤك العمل كما هم.",
         "button": "راجع خطتي",
         "footnote": "تريد الإلغاء؟ ألغِ قبل {date} من Billing في قائمة مساحة العمل، ولن تُخصم بطاقتك مجددًا."
-    },
-    "sandboxIdle": {
-        "preview": "تُؤرشف بيئتك التجريبية في {brand} في {date} ما لم تفتحها",
-        "heading": "تُؤرشف بيئتك التجريبية في {date}",
-        "unused": "لم تُفتح بيئتك التجريبية في {brand} منذ <strong>{lastActive}</strong>. تُبقي البيئة التجريبية جهازًا يعمل لأجلك، لذا تُؤرشف البيئة غير المستخدمة لمدة 30 يومًا لتحرير الجهاز.",
-        "openBefore": "افتح بيئتك التجريبية قبل <strong>{date}</strong> ولن يتغير شيء. بعد ذلك التاريخ يُحفظ زملاؤها وبياناتهم، لكن استعادتها تتطلب أن تطلب منا إعادة تفعيلها.",
-        "button": "افتح بيئتي التجريبية"
     },
     "subscriptionEnding": {
         "preview": "ينتهي اشتراكك في {brand} في {date}",

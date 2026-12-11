@@ -10,6 +10,8 @@ export type ShellSettings = {
     windowBounds?: WindowBounds
     // The language the web app last told the shell, for the menus.
     locale?: string
+    // The name the web app last gave the product on that server, for the menus: an organization's.
+    brand?: { server: string; name: string }
     openAtLogin?: boolean
     // Windows and Linux: closing the window keeps the app in the tray.
     closeToTray?: boolean

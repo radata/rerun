@@ -247,7 +247,10 @@
         "slots": "{organization}から提供",
         "given": "{organization}から提供",
         "full": "すべてのアカウントが使用中",
+        "fullCoworkers": "Slackの枠はすべて使用中",
         "askMore": "{organization}にアカウントの追加を依頼してください",
-        "disconnectDescription": "そのコワーカーは{provider}のツールをすぐに使えなくなります。枠は別のアカウント用に空きます。"
+        "askMoreCoworker": "{organization}にSlackの枠の追加を依頼してください",
+        "disconnectDescription": "そのコワーカーは{provider}のツールをすぐに使えなくなります。枠は別のアカウント用に空きます。",
+        "disconnectDescriptionCoworker": "すぐにSlackから外れます。その枠は別のコワーカー用に空きます。"
     }
 }

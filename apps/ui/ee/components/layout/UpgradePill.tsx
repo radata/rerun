@@ -36,7 +36,7 @@ export function UpgradePill() {
         return () => clearInterval(id)
     }, [trialEndsAt])
 
-    if (!workspace || workspace.is_sandbox || isManagedWorkspace(workspace) || status === 'active') return null
+    if (!workspace || isManagedWorkspace(workspace) || status === 'active') return null
 
     const pastDue = status === 'past_due'
     const daysLeft = trialEndsAt ? trialDaysLeftLabel(t, trialEndsAt, now) : null

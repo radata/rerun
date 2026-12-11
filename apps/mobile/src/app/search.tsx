@@ -23,7 +23,7 @@ import { cachedBoard } from '@/data/local-cache'
 import { useTimeAgo } from '@/lib/time'
 import { spacing } from '@/theme/tokens'
 import { useTheme } from '@/theme/theme'
-import { foremanNameValues, useForemanName } from '@/data/useForemanName'
+import { foremanNameValues, useChiefOfStaff, useForemanName } from '@/data/useForemanName'
 
 // The web's control center, minus its commands: coworkers by name, conversations by title. Same rules
 // as the web: a leading `@` keeps to coworkers, conversations are looked up from two letters on.
@@ -110,6 +110,7 @@ export default function Search() {
     const team = useTeam()
     const t = useTranslations('mobileHome')
     const foremanName = useForemanName()
+    const chiefOfStaff = useChiefOfStaff()
     const [query, setQuery] = useState('')
     const [collapsed, setCollapsed] = useState<string[]>([])
     const toggle = (key: string) => setCollapsed(current => (current.includes(key) ? current.filter(entry => entry !== key) : [...current, key]))
@@ -136,7 +137,7 @@ export default function Search() {
                 <SearchField value={query} onChangeText={setQuery} placeholder={t('search.placeholder')} autoFocus />
             </View>
             <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }}>
-                {asked.length > 0 && scope !== 'agents' && (
+                {asked.length > 0 && scope !== 'agents' && chiefOfStaff && (
                     <Pressable onPress={() => askRerun(asked)} accessibilityRole="button" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingVertical: spacing.md, backgroundColor: pressed ? theme.muted : 'transparent' })}>
                         <ForemanOrb size={28} />
                         <View style={{ flex: 1, gap: 1 }}>

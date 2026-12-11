@@ -15,7 +15,7 @@ import { START_DONE_PATH, START_PATH } from '@/ee/lib/organizations/console-rout
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { slugProblem } from '@/ee/lib/organizations/slugs'
 import { welcomeOrganization } from '@/ee/services/organization-billing-notices.service'
-import { resyncOrganizationAppItems } from '@/ee/services/organization-pro-apps.service'
+import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
 import { resumeOrganization } from '@/ee/services/organization-workspaces.service'
 import { getAppOrigin } from '@/lib/app-origin'
 import { realEmail } from '@/lib/auth/placeholder-email'
@@ -196,7 +196,7 @@ async function renewOrganization(supabase: Client, meta: OrganizationCheckoutMet
     if (billingError) console.error('[organizations] the subscription a renewal replaces is still open at Stripe', { organizationId: organization.id, replacedBy: subscription.id, billingError })
     if (organization.status !== 'active' && !isHeldByRerun(organization)) await resumeOrganization(supabase, organization.id)
     // The Checkout carried the accounts it gave its workspaces: this only catches up what it missed.
-    await resyncOrganizationAppItems(supabase, organization.id)
+    await resyncOrganizationItems(supabase, organization.id)
     return { organizationId: organization.id, created: false }
 }
 

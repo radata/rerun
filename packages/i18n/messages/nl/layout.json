@@ -1,7 +1,6 @@
 {
     "loading": "Laden...",
     "signIn": "Inloggen",
-    "purchaseCancelled": "Aankoop geannuleerd",
     "help": {
         "label": "Help",
         "contactSupport": "Contact met support"
@@ -47,30 +46,14 @@
         "resize": "Paneelgrootte wijzigen"
     },
     "paused": {
-        "title": "Workspace gepauzeerd.",
         "paymentFailed": "Betaling mislukt, workspace gepauzeerd.",
-        "saved": "Je coworkers en hun gegevens zijn bewaard.",
         "savedUntil": "Je coworkers en hun gegevens worden bewaard tot {date}.",
-        "updatePayment": "Betaling bijwerken",
-        "subscribe": "Abonneren om te herstellen"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox gearchiveerd na 30 dagen niet gebruikt.",
-        "requested": "Heractivering aangevraagd.",
-        "declined": "Heractivering geweigerd.",
-        "declinedHint": "Neem contact met ons op als je denkt dat dit een vergissing is.",
-        "savedUntil": "Je coworkers en hun gegevens worden bewaard tot {date}.",
-        "expired": "De bewaarde gegevens zijn verlopen, een heractivering begint met een lege sandbox.",
-        "requestedReason": "We bekijken je aanvraag",
-        "request": "Heractivering aanvragen"
+        "updatePayment": "Betaling bijwerken"
     },
     "restoring": {
-        "title": "Je workspace wordt hersteld…",
-        "waitingApproved": "Heractivering goedgekeurd, je bent als eerste aan de beurt.",
         "waitingPaid": "Betaling ontvangen, je bent als eerste aan de beurt.",
         "waitingHint": "Hij komt binnen een paar minuten vanzelf terug.",
         "failed": "Je herstel moet bij ons worden gecontroleerd.",
-        "failedApproved": "We zijn gewaarschuwd en zetten je sandbox handmatig terug.",
         "failedPaid": "Betaling ontvangen. We zijn gewaarschuwd en zetten je workspace handmatig terug.",
         "steps": {
             "machine": "Machine toegewezen",
@@ -83,7 +66,6 @@
         "defaultName": "Workspace",
         "rename": "Workspace hernoemen",
         "summary": {
-            "sandbox": "Expert-sandbox",
             "seats": "{count, plural, one {# plek} other {# plekken}}",
             "unlimitedSeats": "onbeperkt aantal plekken",
             "limits": "{agents} coworkers · {seats}",
@@ -113,13 +95,6 @@
         "inviteFriends": "Vrienden uitnodigen",
         "freeMonth": "Gratis maand",
         "newWorkspace": "Nieuwe workspace",
-        "templates": "Templates",
-        "myTemplates": "Mijn templates",
-        "newTemplate": "Nieuwe template",
-        "expert": "Expert",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Sandbox voorbereiden…",
-        "publicProfile": "Openbaar profiel",
         "admin": "Admin",
         "adminPanel": "Adminpaneel",
         "account": "Account",
@@ -139,6 +114,7 @@
     "controlCenter": {
         "title": "Controlecentrum",
         "description": "{named, select, yes {Ga naar een agent, een instelling of een gesprek, of vraag het {name}.} other {Ga naar een agent, een instelling of een gesprek, of vraag het je Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Ga naar een coworker, een instelling of een gesprek.",
         "back": "Terug",
         "askRerun": "{named, select, yes {Vraag het {name}} other {Vraag het je Chief of Staff}}",
         "quotedQuery": "“{query}”",
@@ -383,5 +359,44 @@
             "display": "Weergave",
             "desktop": "Desktop-app"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nachtelijke back-up bezig",
+            "description": "Je coworkers slapen terwijl hun data wordt opgeslagen."
+        },
+        "updating": {
+            "title": "Je machine wordt bijgewerkt",
+            "description": "Je coworkers krijgen de nieuwste engine."
+        },
+        "restarting": {
+            "title": "Je machine wordt herstart",
+            "description": "Je coworkers worden zo wakker."
+        },
+        "archived": {
+            "title": "Je machine is gearchiveerd",
+            "description": "Je coworkers en hun data zijn veilig bewaard. Heractiveer de machine om ze wakker te maken."
+        },
+        "restoring": {
+            "title": "Je machine wordt heractiveerd",
+            "description": "Je data komt terug, daarna worden je coworkers wakker."
+        },
+        "back": {
+            "title": "Je machine is terug",
+            "description": "Je coworkers zijn weer wakker."
+        },
+        "eta": "Over ongeveer {minutes, plural, one {# minuut} other {# minuten}} terug",
+        "etaSoon": "Zo terug",
+        "etaUnknown": "Over een paar minuten terug",
+        "reactivate": "Heractiveren",
+        "tile": {
+            "backup": "Slaapt tijdens de back-up",
+            "updating": "Slaapt tijdens de update",
+            "restarting": "Wordt wakker na de herstart",
+            "archived": "Gearchiveerd met de machine",
+            "restoring": "Wordt wakker"
+        },
+        "modelWaiting": "Wachten op de machine",
+        "composer": "Je kunt je bericht versturen zodra de machine terug is."
     }
 }

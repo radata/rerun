@@ -348,7 +348,6 @@
         "description": "Verificați ce instalează acest șablon, apoi plasați coworkerii lui pe panoul dumneavoastră."
     },
     "createTemplate": {
-        "defaultDescription": "Creați o ciornă de șablon din sandbox. Echipa Rerun o verifică înainte de publicare.",
         "title": "Șablon nou",
         "doneLabel": "Deschideți șablonul",
         "titleField": "Titlu",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · Adresa publică este generată din titlu.",
         "titleRequired": "Titlul este obligatoriu",
         "continue": "Continuați"
-    },
-    "expertProfile": {
-        "title": "Profilul dumneavoastră public",
-        "submit": "Salvați și publicați",
-        "submitting": "Se salvează…",
-        "saved": "Profilul public a fost actualizat."
     },
     "apiKeys": {
         "title": "Chei API",
@@ -735,33 +728,6 @@
         "subtitle": "Prea multe echipe s-au alăturat astăzi și toate mașinile sunt ocupate. Sunteți pe lista de așteptare: răspunsurile vă sunt salvate, iar această pagină se deblochează singură imediat ce se eliberează o mașină.",
         "signedInAs": "Conectat ca <b>{email}</b>",
         "signOut": "Deconectați-vă"
-    },
-    "sandboxReactivation": {
-        "title": "Solicitați reactivarea",
-        "description": "Sandboxul revine după ce vă aprobăm cererea.",
-        "asideTitle": "De ce a fost arhivat sandboxul meu?",
-        "points": {
-            "archived": {
-                "label": "Arhivat după 30 de zile de nefolosire",
-                "description": "Un sandbox ține o mașină pornită, așa că unul pe care nu-l deschide nimeni o eliberează."
-            },
-            "kept": {
-                "label": "Nu s-a pierdut nimic",
-                "description": "Coworkerii, memoria și fișierele lor sunt salvate în arhivă."
-            },
-            "reviewed": {
-                "label": "Verificăm fiecare cerere",
-                "description": "Spuneți-ne ce construiți și vă readucem sandboxul."
-            },
-            "restored": {
-                "label": "Exact cum l-ați lăsat",
-                "description": "După aprobare, restaurarea durează câteva minute."
-            }
-        },
-        "noteLabel": "Ce intenționați să construiți?",
-        "noteHint": "Una sau două propoziții sunt suficiente.",
-        "submit": "Trimiteți cererea",
-        "failed": "Cererea nu a putut fi trimisă. Încercați din nou."
     },
     "paidApp": {
         "slotAdded": "Loc adăugat în planul dumneavoastră.",

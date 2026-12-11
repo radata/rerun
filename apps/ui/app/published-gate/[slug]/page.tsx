@@ -11,7 +11,8 @@ import { workspaceAppUrl } from '@/lib/brand/workspace'
 import { getBrand } from '@/lib/brand/server'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { GATE_EMAIL_PARAM, GATE_ERROR_PARAM, loadPublished, loadWorkspaceBrand, safeNextPath, type GateError, type PublishedEntry } from '@/lib/published/gate'
-import { extractPublishedSlug, publishedSiteOrigin } from '@/lib/published/host'
+import { publishedOriginOf } from '@/lib/published/origin'
+import { publishedSlugOfHost } from '@/lib/brand/site'
 import { requestHost } from '@/lib/request-host'
 import { openPublishedHref } from '@/lib/published/links'
 import { KeyIcon, LogInIcon, MailIcon } from '@/lib/icons'
@@ -28,7 +29,7 @@ function param(search: Search, key: string): string | undefined {
 }
 
 async function onOwnHost(slug: string): Promise<boolean> {
-    return extractPublishedSlug(requestHost(await headers())) === slug
+    return (await publishedSlugOfHost(requestHost(await headers()))) === slug
 }
 
 async function gateContext(slug: string): Promise<{ entry: PublishedEntry | null; brand: GateBrand }> {
@@ -40,8 +41,8 @@ async function gateContext(slug: string): Promise<{ entry: PublishedEntry | null
 // forwarded to reads too, so the title of the page never reaches the preview.
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
     const { slug } = await params
-    const origin = publishedSiteOrigin(slug)
     const { entry, brand } = await gateContext(slug)
+    const origin = entry && (await publishedOriginOf(entry))
     const product = entry ? await workspaceBrand(entry.workspace_id) : await getBrand()
     const t = await getTranslations('publicPages')
     const title = entry ? t('publishedView.protectedTitle') : t('linkOff.title')

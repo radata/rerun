@@ -13,6 +13,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { POST } from './route'
 
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ organizationId: null, name: 'Rerun' })) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(async () => ({ actor: { kind: 'workspace', workspaceId: 7 } })) }))
 vi.mock('@/app/api/_services/services.service', () => ({ loadManifest: vi.fn() }))
@@ -56,7 +57,7 @@ describe('POST /api/oauth/composio/start', () => {
         const res = await start()
 
         expect(await res.json()).toEqual({ authorizationUrl: 'https://connect.composio.dev/link/x' })
-        expect(initiateConnectedAccount).toHaveBeenCalledWith(composioUserId(AGENT_ID), 'ac_gmail', expect.any(String))
+        expect(initiateConnectedAccount).toHaveBeenCalledWith('rerun', composioUserId(AGENT_ID), 'ac_gmail', expect.any(String))
     })
 
     it("names the workspace it started in, which the callback's popup cannot", async () => {
@@ -75,7 +76,7 @@ describe('POST /api/oauth/composio/start', () => {
         await start()
 
         expect(initiateConnectedAccount).toHaveBeenCalledTimes(1)
-        expect(initiateConnectedAccount).toHaveBeenCalledWith(composioVaultOwnUserId(7, 'item-1'), 'ac_gmail', expect.any(String))
+        expect(initiateConnectedAccount).toHaveBeenCalledWith('rerun', composioVaultOwnUserId(7, 'item-1'), 'ac_gmail', expect.any(String))
     })
 })
 
@@ -86,7 +87,7 @@ describe('POST /api/oauth/composio/start, for a Vault entry', () => {
         const res = await start({ vaultItemId: 'item-1' })
 
         expect(await res.json()).toEqual({ authorizationUrl: 'https://connect.composio.dev/link/x' })
-        expect(initiateConnectedAccount).toHaveBeenCalledWith(composioVaultOwnUserId(7, 'item-1'), 'ac_gmail', expect.any(String))
+        expect(initiateConnectedAccount).toHaveBeenCalledWith('rerun', composioVaultOwnUserId(7, 'item-1'), 'ac_gmail', expect.any(String))
         expect(decodeComposioContext(res.cookies.getAll()[0].value)).toMatchObject({ agentId: '', key: 'item-1', vault: { itemId: 'item-1', workspaceId: 7 } })
         expect(assertAgentAccess).not.toHaveBeenCalled()
     })

@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react'
 import { AppState } from 'react-native'
 
+import type { Caller } from '@/api/client'
 import { fetchStickerIcon } from '@/api/sticker-icons'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 // The SVG of each sticker icon the hub answered this launch, shared by every buddy that wears it.
 // null: the pack has no icon of that name. A name whose read failed is in neither set, so it is

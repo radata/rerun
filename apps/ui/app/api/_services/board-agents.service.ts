@@ -1,7 +1,7 @@
 import { actorFromContext, assertAgentAccess, isAdminActor, spaceAccessMap, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { findIdleSessions, resolveAgentTarget } from '@/app/api/_services/chat.service'
-import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/conversation.service'
+import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/session-history.service'
 import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-sessions'
 import { agentFromRow, computeAgentStatus } from '@/lib/board/types'
 import { getAgent as engineGetAgent } from '@/lib/engine/client'

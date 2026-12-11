@@ -34,9 +34,6 @@ description: "What the API caps, what it refuses, and what it promises."
 | `search_template_library` | 20 templates |
 | `get_run` and `read_conversation` tool call `input` and `result` | 2,000 characters each, the rest replaced by a truncation marker |
 | One tool result | 200,000 characters. A larger one is refused with an error asking for a narrower request |
-| Template title | 50 characters |
-| Template meta description | 120 to 155 characters before it can be submitted |
-| Paid template price | \$5 minimum, \$2,000 maximum |
 | Webhook request body | 1 MB |
 | Payload handed to a coworker by a webhook | 64 KB |
 | Time a webhook call waits for the machine to acknowledge | 15 seconds, then `404` |
@@ -61,10 +58,10 @@ A key can be read only, or set group by group to None, Read or Write: see [Key t
 
 <AccordionGroup>
   <Accordion title="Accept a secret">
-    `attach_connector` and `add_vault_entry` declare an app or an MCP server and stop there. API keys, OAuth sign-ins and passwords are entered by the account owner in the app, and they are stored on your machine, never in the Rerun database. `plan_template_capture` returns credential variable **names** only, never values.
+    `attach_connector` and `add_vault_entry` declare an app or an MCP server and stop there. API keys, OAuth sign-ins and passwords are entered by the account owner in the app, and they are stored on your machine, never in the Rerun database.
   </Accordion>
-  <Accordion title="Publish a template">
-    `submit_template` moves a draft to review. Publishing is the Rerun team's decision. Payout onboarding needs a browser.
+  <Accordion title="Author a template">
+    The API installs templates, it does not make them. Templates are captured in the app: see [Create a template](/templates/create).
   </Accordion>
   <Accordion title="Manage the account">
     No billing, no plan change, no subscription, no member or invitation management, no workspace creation.
@@ -81,7 +78,7 @@ A key can be read only, or set group by group to None, Read or Write: see [Key t
     The API issues share links, it does not consume them. Opening a link, reading the card and placing the copy on a board is a browser flow, and it needs an active plan on the receiving workspace.
   </Accordion>
   <Accordion title="Generate an image">
-    There is no image generation. `upload_workspace_file` writes a file you already have into a coworker folder, and `add_template_image` takes a public https URL and re-hosts the bytes. Produce the image elsewhere.
+    There is no image generation. `upload_workspace_file` writes a file you already have into a coworker folder. Produce the image elsewhere.
   </Accordion>
 </AccordionGroup>
 

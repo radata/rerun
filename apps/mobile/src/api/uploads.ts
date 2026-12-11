@@ -1,11 +1,9 @@
 import { CHAT_ATTACHMENTS_DIR, hubPath, mobileApi, uniqueAttachmentName, type HubPathParams, type HubQueryValues, type HubResponse } from '@rerun/contracts'
 
-import { apiErrorOf, clientHeader, hubHeaders, readUploadAnswer } from '@/api/client'
+import { apiErrorOf, clientHeader, hubHeaders, readUploadAnswer, type Caller } from '@/api/client'
 import type { FileOwner } from '@/api/files'
 import { environment } from '@/config/environment'
 import { translatorFor } from '@/i18n/translator'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 const randomToken = () => Math.random().toString(36).slice(2, 8)
 

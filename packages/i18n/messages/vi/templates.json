@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" không còn khả dụng",
-        "buyFailed": "Không thể mua \"{title}\"",
         "alreadyOnBoard": "\"{title}\" đã có trên board của bạn",
         "alreadyOnBoardHint": "Các coworker của nó đang mở ra ở nơi bạn để lại.",
         "notImported": "Không thể nhập {name}.",
@@ -18,17 +17,6 @@
         "settingUp": "Đang thiết lập \"{title}\"",
         "settingUpHint": "Các coworker của bạn sẽ xuất hiện trên board trong giây lát.",
         "setUpFailed": "Không thể thiết lập \"{title}\""
-    },
-    "price": {
-        "free": "Miễn phí",
-        "monthly": "{amount}/tháng",
-        "useForFree": "Dùng miễn phí",
-        "hire": "{count, plural, other {Thuê # coworker này · {price}}}",
-        "hireCard": "Thuê · {price}",
-        "purchased": "Đã mua",
-        "expired": "Đã hết hạn",
-        "install": "Cài đặt",
-        "renew": "Gia hạn"
     },
     "connectors": {
         "none": "Không cần ứng dụng",
@@ -50,7 +38,6 @@
         "more": "+{count} nữa"
     },
     "detail": {
-        "price": "Giá",
         "coworkers": "Coworker",
         "useCases": "Trường hợp sử dụng",
         "alsoDoes": "{coworker} còn làm được",
@@ -62,8 +49,7 @@
         "whatYouNeed": "Bạn cần chuẩn bị",
         "carousel": "coworker trong mẫu này",
         "securityTitle": "Bảo mật",
-        "securityBody": "Thông tin đăng nhập và dữ liệu riêng tư đã được loại khỏi mẫu này. Các ứng dụng đến ở trạng thái chưa kết nối, bạn cấp quyền cho chúng sau khi nhập.",
-        "cancelAnytime": "Hủy bất cứ lúc nào trong cài đặt thanh toán của bạn."
+        "securityBody": "Thông tin đăng nhập và dữ liệu riêng tư đã được loại khỏi mẫu này. Các ứng dụng đến ở trạng thái chưa kết nối, bạn cấp quyền cho chúng sau khi nhập."
     },
     "library": {
         "title": "Thư viện mẫu",
@@ -289,206 +275,6 @@
             "done": "Xong"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "Coworker ({count})",
-            "empty": "Chưa ghi lại coworker nào. Hãy ghi lại một coworker từ sandbox của bạn để mọi người có thể cài đặt thiết lập này.",
-            "noRole": "Chưa có vai trò",
-            "connectors": "{count, plural, other {# connector}}",
-            "setup": {
-                "guided": "Cài đặt có hướng dẫn",
-                "none": "Không cài đặt",
-                "missing": "Thiếu câu trả lời cài đặt"
-            },
-            "removeTitle": "Xóa {name}?",
-            "removeDescription": "Bản lưu trữ được ghi lại từ thư mục của coworker cũng sẽ bị xóa. Muốn thêm lại coworker thì phải ghi lại lần nữa.",
-            "removeConfirm": "Xóa",
-            "removeLabel": "Xóa {name}",
-            "capture": "Ghi lại từ sandbox của bạn",
-            "removeNote": "Xóa một coworker cũng xóa bản lưu trữ được ghi lại từ thư mục của nó. Muốn thêm lại thì phải ghi lại lần nữa."
-        },
-        "list": {
-            "newTemplate": "Mẫu mới",
-            "emptyTitle": "Chưa có mẫu nào",
-            "emptyDescription": "Hãy mô tả thiết lập coworker một lần, và chúng tôi sẽ xem xét trước khi đưa lên marketplace."
-        },
-        "row": {
-            "agents": "{count, plural, other {# agent}}"
-        },
-        "tabs": {
-            "details": "Chi tiết",
-            "pricing": "Giá",
-            "media": "Phương tiện",
-            "faq": "FAQ",
-            "agents": "Coworker"
-        },
-        "dialog": {
-            "title": "Mẫu của tôi",
-            "description": "Soạn nháp một mẫu từ sandbox của bạn, rồi gửi đi. Chúng tôi sẽ xem xét trước khi phát hành.",
-            "pickTitle": "Chọn một mẫu",
-            "pickDescription": "Hoặc bắt đầu một template mới để ghi lại một coworker từ sandbox của bạn vào đó."
-        },
-        "toasts": {
-            "saved": "Đã lưu mẫu.",
-            "submitted": "Đã gửi. Chúng tôi sẽ phản hồi cho bạn."
-        },
-        "footer": {
-            "requirements": {
-                "title": "Một tiêu đề",
-                "tagline": "Một khẩu hiệu",
-                "description": "Một mô tả",
-                "metaDescription": "Một meta description từ {min} đến {max} ký tự",
-                "agent": "Ít nhất một coworker đã ghi lại",
-                "installAnswers": "Một câu trả lời cài đặt cho mỗi coworker",
-                "payouts": "Một tài khoản Stripe có thể nhận thanh toán"
-            },
-            "live": "Mẫu này đã lên marketplace. Hãy liên hệ đội Rerun để thay đổi.",
-            "inReview": "Chúng tôi đang xem xét mẫu này. Hãy rút lại để tiếp tục chỉnh sửa.",
-            "withdraw": "Rút lại",
-            "completeChecklist": "Hãy hoàn thành danh sách kiểm tra trước",
-            "saveFirst": "Hãy lưu thay đổi của bạn trước",
-            "sentBack": "Chúng tôi đã trả template này lại",
-            "deleteTitle": "Xóa vĩnh viễn mẫu này?",
-            "deleteDescription": "Mẫu, phương tiện của nó và mọi coworker được ghi lại cho nó sẽ bị xóa. Không thể hoàn tác.",
-            "deleteTooltip": "Xóa vĩnh viễn mẫu này",
-            "deleteLabel": "Xóa mẫu",
-            "checklistLabel": "Danh sách kiểm tra khi gửi: đã xong {met} trên {total}",
-            "ready": "Sẵn sàng để gửi",
-            "checklistHint": "Những gì một mẫu cần trước khi chúng tôi xem xét.",
-            "setUpPayouts": "Thiết lập thanh toán",
-            "save": "Lưu",
-            "submit": "Gửi để xem xét"
-        }
-    },
-    "pricing": {
-        "title": "Giá",
-        "models": {
-            "free": "Miễn phí",
-            "one_time": "Mua một lần",
-            "recurring": "Đăng ký hàng tháng"
-        },
-        "helpers": {
-            "free": "Bất kỳ ai dùng gói Rerun đều có thể cài đặt.",
-            "one_time": "Tính phí một lần. Người mua giữ vĩnh viễn.",
-            "recurring": "Tính phí mỗi tháng. Quyền truy cập kết thúc khi người mua hủy."
-        },
-        "modelHelp": "{helper} Người mua vẫn cần một gói Rerun đang hoạt động để cài đặt mẫu.",
-        "priceLabel": "Giá (USD)",
-        "priceHelp": "Tối thiểu {min}. Thay đổi sau này chỉ áp dụng cho người mua mới.",
-        "payoutsTitle": "Chưa bật thanh toán",
-        "payoutsBody": "Bạn có thể lưu giá này ngay, nhưng mẫu trả phí không thể gửi xem xét cho đến khi bật thanh toán Stripe.",
-        "setUpPayouts": "Thiết lập thanh toán",
-        "payout": {
-            "yourPrice": "Giá của bạn{recurring, select, true { mỗi tháng} other {}}",
-            "fee": "Phí Rerun ({fee})",
-            "earn": "Bạn nhận được{recurring, select, true { mỗi tháng} other {}}",
-            "vat": "VAT được cộng thêm vào giá của bạn khi thanh toán và do người mua trả, nên không bao giờ trừ vào phần của bạn. Số bạn nhận được như nhau dù họ ở đâu."
-        }
-    },
-    "payouts": {
-        "expired": "Liên kết thiết lập của bạn đã hết hạn, đang mở lại Stripe.",
-        "title": "Thanh toán",
-        "subtitle": "Nơi tiền từ các mẫu trả phí của bạn được chuyển đến.",
-        "yourPrice": "Giá của bạn",
-        "yourPriceValue": "Bạn đặt cho từng mẫu, chưa gồm VAT",
-        "commission": "Hoa hồng Rerun",
-        "schedule": "Lịch thanh toán",
-        "scheduleValue": "Tiêu chuẩn của Stripe",
-        "planNote": "Người mua vẫn cần một gói Rerun đang hoạt động để cài đặt mẫu, nên một giao dịch mua chỉ mở khóa mẫu và không gì khác.",
-        "states": {
-            "not_started": {
-                "headline": "Nhận tiền từ các mẫu của bạn",
-                "body": "Rerun giữ {fee} mỗi lần bán. Phần còn lại được chuyển vào tài khoản ngân hàng của bạn qua Stripe.",
-                "cta": "Thiết lập thanh toán"
-            },
-            "incomplete": {
-                "headline": "Hoàn tất thiết lập Stripe",
-                "body": "Stripe vẫn cần thêm vài thông tin trước khi có thể thanh toán cho bạn.",
-                "cta": "Hoàn tất thiết lập"
-            },
-            "pending_verification": {
-                "headline": "Stripe đang xác minh thông tin của bạn",
-                "body": "Thường mất vài phút. Trong lúc đó bạn có thể tiếp tục soạn mẫu.",
-                "cta": "Kiểm tra trạng thái"
-            },
-            "restricted": {
-                "headline": "Thanh toán đã tạm dừng",
-                "body": "Stripe đã hạn chế tài khoản này. Các mẫu đã đăng của bạn vẫn hiển thị, nhưng không ai mua được cho đến khi vấn đề được giải quyết.",
-                "cta": "Xử lý trên Stripe"
-            },
-            "ready": {
-                "headline": "Bạn đã thiết lập xong thanh toán",
-                "body": "Đặt giá cho một mẫu và nó sẽ được bán sau khi chúng tôi xem xét. Rerun giữ {fee} mỗi lần bán.",
-                "cta": "Mở dashboard Stripe"
-            }
-        },
-        "stripeReported": "Stripe báo cáo: {reason}",
-        "terms": "Tiếp tục nghĩa là bạn chấp nhận <link>Điều khoản dành cho nhà sáng tạo Marketplace</link>, bao gồm cách xử lý hoàn tiền và tranh chấp thanh toán.",
-        "sidebar": {
-            "payouts": "Thanh toán",
-            "revenue": "Doanh thu"
-        },
-        "stateLabels": {
-            "not_started": "Chưa thiết lập",
-            "incomplete": "Cần xử lý",
-            "pending_verification": "Đang xem xét",
-            "restricted": "Bị hạn chế",
-            "ready": "Sẵn sàng"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "Website doanh nghiệp",
-                "mcc": "Lĩnh vực kinh doanh của bạn"
-            },
-            "external_account": "Một tài khoản ngân hàng",
-            "individual": {
-                "verification": {
-                    "document": "Giấy tờ tùy thân",
-                    "additional_document": "Giấy tờ chứng minh địa chỉ"
-                },
-                "id_number": "Số căn cước của bạn",
-                "address": {
-                    "line1": "Địa chỉ của bạn"
-                },
-                "dob": {
-                    "day": "Ngày sinh của bạn"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Chấp nhận điều khoản của Stripe"
-            }
-        },
-        "saleKinds": {
-            "one_time": "Một lần",
-            "recurring": "Hằng tháng",
-            "refund": "Hoàn tiền"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 ngày",
-            "12m": "12 tháng",
-            "all": "Toàn thời gian"
-        },
-        "noAccountTitle": "Chưa có tài khoản nhận thanh toán",
-        "noAccountDescription": "Hãy thiết lập thanh toán để bắt đầu bán mẫu của bạn.",
-        "setUpPayouts": "Thiết lập thanh toán",
-        "title": "Doanh thu",
-        "openDashboard": "Mở dashboard Stripe",
-        "youEarned": "Bạn đã kiếm được",
-        "noSales": "Không có giao dịch bán nào trong kỳ này.",
-        "recentSales": "Giao dịch bán gần đây",
-        "date": "Ngày",
-        "template": "Mẫu",
-        "type": "Loại",
-        "sales": "Lượt bán",
-        "gross": "Tổng thu",
-        "fee": "Phí Rerun",
-        "pending": "Khoản chờ thanh toán",
-        "available": "Khả dụng ngay",
-        "subscriptions": "{count, plural, other {# gói đăng ký đang hoạt động}}",
-        "perMonth": "{amount}/tháng"
-    },
     "categories": {
         "agencies": "Agency",
         "ecommerce": "Thương mại điện tử",
@@ -512,26 +298,12 @@
         "place": "{count, plural, other {Đặt # coworker}}",
         "placeCaption": "{count, plural, other {Kéo vào board của bạn, sẵn sàng chạy.}}",
         "trialInstall": "Dùng thử miễn phí và cài đặt",
-        "trialThenSubscribe": "Dùng thử miễn phí, sau đó đăng ký {price}/tháng",
-        "trialThenPay": "Dùng thử miễn phí, sau đó trả {price}",
         "planInstall": "Đăng ký {plan}/tháng và cài đặt",
-        "planThenSubscribe": "Đăng ký {plan}/tháng, rồi đăng ký {price}/tháng",
-        "planThenPay": "Đăng ký {plan}/tháng, rồi trả {price}",
-        "subscribe": "Đăng ký {price}/tháng",
-        "pay": "Trả {price}",
-        "payCaption": "Mẫu này được tính phí riêng.",
         "useTemplate": "Dùng mẫu này",
         "nothingCaptured": "Chưa có coworker nào được đưa vào mẫu này.",
         "open": "Mở {name}",
         "alreadyOnBoard": "Đã có trên board của bạn.",
-        "installAgain": "Cài đặt lại",
-        "sandboxCannotBuy": "Hãy chuyển sang một workspace để mua mẫu.",
-        "trialBilledSeparately": "{terms} Mẫu này được tính phí riêng.",
-        "trialUsedBilledSeparately": "Bạn đã dùng hết lượt dùng thử miễn phí. Sẽ tính phí ngay hôm nay; mẫu này được tính phí riêng.",
-        "resubscribe": "Đăng ký lại {price}/tháng",
-        "lapsed": "Gói đăng ký của bạn đã kết thúc. Các coworker mà mẫu này đã cài đặt bị vô hiệu hóa.",
-        "billedTo": "Tính phí cho {workspace}. Gói {brand} của bạn đã được kích hoạt.",
-        "yours": "Mẫu của bạn, không mất phí."
+        "installAgain": "Cài đặt lại"
     },
     "boardAlt": "Board coworker của {title}"
 }

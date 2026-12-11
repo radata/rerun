@@ -10,6 +10,7 @@ vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEng
 vi.mock('@/lib/engine/client', () => ({ supportsForemanVault: vi.fn(), supportsBrainSkillAudience: vi.fn(async () => false), supportsServiceTarget: vi.fn(async () => false) }))
 vi.mock('@/lib/foreman/checkin-context', () => ({ founderContext: vi.fn() }))
 vi.mock('@/lib/foreman/state', () => ({ loadForemanState: vi.fn() }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const { POST } = await import('./route')
 
@@ -23,7 +24,7 @@ describe('POST /api/foreman/checkin-brief', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.stubEnv('FOREMAN_HUB_TOKEN_SECRET', 'test-secret')
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(founderContext).mockResolvedValue({ workspace: { id: WORKSPACE_ID } } as never)
         vi.mocked(loadForemanState).mockResolvedValue(state as never)
         vi.mocked(supportsForemanVault).mockResolvedValue(false)

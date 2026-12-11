@@ -7,6 +7,7 @@ import { type ComponentProps, type RefObject } from 'react'
 import { Context } from '@/components/ai-elements/context'
 import { ChatComposer, type ChatComposerHandle, type ComposerQueue } from '@/components/chat/ChatComposer'
 import { ForemanModelPill } from '@/components/foreman/ForemanModelPill'
+import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
 import type { ContextStats } from '@/lib/chat/context-stats'
 import { modelContextWindow } from '@/lib/engine/models'
 
@@ -33,6 +34,7 @@ export type ForemanComposerMentionProps = Pick<ComponentProps<typeof ChatCompose
 const UPLOAD_TARGET = { kind: 'agent', agentId: FOREMAN_AGENT_ID } as const
 
 export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
+    const gate = useMachineComposerGate() ?? undefined
 
     return (
         <ChatComposer
@@ -43,6 +45,7 @@ export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, 
             status={status}
             busy={busy}
             queue={queue}
+            gate={gate}
             onSend={onSend}
             onStop={onStop}
             onUploadingChange={onUploadingChange}

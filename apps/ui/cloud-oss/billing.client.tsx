@@ -13,10 +13,6 @@ export function PostPaymentDialog(_props: { open: boolean; onOpenChange: (open: 
     return null
 }
 
-export function TemplatePurchaseSuccessDialog(_props: { slug: string; sessionId: string | null; onOpenChange: (open: boolean) => void }) {
-    return null
-}
-
 export function UpgradePill() {
     return null
 }

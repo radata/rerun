@@ -260,7 +260,7 @@ builders, freelancers and studios who design, ship and run AI coworkers on Rerun
     </td>
     <td width="50%" valign="top">
       <a href="https://rerun.build/community/experts/program?utm_source=github&amp;utm_medium=readme"><strong>🛠️ Become an expert</strong></a><br />
-      <sub>Get listed, build for your clients in a free sandbox, keep 95% of your template sales and earn 20% on every client you bring</sub>
+      <sub>Get listed and earn 20% on every client you bring</sub>
     </td>
   </tr>
 </table>
@@ -306,6 +306,6 @@ publish your changes under the same license. The name and logo are not covered: 
 [TRADEMARK.md](TRADEMARK.md).
 
 Directories named `ee` or `(ee)` (billing and plans, the Rerun credit and its managed models, the
-template marketplace) are source-available under the [Rerun Commercial License](apps/ui/ee/LICENSE):
+white label of organizations) are source-available under the [Rerun Commercial License](apps/ui/ee/LICENSE):
 read and modify them freely, run them in production with an agreement. The open source build never
 switches them on.

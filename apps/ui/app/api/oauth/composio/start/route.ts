@@ -4,7 +4,8 @@ import { assertCanAdd, readItem, vaultContext } from '@/app/api/_services/vault.
 import { beginVaultComposio } from '@/app/api/_services/vault-sign-in.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { loadManifest } from '@/app/api/_services/services.service'
-import { composioConfigured, initiateConnectedAccount } from '@/lib/composio/client'
+import { authConfigIdFor, composioConfigured, initiateConnectedAccount } from '@/lib/composio/client'
+import { composioProjectOf } from '@/lib/composio/project'
 import { setContextCookie } from '@/lib/oauth/context-cookie'
 import { composioUserForKey } from '@/lib/vault/composio'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
@@ -15,7 +16,7 @@ import { NextResponse } from 'next/server'
 
 // Begin a Composio connect flow: ask Composio for a hosted sign-in link scoped to a
 // server-derived per-agent (and per-instance) user_id, and stash the install context in an httpOnly cookie keyed
-// by state so /callback can finish it. The COMPOSIO_API_KEY never leaves this server.
+// by state so /callback can finish it. No Composio key ever leaves this server.
 export async function POST(req: Request) {
     try {
         const body = (await req.json()) as { agentId?: string; key?: string; slug?: string; vaultItemId?: string }
@@ -29,7 +30,8 @@ export async function POST(req: Request) {
         const key = body.key ?? body.slug ?? ''
         const { actor } = await assertAgentAccess(agentId, 'manage')
 
-        if (!composioConfigured()) return NextResponse.json(refusal('composioNotConfigured'), { status: 400 })
+        const project = await composioProjectOf(actor.workspaceId)
+        if (!composioConfigured(project)) return NextResponse.json(refusal('composioNotConfigured'), { status: 400 })
 
         const { instanceId } = parseServiceRegistryKey(key)
         const manifest = await loadManifest(key)
@@ -43,13 +45,14 @@ export async function POST(req: Request) {
         }
         // A self-hosted install ships the catalog without Rerun Cloud's auth configs: each one is created in
         // Composio and its id written on the service before the app can connect.
-        if (!method.composio.authConfigId) {
+        const authConfigId = authConfigIdFor(method.composio, project)
+        if (!authConfigId) {
             return NextResponse.json(refusal('composioAuthConfigMissing', { name: manifest.name, toolkit: method.composio.toolkit }), { status: 400 })
         }
 
         const state = createComposioState()
         const userId = await composioUserForKey(conn, actor.workspaceId, engineAgentId, agentId, key)
-        const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(userId, method.composio.authConfigId, composioCallbackUrl(req, state))
+        const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state))
 
         const ctx: ComposioOAuthContext = {
             agentId,

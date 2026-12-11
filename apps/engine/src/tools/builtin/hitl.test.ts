@@ -305,6 +305,18 @@ describe('request_secret to the Vault', () => {
         expect(schema.safeParse(server([{ header: 'Authorization', key: 'OTHER_KEY' }])).success).toBe(false)
         expect(schema.safeParse(server([{ header: 'Authorization', key: 'OPENAI_API_KEY' }, { header: 'X-Key', key: 'OPENAI_API_KEY' }])).success).toBe(false)
         expect(schema.safeParse({ secrets: [...secrets, { key: 'EXTRA_KEY', label: 'Extra' }], vault: { mcpServer: { url: 'https://docs.acme.test/mcp', headers: [{ header: 'Authorization', key: 'OPENAI_API_KEY' }] } } }).success).toBe(false)
+        expect(schema.safeParse(server([])).success).toBe(false)
+    })
+
+    // RER-1015: a server that reads its key in its address had no way in but a header.
+    it('fills a parameter of the address too, every key of the form once across headers and params', () => {
+        const schema = foremanSecret().inputSchema
+        const server = (mcpServer: object, extra: object[] = []) => ({ secrets: [...secrets, ...extra], vault: { name: 'Docs', mcpServer: { url: 'https://docs.acme.test/mcp', ...mcpServer } } })
+        expect(schema.safeParse(server({ params: [{ param: 'api_key', key: 'OPENAI_API_KEY' }] })).success).toBe(true)
+        expect(schema.safeParse(server({ headers: null, params: '[{"param":"api_key","key":"OPENAI_API_KEY"}]' })).success).toBe(true)
+        expect(schema.safeParse(server({ headers: [{ header: 'X-Team', key: 'TEAM_KEY' }], params: [{ param: 'api_key', key: 'OPENAI_API_KEY' }] }, [{ key: 'TEAM_KEY', label: 'Team' }])).success).toBe(true)
+        expect(schema.safeParse(server({ headers: [{ header: 'Authorization', key: 'OPENAI_API_KEY' }], params: [{ param: 'api_key', key: 'OPENAI_API_KEY' }] })).success).toBe(false)
+        expect(schema.safeParse(server({ params: [] })).success).toBe(false)
     })
 
     it('never lets a coworker choose the Vault', () => {

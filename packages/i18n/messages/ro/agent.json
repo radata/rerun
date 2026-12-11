@@ -30,10 +30,6 @@
         "title": "Conversații",
         "newThread": "Conversație nouă",
         "close": "Închideți",
-        "filters": {
-            "all": "Toate",
-            "needs": "Vă așteaptă"
-        },
         "places": {
             "needsYou": "Vă așteaptă",
             "chats": "Discuții",
@@ -51,6 +47,7 @@
         "emptyChats": "Nicio discuție încă.",
         "emptyThreads": "Nicio conversație încă.",
         "running": "În desfășurare",
+        "notOpened": "Încă nedeschis",
         "startedBy": "Începută de {name}",
         "moreFor": "Mai multe pentru {title}",
         "loadOlderFailed": "Conversațiile mai vechi nu au putut fi încărcate. Încercați din nou",
@@ -105,16 +102,15 @@
             "monitoring": "Monitorizare",
             "logs": "Jurnale",
             "settings": "General",
-            "tools": "Capabilități",
-            "setup": "Instalare"
+            "tools": "Capabilități"
         }
     },
     "openChatsTabs": {
         "closeTab": "Închideți {title}",
         "closeTabMenu": "Închideți fila",
+        "closeOtherTabs": "Închideți celelalte file",
         "newThread": "Conversație nouă",
-        "general": "General",
-        "moreTabs": "{count, plural, one {încă # fir deschis} few {încă # fire deschise} other {încă # de fire deschise}}"
+        "general": "General"
     },
     "resumeChat": {
         "continue": "<verb>Continuați</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "Jurnale",
             "description": "Jurnale de activitate și de rulare"
         },
-        "setup": {
-            "label": "Instalare",
-            "description": "Ce face acest coworker prima dată când cineva îl instalează"
-        },
         "settings": {
             "label": "Setări",
             "description": "Configurați acest coworker"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "Actualizați metoda de plată, iar {name} continuă exact de unde a rămas.",
             "updatePayment": "Actualizați plata",
             "subscribe": "Abonați-vă pentru restaurare"
-        },
-        "sandboxArchived": {
-            "title": "{name} este arhivat împreună cu mediul de test",
-            "requestReactivation": "Cereți reactivarea din panou, iar {name} continuă exact de unde a rămas."
         },
         "restoring": {
             "title": "{name} revine",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "Acest coworker nu a fost încă configurat",
         "setUp": "Configurați-l"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
-        "saveFailed": "Salvarea a eșuat",
-        "intro": "O copie a acestui coworker ajunge în contul altcuiva fără date de acces și fără nimic conectat. Aceste instrucțiuni sunt ce rulează, singur, prima dată când persoana îl deschide.",
-        "saved": "Salvat",
-        "saving": "Se salvează...",
-        "save": "Salvați"
     },
     "agentPanelSettings": {
         "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
@@ -1219,7 +1199,7 @@
             "description": "Fiecare rulare a coworkerului este înregistrată aici, astfel încât puteți vedea pas cu pas ce a făcut și de ce."
         },
         "tokens": "{total} tokeni",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "{total} scriși în cache",
         "stepCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
         "step": "Pasul {number}",
         "noSteps": "Niciun pas înregistrat pentru această rulare.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "Utilizatorul preferă răspunsuri concise.",
             "kindPlaceholder": "tip (de ex. preferință)",
             "tagsPlaceholder": "etichete, separate,prin virgulă",
-            "save": "Salvați amintirea"
+            "save": "Salvați amintirea",
+            "tooLong": "{count, number} / {max, number} de caractere. Împărțiți acest text în mai multe amintiri."
         },
         "empty": {
             "noMatches": "Niciun rezultat",

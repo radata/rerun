@@ -213,20 +213,6 @@
             "finalizing": "Abonnement afronden"
         }
     },
-    "templatePurchase": {
-        "title": "Bedankt voor je aankoop",
-        "waiting": "Je aankoop wordt afgerond, dit duurt maar even.",
-        "timeout": "Je betaling is gelukt. Het duurt langer dan normaal voordat hij verschijnt, ververs zo de pagina.",
-        "fallbackTitle": "je template",
-        "readyOne": "\"{title}\" is van jou. Klaar om de coworker te plaatsen?",
-        "readyMany": "\"{title}\" is van jou. Klaar om de {count} coworkers te plaatsen?",
-        "needsPlan": "\"{title}\" is van jou. Je hebt een actief {brand}-abonnement nodig om hem te installeren.",
-        "finalizing": "Aankoop afronden",
-        "close": "Sluiten",
-        "placeOne": "Coworker plaatsen",
-        "placeMany": "{count} coworkers plaatsen",
-        "subscribe": "Abonneren"
-    },
     "checkout": {
         "trialEndFallback": "het einde van je proefperiode",
         "badge": {

@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "동료는 AI로 일해요",
-        "body": "작업을 하기 위해 Rerun은 메시지, 사진, 음성 메시지, 파일, 웹사이트를 AI 제공업체에 보내요. OpenRouter를 통한 OpenAI, Anthropic, Google과 직접 연결한 제공업체예요.",
-        "noTraining": "Rerun의 제공업체는 내 데이터로 학습하지 않아요.",
+        "body": "작업을 하기 위해 {brand}은 메시지, 사진, 음성 메시지, 파일, 웹사이트를 AI 제공업체에 보내요. OpenRouter를 통한 OpenAI, Anthropic, Google과 직접 연결한 제공업체예요.",
+        "noTraining": "{brand}의 제공업체는 내 데이터로 학습하지 않아요.",
         "privacy": "개인정보 처리방침",
         "notNow": "나중에",
         "agree": "동의하고 계속하기"

@@ -26,7 +26,8 @@ import {
     type GateError,
     type PublishedEntry,
 } from '@/lib/published/gate'
-import { extractPublishedSlug, localPublishHost, publishedSiteOrigin, rendersAsPage } from '@/lib/published/host'
+import { localPublishHost, rendersAsPage } from '@/lib/published/host'
+import { publishedSlugOfHost } from '@/lib/brand/site'
 import { requestHost } from '@/lib/request-host'
 import { injectPreviewMeta } from '@/lib/published/meta'
 import { publishedOgImage } from '@/lib/published/og-image'
@@ -63,8 +64,10 @@ function isStreamedMedia(contentType: string): boolean {
     return contentType.startsWith('video/') || contentType.startsWith('audio/')
 }
 
-function originOf(slug: string, request: Request): string {
-    return publishedSiteOrigin(slug) ?? new URL(request.url).origin
+// The proxy only lets a page through on its own host (publishedHost), so the host asked is the page's.
+function originOf(request: Request): string {
+    const host = requestHost(request.headers)
+    return host ? `${isSecureRequest(request) ? 'https' : 'http'}://${host}` : new URL(request.url).origin
 }
 
 function seeOther(location: string, ...cookies: string[]): Response {
@@ -73,17 +76,17 @@ function seeOther(location: string, ...cookies: string[]): Response {
     return new Response(null, { status: 303, headers })
 }
 
-function backToGate(slug: string, request: Request, next: string, params: { error?: GateError; email?: string }): Response {
-    const url = new URL(next, originOf(slug, request))
+function backToGate(request: Request, next: string, params: { error?: GateError; email?: string }): Response {
+    const url = new URL(next, originOf(request))
     if (params.error) url.searchParams.set(GATE_ERROR_PARAM, params.error)
     if (params.email) url.searchParams.set(GATE_EMAIL_PARAM, params.email)
     return seeOther(url.toString())
 }
 
-function intoPage(slug: string, request: Request, next: string, entry: PublishedEntry, grant: 'member' | 'password' | 'invite' | 'shot', sub: string): Response {
+function intoPage(request: Request, next: string, entry: PublishedEntry, grant: 'member' | 'password' | 'invite' | 'shot', sub: string): Response {
     const secure = isSecureRequest(request)
     const cookie = accessCookieHeader(entry, grant, sub, secure, Math.floor(cookieTtlMs(grant) / 1000))
-    return seeOther(new URL(next, originOf(slug, request)).toString(), cookie)
+    return seeOther(new URL(next, originOf(request)).toString(), cookie)
 }
 
 async function signedUrl(key: string): Promise<string | null> {
@@ -125,8 +128,8 @@ async function previewMetaFor(entry: PublishedEntry, request: Request) {
     return {
         title: entry.title ?? t('untitled'),
         description: agent?.name ? t('publishedBy', { agent: agent.name, workspace: brand.name }) : t('publishedByUnknown', { workspace: brand.name }),
-        image: previewImageUrl(entry, originOf(entry.slug, request)),
-        url: `${originOf(entry.slug, request)}/`,
+        image: previewImageUrl(entry, originOf(request)),
+        url: `${originOf(request)}/`,
     }
 }
 
@@ -250,7 +253,7 @@ async function serveOgImage(entry: PublishedEntry): Promise<Response> {
 // the fix of RER-948 hand a frame's redirect to the system's browser, and the chat reloads its
 // frames with tickets long run out.
 async function intoFramedPage(entry: PublishedEntry, request: Request, next: string, cookie: string | null): Promise<Response> {
-    const location = new URL(next, originOf(entry.slug, request)).toString()
+    const location = new URL(next, originOf(request)).toString()
     const headers = new Headers({ ...BASE_HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
     if (cookie) headers.append('Set-Cookie', cookie)
     const framing = await frameAncestorsPolicy(entry)
@@ -266,13 +269,13 @@ async function redeemTicket(entry: PublishedEntry, request: Request): Promise<Re
     const next = safeNextPath(url.searchParams.get('next'))
     const ticket = openAccessTicket(url.searchParams.get('ticket'), entry.slug)
     const framed = url.searchParams.get(FRAMED_PARAM) === '1'
-    if (!ticket || ticket.v !== entry.access_version) return framed ? intoFramedPage(entry, request, next, null) : seeOther(new URL(next, originOf(entry.slug, request)).toString())
+    if (!ticket || ticket.v !== entry.access_version) return framed ? intoFramedPage(entry, request, next, null) : seeOther(new URL(next, originOf(request)).toString())
     const secureContext = isSecureRequest(request) || localPublishHost() !== null
     if (framed && ticket.grant === 'member' && secureContext) {
         const cookie = accessCookieHeader(entry, ticket.grant, ticket.sub, isSecureRequest(request), Math.floor(cookieTtlMs(ticket.grant) / 1000), true)
         return intoFramedPage(entry, request, next, cookie)
     }
-    return intoPage(entry.slug, request, next, entry, ticket.grant, ticket.sub)
+    return intoPage(request, next, entry, ticket.grant, ticket.sub)
 }
 
 async function formOf(request: Request): Promise<FormData | null> {
@@ -286,36 +289,36 @@ async function formOf(request: Request): Promise<FormData | null> {
 async function checkPassword(entry: PublishedEntry, request: Request): Promise<Response> {
     const form = await formOf(request)
     const next = safeNextPath(form?.get('next')?.toString())
-    if (entry.access !== 'password') return seeOther(new URL(next, originOf(entry.slug, request)).toString())
-    if (!(await claimPasswordTry(entry.slug, callerIp(request.headers)))) return backToGate(entry.slug, request, next, { error: 'limited' })
+    if (entry.access !== 'password') return seeOther(new URL(next, originOf(request)).toString())
+    if (!(await claimPasswordTry(entry.slug, callerIp(request.headers)))) return backToGate(request, next, { error: 'limited' })
     const password = form?.get('password')?.toString() ?? ''
-    if (!(await verifyPassword(password, entry.password_hash))) return backToGate(entry.slug, request, next, { error: 'password' })
-    return intoPage(entry.slug, request, next, entry, 'password', 'password')
+    if (!(await verifyPassword(password, entry.password_hash))) return backToGate(request, next, { error: 'password' })
+    return intoPage(request, next, entry, 'password', 'password')
 }
 
 async function sendCode(entry: PublishedEntry, request: Request): Promise<Response> {
     const form = await formOf(request)
     const next = safeNextPath(form?.get('next')?.toString())
     const email = normalizedEmail(form?.get('email')?.toString())
-    if (!email) return backToGate(entry.slug, request, next, { error: 'email' })
+    if (!email) return backToGate(request, next, { error: 'email' })
     const outcome = await sendAccessCode(entry, email, callerIp(request.headers))
-    return backToGate(entry.slug, request, next, { email, error: outcome === 'limited' ? 'limited' : undefined })
+    return backToGate(request, next, { email, error: outcome === 'limited' ? 'limited' : undefined })
 }
 
 async function checkCode(entry: PublishedEntry, request: Request): Promise<Response> {
     const form = await formOf(request)
     const next = safeNextPath(form?.get('next')?.toString())
     const email = normalizedEmail(form?.get('email')?.toString())
-    if (!email) return backToGate(entry.slug, request, next, { error: 'email' })
+    if (!email) return backToGate(request, next, { error: 'email' })
     const outcome = await verifyAccessCode(entry, email, form?.get('code')?.toString() ?? '', callerIp(request.headers))
-    if (outcome !== 'ok') return backToGate(entry.slug, request, next, { email, error: outcome === 'limited' ? 'limited' : 'code' })
-    return intoPage(entry.slug, request, next, entry, 'invite', email)
+    if (outcome !== 'ok') return backToGate(request, next, { email, error: outcome === 'limited' ? 'limited' : 'code' })
+    return intoPage(request, next, entry, 'invite', email)
 }
 
 // Reachable on the app host by its internal path too, where agent HTML must never run.
 async function resolve(request: Request, { params }: Params): Promise<{ entry: PublishedEntry | null; slug: string; path: string[] } | null> {
     const { slug, path = [] } = await params
-    if (extractPublishedSlug(requestHost(request.headers)) !== slug) return null
+    if ((await publishedSlugOfHost(requestHost(request.headers))) !== slug) return null
     return { entry: await loadPublished(slug), slug, path }
 }
 
@@ -334,7 +337,7 @@ function mayOpenRequest(entry: PublishedEntry, request: Request): boolean {
 // Only a page or a site runs the script that reads its tables: any other file has no data to serve.
 async function answerData(entry: PublishedEntry, request: Request, path: string[]): Promise<Response> {
     if (!rendersAsPage(entry.kind, entry.content_type) || !mayOpenRequest(entry, request)) return notFound()
-    return answerDataRequest(entry, request, path.slice(2), originOf(entry.slug, request))
+    return answerDataRequest(entry, request, path.slice(2), originOf(request))
 }
 
 export async function GET(request: Request, context: Params): Promise<Response> {
@@ -343,7 +346,7 @@ export async function GET(request: Request, context: Params): Promise<Response> 
     const { entry, path } = target
     const action = reserved(path)
 
-    if (action === 'logout') return seeOther(new URL('/', originOf(target.slug, request)).toString(), ...clearAccessCookieHeaders(isSecureRequest(request)))
+    if (action === 'logout') return seeOther(new URL('/', originOf(request)).toString(), ...clearAccessCookieHeaders(isSecureRequest(request)))
     if (!entry) return notFound()
     if (action === 'og.png') return serveOgImage(entry)
     if (action === 'auth') return redeemTicket(entry, request)

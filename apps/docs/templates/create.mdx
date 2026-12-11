@@ -1,37 +1,18 @@
 ---
 title: "Create a template"
-description: "Turn coworkers that already work into a listing other people install in one click."
+description: "Turn coworkers that already work into a template others install in one click."
 ---
 
-<Note>
-  Publishing templates is open to accounts in the [Expert Program](/templates/expert-program). Experts get a free sandbox with no coworker limit, which is where templates are built. The **Templates** entry of the workspace menu only shows while you are in your sandbox.
-</Note>
+The templates of the library are made and signed by the Rerun team. Two other ways let you pass a working coworker on yourself:
 
-The rule that shapes the whole workflow: a template is captured from coworkers that already run. You do not describe a coworker, you archive one.
+- **An organization** makes templates of its own and installs them in its clients' workspaces. See [Organization templates](/organizations#templates).
+- **Anyone** can send one coworker to one person with a share link: from the coworker's menu, **Share**. See [Sharing](/api/tools/sharing).
 
-## The workflow
+The rule behind every template: it is captured from coworkers that already run. You do not describe a coworker, you archive one.
 
-<Steps>
-  <Step title="Build the coworker in your sandbox">
-    Make it actually work: the prompt, the skills, the schedule, the apps. Run it on real data until it is good.
-  </Step>
-  <Step title="Create a draft">
-    Open the workspace menu, then **Templates** > **New template**. The title is limited to 50 characters, and the public address of the template (`/templates/<slug>`) is derived from it. The draft is saved as soon as you confirm the title, and the address stays fixed afterwards, so treat the title as the product name.
-  </Step>
-  <Step title="Capture the coworkers">
-    The same dialog goes on: pick the Box, pick the coworkers, then go through the **Security review** of each one. Check what it carries, answer the install question, tick **I reviewed what this coworker carries**, then **Capture**.
-  </Step>
-  <Step title="Write the page">
-    **Templates** > **My templates** lists your templates. Select one to edit its **Details**, **Pricing**, **Media**, **FAQ** and **Coworkers**, then **Save**. This is the page someone reads before installing.
-  </Step>
-  <Step title="Submit for review">
-    **Submit for review** hands it to the Rerun team, who review it and publish it.
-  </Step>
-</Steps>
+## The capture
 
-To capture more coworkers into an existing draft later, open its **Coworkers** tab and use **Capture from your sandbox**.
-
-## What the capture ships
+Build the coworker first and make it actually work: the prompt, the skills, the schedule, the apps. Run it on real data until it is good. Then capture it: pick the Box, pick the coworkers, and go through the **Security review** of each one. Check what it carries, answer the install question, tick **I reviewed what this coworker carries**, then **Capture**.
 
 Captured by default:
 
@@ -54,15 +35,15 @@ A capture refuses a single file over 25 MB and a coworker over 150 MB in total: 
 
 The private database travels because its tables are part of how the coworker works. Empty the test rows your trial runs left in it before capturing, or exclude `data/agent.db` from the capture.
 
-The review shows you every file and lets you keep an excluded one on purpose. Do not keep a memory folder or a flagged file unless there is a reason: the archive ends up behind a public install button.
+The review shows you every file and lets you keep an excluded one on purpose. Do not keep a memory folder or a flagged file unless there is a reason: the archive is installed in other workspaces.
 
 Read the warnings that come back. They name literal credentials the engine had to strip out of the files, which usually means something was hardcoded that should not have been.
 
-The capture is a snapshot, not a link: what you change on the coworker afterwards stays in your sandbox until you capture it again.
+The capture is a snapshot, not a link: what you change on the coworker afterwards stays in your workspace until you capture it again.
 
 ## The install script
 
-Every captured coworker answers one question: **Does this coworker need to be configured after install?** A coworker without an answer cannot be submitted.
+Every captured coworker answers one question in its **Security review**: **Does this coworker need to be configured after install?**
 
 If it does, you write the install instructions. They are addressed to the coworker, not to the user: the coworker reads them and walks its new owner through the setup in the chat.
 
@@ -77,34 +58,3 @@ Rerun starts you from a default script (**Use the default template**) that tells
 7. declare the install complete
 
 When the job cannot start without the owner's private data (their inbox, their CRM), write it into the script: the coworker should ask for that app first and say what it will produce once it is connected.
-
-You answer the question and edit the script in the **Security review** of the capture, or later in the coworker's **Settings**, on the **Install** tab. That tab only shows to experts, in their sandbox.
-
-## Writing the page
-
-| Field | What works |
-| --- | --- |
-| **Title** | The product name, up to 50 characters, in Title Case ("Find Qualified B2B Leads"). The public address is derived from it when the draft is created |
-| **Tagline** | One sentence, up to 160 characters, the card subtitle. What it does, for whom |
-| **Long description** | It is the page. What it automates, what it needs, what it does not do |
-| **Category** | The audience it is for, not the team that built it |
-| **Setup time (minutes)** | Honest. It sets the expectation for the install |
-| **Tags** | Comma separated, used for filtering on the public page |
-| **Meta title** | Up to 60 characters, in Title Case. Defaults to the title |
-| **Meta description** | The search snippet, 120 to 155 characters to submit |
-| **Gallery** | Optional, up to 8 images. The first one leads the page. Without images, the cards draw the board of the captured coworkers |
-| **FAQ** | Four to six questions, written the way someone types them into a search box |
-
-**Magic prefill** drafts a field from what the template and its captured coworkers carry, as a starting point to rewrite.
-
-On Rerun Cloud, the **Pricing** tab sets the price. See [Sell a template](/templates/selling).
-
-## Submission
-
-The checklist under the editor shows what a template needs before it is reviewed: a title, a tagline, a description, a meta description of 120 to 155 characters, at least one captured coworker, an install answer for every coworker, and for a paid template a Stripe account that can receive payouts. **Submit for review** stays disabled until every line is met and your last edits are saved. No image is required.
-
-Submitting freezes the template: still private, no longer editable while it is **In review**. **Withdraw** takes it back to a draft so you can keep editing. If the team sends it back, its note shows above the buttons. Once published, the template can no longer be edited from your side: reach out to the Rerun team to change it.
-
-## Doing it from your editor
-
-The whole workflow is available over the [API](/api/tools/templates), from `create_template` to `submit_template`, including the capture dry run (`plan_template_capture`). It needs an API key issued on your sandbox. It is the fastest way to iterate on the copy without leaving your editor.

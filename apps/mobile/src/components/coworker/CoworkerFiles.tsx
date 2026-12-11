@@ -1,4 +1,4 @@
-import type { CoworkerFile, CoworkerFileKind, CoworkerFiles as CoworkerFilesView } from '@rerun/contracts'
+import { fileExtension, type CoworkerFile, type CoworkerFileKind, type CoworkerFiles as CoworkerFilesView } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import { Fragment, useState } from 'react'
 import { Pressable, View } from 'react-native'
@@ -29,8 +29,6 @@ const KINDS: { value: CoworkerFileKind; label: 'media' | 'docs' }[] = [
 ]
 
 type FilesTranslator = ReturnType<typeof useTranslations<'mobileCoworker.files'>>
-
-const extensionOf = (name: string) => (name.includes('.') ? (name.split('.').pop() ?? '').toLowerCase() : '')
 
 function monthLabel(iso: string | null, now: Date, locale: string, t: FilesTranslator): string {
     if (!iso) return t('earlier')
@@ -75,7 +73,7 @@ function MediaTile({ file, url, size, onOpen }: FileProps & { url: string; size:
 function DocTile({ name }: { name: string }) {
     const theme = useTheme()
     const t = useTranslations('mobileCoworker.files')
-    const extension = extensionOf(name)
+    const extension = fileExtension(name)
     return (
         <View style={{ width: DOC_TILE, height: DOC_TILE, borderRadius: radius.sm, borderCurve: 'continuous', backgroundColor: theme.muted, alignItems: 'center', justifyContent: 'center' }}>
             <AppText variant="caption" tone="muted" medium numberOfLines={1} maxFontSizeMultiplier={1} style={{ fontSize: extension.length > 4 ? 9 : 11 }}>
@@ -89,7 +87,7 @@ function DocRow({ file, onOpen }: FileProps) {
     const theme = useTheme()
     const t = useTranslations('mobileCoworker.files')
     const fileSize = useFileSize()
-    const extension = extensionOf(file.name)
+    const extension = fileExtension(file.name)
     const detail = [fileSize(file.size), extension.toUpperCase()].filter(Boolean).join(' · ')
     return (
         <Pressable onPress={onOpen} accessibilityRole="button" accessibilityLabel={t('open', { name: file.name })} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: GROUPED_ROW_HEIGHT + 8, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, backgroundColor: pressed ? theme.muted : 'transparent' })}>

@@ -16,6 +16,7 @@ records.
 | `research` | `scenarios.ts` | 9 turns, 4 web pages, a fact to keep, a file, questions on earlier reads |
 | `ops` | `scenarios.ts` | 10 turns on a lead table: database, memory, a routine, an export |
 | `long` | `scenarios.ts` | 21 turns and 12 pages: crosses the 100K price step of Haiku and the compaction threshold |
+| `pasted` | `scenarios.ts` | 5 order logs pasted whole, then 2 questions: crosses the 204K a Codex session is summarised at |
 | `skill` | `scenarios.ts` | a coworker with 2 skills and 10 memories, a task that needs one of the skills |
 | `ondemand` | `scenarios.ts` | a skill to create and a question on the model: tools reached through `tool_search` |
 | `call` | `scenarios.ts` | a coworker that calls another one twice, each call a new session |

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { DnsResolver } from '@/ee/lib/organizations/domain-dns'
-import { HAVRE, NORDLYS, organizationContext, organizationWorld, RIVAL, type OrganizationWorld } from '@/ee/test/organization-world'
+import { CLIENT, HAVRE, NORDLYS, organizationContext, organizationWorld, RIVAL, RIVAL_WORKSPACE, type OrganizationWorld } from '@/ee/test/organization-world'
 import { writeMethodOf } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 
@@ -48,7 +48,7 @@ beforeEach(() => {
     vi.stubEnv('PUBLISH_HOST', 'rerun.site')
     vi.stubEnv('ORGANIZATION_EDGE_IPS', '')
     zone = {}
-    world = organizationWorld({ organization_domains: [] }, activeIsUnique)
+    world = organizationWorld({ organization_domains: [], published_files: [] }, activeIsUnique)
     withServiceRole(world)
     forgetOrganizationBrands()
     return () => vi.unstubAllEnvs()
@@ -212,7 +212,7 @@ describe('another organization’s domain', () => {
 describe('the hourly check', () => {
     const DAY = 24 * 60 * 60 * 1000
     const ago = (ms: number) => new Date(Date.now() - ms).toISOString()
-    const seeded = (overrides: object) => ({ id: 'd', organization_id: NORDLYS, hostname: HOST, status: 'active', verification_token: 'verify-x', problem: null, failing_since: null, verified_at: ago(DAY), last_checked_at: null, created_at: ago(30 * DAY), ...overrides })
+    const seeded = (overrides: object) => ({ id: 'd', kind: 'app', organization_id: NORDLYS, hostname: HOST, status: 'active', verification_token: 'verify-x', problem: null, failing_since: null, verified_at: ago(DAY), last_checked_at: null, created_at: ago(30 * DAY), ...overrides })
 
     it('serves what is ready and lets go of what has pointed elsewhere for a day', async () => {
         world = organizationWorld(
@@ -248,7 +248,7 @@ describe('the hourly check', () => {
 
 describe('the names the edge may get a certificate for', () => {
     it('are the default addresses, a suspended organization’s included, and the domains being served', async () => {
-        world = organizationWorld({ organization_domains: [{ id: 'd', organization_id: NORDLYS, hostname: HOST, status: 'active', created_at: '1' }, { id: 'e', organization_id: NORDLYS, hostname: 'old.acme.com', status: 'error', created_at: '1' }] })
+        world = organizationWorld({ organization_domains: [{ id: 'd', kind: 'app', organization_id: NORDLYS, hostname: HOST, status: 'active', created_at: '1' }, { id: 'e', kind: 'app', organization_id: NORDLYS, hostname: 'old.acme.com', status: 'error', created_at: '1' }] })
         world.rows('organizations')[1].status = 'suspended'
         withServiceRole(world)
         for (const name of ['nordlys.rerun.work', 'havre.rerun.work', HOST]) expect(await isServedHostname(name), name).toBe(true)
@@ -260,15 +260,129 @@ describe('the domains Traefik hands to the edge', () => {
     it('are the active ones, one still answered for a day included, and every one gets its certificate', async () => {
         world = organizationWorld({
             organization_domains: [
-                { id: 'd', organization_id: NORDLYS, hostname: HOST, status: 'active', created_at: '1' },
-                { id: 'f', organization_id: HAVRE, hostname: 'portal.havre.io', status: 'active', failing_since: '2026-01-01T00:00:00Z', created_at: '2' },
-                { id: 'e', organization_id: NORDLYS, hostname: 'old.acme.com', status: 'error', created_at: '3' },
-                { id: 'p', organization_id: NORDLYS, hostname: 'next.acme.com', status: 'pending', created_at: '4' },
+                { id: 'd', kind: 'app', organization_id: NORDLYS, hostname: HOST, status: 'active', created_at: '1' },
+                { id: 'f', kind: 'app', organization_id: HAVRE, hostname: 'portal.havre.io', status: 'active', failing_since: '2026-01-01T00:00:00Z', created_at: '2' },
+                { id: 'e', kind: 'app', organization_id: NORDLYS, hostname: 'old.acme.com', status: 'error', created_at: '3' },
+                { id: 'p', kind: 'app', organization_id: NORDLYS, hostname: 'next.acme.com', status: 'pending', created_at: '4' },
             ],
         })
         withServiceRole(world)
         const served = await servedDomainHostnames(world.client)
         expect(served).toEqual([HOST, 'portal.havre.io'])
         for (const name of served) expect(await isServedHostname(name), name).toBe(true)
+    })
+})
+
+describe('a pages domain', () => {
+    const PAGES = 'pages.acme.com'
+    const pagesRow = () => domains().find(domain => domain.hostname === PAGES) as Record<string, string>
+
+    beforeEach(() => vi.stubEnv('WHITE_LABEL_PUBLISH_HOST', 'sharedpage.space'))
+
+    const challengeTarget = (token: string) => `${token.slice(-12)}._acme.rerun.work`
+    const prove = (token: string) => {
+        zone[`check-${token.slice(-8)}.${PAGES}`] = { cname: [EDGE] }
+        zone[`_acme-challenge.${PAGES}`] = { cname: [challengeTarget(token)] }
+        publish(token, PAGES)
+    }
+
+    it('is listed apart, with a wildcard and its certificate challenge to publish, under the shared domain until then', async () => {
+        await addOrganizationDomain(ours(), PAGES, 'pages')
+        const listed = await listOrganizationDomains(ours())
+        expect(listed.domains).toEqual([])
+        expect(listed.pagesDefaultHostname).toBe('sharedpage.space')
+        expect(listed.pages?.records).toEqual([
+            { type: 'CNAME', name: `*.${PAGES}`, value: EDGE },
+            { type: 'CNAME', name: `_acme-challenge.${PAGES}`, value: challengeTarget(pagesRow().verification_token) },
+            { type: 'TXT', name: `_verify.${PAGES}`, value: expect.stringMatching(/^verify-/) },
+        ])
+    })
+
+    // A page could set cookies on its parent domain, which the app on it would read.
+    it('is never on the registered domain of the organization’s app, nor the reverse', async () => {
+        await addOrganizationDomain(ours(), HOST)
+        await expect(addOrganizationDomain(ours(), PAGES, 'pages')).rejects.toMatchObject({ code: 'pagesDomainSharesApp', params: { domain: 'acme.com' } })
+        await expect(addOrganizationDomain(ours(), 'pages.clients.acme.com', 'pages')).rejects.toMatchObject({ code: 'pagesDomainSharesApp' })
+        await addOrganizationDomain(ours(), 'pages.acme-sites.com', 'pages')
+        await expect(addOrganizationDomain(ours(), 'portal.acme-sites.com')).rejects.toMatchObject({ code: 'pagesDomainSharesApp', params: { domain: 'acme-sites.com' } })
+        await expect(addOrganizationDomain(theirs(), PAGES, 'pages')).resolves.toBeUndefined()
+    })
+
+    it('reads the registered domain with the public suffixes', async () => {
+        await addOrganizationDomain(ours(), 'app.acme.co.uk')
+        await expect(addOrganizationDomain(ours(), 'pages.other.co.uk', 'pages')).resolves.toBeUndefined()
+    })
+
+    it('starts with `pages.`, and an organization has one', async () => {
+        await expect(addOrganizationDomain(ours(), 'docs.acme.com', 'pages')).rejects.toMatchObject({ code: 'pagesDomainInvalid' })
+        await expect(addOrganizationDomain(ours(), 'pages.sharedpage.space', 'pages')).rejects.toMatchObject({ code: 'domainReserved' })
+        await addOrganizationDomain(ours(), PAGES, 'pages')
+        await expect(addOrganizationDomain(ours(), 'pages.other.com', 'pages')).rejects.toMatchObject({ code: 'domainLimit' })
+    })
+
+    it('waits for the certificate challenge to be delegated', async () => {
+        await addOrganizationDomain(ours(), PAGES, 'pages')
+        const { verification_token: token, id } = pagesRow()
+        prove(token)
+        delete zone[`_acme-challenge.${PAGES}`]
+        pagesRow().last_checked_at = '2026-01-01T00:00:00Z'
+        await checkOrganizationDomain(ours(), id, dns)
+        expect(pagesRow()).toMatchObject({ status: 'pending', problem: 'noRecord' })
+    })
+
+    // A certificate per page would spend the 50 a week Let's Encrypt gives the agency's domain.
+    it('is proven by a name under its wildcard, then hands the edge its wildcard and its challenge, never a certificate per page', async () => {
+        await addOrganizationDomain(ours(), PAGES, 'pages')
+        const { verification_token: token, id } = pagesRow()
+        prove(token)
+        pagesRow().last_checked_at = '2026-01-01T00:00:00Z'
+        await checkOrganizationDomain(ours(), id, dns)
+        expect(pagesRow().status).toBe('active')
+        forgetOrganizationBrands()
+
+        world.rows('published_files').push({ slug: 'q1-report-k3m9xqw7pt', workspace_id: CLIENT }, { slug: 'theirs-k3m9xqw7pt', workspace_id: RIVAL_WORKSPACE })
+        for (const name of [`q1-report-k3m9xqw7pt.${PAGES}`, `theirs-k3m9xqw7pt.${PAGES}`, PAGES, `a.b.${PAGES}`]) expect(await isServedHostname(name), name).toBe(false)
+        expect(await organizationOfHost({ kind: 'domain', hostname: PAGES })).toBeNull()
+        expect(await servedDomainHostnames(world.client)).toEqual([`*.${PAGES} ${challengeTarget(token)}`])
+    })
+
+    it('leaves the shared white label pages to their wildcard certificate', async () => {
+        expect(await isServedHostname('q1-report-k3m9xqw7pt.sharedpage.space')).toBe(false)
+    })
+})
+
+describe('the former root', () => {
+    beforeEach(() => {
+        vi.stubEnv('ORGANIZATION_ROOT_DOMAIN', 'teamhq.cloud')
+        vi.stubEnv('ORGANIZATION_LEGACY_ROOT_DOMAINS', 'rerun.work')
+    })
+
+    it('keeps the certificates of the organizations that exist', async () => {
+        expect(await isServedHostname('nordlys.rerun.work')).toBe(true)
+        expect(await isServedHostname('nordlys.teamhq.cloud')).toBe(true)
+        expect(await isServedHostname('nobody.rerun.work')).toBe(false)
+    })
+
+    it('still serves a domain pointed at the former edge', async () => {
+        await addOrganizationDomain(ours(), HOST)
+        point()
+        publish(row().verification_token)
+        await check()
+        expect(row().status).toBe('active')
+    })
+
+    // `<key>._acme.rerun.work` is a CNAME to `<key>._acme.teamhq.cloud`, where the edge answers.
+    it('keeps a pages domain that delegated its challenge under the former root', async () => {
+        const PAGES = 'pages.acme.com'
+        await addOrganizationDomain(ours(), PAGES, 'pages')
+        const pages = domains().find(domain => domain.hostname === PAGES) as Record<string, string>
+        const key = pages.verification_token.slice(-12)
+        zone[`check-${pages.verification_token.slice(-8)}.${PAGES}`] = { cname: ['edge.rerun.work'] }
+        zone[`_acme-challenge.${PAGES}`] = { cname: [`${key}._acme.rerun.work`] }
+        publish(pages.verification_token, PAGES)
+        pages.last_checked_at = '2026-01-01T00:00:00Z'
+        await checkOrganizationDomain(ours(), pages.id, dns)
+        expect(pages.status).toBe('active')
+        expect(await servedDomainHostnames(world.client)).toEqual([`*.${PAGES} ${key}._acme.teamhq.cloud`])
     })
 })

@@ -43,7 +43,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
     const viewRead = useHub(caller ? `view:${caller.workspaceId}:${agentId}` : null, () => fetchAgentView(caller!, agentId), { persisted: persistedView })
     const { models, reload: reloadModels } = useAgentModels(agentId)
     const coworker = coworkerOf(agentId, viewRead.value)
-    const list = useCoworkerConversations(agentId)
+    const list = useCoworkerConversations(agentId, sessionId)
     const pages = useConversationPages(list, { agentId, sessionId, knownGeneralId })
     const { general, conversation } = pages
 

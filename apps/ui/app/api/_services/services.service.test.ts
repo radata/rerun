@@ -18,6 +18,13 @@ import { RERUN_BRAND } from '@rerun/contracts'
 import { dispatchHubTool } from './hub-dispatch.service'
 import { getServiceDetails, installService, installedFromRegistry, listCatalogServices, listInstalledServices, markComposioAuthorized, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from './services.service'
 
+const brands = vi.hoisted(() => new Map<number, string | null>())
+vi.mock('@/lib/brand/workspace', async importOriginal => {
+    const original = await importOriginal<typeof import('@/lib/brand/workspace')>()
+    const { RERUN_BRAND: rerun } = await import('@rerun/contracts')
+    return { ...original, workspaceBrand: async (workspaceId: number) => (brands.has(workspaceId) ? { ...rerun, organizationId: brands.get(workspaceId) ?? null } : original.workspaceBrand(workspaceId)) }
+})
+
 beforeEach(resetCatalog)
 
 describe('installService', () => {
@@ -263,6 +270,25 @@ describe('getServiceDetails', () => {
             { key: 'gmail@k3x9ab', status: 'needs_auth', label: 'Gmail 2' },
         ])
     })
+    // Gmail has no auth config in the unbranded project: hidden in a white label workspace, yet the
+    // coworker that holds it still opens it, to remove it or to hear why it no longer signs in.
+    it('opens an app the edition hides only for the coworker that holds it', async () => {
+        vi.stubEnv('COMPOSIO_WHITE_LABEL_API_KEY', 'neutral-key')
+        brands.set(7, 'org-1')
+        const inAgency = { conn: { workspaceId: 7 }, engineAgentId: 'engine-agent' } as never
+        try {
+            vi.mocked(resolveAgentTarget).mockResolvedValueOnce(inAgency).mockResolvedValueOnce(inAgency)
+            useRegistry({ services: { gmail: entry() } })
+            await expect(getServiceDetails('agent', 'gmail')).resolves.toMatchObject({ slug: 'gmail', installStatus: 'active' })
+
+            vi.mocked(resolveAgentTarget).mockResolvedValueOnce(inAgency).mockResolvedValueOnce(inAgency)
+            useRegistry({ services: {} })
+            await expect(getServiceDetails('agent', 'gmail')).rejects.toThrow('Service not found: gmail')
+        } finally {
+            brands.clear()
+            vi.unstubAllEnvs()
+        }
+    })
 })
 
 describe('installedFromRegistry', () => {
@@ -309,6 +335,41 @@ describe('listCatalogServices', () => {
         const [read] = db.chainsOn('services')
         expect(read.filter(call => call.method === 'eq').map(call => call.args)).toEqual([['enabled', true]])
         expect(read.find(call => call.method === 'range')?.args).toEqual([0, 59])
+    })
+
+    // A page short of a hidden app would read as the last one, and the browse would stop there.
+    it('leaves the apps of `except` out in the query, so the page keeps its size', async () => {
+        const db = withServiceRole(fakeSupabase(catalog))
+        await listCatalogServices({ limit: 2, except: ['typeform', 'nifty'] })
+
+        const [read] = db.chainsOn('services')
+        expect(read.find(call => call.method === 'not')?.args).toEqual(['slug', 'in', '(typeform,nifty)'])
+    })
+
+    // Typeform signs in through Rerun's own app on the classic cloud, through Composio in white label.
+    it('says how to connect an app with the ways the edition offers alone', async () => {
+        vi.stubEnv('COMPOSIO_WHITE_LABEL_API_KEY', 'neutral-key')
+        const server = { name: 'typeform', transport: 'http', url: 'https://rerun.test/api/mcp/typeform' }
+        const manifest = {
+            slug: 'typeform',
+            name: 'Typeform',
+            authMethods: [
+                { id: 'managed', label: 'Connect', kind: 'managed', recommended: true, managed: { provider: 'typeform' }, mcpServers: [server] },
+                { id: 'composio', label: 'Connect', kind: 'composio', recommended: true, composio: { toolkit: 'typeform', whiteLabelAuthConfigId: 'ac_neutral', allowedTools: [] }, mcpServers: [server] },
+            ],
+        }
+        withServiceRole(fakeSupabase(table => (table === 'services' ? { data: [{ slug: 'typeform', name: 'Typeform', icon: null, category: 'productivity', summary: '', manifest, verified: true }] } : undefined)))
+        try {
+            const [classic] = await listCatalogServices()
+            const [whiteLabel] = await listCatalogServices({ edition: 'white_label' })
+
+            expect(classic).toMatchObject({ thirdParty: false })
+            expect(classic.setupReason).not.toMatch(/several ways/i)
+            expect(whiteLabel).toMatchObject({ thirdParty: true })
+            expect(whiteLabel.setupReason).not.toMatch(/several ways/i)
+        } finally {
+            vi.unstubAllEnvs()
+        }
     })
 })
 

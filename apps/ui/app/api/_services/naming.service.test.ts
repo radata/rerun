@@ -20,7 +20,7 @@ const { ensureWorkspaceNamed } = await import('./naming.service')
 
 function workspaceWithIcon(iconUrl: string | null) {
     service = fakeSupabase(table => {
-        if (table === 'workspaces') return { data: { id: WORKSPACE_ID, name: 'My workspace', icon_url: iconUrl, is_sandbox: false } }
+        if (table === 'workspaces') return { data: { id: WORKSPACE_ID, name: 'My workspace', icon_url: iconUrl } }
         if (table === 'workspace_onboarding') return { data: { answers: COMPANY } }
         return undefined
     })
@@ -40,7 +40,7 @@ beforeEach(() => {
 describe('ensureWorkspaceNamed once the company is known', () => {
     const named = (name: string) => {
         service = fakeSupabase(table => {
-            if (table === 'workspaces') return { data: { id: WORKSPACE_ID, name, icon_url: null, is_sandbox: false } }
+            if (table === 'workspaces') return { data: { id: WORKSPACE_ID, name, icon_url: null } }
             if (table === 'workspace_onboarding') return { data: { answers: COMPANY } }
             return undefined
         })
@@ -92,7 +92,7 @@ describe('ensureWorkspaceNamed and the company favicon', () => {
 
 describe('ensureWorkspaceNamed and the first name', () => {
     it('names the workspace after a first name the token does not carry yet', async () => {
-        service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: WORKSPACE_ID, name: 'My workspace', icon_url: null, is_sandbox: false } } : undefined))
+        service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: WORKSPACE_ID, name: 'My workspace', icon_url: null } } : undefined))
         session = { user_metadata: {} }
         account = { user_metadata: { first_name: 'ada' } }
 

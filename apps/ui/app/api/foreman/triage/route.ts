@@ -2,6 +2,7 @@ import { checkinTriageRequestSchema } from '@rerun/contracts'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { triageCheckin } from '@/lib/foreman/checkin-triage'
+import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 // A box asks whether today is worth a check-in of its Chief of Staff, with its engine key. Its
 // digest is numbers and short labels, held to a strict shape and a small size. A box asks once a day;
@@ -24,6 +25,7 @@ export async function POST(req: Request): Promise<Response> {
     const header = req.headers.get('authorization') ?? ''
     const engine = await authenticateEngineToken(header.startsWith('Bearer ') ? header.slice(7) : '')
     if (!engine) return new Response('Unauthorized', { status: 401 })
+    if (!(await workspaceHasChiefOfStaff(engine.workspaceId))) return chiefOfStaffRefusal()
 
     const raw = await req.text()
     if (raw.length > BODY_MAX_BYTES) return Response.json({ error: 'Digest too large' }, { status: 413 })

@@ -57,7 +57,6 @@
         "boxCtaFallback": "Explore templates",
         "recruitFirst": "Click to recruit your first coworker",
         "createBox": "Click to create a Box",
-        "preparingSandbox": "Preparing your sandbox…",
         "settingUpTemplate": "Setting up {title}…",
         "settingUpCoworker": "Setting up your coworker…",
         "installTemplate": "Click to install {title}",
@@ -92,21 +91,33 @@
             "synthesis": "Piecing it all together…"
         },
         "cards": {
-            "identity": { "title": "Found you" },
-            "audience": { "title": "Who you sell to" },
-            "tools": { "title": "Tools we spotted" },
+            "identity": {
+                "title": "Found you"
+            },
+            "audience": {
+                "title": "Who you sell to"
+            },
+            "tools": {
+                "title": "Tools we spotted"
+            },
             "mail": {
                 "title": "Your inbox",
                 "runsOn": "Email runs on <b>{provider}</b>"
             },
-            "social": { "title": "Where you show up" },
-            "brand": { "title": "Your brand" },
+            "social": {
+                "title": "Where you show up"
+            },
+            "brand": {
+                "title": "Your brand"
+            },
             "registry": {
                 "title": "On paper",
                 "since": "Since <b>{year}</b>",
                 "people": "<b>{headcount}</b> people"
             },
-            "person": { "title": "Is this you, {firstName}?" },
+            "person": {
+                "title": "Is this you, {firstName}?"
+            },
             "linkedin": {
                 "title": "Your LinkedIn page",
                 "followers": "followers",
@@ -116,9 +127,15 @@
                 "title": "What customers say",
                 "count": "<n>{count}</n> Google reviews"
             },
-            "products": { "title": "What you sell" },
-            "competitors": { "title": "Who you're up against" },
-            "customers": { "title": "Who already buys" },
+            "products": {
+                "title": "What you sell"
+            },
+            "competitors": {
+                "title": "Who you're up against"
+            },
+            "customers": {
+                "title": "Who already buys"
+            },
             "brain": {
                 "title": "Company Brain",
                 "pages": "{count, plural, one {# page} other {# pages}} your agents read before they start",

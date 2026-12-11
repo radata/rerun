@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "Sohbetler",
-        "close": "Kapat",
-        "empty": "Henüz konu yok.",
         "moreForGeneral": "Genel için daha fazlası",
         "clear": "Sohbeti temizle",
         "clearEmpty": "Henüz temizlenecek bir şey yok",
@@ -139,7 +137,6 @@
         "tools": "Yetenekler",
         "monitoring": "İzleme",
         "logs": "Günlükler",
-        "setup": "Kurulum",
         "settings": "Ayarlar"
     },
     "teamPulse": {

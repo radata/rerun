@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "Підключити ChatGPT",
         "connectClaude": "Підключити Claude",
-        "creditsBody": "Ви використали кредити Rerun за цей період. Уже платите за Claude чи ChatGPT? Запускайте колег на цьому плані без доплат тут.",
-        "creditsTitle": "Кредити Rerun",
+        "creditsBody": "Ви використали кредити {brand} за цей період. Уже платите за Claude чи ChatGPT? Запускайте колег на цьому плані без доплат тут.",
+        "creditsTitle": "Кредити {brand}",
         "fallbackTitle": "Щось пішло не так",
         "reconnect": "Перепідключити",
         "switchModel": "Змінити модель",
@@ -345,7 +345,7 @@
         "openInBrowser": "Відкрити в браузері",
         "copyLink": "Копіювати посилання",
         "backToChat": "Назад до розмови",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "Відповісти на цей фрагмент…",

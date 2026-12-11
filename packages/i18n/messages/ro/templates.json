@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "„{title}” nu mai este disponibil",
-        "buyFailed": "„{title}” nu a putut fi cumpărat",
         "alreadyOnBoard": "„{title}” este deja pe panoul dumneavoastră",
         "alreadyOnBoardHint": "Coworkerii lui se deschid acolo unde i-ați lăsat.",
         "notImported": "{name} nu a putut fi importat.",
@@ -18,17 +17,6 @@
         "settingUp": "Se configurează „{title}”",
         "settingUpHint": "Coworkerii vor apărea pe panou în câteva momente.",
         "setUpFailed": "„{title}” nu a putut fi configurat"
-    },
-    "price": {
-        "free": "Gratuit",
-        "monthly": "{amount}/lună",
-        "useForFree": "Folosiți gratuit",
-        "hire": "{count, plural, one {Angajați acest coworker · {price}} few {Angajați acești # coworkeri · {price}} other {Angajați acești # de coworkeri · {price}}}",
-        "hireCard": "Angajați · {price}",
-        "purchased": "Cumpărat",
-        "expired": "Expirat",
-        "install": "Instalați",
-        "renew": "Reînnoiți"
     },
     "connectors": {
         "none": "Nu necesită aplicații",
@@ -50,7 +38,6 @@
         "more": "+{count} în plus"
     },
     "detail": {
-        "price": "Preț",
         "coworkers": "Coworkeri",
         "useCases": "Cazuri de utilizare",
         "alsoDoes": "{coworker} se ocupă și de",
@@ -62,8 +49,7 @@
         "whatYouNeed": "De ce aveți nevoie",
         "carousel": "coworkerii din acest șablon",
         "securityTitle": "Securitate",
-        "securityBody": "Datele de acces și datele private au fost eliminate din acest șablon. Aplicațiile sosesc deconectate, iar dumneavoastră le autorizați după import.",
-        "cancelAnytime": "Puteți anula oricând din setările de facturare."
+        "securityBody": "Datele de acces și datele private au fost eliminate din acest șablon. Aplicațiile sosesc deconectate, iar dumneavoastră le autorizați după import."
     },
     "library": {
         "title": "Biblioteca de șabloane",
@@ -289,206 +275,6 @@
             "done": "Gata"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "Coworkeri ({count})",
-            "empty": "Niciun coworker capturat încă. Capturați unul din sandbox ca alții să poată instala această configurație.",
-            "noRole": "Fără rol încă",
-            "connectors": "{count, plural, one {# conector} few {# conectori} other {# de conectori}}",
-            "setup": {
-                "guided": "Instalare ghidată",
-                "none": "Fără instalare",
-                "missing": "Lipsește răspunsul de instalare"
-            },
-            "removeTitle": "Eliminați {name}?",
-            "removeDescription": "Arhiva capturată din dosarul său este ștearsă și ea. Pentru a readăuga coworkerul, trebuie capturat din nou.",
-            "removeConfirm": "Eliminați",
-            "removeLabel": "Eliminați {name}",
-            "capture": "Capturați din sandbox",
-            "removeNote": "Eliminarea unui coworker șterge și arhiva capturată din dosarul său. Pentru a-l readăuga, trebuie capturat din nou."
-        },
-        "list": {
-            "newTemplate": "Șablon nou",
-            "emptyTitle": "Niciun șablon încă",
-            "emptyDescription": "Descrieți o singură dată o configurație de coworkeri, iar noi o verificăm înainte să ajungă în marketplace."
-        },
-        "row": {
-            "agents": "{count, plural, one {# agent} few {# agenți} other {# de agenți}}"
-        },
-        "tabs": {
-            "details": "Detalii",
-            "pricing": "Preț",
-            "media": "Media",
-            "faq": "Întrebări frecvente",
-            "agents": "Coworkeri"
-        },
-        "dialog": {
-            "title": "Șabloanele mele",
-            "description": "Creați o ciornă de șablon din sandbox, apoi trimiteți-o. O verificăm înainte să fie publicată.",
-            "pickTitle": "Alegeți un șablon",
-            "pickDescription": "Sau începeți unul nou pentru a captura în el un coworker din sandbox."
-        },
-        "toasts": {
-            "saved": "Șablon salvat.",
-            "submitted": "Trimis. Vă vom răspunde în curând."
-        },
-        "footer": {
-            "requirements": {
-                "title": "Un titlu",
-                "tagline": "Un slogan",
-                "description": "O descriere",
-                "metaDescription": "O meta descriere de {min} până la {max} caractere",
-                "agent": "Cel puțin un coworker capturat",
-                "installAnswers": "Un răspuns de instalare pentru fiecare coworker",
-                "payouts": "Un cont Stripe care poate primi plăți"
-            },
-            "live": "Acest șablon este publicat în marketplace. Contactați echipa Rerun pentru a-l modifica.",
-            "inReview": "Verificăm acest șablon. Retrageți-l pentru a continua editarea.",
-            "withdraw": "Retrageți",
-            "completeChecklist": "Completați mai întâi lista de verificare",
-            "saveFirst": "Salvați mai întâi modificările",
-            "sentBack": "V-am returnat acest șablon",
-            "deleteTitle": "Ștergeți definitiv acest șablon?",
-            "deleteDescription": "Șablonul, fișierele sale media și toți coworkerii capturați pentru el sunt eliminați. Acțiunea este ireversibilă.",
-            "deleteTooltip": "Ștergeți definitiv acest șablon",
-            "deleteLabel": "Ștergeți șablonul",
-            "checklistLabel": "Lista de verificare pentru trimitere: {met} din {total} finalizate",
-            "ready": "Gata de trimis",
-            "checklistHint": "Ce trebuie să aibă un șablon înainte să-l verificăm.",
-            "setUpPayouts": "Configurați plățile",
-            "save": "Salvați",
-            "submit": "Trimiteți spre verificare"
-        }
-    },
-    "pricing": {
-        "title": "Preț",
-        "models": {
-            "free": "Gratuit",
-            "one_time": "Plată unică",
-            "recurring": "Abonament lunar"
-        },
-        "helpers": {
-            "free": "Oricine are un plan Rerun îl poate instala.",
-            "one_time": "Plătit o singură dată. Cumpărătorul îl păstrează definitiv.",
-            "recurring": "Plătit lunar. Accesul se încheie când cumpărătorul anulează."
-        },
-        "modelHelp": "{helper} Cumpărătorii au totuși nevoie de un plan Rerun activ pentru a instala un șablon.",
-        "priceLabel": "Preț (USD)",
-        "priceHelp": "Minimum {min}. O modificare ulterioară se aplică doar cumpărătorilor noi.",
-        "payoutsTitle": "Plățile nu sunt activate",
-        "payoutsBody": "Puteți salva acest preț acum, dar un șablon cu plată nu poate fi trimis spre verificare până când plățile Stripe nu sunt activate.",
-        "setUpPayouts": "Configurați plățile",
-        "payout": {
-            "yourPrice": "Prețul dumneavoastră{recurring, select, true { pe lună} other {}}",
-            "fee": "Comision Rerun ({fee})",
-            "earn": "Câștigați{recurring, select, true { pe lună} other {}}",
-            "vat": "TVA-ul se adaugă la prețul dumneavoastră la plată și este achitat de cumpărător, deci nu iese niciodată din partea dumneavoastră. Câștigați la fel, oriunde s-ar afla cumpărătorul."
-        }
-    },
-    "payouts": {
-        "expired": "Linkul de configurare a expirat, redeschidem Stripe.",
-        "title": "Plăți",
-        "subtitle": "Unde ajung banii din șabloanele dumneavoastră cu plată.",
-        "yourPrice": "Prețul dumneavoastră",
-        "yourPriceValue": "Îl stabiliți pentru fiecare șablon, fără TVA",
-        "commission": "Comision Rerun",
-        "schedule": "Calendarul plăților",
-        "scheduleValue": "Standard Stripe",
-        "planNote": "Cumpărătorii au totuși nevoie de un plan Rerun activ pentru a instala un șablon, deci o achiziție deblochează doar șablonul.",
-        "states": {
-            "not_started": {
-                "headline": "Fiți plătit pentru șabloanele dumneavoastră",
-                "body": "Rerun reține {fee} din fiecare vânzare. Restul ajunge în contul dumneavoastră bancar prin Stripe.",
-                "cta": "Configurați plățile"
-            },
-            "incomplete": {
-                "headline": "Finalizați configurarea Stripe",
-                "body": "Stripe mai are nevoie de câteva detalii înainte de a vă putea plăti.",
-                "cta": "Finalizați configurarea"
-            },
-            "pending_verification": {
-                "headline": "Stripe vă verifică datele",
-                "body": "De obicei durează câteva minute. Între timp puteți continua să lucrați la șabloane.",
-                "cta": "Verificați starea"
-            },
-            "restricted": {
-                "headline": "Plățile sunt suspendate",
-                "body": "Stripe a restricționat acest cont. Șabloanele publicate rămân online, dar nimeni nu le poate cumpăra până la rezolvarea problemei.",
-                "cta": "Rezolvați în Stripe"
-            },
-            "ready": {
-                "headline": "Sunteți pregătit pentru plăți",
-                "body": "Stabiliți un preț pentru un șablon și acesta intră la vânzare după ce îl verificăm. Rerun reține {fee} din fiecare vânzare.",
-                "cta": "Deschideți panoul Stripe"
-            }
-        },
-        "stripeReported": "Stripe a raportat: {reason}",
-        "terms": "Continuând, acceptați <link>Condițiile pentru creatorii din marketplace</link>, inclusiv modul de soluționare a rambursărilor și a contestațiilor de plată.",
-        "sidebar": {
-            "payouts": "Plăți",
-            "revenue": "Venituri"
-        },
-        "stateLabels": {
-            "not_started": "Neconfigurat",
-            "incomplete": "Acțiune necesară",
-            "pending_verification": "În verificare",
-            "restricted": "Restricționat",
-            "ready": "Pregătit"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "Un site web al firmei",
-                "mcc": "Domeniul dumneavoastră de activitate"
-            },
-            "external_account": "Un cont bancar",
-            "individual": {
-                "verification": {
-                    "document": "Un act de identitate",
-                    "additional_document": "O dovadă a adresei"
-                },
-                "id_number": "CNP-ul dumneavoastră",
-                "address": {
-                    "line1": "Adresa dumneavoastră"
-                },
-                "dob": {
-                    "day": "Data nașterii"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Acceptarea condițiilor Stripe"
-            }
-        },
-        "saleKinds": {
-            "one_time": "Unică",
-            "recurring": "Lunar",
-            "refund": "Rambursare"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30 de zile",
-            "12m": "12 luni",
-            "all": "Tot timpul"
-        },
-        "noAccountTitle": "Niciun cont de plăți încă",
-        "noAccountDescription": "Configurați plățile pentru a începe să vindeți șabloanele.",
-        "setUpPayouts": "Configurați plățile",
-        "title": "Venituri",
-        "openDashboard": "Deschideți panoul Stripe",
-        "youEarned": "Ați câștigat",
-        "noSales": "Nicio vânzare în această perioadă.",
-        "recentSales": "Vânzări recente",
-        "date": "Dată",
-        "template": "Șablon",
-        "type": "Tip",
-        "sales": "Vânzări",
-        "gross": "Brut",
-        "fee": "Comision Rerun",
-        "pending": "Plată în așteptare",
-        "available": "Disponibil acum",
-        "subscriptions": "{count, plural, one {# abonament activ} few {# abonamente active} other {# de abonamente active}}",
-        "perMonth": "{amount}/lună"
-    },
     "categories": {
         "agencies": "Agenții",
         "ecommerce": "E-commerce",
@@ -512,26 +298,12 @@
         "place": "{count, plural, one {Plasați # coworker} few {Plasați # coworkeri} other {Plasați # de coworkeri}}",
         "placeCaption": "{count, plural, one {Trageți-l pe panou, gata de lucru.} few {Trageți-i pe panou, gata de lucru.} other {Trageți-i pe panou, gata de lucru.}}",
         "trialInstall": "Începeți perioada de probă și instalați",
-        "trialThenSubscribe": "Perioadă de probă, apoi abonament {price}/lună",
-        "trialThenPay": "Perioadă de probă, apoi plătiți {price}",
         "planInstall": "Abonați-vă la {plan}/lună și instalați",
-        "planThenSubscribe": "Abonament {plan}/lună, apoi abonament {price}/lună",
-        "planThenPay": "Abonament {plan}/lună, apoi plătiți {price}",
-        "subscribe": "Abonați-vă cu {price}/lună",
-        "pay": "Plătiți {price}",
-        "payCaption": "Acest șablon, facturat separat.",
         "useTemplate": "Folosiți acest șablon",
         "nothingCaptured": "Niciun coworker nu a fost capturat încă în acest șablon.",
         "open": "Deschideți {name}",
         "alreadyOnBoard": "Deja pe panoul dumneavoastră.",
-        "installAgain": "Instalați din nou",
-        "sandboxCannotBuy": "Treceți într-un spațiu de lucru pentru a cumpăra șabloane.",
-        "trialBilledSeparately": "{terms} Acest șablon este facturat separat.",
-        "trialUsedBilledSeparately": "Ați folosit deja perioada de probă gratuită. Facturat astăzi; acest șablon este facturat separat.",
-        "resubscribe": "Reabonați-vă cu {price}/lună",
-        "lapsed": "Abonamentul s-a încheiat. Coworkerii instalați de acest șablon sunt dezactivați.",
-        "billedTo": "Facturat către {workspace}. Planul {brand} este deja activ.",
-        "yours": "Șablonul dumneavoastră, fără cost."
+        "installAgain": "Instalați din nou"
     },
     "boardAlt": "Panoul de coworkeri {title}"
 }

@@ -1,15 +1,17 @@
 import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { brandText } from '@/lib/brand/text'
+import { brandStrings } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { workspaceEdition } from '@/lib/services/editions'
 import { asNumber, mcpArg, parseArgs, requireConfirmation } from '@/lib/mcp/args'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount } from '@/supabase/supabase-helpers'
 
 import { resolveAgentTarget } from '../chat.service'
 import { declareService } from '../agent-setup.service'
-import { allocateServiceInstance, listCatalogServices, listInstalledServices, loadManifest, searchCatalogServices, toAuthMethodSummaries, uninstallService } from '../services.service'
+import { hiddenSlugsOf, onlyServedInWorkspace } from '../service-editions.service'
+import { allocateServiceInstance, listCatalogServices, listInstalledServices, loadWorkspaceManifest, searchCatalogServices, toAuthMethodSummaries, uninstallService } from '../services.service'
 import { agentIdArgs, connectorView, type AccountToolHandler } from './context'
 
 const searchArgs = z.object({ query: mcpArg.string(), category: mcpArg.string() })
@@ -24,17 +26,18 @@ const detachArgs = z.object({ agentId: mcpArg.required('agentId'), key: mcpArg.s
 export const connectorTools: Record<string, AccountToolHandler> = {
     search_connectors: async ({ workspaceId, args }) => {
         const { query, category } = parseArgs(searchArgs, args)
-        const results = await searchCatalogServices(query, category)
+        const results = await onlyServedInWorkspace(await searchCatalogServices(query, category, await workspaceEdition(workspaceId)), workspaceId)
         const brand = await workspaceBrand(workspaceId)
-        return { connectors: results.map(({ slug, name, category, summary, setup, setupReason }) => ({ slug, name, category, summary, setup, setupReason: brandText(setupReason, brand) })) }
+        return { connectors: brandStrings(results.map(({ slug, name, category, summary, setup, setupReason }) => ({ slug, name, category, summary, setup, setupReason })), brand) }
     },
 
-    list_connectors: async ({ args }) => {
+    list_connectors: async ({ workspaceId, args }) => {
         const { limit, offset, category } = parseArgs(catalogPageArgs, args)
         const supabase = createServiceRoleClient()
+        const [except, edition] = await Promise.all([hiddenSlugsOf(workspaceId), workspaceEdition(workspaceId)])
         const [results, { data: total }] = await Promise.all([
-            listCatalogServices({ category, limit, offset }),
-            selectCount(supabase, 'services', category ? { enabled: true, category } : { enabled: true }),
+            listCatalogServices({ category, limit, offset, except, edition }),
+            selectCount(supabase, 'services', { enabled: true, category: category || undefined, slug: { notIn: except } }),
         ])
 
         return {
@@ -52,7 +55,7 @@ export const connectorTools: Record<string, AccountToolHandler> = {
 
     attach_connector: async ({ actor, workspaceId, args }) => {
         const { agentId, slug, newInstance } = parseArgs(attachArgs, args)
-        const [, manifest] = await Promise.all([resolveAgentTarget(agentId, 'manage', actor), loadManifest(slug)])
+        const [, manifest] = await Promise.all([resolveAgentTarget(agentId, 'manage', actor), loadWorkspaceManifest(slug, workspaceId)])
         if (!manifest || manifest.slug !== slug) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
 
         const instance = (newInstance === true && (await allocateServiceInstance(agentId, manifest, actor))) || undefined

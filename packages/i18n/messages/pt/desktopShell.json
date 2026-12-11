@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "O Rerun {version} está pronto",
+        "ready": "O {brand} {version} está pronto",
         "description": "Reinicie o app para usar a nova versão.",
         "restart": "Reiniciar"
     },
@@ -34,18 +34,18 @@
             "expired": "Este código expirou. Comece de novo.",
             "invalid": "Este código não é válido. Comece de novo.",
             "state-mismatch": "Este login foi iniciado em outra janela. Comece de novo.",
-            "network": "Não foi possível acessar o Rerun. Verifique sua conexão.",
+            "network": "Não foi possível acessar o {brand}. Verifique sua conexão.",
             "cancelled": "O login foi cancelado."
         }
     },
     "settings": {
         "openAtLogin": "Abrir ao iniciar sessão",
-        "openAtLoginMac": "O Rerun inicia com o seu Mac, na barra de menus.",
-        "openAtLoginOther": "O Rerun inicia com o seu computador, na área de notificação.",
+        "openAtLoginMac": "O {app} inicia com o seu Mac, na barra de menus.",
+        "openAtLoginOther": "O {app} inicia com o seu computador, na área de notificação.",
         "closeToTray": "Continuar rodando ao fechar",
-        "closeToTrayHint": "Fechar a janela deixa o Rerun na área de notificação, e as notificações continuam chegando.",
+        "closeToTrayHint": "Fechar a janela deixa o {app} na área de notificação, e as notificações continuam chegando.",
         "updates": "Atualizações",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Buscando atualizações…",
         "downloading": "Baixando a atualização… {percent}%",
         "updateFailed": "Não foi possível buscar atualizações.",
@@ -65,7 +65,7 @@
             "needsModifier": "Adicione uma tecla modificadora, como {key}",
             "reserved": "{keys} é usado por {owner, select, spotlight {Spotlight} finder {a busca do Finder} inputSources {as fontes de entrada} appSwitcher {o alternador de apps} screenshot {as capturas de tela} windowMenu {o menu da janela} system {o sistema} other {todos os apps}}",
             "taken": "{keys} é usado por outro app",
-            "permission": "Permita o Rerun em Ajustes do Sistema, Privacidade e Segurança, Acessibilidade, e toque {key} duas vezes de novo"
+            "permission": "Permita o {app} em Ajustes do Sistema, Privacidade e Segurança, Acessibilidade, e toque {key} duas vezes de novo"
         },
         "quickAskVoice": "Pergunta rápida por voz",
         "quickAskVoiceOn": "Fale com o seu Chief of Staff a partir de qualquer app.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "Seus coworkers na borda da tela, acima de todos os apps.",
         "links": "Abrir links",
         "linksHint": "Onde abre um link de um chat. Entrar num app sempre usa seu navegador.",
-        "linksInApp": "No Rerun",
+        "linksInApp": "No {brand}",
         "linksInBrowser": "No seu navegador"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Enviado para o seu Chief of Staff",
         "nothingHeard": "Nada foi ouvido. Segure Espaço e fale.",
         "transcriptionFailed": "Não foi possível transformar em texto. Tente de novo ou digite.",
-        "micDeniedTitle": "O Rerun não consegue ouvir você",
-        "micDeniedBody": "Permita o microfone para o Rerun nas configurações do sistema.",
+        "micDeniedTitle": "O {app} não consegue ouvir você",
+        "micDeniedBody": "Permita o microfone para o {app} nas configurações do sistema.",
         "openSettings": "Abrir configurações",
         "typeInstead": "Digitar",
         "toggleHint": "Enter para enviar, Esc para cancelar",
-        "cancel": "Cancelar"
+        "cancel": "Cancelar",
+        "unavailable": "A pergunta rápida não está disponível neste workspace."
     },
     "server": {
         "otherServer": "Usar outro servidor Rerun"
@@ -117,7 +118,7 @@
         "allNotifications": "Todas as notificações",
         "allCoworkers": "Todos os coworkers",
         "nothingWaiting": "Nada esperando por você.",
-        "openInRerun": "Abrir no Rerun",
+        "openInRerun": "Abrir no {brand}",
         "replyTo": "Responder a {name}",
         "send": "Enviar",
         "markRead": "Marcar como lido",

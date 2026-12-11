@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "Ücretsiz",
-        "monthly": "{amount}/ay",
-        "useForFree": "Ücretsiz kullanın",
-        "hire": "{count, plural, one {Bu coworker'ı işe alın · {price}} other {Bu # coworker'ı işe alın · {price}}}",
-        "hireCard": "İşe alın · {price}"
+        "useForFree": "Ücretsiz kullanın"
     },
     "categories": {
         "agencies": "Ajanslar",

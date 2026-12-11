@@ -7,7 +7,7 @@ import { useWorkspaceManager, type WorkspaceManager } from '@/components/brand/u
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { formatKeptUntil } from '@/components/layout/WorkspacePausedBanner'
+import { formatKeptUntil } from '@/components/machine/MachineTransitionOverlay'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useEntitlements } from '@/hooks/useEntitlements'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
@@ -24,8 +24,7 @@ import { toast } from 'sonner'
 // What a switched-off agent shows instead of its tabs. Settings stays reachable behind it: that is
 // where a coworker is switched off by hand, renamed or deleted.
 export function AgentLockedOverlay({ agent }: { agent: IsoAgent }) {
-    const { access, keptUntil, paymentFailed, sandboxArchived, manager } = useWorkspaceAccess()
-    if (sandboxArchived) return <SandboxArchivedOverlay name={agent.name} keptUntil={keptUntil} />
+    const { access, keptUntil, paymentFailed, manager } = useWorkspaceAccess()
     if (access === 'paused' && manager) return <ManagedPausedOverlay name={agent.name} manager={manager} />
     if (access === 'paused') return <WorkspacePausedOverlay name={agent.name} keptUntil={keptUntil} paymentFailed={paymentFailed} />
     if (access === 'restoring') return <WorkspaceRestoringOverlay name={agent.name} />
@@ -65,23 +64,6 @@ export function ManagedPausedOverlay({ name, manager }: { name: string; manager:
                 </p>
             </div>
             <ContactManagerButton manager={manager} variant="outline" />
-        </div>
-    )
-}
-
-// No button here: the request lives on the board's banner, where its answer is shown too.
-function SandboxArchivedOverlay({ name, keptUntil }: { name: string; keptUntil: Date | null }) {
-    const t = useTranslations('agent.agentLockedOverlay')
-    const locale = useLocale()
-    return (
-        <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">
-            <Icon size="lg" icon={LockIcon} className="text-muted-foreground" />
-            <div className="space-y-1.5">
-                <p className="text-sm font-medium">{t('sandboxArchived.title', { name })}</p>
-                <p className="text-sm text-muted-foreground">
-                    {keptUntil ? t('savedUntil', { date: formatKeptUntil(keptUntil, locale) }) : t('saved')} {t('sandboxArchived.requestReactivation', { name })}
-                </p>
-            </div>
         </div>
     )
 }

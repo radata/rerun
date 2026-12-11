@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "会話",
-        "close": "閉じる",
-        "empty": "スレッドはまだありません。",
         "moreForGeneral": "全般のその他の操作",
         "clear": "会話をクリア",
         "clearEmpty": "クリアする内容はまだありません",
@@ -139,7 +137,6 @@
         "tools": "機能",
         "monitoring": "モニタリング",
         "logs": "ログ",
-        "setup": "インストール",
         "settings": "設定"
     },
     "teamPulse": {

@@ -3,7 +3,6 @@
     "contactShort": "聯絡",
     "pay": "付款",
     "removeAsk": "請 {manager} 移除成員",
-    "templateUnavailable": "此工作區無法使用",
     "paused": {
         "title": "此工作區已暫停。",
         "body": "請聯絡 {manager} 以恢復使用。",

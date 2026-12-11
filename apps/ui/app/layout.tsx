@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 import { brandIcons } from "@/lib/brand/icons";
 import { getBrand } from "@/lib/brand/server";
+import { getPageBrand } from "@/lib/brand/page";
 import { BrandProvider } from "@/components/brand/BrandProvider";
 import { BrandStyle } from "@/components/brand/BrandStyle";
 import { ThemeSheet } from "@/components/brand/ThemeSheet";
@@ -51,9 +52,10 @@ const geistMono = Geist_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [t, brand] = await Promise.all([getTranslations("layout.site"), getBrand()]);
+  const [t, brand] = await Promise.all([getTranslations("layout.site"), getPageBrand()]);
   const titleTemplate = `%s | ${brand.name}`;
-  const title = t("title");
+  // Rerun's tagline is its own: an organization's pages are titled with its name alone.
+  const title = isWhiteLabel(brand) ? brand.name : t("title");
   // The offer of Rerun: an organization's address says nothing of a trial it does not give.
   const description = isWhiteLabel(brand) ? undefined : t("description", { trialDays: TRIAL_DAYS });
   const ogImages = isWhiteLabel(brand) ? [] : [{ url: site.ogImage, ...site.ogImageSize, alt: title }];
@@ -110,13 +112,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [locale, messages, desktopShell, brand] = await Promise.all([getLocale(), getMessages(), requestDesktopShell(), getBrand()]);
+  const [locale, messages, desktopShell, brand, pageBrand] = await Promise.all([getLocale(), getMessages(), requestDesktopShell(), getBrand(), getPageBrand()]);
   return (
     <html
       lang={locale}
       dir={localeDirection(locale)}
       suppressHydrationWarning
-      {...(isWhiteLabel(brand) ? { [WHITE_LABEL_ATTRIBUTE]: '' } : {})}
+      {...(isWhiteLabel(pageBrand) ? { [WHITE_LABEL_ATTRIBUTE]: '' } : {})}
       {...(desktopShell ? { [DESKTOP_SHELL_ATTRIBUTE]: desktopShell.platform } : {})}
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, notoArabic.variable, notoHebrew.variable)}
     >
@@ -146,12 +148,12 @@ export default async function RootLayout({
                     <Toaster />
                     <AppChrome>
                       <CookieConsent />
-                      {!isWhiteLabel(brand) && <AffiliateTracking />}
+                      {!isWhiteLabel(pageBrand) && <AffiliateTracking />}
                       <DeployUpdateWatcher />
-                      <DesktopShellBridge />
+                      <DesktopShellBridge brandName={isWhiteLabel(pageBrand) ? pageBrand.name : null} />
                       <DesktopBrowserHost />
                       <PageAttentionWatcher />
-                      {!isWhiteLabel(brand) && <OpenInDesktopPrompt />}
+                      {!isWhiteLabel(pageBrand) && <OpenInDesktopPrompt />}
                       <RegisterSW />
                     </AppChrome>
                   </TooltipProvider>

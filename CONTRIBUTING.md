@@ -5,7 +5,7 @@ pull request gets in.
 
 ## Run it from source
 
-You need Node 22, pnpm 8 (`corepack enable`), Docker (for the local Supabase) and an OpenRouter key.
+You need Node 22, pnpm 8 (`corepack enable`), Docker (for the local Supabase) and an OpenRouter key. Not the standalone pnpm, which embeds Node 18: it skips the native bindings and `pnpm install` stops to say so.
 Work from `dev`, the branch a plain `git clone` lands on.
 
 ```bash
@@ -86,8 +86,8 @@ Only the outdated check needs the network, and a tool that fails only fails its 
 change it), committed or not, `cloud/` included. It keeps only what the change brought in (a file it takes or
 keeps over 600 lines, a name it declares that already exists elsewhere, a copy it writes, an export it leaves
 without a reader, a lint break on a line it wrote, a frozen entry it fixed) and writes
-`.context/hygiene-diff.md` (`--out` to change it). The Feature and Bug flows of `.konductor/flows/` run it before
-their review, through the team's `tidy-diff` skill.
+`.context/hygiene-diff.md` (`--out` to change it). The team's Feature and Bug flows run it before
+their review, through its `tidy-diff` skill.
 
 In `apps/ui`, ESLint warns on a file over 600 lines and fails on one over 1000. The files already longer
 are listed in `FROZEN_LONG_FILES` of `apps/ui/eslint.config.mjs`, each held at its current size: lower the

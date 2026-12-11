@@ -168,7 +168,36 @@
             "confirm": "다시 시작"
         },
         "restarting": "머신을 다시 시작하는 중이에요",
-        "summary": "{state}, 디스크 {percent}%"
+        "summary": "{state}, 디스크 {percent}%",
+        "size": {
+            "title": "머신 크기",
+            "description": "{name} 실행 환경: 메모리, 프로세서, 디스크.",
+            "rows": {
+                "organization": "조직이 내는 금액",
+                "machine": "머신"
+            },
+            "cost": {
+                "more": "오늘부터 매달 {amount} 늘어요",
+                "less": "다음 청구서부터 매달 {amount} 줄어요"
+            },
+            "grows": "1분 안에 한 번 재시작돼요",
+            "shrinks": "새 머신으로 옮겨지며 몇 분간 오프라인이 돼요",
+            "keeps": "파일, 동료, 채팅은 그대로 유지돼요.",
+            "move": "{size} 머신으로 변경",
+            "tooFull": "{used}GB가 저장돼 있어 {disk}GB로는 부족해요.",
+            "resizing": "크기 변경 중, 몇 분 뒤 준비돼요",
+            "changeSize": "크기 변경"
+        },
+        "perf": {
+            "title": "머신",
+            "now": "현재",
+            "day": "최근 24시간",
+            "overloaded": "최근 24시간 중 {duration} 과부하{count, plural, =0 {} other { · 작업 #개 실패}}",
+            "calm": "최근 24시간 동안 과부하 없음",
+            "notRunning": "머신이 실행되면 수치가 표시돼요",
+            "ago": "24시간 전",
+            "nowTick": "지금"
+        }
     },
     "danger": {
         "archive": "보관",
@@ -335,13 +364,6 @@
             "name": "이미지 이름",
             "namePlaceholder": "이름",
             "remove": "{name} 제거",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "운영하는 모든 워크스페이스에 표시돼요.",
-            "chiefOfStaffInitials": "이미지가 없으면 이니셜이 표시돼요.",
-            "upload": "업로드",
-            "replace": "바꾸기",
-            "useInitials": "이니셜 사용",
             "problems": {
                 "type": "PNG, JPEG, WebP 이미지가 아니에요: {name}",
                 "tooLarge": "{max}MB를 넘어요: {name}"
@@ -401,6 +423,22 @@
             "records": "도메인을 구입한 곳에서 이 레코드를 추가하세요",
             "seen": "여기를 가리키는 것을 확인",
             "https": "HTTPS로 열림"
+        },
+        "pages": {
+            "title": "게시된 페이지",
+            "add": "내 도메인 사용",
+            "address": "your-page.{hostname}",
+            "shared": "공유 도메인",
+            "own": "내 도메인",
+            "removeDescription": "페이지가 다시 공유 도메인으로 돌아가요. 내 도메인의 링크는 더 이상 작동하지 않아요.",
+            "dialog": {
+                "title": "내 도메인으로 페이지 게시",
+                "description": "고객이 게시하는 모든 페이지가 이 도메인 아래에 자기만의 주소를 가져요.",
+                "domain": "도메인",
+                "invalid": "pages.acme.com 같은 pages.로 시작하는 도메인을 입력하세요",
+                "apex": "pages.{hostname} 같은 하위 도메인을 사용하세요",
+                "submit": "도메인 추가"
+            }
         },
         "email": {
             "title": "이메일",
@@ -567,7 +605,6 @@
         "admin": "관리자",
         "search": "검색",
         "inbox": "받은편지함",
-        "chief": "Chief of Staff",
         "credits": "크레딧",
         "creditsLeft": "{amount} 남음",
         "tier": "균형",
@@ -581,7 +618,6 @@
         "optionSmall": "소규모 팀 38곳",
         "optionHiring": "채용 중인 7곳",
         "lines": {
-            "chief": "아침 점검 완료.",
             "nova": "초안이 준비됐어요. 900단어, 세 섹션이에요.",
             "ledger": "10월 청구서",
             "pulse": "리옹 잠재 고객 승인",
@@ -731,6 +767,8 @@
         "monthly": "월 {amount}",
         "perWorkspace": "워크스페이스당 {amount}, 세금 별도",
         "perWorkspaceAndApps": "워크스페이스당 {workspace}, Pro 앱 {apps}, 세금 별도",
+        "perWorkspaceAndMachines": "워크스페이스당 {workspace}, 더 큰 머신 {machines}, 세금 별도",
+        "perWorkspaceAppsAndMachines": "워크스페이스당 {workspace}, Pro 앱 {apps}, 더 큰 머신 {machines}, 세금 별도",
         "renews": "{date} 갱신",
         "pastDue": "마지막 결제에 실패했어요",
         "endsOn": "{date} 종료",
@@ -1196,11 +1234,17 @@
         "discard": "버리기",
         "fewer": "{app} 계정 1개 줄이기",
         "more": "{app} 계정 1개 늘리기",
+        "fewerCoworker": "{app} 동료 1명 줄이기",
+        "moreCoworker": "{app} 동료 1명 늘리기",
         "workspace": {
             "connected": "{slots, plural, other {계정 #개}} 중 {accounts}개 연결됨",
             "none": "아직 연결된 계정이 없습니다",
-            "hint": "계정당 월 {price}이며 화이트 라벨 청구서에 추가됩니다. 고객은 이 수만큼의 계정을 귀사 브랜드로 연결할 수 있습니다.",
-            "hintManual": "계정당 월 {price}이며 계약 청구서에 추가됩니다. 고객은 이 수만큼의 계정을 귀사 브랜드로 연결할 수 있습니다."
+            "coworkers": "Slack에 {slots, plural, other {동료 #명}} 중 {coworkers}명",
+            "noCoworker": "Slack에 아직 동료가 없습니다",
+            "price": "계정당 월 {price}",
+            "pricePerCoworker": "동료당 월 {price}",
+            "hint": "매월 화이트 라벨 청구서에 추가됩니다. 고객은 귀사가 제공한 수만큼 귀사 브랜드로 사용할 수 있습니다.",
+            "hintManual": "매월 계약 청구서에 추가됩니다. 고객은 귀사가 제공한 수만큼 귀사 브랜드로 사용할 수 있습니다."
         }
     }
 }

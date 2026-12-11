@@ -3,7 +3,7 @@ title: "Usage"
 description: "Tokens, models and spend of every coworker of the workspace, run by run, with who started each run."
 ---
 
-**Usage** shows what every coworker of the workspace used, as it runs: for each run, its coworker, who started it, its model, its input and output tokens and its cost. Open the workspace pill, then **Settings**, then **Usage**.
+**Usage** shows what every coworker of the workspace used, as it runs: for each run, its coworker, who started it, its model, its input tokens and the part served from the provider's prompt cache, its output tokens and its cost. Open the workspace pill, then **Settings**, then **Usage**.
 
 Every member opens it. A member sees the runs of the coworkers of the Boxes they reach, and of the Chief of Staff.
 
@@ -16,14 +16,14 @@ The bar at the top picks what the numbers count:
 
 The filters in effect show as chips under the bar, each with its own way out, and **Clear all** removes them. A click on a row of a ranking adds it as a filter.
 
-**Export CSV** downloads the runs the filters keep, one line each: when it started, its status, coworker, who started it, model, provider, input and output tokens, and cost in dollars.
+**Export CSV** downloads the runs the filters keep, one line each: when it started, its status, coworker, who started it, model, provider, input and output tokens, cost in dollars, then the input tokens read from the prompt cache (`cached_input_tokens`) and those written into it (`cache_write_tokens`).
 
 ## What it shows
 
-- **Runs**, compared with the period of the same length just before, then the **input** and **output** tokens, and the runs **Not priced** and **Not recorded** (see below).
+- **Runs**, compared with the period of the same length just before, then the **input** and **output** tokens, with the input tokens read from the prompt cache under them, and the runs **Not priced** and **Not recorded** (see below).
 - **The chart**, in **Spend** or **Tokens**, by hour, day or week (picked from the length of the period, or by hand). Its headers give the total and its change against the previous period, the average, and the busiest bar. Hover a bar to read it, with the same slot of the previous period and the coworker, person or model that weighs most in it.
 - **Three rankings**: by coworker, by who started the run, and by model.
-- **Every run**, newest first, searchable, sorted by when, input, output or cost. A run still going shows **Running**.
+- **Every run**, newest first, searchable, sorted by when, input, cached, output or cost. **Cached** is the part of the input the provider read from its prompt cache. A run still going shows **Running**.
 
 The dialog refreshes every 15 seconds while it is open.
 
@@ -39,7 +39,7 @@ The dialog refreshes every 15 seconds while it is open.
 
 ## No price
 
-A run on a model Rerun does not price shows **No price** instead of a cost: a Claude, ChatGPT or SuperGrok subscription, your own API key, or a custom endpoint. Its provider bills it. Its tokens are counted, its cost is left out of every total, and it is never shown as \$0.
+A run on a model Rerun does not price shows **No price** instead of a cost: a Claude, ChatGPT or SuperGrok subscription, your own API key, or a custom endpoint. Its provider bills it. Its tokens are counted, its cost is left out of every total, and it is never shown as \$0. The **Cached** column and the CSV tell how much of its input the provider read from its prompt cache, which it usually bills at a fraction of the price: Azure OpenAI and OpenAI cache a long prompt on their own.
 
 The cost of a run is the cost of its model. The [paid apps](/billing#paid-apps) are a monthly slot, not a cost per run: they are not in Usage.
 

@@ -53,6 +53,9 @@
     },
     "file": {
         "open": "Mở {name}",
+        "play": "Phát {name}",
+        "pause": "Tạm dừng {name}",
+        "seek": "Tua trong {name}",
         "title": "{count, plural, =0 {Tệp} other {# tệp}}",
         "size": {
             "b": "{value} B",

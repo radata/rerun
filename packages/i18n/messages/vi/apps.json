@@ -247,7 +247,10 @@
         "slots": "do {organization} cấp",
         "given": "Do {organization} cấp",
         "full": "Tất cả tài khoản đang được dùng",
+        "fullCoworkers": "Mọi chỗ Slack đều đã được dùng",
         "askMore": "Nhờ {organization} thêm một tài khoản",
-        "disconnectDescription": "Các coworker của tài khoản này mất công cụ {provider} ngay lập tức. Chỗ của nó được để trống cho tài khoản khác."
+        "askMoreCoworker": "Nhờ {organization} thêm một chỗ Slack",
+        "disconnectDescription": "Các coworker của tài khoản này mất công cụ {provider} ngay lập tức. Chỗ của nó được để trống cho tài khoản khác.",
+        "disconnectDescriptionCoworker": "Coworker rời Slack của bạn ngay lập tức. Chỗ của nó vẫn trống cho một coworker khác."
     }
 }

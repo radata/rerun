@@ -86,6 +86,7 @@ describe('tool_call', () => {
         groups,
         name => name === 'fs_read',
         name => name === 'linear_list_issues',
+        name => (name === 'shell_exec' ? 'shell' : null),
     )[TOOL_CALL_TOOL]
     const call = (asked: string) => callTool.execute!({ tool: asked }, { toolCallId: 'c', messages: [] }) as Promise<{ error: string }>
 
@@ -107,6 +108,13 @@ describe('tool_call', () => {
         const { error } = await call('trigger_explode')
         expect(error).toContain('None of your tools is named "trigger_explode". Nothing was run.')
         expect(error).toContain(TOOL_SEARCH_TOOL)
+    })
+
+    it('says a tool of a family a person switched off is switched off, and where to turn it back on', async () => {
+        const { error } = await call('shell_exec')
+        expect(error).toContain('"shell_exec" belongs to shell, a capability a person switched off for you. Nothing was run.')
+        expect(error).toContain('switch it back on in your Capabilities')
+        expect(error).not.toContain('None of your tools')
     })
 })
 
@@ -134,7 +142,11 @@ describe('tool_call on the bridge of a CLI', () => {
             },
         }),
     }
-    const bridged = bridgedToolCallTool(name => held[name as keyof typeof held], name => name === 'fs_read')[TOOL_CALL_TOOL]
+    const bridged = bridgedToolCallTool(
+        name => held[name as keyof typeof held],
+        name => name === 'fs_read',
+        name => (name === 'shell_exec' ? 'shell' : null),
+    )[TOOL_CALL_TOOL]
     const call = (input: { tool: string; arguments?: Record<string, unknown> }) => bridged.execute!(input, { toolCallId: 'c', messages: [] }) as Promise<Record<string, unknown>>
 
     it('runs the tool it names with its arguments, under the name a CLI gives it too', async () => {
@@ -162,6 +174,10 @@ describe('tool_call on the bridge of a CLI', () => {
     it('tells a name that is no tool from a tool of the list', async () => {
         expect((await call({ tool: 'trigger_explode' })).error).toContain('None of your tools is named "trigger_explode"')
         expect((await call({ tool: 'mcp__rerun__fs_read' })).error).toContain('is in your tool list: call it directly')
+    })
+
+    it('says a tool of a switched-off family is switched off, under the name a CLI gives it too', async () => {
+        expect((await call({ tool: 'mcp__rerun__shell_exec' })).error).toContain('"mcp__rerun__shell_exec" belongs to shell, a capability a person switched off for you')
     })
 })
 

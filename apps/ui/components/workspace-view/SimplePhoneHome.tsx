@@ -9,6 +9,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useCoworkerMenu, type CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { BoardCornerActions } from '@/components/layout/BoardCornerActions'
 import { HelpButton } from '@/components/layout/HelpButton'
+import { MachineTransitionOverlay } from '@/components/machine/MachineTransitionOverlay'
+import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -17,6 +19,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
+import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { IsoAgent } from '@/lib/board/types'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
@@ -28,7 +31,6 @@ import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore, type CoworkerPreview } from '@/stores/coworker-previews.store'
-import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 type Listed = { agent: IsoAgent; id: string; spaceId: string; latest: CoworkerPreview | null }
@@ -48,9 +50,10 @@ export function SimplePhoneHome() {
     const spaces = useBoardStore(s => s.spaces)
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
     const previews = useCoworkerPreviewsStore(s => s.byAgent)
-    const unseenRuns = useUnseenRunsStore(s => s.runs)
+    const unseenRuns = useCountedUnseenRuns()
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
     const covered = useBoardCoverStore(s => s.covers > 0)
+    const machine = useMachineAway()
     const { needsMachineReason } = useWorkspaceAccess()
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const [pins, setPins] = useState<string[]>([])
@@ -82,7 +85,13 @@ export function SimplePhoneHome() {
         if (workspaceId) saveGrouping(workspaceId, next)
     }
 
-    const open = (agentId: string) => useBoardStore.getState().openAgentChat(agentId)
+    // With a number, the newest conversation it counts, as the list beside the chat does.
+    const open = (agentId: string) => {
+        const board = useBoardStore.getState()
+        board.openAgentChat(agentId)
+        const newest = unseenRuns.find(run => run.agent_id === agentId)
+        if (newest) board.setPendingOpenSession({ agentId, sessionId: newest.session_id, title: newest.title, runId: null })
+    }
     // The chat and the card are the panel's here.
     const actionsFor = (agentId: string): CoworkerMenuActions => ({
         ...menu.actionsFor(agentId),
@@ -93,7 +102,7 @@ export function SimplePhoneHome() {
 
     const tile = ({ agent, latest }: Listed) => (
         <li key={agent.id}>
-            <CoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} />
+            <CoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
         </li>
     )
 
@@ -127,6 +136,7 @@ export function SimplePhoneHome() {
                 )}
             </header>
 
+            <div className="relative flex min-h-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto pb-28">
                 {pinned.length > 0 && (
                     <ul aria-label={t('phone.pinned')} className="grid grid-cols-3 px-3 pt-2 pb-4 min-[480px]:grid-cols-4">
@@ -177,6 +187,8 @@ export function SimplePhoneHome() {
                         )
                     })
                 )}
+            </div>
+            <MachineTransitionOverlay veil />
             </div>
 
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/80 to-transparent" />

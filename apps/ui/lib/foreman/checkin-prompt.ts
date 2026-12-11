@@ -5,8 +5,7 @@ import type { CheckinReason } from '@rerun/contracts'
 import { renderBoardMap } from './board-map'
 import { checklistBlock } from './checklist-block'
 import { offerDeclined } from './subscription-offer'
-import { brandOf, type ForemanState } from './phase'
-import { brandText } from '@/lib/brand/text'
+import type { ForemanState } from './phase'
 import { RERUN_PRIMER, foremanProfileBlock, identityLine, workspaceLine } from './prompt'
 
 const REASON_NOTES: Record<CheckinReason, string> = {
@@ -32,12 +31,11 @@ How you decide:
 - Otherwise do not call it: end your run in one line, which only goes to your own log.`
 
 export function foremanCheckinInstructions(state: ForemanState, reason: CheckinReason): string {
-    const brand = brandOf(state)
     const blocks = [
-        `${identityLine(state.foreman.name)}\n\n${brandText(CHECKIN_CHARTER, brand)}`,
+        `${identityLine(state.foreman.name)}\n\n${CHECKIN_CHARTER}`,
         `Why you woke up: ${REASON_NOTES[reason]}`,
-        brandText(RERUN_PRIMER, brand),
-        `${workspaceLine(state)}${state.language ? ` Its owner reads ${brand.name} in ${state.language}.` : ''}`,
+        RERUN_PRIMER,
+        `${workspaceLine(state)}${state.language ? ` Its owner reads Rerun in ${state.language}.` : ''}`,
         foremanProfileBlock(state),
         checklistBlock(state.gettingStarted, { checkin: true, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') }),
         `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: false, hiddenBoxes: state.hiddenBoxes })}`,

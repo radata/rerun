@@ -30,10 +30,6 @@
         "title": "Fils",
         "newThread": "Nouveau fil",
         "close": "Fermer",
-        "filters": {
-            "all": "Tous",
-            "needs": "Pour vous"
-        },
         "places": {
             "needsYou": "Pour vous",
             "chats": "Discussions",
@@ -51,6 +47,7 @@
         "emptyChats": "Aucune discussion pour l’instant.",
         "emptyThreads": "Aucun fil pour l’instant.",
         "running": "En cours",
+        "notOpened": "Pas encore ouvert",
         "startedBy": "Lancé par {name}",
         "moreFor": "Plus d’actions pour {title}",
         "loadOlderFailed": "Impossible de charger les fils plus anciens. Réessayer",
@@ -105,16 +102,15 @@
             "monitoring": "Suivi",
             "logs": "Journaux",
             "settings": "Général",
-            "tools": "Capacités",
-            "setup": "Installation"
+            "tools": "Capacités"
         }
     },
     "openChatsTabs": {
         "closeTab": "Fermer {title}",
         "closeTabMenu": "Fermer l’onglet",
+        "closeOtherTabs": "Fermer les autres onglets",
         "newThread": "Nouveau fil",
-        "general": "Général",
-        "moreTabs": "{count, plural, one {# fil ouvert de plus} other {# fils ouverts de plus}}"
+        "general": "Général"
     },
     "resumeChat": {
         "continue": "<verb>Continuer</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "Logs",
             "description": "Activité et logs d'exécution"
         },
-        "setup": {
-            "label": "Installation",
-            "description": "Ce que fait ce coworker la première fois qu'on l'installe"
-        },
         "settings": {
             "label": "Réglages",
             "description": "Configurer ce coworker"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "Mettez à jour votre paiement et {name} reprend exactement là où il s'est arrêté.",
             "updatePayment": "Mettre à jour le paiement",
             "subscribe": "S'abonner pour restaurer"
-        },
-        "sandboxArchived": {
-            "title": "{name} est archivé avec votre sandbox",
-            "requestReactivation": "Demandez une réactivation depuis le board et {name} reprend exactement là où il s'est arrêté."
         },
         "restoring": {
             "title": "{name} est en train de revenir",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "Ce coworker n'est pas encore configuré",
         "setUp": "Le configurer"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Impossible de joindre le moteur de ce coworker.",
-        "saveFailed": "Échec de l'enregistrement",
-        "intro": "Une copie de cet agent arrive sur le compte de quelqu'un d'autre sans identifiants et sans rien de connecté. Ces instructions sont ce qu'il exécute, seul, la première fois que cette personne l'ouvre.",
-        "saved": "Enregistré",
-        "saving": "Enregistrement...",
-        "save": "Enregistrer"
     },
     "agentPanelSettings": {
         "unreachable": "Impossible de joindre le moteur de ce coworker.",
@@ -1219,7 +1199,7 @@
             "description": "Chaque exécution de votre coworker est enregistrée ici : vous pouvez voir étape par étape ce qu'il a fait et pourquoi."
         },
         "tokens": "{total} tokens",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "{total} écrits en cache",
         "stepCount": "{count, plural, one {# étape} other {# étapes}}",
         "step": "Étape {number}",
         "noSteps": "Aucune étape enregistrée pour cette exécution.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "L'utilisateur préfère des réponses concises.",
             "kindPlaceholder": "type (ex. préférence)",
             "tagsPlaceholder": "tags, séparés,par des virgules",
-            "save": "Enregistrer le souvenir"
+            "save": "Enregistrer le souvenir",
+            "tooLong": "{count, number} / {max, number} caractères. Découpez ce texte en plusieurs souvenirs."
         },
         "empty": {
             "noMatches": "Aucun résultat",

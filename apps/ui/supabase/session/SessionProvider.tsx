@@ -47,14 +47,13 @@ type Workspace = Pick<
     | 'rerun_topup_micros'
     | 'rerun_period_anchor'
     | 'rerun_credit_paused_at'
-    | 'is_sandbox'
     | 'onboarded_at'
     | 'boxes_archived_at'
     | 'locale'
     | 'timezone'
     | 'organization_id'
 >
-type User = Pick<Database['public']['Tables']['users']['Row'], 'id' | 'created_at' | 'workspace_id' | 'email_notification_prefs' | 'account_role' | 'expert_profile_id' | 'signed_up_at' | 'locale'>
+type User = Pick<Database['public']['Tables']['users']['Row'], 'id' | 'created_at' | 'workspace_id' | 'email_notification_prefs' | 'signed_up_at' | 'locale'>
 type WorkspaceAnswers = Database['public']['Tables']['workspace_onboarding']['Row']['answers']
 export type WorkspaceRole = Database['public']['Enums']['workspace_role']
 export type BoxScope = 'all' | 'assigned'
@@ -282,7 +281,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     // The trial test is drawn from the workspace, so only a workspace still facing the offer is
     // enrolled. The person property, set once, is what splits the server-side events
     // (`trial_started`, `subscription_started`), which carry no super property.
-    const trialTestArm = workspace && !workspace.trial_ends_at && !workspace.is_sandbox && !isSubscriptionEntitled(workspace.subscription_status) ? trialArm(workspace.id) : null
+    const trialTestArm = workspace && !workspace.trial_ends_at && !isSubscriptionEntitled(workspace.subscription_status) ? trialArm(workspace.id) : null
     useEffect(() => {
         if (!trialTestArm) return
         posthog.register({ [TRIAL_CARD_PROPERTY]: trialTestArm })
@@ -437,7 +436,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     // The tab's pin stands only while the account still belongs to it: one left behind by another
     // account in this browser or a removal falls back on the stored workspace. Checked on the membership,
     // since every workspace row is readable. A workspace named in the URL comes first: it is the
-    // landing of a flow that just moved the account (an accepted invitation, a creator's sandbox).
+    // landing of a flow that just moved the account (an accepted invitation).
     async function resolveTabWorkspace(row: User): Promise<number> {
         if (hostScope) {
             const memberships = await readMemberships(row.id)

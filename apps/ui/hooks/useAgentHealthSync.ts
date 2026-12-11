@@ -1,12 +1,14 @@
 'use client'
 
 import type { AgentHealthResult } from '@/app/api/_services/gateway.service'
+import { reloadUnreadAgentContexts } from '@/hooks/useAgentContext'
 import { useLastInteraction } from '@/hooks/useLastInteraction'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { isIdle } from '@/lib/notifications/presence'
 import { translated } from '@/lib/i18n/toast-text'
 import { useBoardStore } from '@/stores/board.store'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
+import { settleMachineTransition } from '@rerun/contracts'
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 
@@ -24,6 +26,7 @@ const SPACE_GONE_STRIKES = 2
 
 export function useAgentHealthSync(workspaceId: number | undefined) {
     const offlineStrikes = useRef<Record<string, number>>({})
+    const restartStrikes = useRef(0)
     const missingSpaceStrikes = useRef<Record<string, number>>({})
     // A check longer than the interval must not start a second one on top.
     const inFlight = useRef(false)
@@ -37,7 +40,7 @@ export function useAgentHealthSync(workspaceId: number | undefined) {
             const res = await fetch('/api/agents/health', { cache: 'no-store' })
             if (!res.ok) return
             const { statuses, links, spaceIds, machine } = (await res.json()) as AgentHealthResult
-            if (machine) useMachineHealthStore.getState().setMachineHealth(machine)
+            if (machine) applyMachineHealth(machine, restartStrikes)
             const { agents, agentOnlineMap, agentEngineBusyMap, setAgentOnline, setAgentEngineBusy, setLiveLinks } = useBoardStore.getState()
 
             setLiveLinks(links)
@@ -82,6 +85,22 @@ export function useAgentHealthSync(workspaceId: number | undefined) {
     }, [sync, lastInteractionRef])
 
     useVisibleInterval(tick, POLL_INTERVAL)
+}
+
+// A first unexplained silence keeps what the board already said (nothing, or the backup that just
+// ended), and only the engine answering again says the machine is back.
+function applyMachineHealth(machine: NonNullable<AgentHealthResult['machine']>, restartStrikes: { current: number }) {
+    const store = useMachineHealthStore.getState()
+    const reading = machine.transition ?? null
+    const settled = settleMachineTransition(reading, store.transition, restartStrikes.current)
+    restartStrikes.current = settled.restartStrikes
+    const transition = settled.transition
+    const wasAway = store.transition !== null
+    store.setMachineHealth({ resources: machine.resources, saturated: machine.saturated, transition })
+    if (wasAway && !reading && !machine.saturated) {
+        store.markBack()
+        reloadUnreadAgentContexts()
+    }
 }
 
 function dropUnreachableSpaces(reachable: Set<string>, strikes: Record<string, number>) {

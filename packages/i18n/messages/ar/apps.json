@@ -247,7 +247,10 @@
         "slots": "قدّمتها {organization}",
         "given": "قدّمتها {organization}",
         "full": "كل الحسابات قيد الاستخدام",
+        "fullCoworkers": "كل خانات Slack قيد الاستخدام",
         "askMore": "اطلب من {organization} إضافة حساب",
-        "disconnectDescription": "يفقد الـ coworkers أدوات {provider} فورًا. ويبقى مكانه شاغرًا لحساب آخر."
+        "askMoreCoworker": "اطلب من {organization} خانة Slack أخرى",
+        "disconnectDescription": "يفقد الـ coworkers أدوات {provider} فورًا. ويبقى مكانه شاغرًا لحساب آخر.",
+        "disconnectDescriptionCoworker": "يغادر Slack الخاص بك فورًا. يبقى مكانه متاحًا لزميل عمل آخر."
     }
 }

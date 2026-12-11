@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "לחבר את ChatGPT",
         "connectClaude": "לחבר את Claude",
-        "creditsBody": "ניצלת את קרדיטי Rerun שלך לתקופה הזו. כבר משלם על Claude או ChatGPT? אפשר להריץ את העמיתים שלך על המינוי הזה, בלי עלות נוספת כאן.",
-        "creditsTitle": "קרדיטים של Rerun",
+        "creditsBody": "ניצלת את קרדיטי {brand} שלך לתקופה הזו. כבר משלם על Claude או ChatGPT? אפשר להריץ את העמיתים שלך על המינוי הזה, בלי עלות נוספת כאן.",
+        "creditsTitle": "קרדיטים של {brand}",
         "fallbackTitle": "משהו השתבש",
         "reconnect": "להתחבר מחדש",
         "switchModel": "להחליף מודל",
@@ -345,7 +345,7 @@
         "openInBrowser": "לפתוח בדפדפן",
         "copyLink": "להעתיק קישור",
         "backToChat": "חזרה לשיחה",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "להשיב לקטע הזה…",

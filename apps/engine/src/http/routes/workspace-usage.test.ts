@@ -20,14 +20,14 @@ const app = createServer()
 const hour = 3600_000
 const ago = (ms: number) => new Date(Date.now() - ms).toISOString()
 
-type Seed = { status?: string; startedAt: string; finishedAt?: string; triggerSource?: string; triggerSlug?: string; costMicros?: number | null; inputTokens?: number; outputTokens?: number; model?: string }
+type Seed = { status?: string; startedAt: string; finishedAt?: string; triggerSource?: string; triggerSlug?: string; costMicros?: number | null; inputTokens?: number; outputTokens?: number; cachedInputTokens?: number; cacheWriteTokens?: number; model?: string }
 
 async function seedRun(agentId: string, sessionId: string, seed: Seed): Promise<string> {
     const run = await startRun(agentId, sessionId)
     const { client } = await getSystemDb(agentId)
     await client.execute({
-        sql: 'UPDATE runs SET status = ?, started_at = ?, finished_at = ?, trigger_source = ?, trigger_slug = ?, cost_micros = ?, input_tokens = ?, output_tokens = ?, model = ? WHERE id = ?',
-        args: [seed.status ?? 'done', seed.startedAt, seed.finishedAt ?? seed.startedAt, seed.triggerSource ?? null, seed.triggerSlug ?? null, seed.costMicros ?? null, seed.inputTokens ?? 0, seed.outputTokens ?? 0, seed.model ?? null, run.id],
+        sql: 'UPDATE runs SET status = ?, started_at = ?, finished_at = ?, trigger_source = ?, trigger_slug = ?, cost_micros = ?, input_tokens = ?, output_tokens = ?, cached_input_tokens = ?, cache_write_tokens = ?, model = ? WHERE id = ?',
+        args: [seed.status ?? 'done', seed.startedAt, seed.finishedAt ?? seed.startedAt, seed.triggerSource ?? null, seed.triggerSlug ?? null, seed.costMicros ?? null, seed.inputTokens ?? 0, seed.outputTokens ?? 0, seed.cachedInputTokens ?? null, seed.cacheWriteTokens ?? null, seed.model ?? null, run.id],
     })
     return run.id
 }
@@ -39,7 +39,7 @@ async function addAgent(id: string) {
 
 async function usage(query: Record<string, string>) {
     const res = await app.request(`/usage/runs?${new URLSearchParams(query)}`)
-    return { status: res.status, body: (await res.json()) as { runs: { id: string; agentId: string; status: string; costMicros: number | null; inputTokens: number; starterKind: string | null; starterId: string | null; starterName: string | null }[]; truncated: boolean } }
+    return { status: res.status, body: (await res.json()) as { runs: { id: string; agentId: string; status: string; costMicros: number | null; inputTokens: number; cachedInputTokens?: number; cacheWriteTokens?: number; starterKind: string | null; starterId: string | null; starterName: string | null }[]; truncated: boolean } }
 }
 
 const window = () => ({ from: ago(7 * 24 * hour), to: new Date().toISOString() })
@@ -55,7 +55,7 @@ beforeAll(async () => {
     const nova = await createSession('nova')
     ids.person = await seedRun('nova', nova.id, { startedAt: ago(hour), costMicros: 30_000, inputTokens: 1200, outputTokens: 80, model: 'anthropic/claude-sonnet-4.5' })
     await setRunStarter('nova', ids.person, { kind: 'person', id: 'user-noa' })
-    ids.unpriced = await seedRun('nova', nova.id, { startedAt: ago(2 * hour), costMicros: null, inputTokens: 500 })
+    ids.unpriced = await seedRun('nova', nova.id, { startedAt: ago(2 * hour), costMicros: null, inputTokens: 500, cachedInputTokens: 420, cacheWriteTokens: 60 })
     ids.oldSchedule = await seedRun('nova', nova.id, { startedAt: ago(3 * hour), triggerSource: 'schedule', triggerSlug: 'daily' })
     ids.ancient = await seedRun('nova', nova.id, { startedAt: ago(40 * 24 * hour) })
     ids.running = await seedRun('nova', nova.id, { status: 'running', startedAt: ago(60 * 24 * hour) })
@@ -83,6 +83,13 @@ describe('GET /usage/runs', () => {
         const byId = new Map(body.runs.map(run => [run.id, run]))
         expect(byId.get(ids.person)).toMatchObject({ costMicros: 30_000, inputTokens: 1200 })
         expect(byId.get(ids.unpriced)).toMatchObject({ costMicros: null, inputTokens: 500 })
+    })
+
+    it('hands back what the provider read from and wrote into its prompt cache, zero when it said nothing', async () => {
+        const { body } = await usage(window())
+        const byId = new Map(body.runs.map(run => [run.id, run]))
+        expect(byId.get(ids.unpriced)).toMatchObject({ inputTokens: 500, cachedInputTokens: 420, cacheWriteTokens: 60 })
+        expect(byId.get(ids.person)).toMatchObject({ cachedInputTokens: 0, cacheWriteTokens: 0 })
     })
 
     it('names who started a run, and leaves an old chat not recorded', async () => {

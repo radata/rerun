@@ -132,11 +132,24 @@ describeOnIos('Composer mention menu', () => {
 describeOnIos('the model chip', () => {
     const withModel = (model: ComponentProps<typeof Composer>['model']) => render(<Composer value="Hello" onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" model={model} onOpenModel={() => {}} />)
 
+    const session = { name: 'Session', usedPercent: 42.4, reset: 'resets in 2h', kind: 'session' as const }
+    const weekly = { name: 'Weekly', usedPercent: 81, reset: null, kind: 'weekly' as const }
+
     it("reads the subscription's usage out with the model, as the web pill does", async () => {
-        const session = { name: 'Session', usedPercent: 42.4, reset: 'resets in 2h', kind: 'session' as const }
-        const weekly = { name: 'Weekly', usedPercent: 81, reset: null, kind: 'weekly' as const }
         await withModel({ id: 'opus', label: 'Opus', provider: 'claude', usage: { inner: 42.4, outer: 81, windows: [session, weekly] } })
         expect(screen.getByLabelText('Model, Opus, Session: 42% used and Weekly: 81% used')).toBeTruthy()
+    })
+
+    // Hermes has no Intl.ListFormat: the chip threw on it and closed the app in every chat (RER-992).
+    it('reads the usage out on an engine without Intl.ListFormat, as Hermes', async () => {
+        const listFormat = Intl.ListFormat
+        Reflect.deleteProperty(Intl, 'ListFormat')
+        try {
+            await withModel({ id: 'opus', label: 'Opus', provider: 'claude', usage: { inner: 42.4, outer: 81, windows: [session, weekly] } })
+            expect(screen.getByLabelText('Model, Opus, Session: 42% used, Weekly: 81% used')).toBeTruthy()
+        } finally {
+            Object.defineProperty(Intl, 'ListFormat', { value: listFormat, writable: true, configurable: true })
+        }
     })
 
     it('names the model alone while no usage is known', async () => {

@@ -1,11 +1,11 @@
 'use client'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type ThreadRow } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
-import { isGeneralTab, loadFromStorage, useSessionTabs } from '@/hooks/useSessionTabs'
+import { isGeneralTab, loadFromStorage, useSessionTabs, type SessionTab } from '@/hooks/useSessionTabs'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 type ForemanTabsOptions = {
@@ -38,7 +38,7 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
     const workspaceId = useSession().workspace?.id
     const storageKey = `${FOREMAN_AGENT_ID}:${workspaceId ?? 'none'}`
     const sessionTabs = useSessionTabs(storageKey)
-    const { tabs, activeIndex, selectTab, closeTab, openTab, updateTabTitle } = sessionTabs
+    const { tabs, activeIndex, selectTab, closeTab, closeOtherTabs, moveTab, openTab, updateTabTitle } = sessionTabs
 
     // The store opens on General after a reload, the tabs on the conversation left on this device (RER-679):
     // it comes back once, and the hub's arrival then moves it to General if another device was picked since,
@@ -73,9 +73,9 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
             const index = tabs.findIndex(tab => !isGeneralTab(tab) && tab.id === leftDraft)
             if (index !== -1) closeTab(index)
         }
-        if (inThread) openTab(sessionId, untitled, { draft: blankDraft })
+        if (inThread) openTab(sessionId, untitled)
         else selectTab(0)
-    }, [hasThreads, workspaceId, storageKey, leftOnLoad, inThread, sessionId, untitled, blankDraft, tabs, threadOpenRequest, openTab, selectTab, closeTab, onOpenThread])
+    }, [hasThreads, workspaceId, storageKey, leftOnLoad, inThread, sessionId, untitled, tabs, threadOpenRequest, openTab, selectTab, closeTab, onOpenThread])
     useEffect(() => {
         blankDraftOnScreen.current = inThread && blankDraft ? sessionId : null
     }, [inThread, blankDraft, sessionId])
@@ -117,7 +117,16 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
         [tabs, activeIndex, showGeneral, onOpenThread, closeTab]
     )
 
-    return { tabs, activeIndex, rowById, show, close, showGeneral, updateTabTitle, resume, dismissResume: dismiss }
+    // The store says which conversation is on screen: the one kept is shown before the others close.
+    const closeOthers = useCallback(
+        (index: number, stays: (tab: SessionTab) => boolean) => {
+            if (index !== activeIndex) show(index)
+            closeOtherTabs(index, stays)
+        },
+        [activeIndex, show, closeOtherTabs]
+    )
+
+    return { tabs, activeIndex, rowById, show, close, closeOthers, move: moveTab, showGeneral, updateTabTitle, resume, dismissResume: dismiss }
 }
 
 export type ForemanTabs = ReturnType<typeof useForemanTabs>

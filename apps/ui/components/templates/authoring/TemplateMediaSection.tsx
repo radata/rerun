@@ -11,7 +11,6 @@ import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
 import type { TemplateFormValues } from '@/lib/templates/edit-schema'
-import { cn } from '@/lib/utils'
 import { useTemplateAuthoring } from './actions-context'
 import { GenerateAltTextButton } from './GenerateAltTextButton'
 
@@ -20,7 +19,6 @@ type GalleryImage = { url: string; alt: string }
 export function TemplateMediaSection() {
     const t = useTranslations('templates.authoring.media')
     const { control } = useFormContext<TemplateFormValues>()
-    const { scope } = useTemplateAuthoring()
 
     return (
         <Card>
@@ -30,7 +28,7 @@ export function TemplateMediaSection() {
             <CardContent className="flex flex-col gap-4">
                 <Controller control={control} name="gallery" render={({ field }) => <Gallery value={field.value} onChange={field.onChange} />} />
 
-                <div className={cn('grid gap-4', scope === 'admin' && 'sm:grid-cols-2')}>
+                <div className="grid gap-4 sm:grid-cols-2">
                     <Controller
                         control={control}
                         name="videoUrl"
@@ -38,21 +36,19 @@ export function TemplateMediaSection() {
                             <Input label={t('videoUrl')} optional placeholder={t('videoPlaceholder')} {...field} />
                         )}
                     />
-                    {scope === 'admin' && (
-                        <Controller
-                            control={control}
-                            name="ogImageUrl"
-                            render={({ field }) => (
-                                <Input
-                                    label={t('ogImage')}
-                                    optional
-                                    placeholder={t('ogImagePlaceholder')}
-                                    helperText={t('ogImageHelp')}
-                                    {...field}
-                                />
-                            )}
-                        />
-                    )}
+                    <Controller
+                        control={control}
+                        name="ogImageUrl"
+                        render={({ field }) => (
+                            <Input
+                                label={t('ogImage')}
+                                optional
+                                placeholder={t('ogImagePlaceholder')}
+                                helperText={t('ogImageHelp')}
+                                {...field}
+                            />
+                        )}
+                    />
                 </div>
             </CardContent>
         </Card>

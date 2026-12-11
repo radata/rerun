@@ -1,4 +1,4 @@
-import { isPublicStatus, isSeoDescriptionLength, type TemplateDocument } from '@rerun/contracts'
+import { isPublicStatus, isSeoDescriptionLength, SEO_DESCRIPTION_MAX_LENGTH, SEO_DESCRIPTION_MIN_LENGTH, type TemplateDocument } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { revalidateLanding } from '@/lib/landing-revalidate'
@@ -6,9 +6,7 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { resolveAgentConnectors } from './connectors'
 import { documentToRow } from './document'
 import { describeSecretHit, scanDocumentForSecrets } from './secret-scan'
-import { submitRequirementLabel } from './submit'
 import { refusal, type ActionRefusal } from '@/lib/i18n/action-error'
-import { englishTranslator } from '@/lib/i18n/english-translator'
 import { renderTemplateCard } from './card-render'
 
 export type TemplateWriteResult = { ok: true; slug: string; warnings: string[] } | ({ ok: false; status: number } & ActionRefusal)
@@ -33,25 +31,11 @@ function publishGate(doc: TemplateDocument): string[] {
     if (!isPublicStatus(doc.status)) return []
     const missing: string[] = []
     if (!doc.tagline.trim()) missing.push('a tagline')
-    if (!isSeoDescriptionLength(doc.metaDescription)) missing.push(submitRequirementLabel('metaDescription', englishTranslator('templates.expert.footer')).toLowerCase())
+    if (!isSeoDescriptionLength(doc.metaDescription)) missing.push(`a meta description of ${SEO_DESCRIPTION_MIN_LENGTH} to ${SEO_DESCRIPTION_MAX_LENGTH} characters`)
     // The cards draw the board of a captured agent, so an image is only the fallback thumbnail of a
     // template that has none.
     if (doc.gallery.length === 0 && doc.agents.length === 0) missing.push('at least one image or captured coworker')
     return missing.length > 0 ? [`Cannot publish without ${missing.join(' and ')}`] : []
-}
-
-// Selling requires somewhere to send the money. Checked on the way to the public page rather than
-// at save time, so an author can price a draft before finishing their Stripe onboarding. Every
-// write path funnels through buildRow, so this one insertion covers the admin editor, the review
-// approval and anything added later.
-async function paidPublishBlockers(supabase: SupabaseClient<Database>, doc: TemplateDocument): Promise<string[]> {
-    if (!isPublicStatus(doc.status) || doc.pricingModel === 'free') return []
-    if (!doc.creatorId) return ['A paid template must belong to a creator account']
-
-    const { data } = await selectMaybeSingle(supabase, 'creator_accounts', ['charges_enabled', 'payouts_enabled'] as const, { user_id: doc.creatorId })
-    if (!data?.charges_enabled || !data.payouts_enabled) return ['The creator cannot receive payouts yet, so this template cannot be published as paid']
-
-    return []
 }
 
 type BuiltRow = { ok: false; error: string } | { ok: true; row: ReturnType<typeof documentToRow>; warnings: string[] }
@@ -63,7 +47,7 @@ async function buildRow(supabase: SupabaseClient<Database>, doc: TemplateDocumen
     // it only turns blocking on the way to the public page.
     const publishing = isPublicStatus(doc.status)
     const secretHits = scanDocumentForSecrets(doc).map(describeSecretHit)
-    const blocking = [...publishGate(doc), ...(await paidPublishBlockers(supabase, doc)), ...(publishing ? secretHits : [])]
+    const blocking = [...publishGate(doc), ...(publishing ? secretHits : [])]
     if (blocking.length > 0) return { ok: false, error: blocking.join('. ') }
 
     return { ok: true, row: documentToRow(doc, connectors), warnings: [...connectorWarnings, ...secretHits] }
@@ -87,15 +71,10 @@ export async function createTemplate(supabase: SupabaseClient<Database>, doc: Te
     return { ok: true, slug: doc.slug, warnings: built.warnings }
 }
 
-// The review columns are not part of the document: they describe the handover between an author
-// and us, not the page. They ride along here so a status change and its trace are one write.
-export type TemplateReviewPatch = { submitted_at?: string | null; review_note?: string | null }
-
 export async function updateTemplateBySlug(
     supabase: SupabaseClient<Database>,
     slug: string,
     doc: TemplateDocument,
-    review: TemplateReviewPatch = {},
 ): Promise<TemplateWriteResult> {
     const { data: existing, error: readError } = await selectMaybeSingle(supabase, 'templates', ['id', 'slug', 'category', 'published_at'] as const, { slug })
     if (readError) return { ok: false, status: 500, error: readError.message }
@@ -113,7 +92,7 @@ export async function updateTemplateBySlug(
 
     const { error } = await supabase
         .from('templates')
-        .update<Database['public']['Tables']['templates']['Update']>({ ...built.row, ...review, published_at, updated_at: new Date().toISOString() })
+        .update<Database['public']['Tables']['templates']['Update']>({ ...built.row, published_at, updated_at: new Date().toISOString() })
         .eq('id', existing.id)
     if (error) return { ok: false, status: 500, error: error.message }
 

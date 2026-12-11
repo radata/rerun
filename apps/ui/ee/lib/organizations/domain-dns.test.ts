@@ -15,7 +15,7 @@ function dns(zone: Zone): DnsResolver {
 
 const HOST = 'app.acme.com'
 const EDGE = 'edge.rerun.work'
-const read = (zone: Zone) => readDomain(dns(zone), { hostname: HOST, token: 'verify-abc', edge: EDGE })
+const read = (zone: Zone) => readDomain(dns(zone), { hostname: HOST, token: 'verify-abc', edges: [EDGE] })
 
 afterEach(() => vi.unstubAllEnvs())
 

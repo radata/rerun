@@ -8,6 +8,7 @@ import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } 
 import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
+import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
@@ -29,7 +30,7 @@ import {
     updateConnectionSchema,
     workspaceDefaultInputSchema,
 } from './connection.js'
-import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, generalThreadPageQuerySchema, generalThreadPageSchema, threadPlacesSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
+import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, generalThreadPageQuerySchema, generalThreadPageSchema, threadPlacesSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
 import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema, takeoverResultSchema } from './desktop.js'
 import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'
 import { savedCoworkerLookSchema, stickerIconPageQuerySchema, stickerIconPageSchema, stickerPictureSchema } from './sticker-catalog.js'
@@ -180,6 +181,11 @@ export const mobileApi = {
     listMembers: hubEndpoint({ method: 'GET', path: '/api/v1/members', response: z.array(memberProfileSchema) }),
     // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
     getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),
+    // The yearly Rewind of the workspace, its card as a picture, and its public page.
+    getRewind: hubEndpoint({ method: 'GET', path: '/api/v1/rewind', response: rewindViewSchema }),
+    getRewindCard: hubEndpoint({ method: 'GET', path: '/api/v1/rewind/card', query: rewindCardQuerySchema, response: 'bytes', errors: { 404: hubErrorSchema } }),
+    shareRewind: hubEndpoint({ method: 'POST', path: '/api/v1/rewind/share', response: rewindSharedSchema, errors: { 404: hubErrorSchema } }),
+    unshareRewind: hubEndpoint({ method: 'DELETE', path: '/api/v1/rewind/share', response: 'none' }),
     // The reminder of the Home when the machine was saturated long enough in the last 24 hours.
     getMachineSaturation: hubEndpoint({ method: 'GET', path: '/api/v1/machine/saturation', response: machineSaturationViewSchema }),
 
@@ -211,7 +217,7 @@ export const mobileApi = {
     getAgentKeys: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/keys', response: agentKeysListSchema }),
     updateAgentKeys: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/keys', body: updateAgentKeysSchema, response: agentKeysListSchema }),
     setPaidDataAlwaysAllow: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/paid-data', body: paidDataAlwaysAllowSchema, response: 'none' }),
-    listAgentConversations: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/conversations', response: z.array(conversationSchema) }),
+    listAgentConversations: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/conversations', query: conversationListQuerySchema, response: z.array(conversationSchema) }),
     // The threads General hangs between its messages, a page at a time from the newest.
     listGeneralThreads: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/threads', query: generalThreadPageQuerySchema, response: generalThreadPageSchema }),
     // How many threads each place of the Threads sheet holds, one place per routine.
@@ -303,7 +309,7 @@ export const mobileApi = {
     finishOnboarding: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/finish', response: 'none' }),
 
     getForemanEngineFiles: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/files', response: foremanEngineFilesSchema }),
-    listForemanConversations: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/conversations', response: z.array(conversationSchema) }),
+    listForemanConversations: hubEndpoint({ method: 'GET', path: '/api/v1/foreman/conversations', query: conversationListQuerySchema, response: z.array(conversationSchema) }),
     getForemanState: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/state', response: foremanStateSchema }),
     getForemanConversation: hubEndpoint({ method: 'GET', path: '/api/chat/foreman/engine', query: foremanConversationQuerySchema, response: foremanConversationReplySchema }),
     sendForemanMessage: hubEndpoint({ method: 'POST', path: '/api/chat/foreman/engine', body: hubForemanChatRequestSchema, response: 'ui-message-stream', headers: CHAT_HEADERS, errors: { 409: hubErrorSchema } }),
@@ -330,4 +336,6 @@ export const mobilePages = {
     // The viewer reads its socket and its mode from the fragment, which no request carries.
     desktopViewer: { method: 'GET', path: '/desktop-view' },
     webApp: { method: 'GET', path: '/', query: z.object({ agent: z.string().optional() }) },
+    // The Rewind story, drawn from the year the app hands it, with no session of its own.
+    rewindStory: { method: 'GET', path: '/rewind-embed' },
 } satisfies Record<string, HubPage>

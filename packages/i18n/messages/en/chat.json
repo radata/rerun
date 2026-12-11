@@ -895,5 +895,11 @@
         },
         "captureGone": "The capture is no longer kept",
         "captureAlt": "The window the coworker saw"
+    },
+    "audio": {
+        "play": "Play {name}",
+        "pause": "Pause {name}",
+        "seek": "Seek in {name}",
+        "download": "Download {name}"
     }
 }

@@ -1,4 +1,5 @@
 import type { ModelSelection } from '@/hooks/useAgentModel'
+import { discardBody } from '@/lib/net/discard-body'
 
 export type SendSessionMessageResult = 'sent' | 'busy' | 'failed'
 
@@ -15,7 +16,7 @@ export async function sendSessionMessage({ agentId, sessionId, text, model }: Se
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ agentId, sessionId, text, connectionId: model?.connectionId, model: model?.model, effort: model?.effort, queued: true }),
         })
-        await res.body?.cancel().catch(() => {})
+        discardBody(res)
         if (res.ok) return 'sent'
         return res.status === 409 ? 'busy' : 'failed'
     } catch {
@@ -31,7 +32,7 @@ export async function sendForemanThreadMessage({ sessionId, text, model }: Omit<
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ sessionId, kind: 'thread', text, connectionId: model?.connectionId, model: model?.model, effort: model?.effort, queued: true }),
         })
-        await res.body?.cancel().catch(() => {})
+        discardBody(res)
         if (res.ok) return 'sent'
         return res.status === 409 ? 'busy' : 'failed'
     } catch {

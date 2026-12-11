@@ -14,7 +14,8 @@ import { listWorkspaceInbox, markInboxRead } from './inbox.service'
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectCount: vi.fn(), selectMaybeSingle: vi.fn(async () => ({ data: null, error: null })) }))
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
-vi.mock('@/app/api/_services/conversation.service', () => ({ markSessionsHandled: vi.fn(), NOT_ARCHIVED: { archived_at: { isNull: true } } }))
+vi.mock('@/app/api/_services/conversation.service', () => ({ markSessionsHandled: vi.fn() }))
+vi.mock('@/app/api/_services/session-history.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } } }))
 vi.mock('@/app/api/_services/mention.service', () => ({ markMentionsRead: vi.fn() }))
 vi.mock('@/app/api/_services/notification-prefs.service', async () => {
     const { DEFAULT_NOTIFICATION_PREFS } = await import('@/lib/notifications/prefs')

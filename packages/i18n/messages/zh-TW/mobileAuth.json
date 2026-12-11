@@ -87,8 +87,8 @@
     },
     "consent": {
         "title": "您的同事由 AI 驅動",
-        "body": "為了完成您的任務，Rerun 會將您的訊息、相片、語音訊息、檔案和網站傳送給 AI 供應商：透過 OpenRouter 的 OpenAI、Anthropic 和 Google，以及您自行連結的任何供應商。",
-        "noTraining": "Rerun 的供應商不會使用您的資料來訓練模型。",
+        "body": "為了完成您的任務，{brand} 會將您的訊息、相片、語音訊息、檔案和網站傳送給 AI 供應商：透過 OpenRouter 的 OpenAI、Anthropic 和 Google，以及您自行連結的任何供應商。",
+        "noTraining": "{brand} 的供應商不會使用您的資料來訓練模型。",
         "privacy": "隱私權政策",
         "notNow": "暫時不要",
         "agree": "同意並繼續"

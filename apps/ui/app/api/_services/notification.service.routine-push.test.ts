@@ -11,7 +11,7 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => (state
 vi.mock('@rerun/cloud/email', () => ({ pushNotification: async (_db: unknown, push: { conversationId: string | null }) => void state.pushed.push(push.conversationId) }))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: async () => {}, deterministicUuid: () => 'uuid' }))
 vi.mock('@/lib/ai/generate-run-title', () => ({ generateRunTitle: async () => null }))
-vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: WORKSPACE, isSandbox: false }) }))
+vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: async () => ({ workspaceId: WORKSPACE }) }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: async () => null, resolveWorkspaceOwner: async () => null }))
 vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {} }))
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))

@@ -18,7 +18,7 @@ export const PRICING_ICONS = ['/pricing/solo.png', '/pricing/team.png', '/pricin
 type SessionWorkspace = ReturnType<typeof useSession>['workspaces'][number]
 
 export function switchableWorkspaces(workspaces: SessionWorkspace[]): SessionWorkspace[] {
-    return workspaces.filter(w => !w.is_sandbox).sort((a, b) => a.id - b.id)
+    return [...workspaces].sort((a, b) => a.id - b.id)
 }
 
 function useWorkspaceSwitch() {

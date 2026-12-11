@@ -1,10 +1,10 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { PLAN_PRICES_CENTS, reportBestEffortFailure } from '@rerun/contracts'
-import type Stripe from 'stripe'
+import { PLAN_PRICES_CENTS } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
-import { addonForPriceId, priceIdForAddon, stripe } from '@/ee/lib/billing/stripe'
+import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationItems, type WantedItem } from '@/ee/lib/billing/organization-items'
+import { addonForPriceId, priceIdForAddon } from '@/ee/lib/billing/stripe'
 import { PRO_APP_ITEM_KIND } from '@/ee/lib/billing/white-label'
 import { targetAppStatus } from '@/lib/apps/status'
 import { APP_ADDON_KEYS, ORGANIZATION_APP_SLUGS, SLOT_HOLDING_STATUSES, type OrganizationAppSlug } from '@/lib/apps/types'
@@ -13,7 +13,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { requireOrganizationWorkspace, type OrganizationContext } from './organization-context.service'
 
-// The WhatsApp Pro and LinkedIn Pro accounts an organization gives each of its workspaces, from the
+// The WhatsApp Pro, LinkedIn Pro and Slack Pro places an organization gives each of its workspaces, from the
 // workspace's page of its console. The workspace connects up to what it was given
 // (`workspace_apps.slots`, read by readSlotState); the organization pays for what it gives, one item
 // per app on its white label subscription whose quantity is the sum over its running workspaces. An
@@ -25,14 +25,16 @@ type WorkspaceAppUpdate = Database['public']['Tables']['workspace_apps']['Update
 
 export type ProAppSlots = Record<OrganizationAppSlug, number>
 
-export type WorkspaceProAppLine = { slug: OrganizationAppSlug; slots: number; accounts: number }
+export type WorkspaceProAppLine = { slug: OrganizationAppSlug; slots: number; accounts: number; slotCents: number }
 
-export type WorkspaceProAppsView = { apps: WorkspaceProAppLine[]; slotCents: number; manual: boolean }
+export type WorkspaceProAppsView = { apps: WorkspaceProAppLine[]; manual: boolean }
 
-// The price of one account a month, the same for both apps as for the slots a plan sells.
-const SLOT_CENTS = PLAN_PRICES_CENTS.monthly.whatsapp_slot
+// The price of one place a month, the same as for the slots a plan sells.
+function slotCentsOf(slug: OrganizationAppSlug): number {
+    return PLAN_PRICES_CENTS.monthly[APP_ADDON_KEYS[slug]]
+}
 
-const NO_SLOTS: ProAppSlots = { whatsapp: 0, linkedin: 0 }
+const NO_SLOTS = Object.fromEntries(ORGANIZATION_APP_SLUGS.map(slug => [slug, 0])) as ProAppSlots
 
 function sumByApp<Row extends { app_slug: string }>(rows: Row[], amount: (row: Row) => number): ProAppSlots {
     const sums = { ...NO_SLOTS }
@@ -57,19 +59,15 @@ async function accountsOf(supabase: Client, workspaceId: number): Promise<ProApp
     return sumByApp(data ?? [], () => 1)
 }
 
-// The workspaces it pays accounts for: the archived and deleted ones hold no machine to use them.
 async function runningWorkspaceIds(supabase: Client, organizationId: string): Promise<number[]> {
-    const { data, error } = await selectMany(supabase, 'workspaces', ['id'] as const, { organization_id: organizationId, organization_archived_at: { isNull: true } })
-    if (error) throw new Error(error.message)
-    return (data ?? []).map(row => row.id)
+    return (await runningWorkspaces(supabase, organizationId)).map(row => row.id)
 }
 
 export async function loadWorkspaceProApps(ctx: OrganizationContext, workspaceId: number): Promise<WorkspaceProAppsView> {
     await requireOrganizationWorkspace(ctx, workspaceId)
     const [slots, accounts] = await Promise.all([slotsOf(ctx.supabase, [workspaceId]), accountsOf(ctx.supabase, workspaceId)])
     return {
-        apps: ORGANIZATION_APP_SLUGS.map(slug => ({ slug, slots: slots[slug], accounts: accounts[slug] })),
-        slotCents: SLOT_CENTS,
+        apps: ORGANIZATION_APP_SLUGS.map(slug => ({ slug, slots: slots[slug], accounts: accounts[slug], slotCents: slotCentsOf(slug) })),
         manual: ctx.organization.billing !== 'stripe',
     }
 }
@@ -82,51 +80,17 @@ export async function proAppSlotsOf(supabase: Client, organizationId: string): P
 // What the organization pays a month for the accounts it gave, for its Billing page.
 export async function proAppsMonthlyCents(supabase: Client, organizationId: string): Promise<number> {
     const slots = await proAppSlotsOf(supabase, organizationId)
-    return ORGANIZATION_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * SLOT_CENTS, 0)
+    return ORGANIZATION_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * slotCentsOf(slug), 0)
 }
 
-function appItemOf(subscription: Stripe.Subscription, slug: OrganizationAppSlug): Stripe.SubscriptionItem | undefined {
-    return subscription.items.data.find(item => addonForPriceId(item.price?.id) === APP_ADDON_KEYS[slug])
-}
-
-function itemChange(subscription: Stripe.Subscription, slug: OrganizationAppSlug, quantity: number): Stripe.SubscriptionUpdateParams.Item {
-    const item = appItemOf(subscription, slug)
-    if (!item) return { price: priceIdForAddon(APP_ADDON_KEYS[slug]), quantity, metadata: { kind: PRO_APP_ITEM_KIND } }
-    return quantity === 0 ? { id: item.id, deleted: true } : { id: item.id, quantity }
-}
-
-// Every app item brought to `quantities`. `charge`: a raise is billed now, prorated, and refused rather
-// than left unpaid when the card declines, like a slot bought from a plan; otherwise the change lands on
-// the next invoice. A cut is never credited, so it goes in a call of its own when a raise is charged.
-async function setAppItems(subscription: Stripe.Subscription, quantities: ProAppSlots, { charge, idempotencyKey }: { charge: boolean; idempotencyKey?: string }): Promise<void> {
-    const raises: Stripe.SubscriptionUpdateParams.Item[] = []
-    const cuts: Stripe.SubscriptionUpdateParams.Item[] = []
-    for (const slug of ORGANIZATION_APP_SLUGS) {
-        const current = appItemOf(subscription, slug)?.quantity ?? 0
-        if (quantities[slug] > current) raises.push(itemChange(subscription, slug, quantities[slug]))
-        else if (quantities[slug] < current) cuts.push(itemChange(subscription, slug, quantities[slug]))
-    }
-    const key = (step: string) => (idempotencyKey ? { idempotencyKey: `${idempotencyKey}-${step}` } : undefined)
-    if (!charge || raises.length === 0) {
-        const items = [...cuts, ...raises]
-        if (items.length > 0) await stripe.subscriptions.update(subscription.id, { items, proration_behavior: 'none' }, key('set'))
-        return
-    }
-    try {
-        await stripe.subscriptions.update(subscription.id, { items: raises, proration_behavior: 'always_invoice', payment_behavior: 'error_if_incomplete' }, key('raise'))
-    } catch (err) {
-        if ((err as { type?: string } | null)?.type === 'StripeCardError') throw new AppError('chargeRefused')
-        throw err
-    }
-    if (cuts.length > 0) await stripe.subscriptions.update(subscription.id, { items: cuts, proration_behavior: 'none' }, key('cut'))
-}
-
-async function organizationSubscription(supabase: Client, organizationId: string): Promise<Stripe.Subscription | null> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['billing', 'stripe_subscription_id'] as const, { id: organizationId })
-    if (error) throw new Error(error.message)
-    if (data?.billing !== 'stripe') return null
-    if (!data.stripe_subscription_id) throw new AppError('organizationSubscriptionMissing')
-    return stripe.subscriptions.retrieve(data.stripe_subscription_id)
+// The item of each app, whose quantity is what the organization gave over its running workspaces.
+export function proAppItemsFor(slots: ProAppSlots): WantedItem[] {
+    return ORGANIZATION_APP_SLUGS.map(slug => ({
+        price: () => priceIdForAddon(APP_ADDON_KEYS[slug]),
+        kind: PRO_APP_ITEM_KIND,
+        quantity: slots[slug],
+        matches: item => addonForPriceId(item.price?.id) === APP_ADDON_KEYS[slug],
+    }))
 }
 
 // A row that exists keeps its status, which follows the machine; a new one takes the workspace's.
@@ -167,26 +131,12 @@ export async function saveWorkspaceProApps(ctx: OrganizationContext, workspaceId
 
     const subscription = await organizationSubscription(ctx.supabase, ctx.organization.id)
     if (subscription) {
-        // A raise waiting on the bank, or a card that failed: the next change waits for it to settle.
-        if (subscription.status !== 'active' || subscription.pending_update) throw new AppError('organizationSubscriptionNotActive')
+        assertSubscriptionEditable(subscription)
         const others = (await runningWorkspaceIds(ctx.supabase, ctx.organization.id)).filter(id => id !== workspaceId)
         const othersSlots = await slotsOf(ctx.supabase, others)
         const quantities = Object.fromEntries(ORGANIZATION_APP_SLUGS.map(slug => [slug, othersSlots[slug] + slots[slug]])) as ProAppSlots
-        await setAppItems(subscription, quantities, { charge: true, idempotencyKey: `pro-apps-${requestId}` })
+        await setOrganizationItems(subscription, proAppItemsFor(quantities), { charge: true, idempotencyKey: `pro-apps-${requestId}` })
     }
     await writeSlots(ctx.supabase, workspaceId, slots)
     return loadWorkspaceProApps(ctx, workspaceId)
-}
-
-// After a workspace is archived, restored or deleted: what the organization pays follows the workspaces
-// that run. Never charged at once: a restore never fails on a card, the next invoice carries it. A
-// failure here is logged, never in the way of what the caller did, and the next save puts it right.
-export async function resyncOrganizationAppItems(supabase: Client, organizationId: string): Promise<void> {
-    try {
-        const subscription = await organizationSubscription(supabase, organizationId)
-        if (!subscription || subscription.status !== 'active') return
-        await setAppItems(subscription, await slotsOf(supabase, await runningWorkspaceIds(supabase, organizationId)), { charge: false })
-    } catch (err) {
-        reportBestEffortFailure(err, 'organizations.pro-app-items', { organizationId })
-    }
 }

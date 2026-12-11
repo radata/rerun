@@ -1,5 +1,4 @@
 import { app } from 'electron'
-import { CHANNEL_IDENTITIES } from '../shared/channels'
 import {
     DESKTOP_SHELL_API_VERSION,
     desktopShellScheme,
@@ -13,11 +12,14 @@ export const CHANNEL = __RERUN_CHANNEL__
 
 export const SCHEME = desktopShellScheme(CHANNEL)
 
-export const PRODUCT_NAME = CHANNEL_IDENTITIES[CHANNEL].productName
+// Who the app is on the computer, as it was built (build-config.ts): Rerun's, or an organization's.
+export const PRODUCT_NAME = __RERUN_PRODUCT_NAME__
 
-export const APP_ID = CHANNEL_IDENTITIES[CHANNEL].appId
+export const APP_ID = __RERUN_APP_ID__
 
-export const BASE_CAPABILITIES: readonly DesktopShellCapability[] = ['window', 'find', 'links', 'downloads', 'auth', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser']
+export const EXECUTABLE_NAME = __RERUN_EXECUTABLE__
+
+export const BASE_CAPABILITIES: readonly DesktopShellCapability[] = ['window', 'find', 'links', 'downloads', 'auth', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand']
 
 export function shellPlatform(): DesktopShellPlatform {
     if (process.platform === 'darwin') return 'mac'
@@ -30,7 +32,7 @@ export function shellIdentity(): DesktopShellIdentity {
 }
 
 export function bootstrapPayload(extra: readonly DesktopShellCapability[]) {
-    return { apiVersion: DESKTOP_SHELL_API_VERSION, ...shellIdentity(), capabilities: [...BASE_CAPABILITIES, ...extra] }
+    return { apiVersion: DESKTOP_SHELL_API_VERSION, ...shellIdentity(), productName: PRODUCT_NAME, capabilities: [...BASE_CAPABILITIES, ...extra] }
 }
 
 // Chrome's own User-Agent with the shell's token at the end. Electron's default also names the app

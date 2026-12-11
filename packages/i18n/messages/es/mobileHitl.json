@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "Responde abajo, o",
-        "typeOnWeb": "Escríbela desde Rerun en la web, nunca en este chat.",
+        "typeOnWeb": "Escríbela desde {brand} en la web, nunca en este chat.",
         "needsYou": "{name} te necesita"
     },
     "steps": {

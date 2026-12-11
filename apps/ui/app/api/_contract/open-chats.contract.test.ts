@@ -1,9 +1,10 @@
-import { MAX_OPEN_CHATS, mobileApi, type ChangeOpenChatsInput, type OpenChats } from '@rerun/contracts'
+import { mobileApi, type ChangeOpenChatsInput, type OpenChats } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
+import { IDS_PER_REQUEST } from '@/supabase/supabase-helpers'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
 
 type Tables = Database['public']['Tables']
@@ -11,7 +12,7 @@ type Rows<T extends keyof Tables> = Partial<Tables[T]['Row']>[]
 
 // The threads a person left open on a coworker, followed from one of their devices to the other. The
 // service runs for real on a fake database that keeps what is written to it.
-const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, rows: {} as Record<string, Record<string, unknown>[]> }))
+const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, rows: {} as Record<string, Record<string, unknown>[]>, idsPerFilter: [] as number[] }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
@@ -42,11 +43,13 @@ function database(): FakeSupabase {
         agents: [agent(SCOUT), agent(LEDGER), { ...agent(COS), kind: 'foreman', space_id: null, engine_agent_id: 'foreman' }, agent(STRANGER, 9)],
         spaces: [{ id: SPACE, workspace_id: 7, visibility: 'workspace' }],
         space_members: [],
-        sessions: [...Array.from({ length: 12 }, (_, n) => thread(threadId(n), SCOUT)), { ...thread(GENERAL, SCOUT), kind: 'general' }, thread(OF_LEDGER, LEDGER), thread(MINE, COS, 'user-ada'), thread(OF_GRACE, COS, 'user-grace')],
+        sessions: [...Array.from({ length: 16 }, (_, n) => thread(threadId(n), SCOUT)), { ...thread(GENERAL, SCOUT), kind: 'general' }, thread(OF_LEDGER, LEDGER), thread(MINE, COS, 'user-ada'), thread(OF_GRACE, COS, 'user-grace')],
         open_chats: [],
         open_chat_states: [],
     }
+    state.idsPerFilter = []
     return fakeSupabase((table, calls) => {
+        for (const call of calls) if (call.method === 'in') state.idsPerFilter.push((call.args[1] as unknown[]).length)
         const write = KEYS[table] && writeMethodOf(calls)
         if (write === 'upsert') {
             const call = calls.find(({ method }) => method === 'upsert')!
@@ -79,9 +82,11 @@ async function change(body: ChangeOpenChatsInput, id = SCOUT): Promise<OpenChats
 
 const select = (sessionId: string | null) => ({ type: 'select' as const, sessionId })
 const close = (sessionId: string) => ({ type: 'close' as const, sessionId })
+const move = (sessionId: string, afterId: string | null) => ({ type: 'move' as const, sessionId, afterId })
+const openFive = () => change({ device: COMPUTER, changes: [1, 2, 3, 4, 5].map(n => select(threadId(n))) })
 const openIds = (answer: OpenChats) => answer.chats.map(chat => chat.id)
 
-describe('the conversations left open on a coworker', () => {
+describe('the conversations left open on a coworker', { timeout: 30_000 }, () => {
     beforeEach(() => {
         state.db = database()
         state.ctx = contractContext(state.db)
@@ -94,7 +99,10 @@ describe('the conversations left open on a coworker', () => {
     it('follow what one device opens, picks and closes on the other', async () => {
         await change({ device: COMPUTER, changes: [select(threadId(1)), select(threadId(2))] })
         const onPhone = await read()
-        expect(onPhone.chats).toEqual([{ id: threadId(1), title: 'Thread 01' }, { id: threadId(2), title: 'Thread 02' }])
+        expect(onPhone.chats).toEqual([
+            { id: threadId(1), title: 'Thread 01' },
+            { id: threadId(2), title: 'Thread 02' },
+        ])
         expect(onPhone.last).toMatchObject({ activeId: threadId(2), deviceId: COMPUTER.id, deviceKind: 'computer' })
 
         const closed = await change({ device: PHONE, changes: [close(threadId(2)), select(threadId(1))] })
@@ -117,15 +125,61 @@ describe('the conversations left open on a coworker', () => {
         expect(openIds(await change({ device: COMPUTER, changes: [close(threadId(1)), select(threadId(1))] }))).toEqual([threadId(1)])
     })
 
-    it('drop the oldest past the ceiling, never the one just picked', async () => {
-        await change({ device: COMPUTER, changes: Array.from({ length: MAX_OPEN_CHATS }, (_, n) => select(threadId(n))) })
-        expect(openIds(await change({ device: COMPUTER, changes: [select(threadId(10)), select(threadId(0))] }))).toEqual([0, 2, 3, 4, 5, 6, 7, 10].map(threadId))
+    it('keep every thread opened, however many, in the order they were opened', async () => {
+        await change({ device: COMPUTER, changes: Array.from({ length: 14 }, (_, n) => select(threadId(n))) })
+        const all = Array.from({ length: 15 }, (_, n) => threadId(n))
+        expect(openIds(await change({ device: COMPUTER, changes: [select(threadId(14)), select(threadId(0))] }))).toEqual(all)
+        expect(openIds(await read())).toEqual(all)
     })
 
-    it('take in what a device held before its first sync, in the room left', async () => {
-        await change({ device: COMPUTER, changes: Array.from({ length: MAX_OPEN_CHATS - 2 }, (_, n) => select(threadId(n))) })
-        const merged = await change({ device: PHONE, merge: [threadId(0), threadId(9), threadId(10), threadId(11)] })
-        expect(openIds(merged)).toEqual([0, 1, 2, 3, 4, 5, 10, 11].map(threadId))
+    it('keep a thread where it was dragged, for every device', async () => {
+        await openFive()
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(4), null)] }))).toEqual([4, 1, 2, 3, 5].map(threadId))
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(1), threadId(5))] }))).toEqual([4, 2, 3, 5, 1].map(threadId))
+        expect(openIds(await read())).toEqual([4, 2, 3, 5, 1].map(threadId))
+    })
+
+    it('put a thread opened after a move at the end of the tabs', async () => {
+        await openFive()
+        await change({ device: COMPUTER, changes: [move(threadId(5), null)] })
+        expect(openIds(await change({ device: PHONE, changes: [select(threadId(6))] }))).toEqual([5, 1, 2, 3, 4, 6].map(threadId))
+    })
+
+    it('leave out a move of a thread closed, or after one closed, elsewhere', async () => {
+        await openFive()
+        await change({ device: PHONE, changes: [close(threadId(2))] })
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(2), null), move(threadId(3), threadId(2)), move(OF_LEDGER, null)] }))).toEqual([1, 3, 4, 5].map(threadId))
+    })
+
+    it('take the changes of one send in their order: a move keeps its place once the thread it followed closes', async () => {
+        await openFive()
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(1), threadId(3)), close(threadId(3))] }))).toEqual([2, 1, 4, 5].map(threadId))
+    })
+
+    it('put a thread opened and dragged in the same send where it was dragged', async () => {
+        await openFive()
+        expect(openIds(await change({ device: COMPUTER, changes: [select(threadId(6)), move(threadId(6), null)] }))).toEqual([6, 1, 2, 3, 4, 5].map(threadId))
+    })
+
+    it('read hundreds of open threads in requests a gateway lets through, and close them the same way', async () => {
+        const many = Array.from({ length: 250 }, (_, n) => `f6e5d4c3-b2a1-4f0e-9d8c-1${String(n).padStart(11, '0')}`)
+        state.rows.sessions.push(...many.map(id => thread(id, SCOUT)))
+        state.rows.open_chats.push(...many.map((session_id, n) => ({ user_id: 'user-ada', agent_id: SCOUT, session_id, opened_at: new Date(Date.UTC(2026, 11, 1) + n).toISOString(), position: 1_000_000_000_000 + n })))
+        expect(openIds(await read())).toEqual(many)
+        expect(openIds(await change({ device: COMPUTER, changes: many.slice(0, 100).map(close) }))).toEqual(many.slice(100))
+        expect(Math.max(...state.idsPerFilter)).toBeLessThanOrEqual(IDS_PER_REQUEST)
+    })
+
+    it('keep the oldest thread where it was dragged when more are opened', async () => {
+        await change({ device: COMPUTER, changes: Array.from({ length: 12 }, (_, n) => select(threadId(n))) })
+        await change({ device: COMPUTER, changes: [move(threadId(11), null), move(threadId(0), threadId(11))] })
+        expect(openIds(await change({ device: COMPUTER, changes: [select(threadId(12)), select(threadId(13))] }))).toEqual([11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].map(threadId))
+    })
+
+    it('take in all a device held before its first sync', async () => {
+        await change({ device: COMPUTER, changes: Array.from({ length: 10 }, (_, n) => select(threadId(n))) })
+        const merged = await change({ device: PHONE, merge: [threadId(0), threadId(12), threadId(13), threadId(14), threadId(15)] })
+        expect(openIds(merged)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15].map(threadId))
         expect(merged.last?.deviceId).toBe(COMPUTER.id)
     })
 

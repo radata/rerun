@@ -65,7 +65,7 @@ Returns the full tool list in one shot. There is no pagination cursor.
 { "jsonrpc": "2.0", "id": 2, "method": "tools/list" }
 ```
 
-The list does not change between calls. A Full access key gets all 95 tools, including the 12 template authoring tools. Calling a template tool without an expert sandbox account fails at call time with a readable message. See [Template tools](/api/tools/templates). A read only or custom key only gets the tools its type allows: see [Key types](/api/authentication#key-types).
+The list does not change between calls. A Full access key gets all 84 tools. A read only or custom key only gets the tools its type allows: see [Key types](/api/authentication#key-types).
 
 ## tools/call
 
@@ -142,9 +142,9 @@ A key that does not authenticate is the one case that is not JSON-RPC at all: `4
 
 ## Destructive tools
 
-Fifteen tools refuse to run unless you pass `confirm: true`:
+Thirteen tools refuse to run unless you pass `confirm: true`:
 
-`delete_box`, `delete_agent`, `delete_skill`, `delete_memory`, `delete_brain_page`, `delete_brain_skill`, `delete_conversation`, `delete_schedule`, `delete_trigger`, `detach_connector`, `delete_vault_entry`, `unpublish_page`, `delete_template`, `remove_template_agent`, `revoke_agent_share`.
+`delete_box`, `delete_agent`, `delete_skill`, `delete_memory`, `delete_brain_page`, `delete_brain_skill`, `delete_conversation`, `delete_schedule`, `delete_trigger`, `detach_connector`, `delete_vault_entry`, `unpublish_page`, `revoke_agent_share`.
 
 Without it, the call comes back as a tool error telling you to call again once the account owner has agreed. This exists so an assistant cannot delete a coworker as a side effect of a vague instruction.
 

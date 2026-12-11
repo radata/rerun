@@ -5,6 +5,7 @@ import { reconcileAgentActivation, wakePlanLimitedAgents } from '@/app/api/_serv
 import { inviteMember, isEmailAddress } from '@/app/api/_services/members.service'
 import type { BoxScope, WorkspaceRole } from '@/app/api/_auth/ownership'
 import { assertMachineIdle, removeWorkspaceRows, shutDownWorkspace } from '@/app/api/_services/workspace-deletion.service'
+import { readMachineSaturationView } from '@/app/api/_services/machine-saturation.service'
 import type { Database } from '@/app/api/database.types'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { spentPerDay } from '@/ee/lib/billing/credit-usage'
@@ -15,7 +16,7 @@ import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorksp
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { pendingInvitationUrl } from '@/ee/services/organization-members.service'
-import { resyncOrganizationAppItems } from '@/ee/services/organization-pro-apps.service'
+import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
 import { remainingMicros } from '@/ee/services/rerunBudget.service'
 import { randomBlob } from '@/lib/blobs/catalog'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
@@ -25,7 +26,8 @@ import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
 import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
 import { archiveOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
-import { parseCoworkerLook, type CoworkerLook } from '@rerun/contracts'
+import { readMachine } from '@rerun/cloud/engines'
+import { isMachineResizing, machineDiskGib, parseCoworkerLook, parseMachineSize, type CoworkerLook, type MachineReading, type MachineSaturationRecap, type MachineSize } from '@rerun/contracts'
 import { DEFAULT_LOCALE, isStableLocale } from '@rerun/i18n'
 
 type Client = SupabaseClient<Database>
@@ -139,12 +141,28 @@ export async function listOrganizationWorkspaces(ctx: OrganizationContext): Prom
     return summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, await readOrganizationWorkspaces(ctx))
 }
 
-export type OrganizationWorkspaceDetail = OrganizationWorkspaceSummary & { locale: string; hardware: OrganizationMachine | null }
+// The size its organization pays for, what the machine runs on and holds right now, and the minutes
+// of each of the last 24 hours it was full. `reading` is null until the machine has run.
+type OrganizationMachineSizing = { size: MachineSize; storagePacks: number; giftedStorageGib: number; resizing: boolean; reading: MachineReading | null; saturation: MachineSaturationRecap | null }
+
+export type OrganizationWorkspaceDetail = OrganizationWorkspaceSummary & { locale: string; hardware: OrganizationMachine | null; sizing: OrganizationMachineSizing }
+
+type SizedWorkspace = Pick<OrganizationWorkspaceRow, 'id' | 'machine_size' | 'storage_packs' | 'gifted_storage_gib' | 'boxes_archived_at' | 'boxes_disabled_at'>
+
+async function readMachineSizing(workspace: SizedWorkspace): Promise<OrganizationMachineSizing> {
+    const size = parseMachineSize(workspace.machine_size)
+    const unread = (what: string) => (err: unknown) => {
+        console.error(`[organizations] could not read the ${what} of workspace ${workspace.id}`, err)
+        return null
+    }
+    const [reading, saturation] = await Promise.all([readMachine(workspace.id).catch(unread('machine')), readMachineSaturationView({ workspace }).then(view => view.recap, unread('saturation'))])
+    return { size, storagePacks: workspace.storage_packs, giftedStorageGib: workspace.gifted_storage_gib, resizing: isMachineResizing(reading, size, machineDiskGib(size, workspace.storage_packs, workspace.gifted_storage_gib)), reading, saturation }
+}
 
 export async function loadOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<OrganizationWorkspaceDetail> {
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    const [[summary], hardware] = await Promise.all([summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, [workspace]), readOrganizationMachine(workspaceId)])
-    return { ...summary, locale: workspace.locale, hardware }
+    const [[summary], hardware, sizing] = await Promise.all([summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, [workspace]), readOrganizationMachine(workspaceId), readMachineSizing(workspace)])
+    return { ...summary, locale: workspace.locale, hardware, sizing }
 }
 
 function workspaceNameOf(raw: string): string {
@@ -327,7 +345,7 @@ async function updateWorkspace(supabase: Client, workspaceId: number, update: Wo
 export async function archiveOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<void> {
     await requireOrganizationWorkspace(ctx, workspaceId)
     await updateWorkspace(ctx.supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: new Date().toISOString() })
-    await resyncOrganizationAppItems(ctx.supabase, ctx.organization.id)
+    await resyncOrganizationItems(ctx.supabase, ctx.organization.id)
     await stopRunning(workspaceId)
 }
 
@@ -345,7 +363,7 @@ export async function restoreOrganizationWorkspace(ctx: OrganizationContext, wor
         await updateWorkspace(supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: workspace.organization_archived_at })
         throw err
     }
-    await resyncOrganizationAppItems(supabase, organization.id)
+    await resyncOrganizationItems(supabase, organization.id)
     await startRunning(workspace)
 }
 
@@ -379,7 +397,7 @@ export async function deleteOrganizationWorkspace(ctx: OrganizationContext, work
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
     await assertMachineIdle(supabase, workspaceId)
     await updateWorkspace(supabase, workspaceId, { subscription_status: 'canceled', organization_archived_at: workspace.organization_archived_at ?? new Date().toISOString() })
-    await resyncOrganizationAppItems(supabase, ctx.organization.id)
+    await resyncOrganizationItems(supabase, ctx.organization.id)
 
     await shutDownWorkspace(supabase, workspace)
     // After the machine, which could still have spent some.

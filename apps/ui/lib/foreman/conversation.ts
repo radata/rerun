@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { bestEffort, engineMessageIdOf, FOREMAN_AGENT_ID, MESSAGE_PAGE_TURNS, type Conversation, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure } from '@rerun/contracts'
+import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -24,7 +24,8 @@ import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from './agent-row'
-import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
+import { readMembersNotificationPrefs, readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
+import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 
 // A conversation with the Chief of Staff is a `sessions` row of its agent row, owned by the member who
 // holds it: the transcript stays on the engine, the row says whose it is and where to read it.
@@ -126,9 +127,6 @@ async function readEngineConversation(ctx: WorkspaceContext, data: EngineConvers
 
 const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at', 'archived_at', 'limit_resumes_at'] as const
 
-// As many as a coworker's General shows.
-const CONVERSATION_LIST_LIMIT = 200
-
 type ListedRow = Pick<Database['public']['Tables']['sessions']['Row'], (typeof LIST_COLUMNS)[number]>
 
 // The same shape as a coworker's conversations, so General draws its threads with the same parts on
@@ -156,18 +154,49 @@ export function foremanConversationOf(row: ListedRow): Conversation {
 }
 
 // General and its threads, the latest first.
-// `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen.
-// `withArchived` for the web's list, which folds them at its bottom; the app never shows them.
-export async function listForemanConversations(ctx: WorkspaceContext, { withArchived = false }: { withArchived?: boolean } = {}): Promise<Conversation[]> {
-    const owner = { ...(await ownedBy(ctx)), ...(withArchived ? {} : { archived_at: { isNull: true } as const }) }
+// `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen. Under « Only
+// when I am needed » none, unless the Chief of Staff is set to « All activity », as on the web's tile.
+// The archived ones are left out: the web reads them apart, the app never shows them.
+// With `limit`, a page of the threads updated at or before `before`, General on the first one; without
+// it, as many as a build before paging reads.
+export async function listForemanConversations(ctx: WorkspaceContext, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
+    const owner = { ...(await ownedBy(ctx)), archived_at: { isNull: true } as const }
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
-    const [{ data }, unseen] = await Promise.all([
-        selectMany(createServiceRoleClient(), 'sessions', LIST_COLUMNS, owner, { column: 'updated_at', ascending: false }, CONVERSATION_LIST_LIMIT),
+    const [rows, unseen, prefs] = await Promise.all([
+        limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown),
         asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
+        readNotificationPrefs(ctx.userId, ctx.workspace.id).catch(() => null),
     ])
-    const unseenIds = unseen.error ? null : new Set((unseen.data ?? []).filter(run => run.agent_id === owner.agent_id).map(run => run.session_id))
-    return (data ?? []).map(row => ({ ...foremanConversationOf(row), ...(unseenIds && { unseen: unseenIds.has(row.id) }) }))
+    const counted = prefs && inboxShowsFinishedRuns(prefs, FOREMAN_AGENT_ID) ? (unseen.data ?? []) : []
+    const unseenIds = unseen.error || !prefs ? null : new Set(counted.filter(run => run.agent_id === owner.agent_id).map(run => run.session_id))
+    return rows.map(row => ({ ...foremanConversationOf(row), ...(unseenIds && { unseen: unseenIds.has(row.id) }) }))
+}
+
+type ListOwner = { agent_id: string; owner_user_id: string; archived_at: { isNull: true } }
+const BY_UPDATE = { column: 'updated_at', ascending: false } as const
+
+async function listedRows(owner: ListOwner): Promise<ListedRow[]> {
+    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', LIST_COLUMNS, owner, BY_UPDATE, CONVERSATION_LIST_MAX)
+    if (error) throw error
+    return data ?? []
+}
+
+// General and the threads waiting on the person come on the first page, whatever their date (what
+// waits shows apart, counted), and the conversation on screen (`shown`) on every one.
+async function pageOfRows(owner: ListOwner, before: string | undefined, limit: number, shown: string | undefined): Promise<ListedRow[]> {
+    const supabase = createServiceRoleClient()
+    const none = { data: [], error: null }
+    const [threads, general, waiting, onScreen] = await Promise.all([
+        selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, kind: 'thread', updated_at: before ? { lte: before } : undefined }, BY_UPDATE, limit),
+        before ? none : selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, kind: 'general' }, undefined, 1),
+        before ? none : selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, kind: 'thread', status: [...ATTENTION_STATUSES] }, BY_UPDATE, CONVERSATION_LIST_MAX),
+        shown && isUuid(shown) ? selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, id: shown }, undefined, 1) : none,
+    ])
+    for (const read of [threads, general, waiting, onScreen]) if (read.error) throw read.error
+    const rows = [...(general.data ?? []), ...(threads.data ?? [])]
+    for (const row of [...(waiting.data ?? []), ...(onScreen.data ?? [])]) if (!rows.some(listed => listed.id === row.id)) rows.push(row)
+    return rows
 }
 
 async function readEngineTranscript(conn: EngineConnection, engineSessionId: string): Promise<UIMessage[]> {
@@ -295,7 +324,8 @@ async function routineReaderOf(workspaceId: number): Promise<string | null> {
 // A check-in that spoke names who it is for, already checked (`target`), and is opened waiting to be
 // read: what its run said is a message for them. Hands back the thread it opened, null when it
 // opened none, the engine telling it a second time included.
-export type ForemanThreadTarget = { userId: string | null; status: SessionStatus }
+// `routine` groups the threads under one routine of the list rather than one per title.
+export type ForemanThreadTarget = { userId: string | null; status: SessionStatus; routine?: string }
 
 export async function openForemanRoutineThread(workspaceId: number, engineSessionId: string, title: string, target?: ForemanThreadTarget, source: SessionSource = 'schedule'): Promise<{ id: string; userId: string } | null> {
     const supabase = createServiceRoleClient()
@@ -307,7 +337,7 @@ export async function openForemanRoutineThread(workspaceId: number, engineSessio
         if (!userId) return null
         const { data, error } = await supabase
             .from('sessions')
-            .insert<SessionInsert>({ agent_id: agentId, owner_user_id: userId, engine_session_id: engineSessionId, kind: 'thread', status: target?.status ?? 'working', source, title: seedSessionTitle(title), automation_name: source === 'schedule' || source === 'trigger' ? title : null })
+            .insert<SessionInsert>({ agent_id: agentId, owner_user_id: userId, engine_session_id: engineSessionId, kind: 'thread', status: target?.status ?? 'working', source, title: seedSessionTitle(title), automation_name: source === 'schedule' || source === 'trigger' ? (target?.routine ?? title) : null })
             .select('id')
             .single()
         if (error || !data) {

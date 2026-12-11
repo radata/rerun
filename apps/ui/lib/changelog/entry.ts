@@ -1,10 +1,12 @@
 import { CHANGELOG_AUDIENCES, CHANGELOG_LEVELS, type ChangelogAudience, type ChangelogLevel } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { after } from 'next/server'
 import { z } from 'zod'
 import { revalidateLanding } from '@/lib/landing-revalidate'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { normalizeChangelogImage } from './images'
+import { translateChangelogEntryInBackground } from './translate'
 
 export const CHANGELOG_PATH = '/changelog'
 
@@ -132,6 +134,8 @@ export async function upsertChangelogEntry(
         .single()
     if (error) return { ok: false, status: 500, error: error.message }
 
+    // Translated once the answer has left: the What's new speaks the interface language of each person.
+    after(() => translateChangelogEntryInBackground(supabase, data.id))
     await pingChangelogRevalidate()
     return { ok: true, slug: row.slug, entry: data }
 }

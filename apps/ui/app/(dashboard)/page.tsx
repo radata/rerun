@@ -1,6 +1,4 @@
 import { HomeContent } from '@/components/layout/HomeContent'
-import { hasPendingCreatorTerms } from '@/app/api/_auth/expert'
-import { resolveCreatorLandingWorkspace } from '@/app/api/_services/sandbox.service'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { requestDesktopShell } from '@/lib/desktop-shell/server'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -68,7 +66,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
     const [supabase, user] = await Promise.all([createClient(), getSessionIdentity()])
 
     if (user) {
-        const { data: storedRow } = await selectMaybeSingle(supabase, 'users', ['workspace_id', 'account_role'] as const, { id: user.id })
+        const { data: storedRow } = await selectMaybeSingle(supabase, 'users', ['workspace_id'] as const, { id: user.id })
         const scope = await requestHostScope()
         const opened = scope ? ((await getSessionWorkspace()).user?.workspace_id ?? null) : (storedRow?.workspace_id ?? null)
         if (scope && !scope.organizationId && opened !== null && (await getRequestWorkspaceId()) === null) {
@@ -76,20 +74,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Hom
             await leaveForOrganization(supabase, user.id, namedWorkspace(search) ?? opened, search)
         }
         if (scope?.organizationId && opened !== null && (await arrivesForConsole(scope.organizationId, user.id, await searchParams))) redirect('/organization')
-        // A creator's own places are Rerun's: an organization's address opens none of them.
-        const userRow = storedRow && { workspace_id: opened, account_role: scope?.organizationId ? null : storedRow.account_role }
-
-        // An accepted creator who has not signed the program terms yet does not get in: the check runs
-        // BEFORE resolveCreatorLandingWorkspace, which would otherwise provision a sandbox they are not
-        // allowed to open.
-        if (userRow?.account_role === 'expert' && (await hasPendingCreatorTerms(user.id))) redirect('/creator/join')
-
-        if (userRow?.workspace_id) {
-            // A creator arriving for the first time is switched to their sandbox BEFORE rendering. The tab
-            // follows its own pin rather than `users.workspace_id`: the page lands naming the sandbox in the URL,
-            // which the session reads before the pin.
-            const workspaceId = await resolveCreatorLandingWorkspace(user.id, userRow.workspace_id, userRow.account_role === 'expert')
-            if (workspaceId !== userRow.workspace_id) redirect(`/?${WORKSPACE_PARAM}=${workspaceId}`)
+        if (storedRow && opened !== null) {
+            const workspaceId = opened
             initialWorkspaceId = workspaceId
 
             // The admin of a workspace that never went through the onboarding goes through it first,

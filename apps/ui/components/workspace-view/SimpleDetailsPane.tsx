@@ -18,7 +18,8 @@ import { useDesktopStore } from '@/stores/desktop.store'
 type SimpleDetailsPaneProps = {
     agent: IsoAgent
     open: boolean
-    // Mounted by a click rather than with the page: it slides in instead of being there already.
+    // Opened or closed by its toggle: it slides. Mounted with the page, or swapped with whoever takes the
+    // middle, it is simply there or gone.
     slideIn: boolean
     screen: AgentViewTab | null
     onScreenChange: (screen: AgentViewTab | null) => void

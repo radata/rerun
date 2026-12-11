@@ -40,7 +40,7 @@ describe('onboardingStep', () => {
 })
 
 describe('needsOnboarding', () => {
-    const FRESH: NeedsOnboardingInput = { role: 'admin', onboardedAt: null, isSandbox: false, archived: false, agentCount: 0, paying: false, arrivingByInvite: false, hubForeman: true }
+    const FRESH: NeedsOnboardingInput = { role: 'admin', onboardedAt: null, archived: false, agentCount: 0, paying: false, arrivingByInvite: false, hubForeman: true }
 
     it('walks the admin of a brand new workspace through it', () => {
         expect(needsOnboarding(FRESH)).toBe(true)
@@ -56,7 +56,6 @@ describe('needsOnboarding', () => {
         expect(needsOnboarding({ ...FRESH, onboardedAt: '2026-11-01T00:00:00Z' })).toBe(false)
         expect(needsOnboarding({ ...FRESH, agentCount: 2 })).toBe(false)
         expect(needsOnboarding({ ...FRESH, paying: true })).toBe(false)
-        expect(needsOnboarding({ ...FRESH, isSandbox: true })).toBe(false)
         expect(needsOnboarding({ ...FRESH, archived: true })).toBe(false)
     })
 

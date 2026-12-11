@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "Unterhaltungen",
-        "close": "Schließen",
-        "empty": "Noch kein Thread.",
         "moreForGeneral": "Mehr für Allgemein",
         "clear": "Unterhaltung leeren",
         "clearEmpty": "Noch nichts zu leeren",
@@ -139,7 +137,6 @@
         "tools": "Fähigkeiten",
         "monitoring": "Monitoring",
         "logs": "Logs",
-        "setup": "Installation",
         "settings": "Einstellungen"
     },
     "teamPulse": {

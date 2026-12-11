@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "Miễn phí",
-        "monthly": "{amount}/tháng",
-        "useForFree": "Dùng miễn phí",
-        "hire": "{count, plural, other {Thuê # coworker này · {price}}}",
-        "hireCard": "Thuê · {price}"
+        "useForFree": "Dùng miễn phí"
     },
     "categories": {
         "agencies": "Agency",

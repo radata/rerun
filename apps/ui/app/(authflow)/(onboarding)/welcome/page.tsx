@@ -26,13 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Read on the server so the workspace pill holds its row from the first paint, the session's list
-// of workspaces only arriving after it. Sandboxes are left out, as in the pill's menu.
+// of workspaces only arriving after it.
 async function hasAnotherWorkspace(ctx: WorkspaceContext): Promise<boolean> {
     const scope = await requestHostScope()
     const { data: memberships } = await selectMany(ctx.supabase, 'workspace_members', ['workspace_id'] as const, { user_id: ctx.userId })
     const ids = (memberships ?? []).map(m => m.workspace_id)
     if (ids.length < 2) return false
-    const { data: workspaces } = await selectMany(ctx.supabase, 'workspaces', ['organization_id'] as const, { id: ids, is_sandbox: false })
+    const { data: workspaces } = await selectMany(ctx.supabase, 'workspaces', ['organization_id'] as const, { id: ids })
     return (workspaces ?? []).filter(workspace => opensOnHost(scope, workspace.organization_id)).length > 1
 }
 

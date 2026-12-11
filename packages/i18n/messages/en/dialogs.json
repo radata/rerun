@@ -440,7 +440,6 @@
         "description": "Review what this template installs, then place its coworkers on your board."
     },
     "createTemplate": {
-        "defaultDescription": "Draft a template from your sandbox. The Rerun team reviews it before it goes live.",
         "title": "New template",
         "doneLabel": "Open template",
         "titleField": "Title",
@@ -449,12 +448,6 @@
         "helperEmpty": "{length}/{limit} · The public address is derived from the title.",
         "titleRequired": "A title is required",
         "continue": "Continue"
-    },
-    "expertProfile": {
-        "title": "Your public profile",
-        "submit": "Save & publish",
-        "submitting": "Saving…",
-        "saved": "Your public profile has been updated."
     },
     "apiKeys": {
         "title": "API keys",
@@ -827,33 +820,6 @@
         "subtitle": "Too many teams joined today and every machine is taken. You're on the waitlist: your answers are saved, and this page unlocks on its own as soon as a machine frees up.",
         "signedInAs": "Signed in as <b>{email}</b>",
         "signOut": "Sign out"
-    },
-    "sandboxReactivation": {
-        "title": "Request reactivation",
-        "description": "Your sandbox comes back once we have approved your request.",
-        "asideTitle": "Why was my sandbox archived?",
-        "points": {
-            "archived": {
-                "label": "Archived after 30 days unused",
-                "description": "A sandbox keeps a machine running, so one nobody opens gives it back."
-            },
-            "kept": {
-                "label": "Nothing was thrown away",
-                "description": "Your coworkers, their memory and their files are saved with the archive."
-            },
-            "reviewed": {
-                "label": "We review every request",
-                "description": "Tell us what you are building and we bring your sandbox back."
-            },
-            "restored": {
-                "label": "Back exactly as you left it",
-                "description": "Once approved, the restore takes a couple of minutes."
-            }
-        },
-        "noteLabel": "What do you plan to build?",
-        "noteHint": "A sentence or two is enough.",
-        "submit": "Send request",
-        "failed": "Could not send your request. Please try again."
     },
     "paidApp": {
         "slotAdded": "Slot added to your plan.",

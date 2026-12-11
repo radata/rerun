@@ -48,7 +48,7 @@ export async function sessionBelongsToAgent(id: string, agentId: string): Promis
     return rows.length > 0
 }
 
-export const SESSION_ARCHIVED = 'archived'
+const SESSION_ARCHIVED = 'archived'
 const SESSION_OPEN = 'open'
 
 export const isArchived = (session: Pick<SessionRow, 'status'> | undefined) => session?.status === SESSION_ARCHIVED

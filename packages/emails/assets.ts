@@ -56,7 +56,6 @@ export type HeroScene =
   | "agent-idle"
   | "onboarding-resume"
   | "agent-recommendations"
-  | "creator-pitch"
   | "team-invite"
   | "workspace-invite"
   | "trial-started"

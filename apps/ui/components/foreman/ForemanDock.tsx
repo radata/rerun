@@ -25,7 +25,8 @@ import { FOREMAN_COLUMN_QUERY } from '@/lib/foreman-open'
 import { cn } from '@/lib/utils'
 import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
-import { foremanOrbState, selectForemanOpen, selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { foremanOrbState, selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useForemanName } from '@/hooks/useForemanName'
 
@@ -65,7 +66,8 @@ export function ForemanDock() {
     const draggedRef = useRef(false)
     const landingFromRef = useRef<DOMRect | null>(null)
     const [dragging, setDragging] = useState(false)
-    const assistantReady = useForemanStore(state => selectForemanVisible(state) && state.funnel === 'companion')
+    const foremanVisible = useForemanVisible()
+    const assistantReady = useForemanStore(state => state.funnel === 'companion') && foremanVisible
     const centerOpen = useControlCenterStore(state => state.open)
     const { workspace } = useSession()
     const mod = useModKeyLabel()

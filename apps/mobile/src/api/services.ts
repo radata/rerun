@@ -1,8 +1,6 @@
 import { mobileApi, type ConnectTarget, type InstallResultView, type ResolvedService, type ServiceSearchResultView } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export async function searchServices(caller: Caller, agentId: string, query: string, signal?: AbortSignal): Promise<ServiceSearchResultView[]> {
     return hub(mobileApi.searchServices, { ...caller, signal, query: { agentId, ...(query && { query }) } })

@@ -3,7 +3,7 @@ import type { Database } from '@/app/api/database.types'
 import { capturePage } from '@/lib/og/shot'
 import { mintAccessTicket } from '@/lib/published/access-ticket'
 import { loadPublished } from '@/lib/published/gate'
-import { publishedSiteOrigin } from '@/lib/published/host'
+import { publishedOriginOf } from '@/lib/published/origin'
 import { PUBLISHED_BUCKET, thumbnailKeyFor } from '@/lib/services/publish'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
@@ -28,8 +28,9 @@ async function imageThumbnail(storageKey: string): Promise<Buffer | null> {
 
 // The capture service opens the link like a member would: a one-minute ticket for this access
 // version, redeemed on the page's own host, then the page itself.
-async function pageThumbnail(slug: string, accessVersion: number, requestUrl: string): Promise<Buffer | null> {
-    const origin = publishedSiteOrigin(slug)
+async function pageThumbnail(entry: { slug: string; workspace_id: number }, accessVersion: number, requestUrl: string): Promise<Buffer | null> {
+    const { slug } = entry
+    const origin = await publishedOriginOf(entry)
     if (!origin) return null
     const ticket = mintAccessTicket({ slug, v: accessVersion, grant: 'shot', sub: 'shot' })
     const capture = await capturePage(`${origin}/__rerun/auth?ticket=${encodeURIComponent(ticket)}&next=%2F`, {
@@ -52,7 +53,7 @@ export async function captureThumbnail(slug: string, requestUrl: string): Promis
         if (!entry || !isCapturable(entry.content_type)) return
 
         const isImage = entry.kind === 'file' && entry.content_type.startsWith('image/')
-        const body = isImage ? await imageThumbnail(entry.storage_key) : await pageThumbnail(slug, entry.access_version, requestUrl)
+        const body = isImage ? await imageThumbnail(entry.storage_key) : await pageThumbnail(entry, entry.access_version, requestUrl)
         if (!body || body.byteLength === 0) return
 
         const supabase = createServiceRoleClient()

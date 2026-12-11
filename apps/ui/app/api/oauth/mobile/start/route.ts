@@ -1,7 +1,10 @@
 import { workspaceActor } from '@/app/api/_auth/access'
 import { getCustomMcpServer } from '@/app/api/_services/custom-mcp.service'
 import { getServiceDetails, loadManifest } from '@/app/api/_services/services.service'
-import { composioConfigured, initiateConnectedAccount } from '@/lib/composio/client'
+import { authConfigIdFor, composioConfigured, initiateConnectedAccount } from '@/lib/composio/client'
+import { composioProjectOf } from '@/lib/composio/project'
+import { workspaceBrand } from '@/lib/brand/workspace'
+import { assertSignInOffered } from '@/lib/services/editions'
 import { composioUserForKey } from '@/lib/vault/composio'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
@@ -35,9 +38,10 @@ async function dropUnclaimedSignIns(): Promise<void> {
     }
 }
 
-async function mcpOAuthRedirect(req: Request, target: { agentId: string; serverName: string; url: string; mobileGrant: string; vault?: OAuthContext['vault']; extraScopes?: string[] }): Promise<NextResponse> {
+async function mcpOAuthRedirect(req: Request, target: { workspaceId: number; agentId: string; serverName: string; url: string; mobileGrant: string; vault?: OAuthContext['vault']; extraScopes?: string[] }): Promise<NextResponse> {
+    await assertSignInOffered(target.workspaceId, { mcpUrl: target.url })
     const discovered = withExtraScopes(await discoverAuthServer(target.url), target.extraScopes)
-    const clientInfo = await resolveClient(discovered, target.url, req)
+    const clientInfo = await resolveClient(discovered, target.url, req, (await workspaceBrand(target.workspaceId)).name)
     if (!clientInfo?.clientId) throw new Error('No OAuth client available for this provider')
     const metadata = withExtraScopes({ ...discovered, ...clientInfo.signIn }, target.extraScopes)
 
@@ -88,7 +92,7 @@ export async function GET(req: Request) {
             const brokered = item.composio ? await beginVaultComposio(req, workspaceId, item, mobileGrant) : item.managed ? await beginVaultManaged(req, workspaceId, item, mobileGrant) : null
             if (brokered) return redirect(brokered.url, brokered.cookie)
             if (!item.oauth) throw new AppError('vaultEntryOtherServer')
-            return await mcpOAuthRedirect(req, { agentId, serverName: item.oauth.serverName, url: item.oauth.url, mobileGrant, vault: { itemId: item.id, workspaceId }, extraScopes: item.oauth.extraScopes })
+            return await mcpOAuthRedirect(req, { workspaceId, agentId, serverName: item.oauth.serverName, url: item.oauth.url, mobileGrant, vault: { itemId: item.id, workspaceId }, extraScopes: item.oauth.extraScopes })
         }
 
         // The server's url is read off the agent now, never carried from the app: it is where the
@@ -96,7 +100,7 @@ export async function GET(req: Request) {
         if (ticket.server !== undefined) {
             const custom = await getCustomMcpServer(agentId, ticket.server, actor)
             if (!custom?.server.signInUrl) throw new Error(`${ticket.server} has no sign-in to open from here.`)
-            return await mcpOAuthRedirect(req, { agentId, serverName: custom.server.name, url: custom.server.signInUrl, mobileGrant })
+            return await mcpOAuthRedirect(req, { workspaceId, agentId, serverName: custom.server.name, url: custom.server.signInUrl, mobileGrant })
         }
 
         const key = ticket.key
@@ -107,6 +111,7 @@ export async function GET(req: Request) {
         if (details.managed) {
             const provider = getManagedProvider(details.managed.provider)
             if (!provider) throw new Error(`Unknown provider: ${details.managed.provider}`)
+            await assertSignInOffered(workspaceId, { managed: true, provider: provider.label })
             const clientId = process.env[provider.oauth.clientIdEnv]
             if (!clientId) throw new Error(`${provider.label} is not configured on this server.`)
 
@@ -116,20 +121,22 @@ export async function GET(req: Request) {
         }
 
         if (details.composio) {
-            if (!composioConfigured()) throw new Error('Composio connections are not configured on this server.')
+            const project = await composioProjectOf(workspaceId)
+            if (!composioConfigured(project)) throw new Error('Composio connections are not configured on this server.')
             const manifest = await loadManifest(key)
             const method = manifest?.authMethods.find(m => m.kind === 'composio' && m.composio)
-            if (!method?.composio) throw new Error(`${details.name} has no Composio connection to set up.`)
+            const authConfigId = method?.composio && authConfigIdFor(method.composio, project)
+            if (!method?.composio || !authConfigId) throw new Error(`${details.name} has no Composio connection to set up.`)
 
             const state = createComposioState()
             const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
             const userId = await composioUserForKey(conn, workspaceId, engineAgentId, agentId, key)
-            const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(userId, method.composio.authConfigId, composioCallbackUrl(req, state))
+            const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state))
             const ctx: ComposioOAuthContext = { agentId, key, toolkit: method.composio.toolkit, serverName: details.composio.serverName, connectedAccountId, mobileGrant }
             return redirect(redirectUrl, { name: COMPOSIO_COOKIE_PREFIX + state, value: encodeComposioContext(ctx), path: COMPOSIO_COOKIE_PATH })
         }
 
-        if (details.oauth) return await mcpOAuthRedirect(req, { agentId, serverName: details.oauth.serverName, url: details.oauth.url, mobileGrant })
+        if (details.oauth) return await mcpOAuthRedirect(req, { workspaceId, agentId, serverName: details.oauth.serverName, url: details.oauth.url, mobileGrant })
 
         throw new Error(`${details.name} has no sign-in waiting.`)
     } catch (err) {

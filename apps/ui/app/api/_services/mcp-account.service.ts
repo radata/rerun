@@ -50,11 +50,8 @@ export async function dispatchAccountTool(actor: Actor, name: string, rawArgs: R
     const args = await withAgentRowId(workspaceId, rawArgs)
     const handler = ACCOUNT_TOOLS.get(name)
     // The other families live next door, chained in that order: what the workspace knows,
-    // the conversations, the published pages, the template library, the Vault and sharing,
-    // which any account can use, then template authoring, which resolves an expert sandbox
-    // author before it runs anything. The ungated ones have to come first so an unknown name
-    // does not pay a gate it was never aiming at. The last default is the one that answers
-    // for a name no file knows.
+    // the conversations, the published pages, the template library, the Vault and sharing.
+    // The last default is the one that answers for a name no file knows.
     if (!handler) return await dispatchKnowledgeTool(actor, name, args)
     const followerId = actor.kind === 'user' && actor.organizationStaff ? null : actorUserId
     return await handler({ actor, workspaceId, args, followerId, listConnections: listWorkspaceConnections })

@@ -9,9 +9,10 @@ import { toast } from 'sonner'
 
 import { deleteFileAction } from '@/app/api/_actions/file.actions'
 import { deleteForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
-import { PromptInput, PromptInputButton, PromptInputDropOverlay, PromptInputFooter, PromptInputSubmit, PromptInputTextarea, usePromptInputAttachments } from '@/components/ai-elements/prompt-input'
+import { PromptInput, PromptInputDropOverlay, PromptInputFooter, PromptInputTextarea, usePromptInputAttachments } from '@/components/ai-elements/prompt-input'
 import { AttachButton, ChatAttachments } from '@/components/chat/ChatAttachments'
 import { ComposerLinkMirror } from '@/components/chat/ComposerLinkMirror'
+import { ComposerSend } from '@/components/chat/ComposerSend'
 import { MentionCommandsButton, type MentionCommands } from '@/components/chat/MentionAutocomplete'
 import { QueuedMessagePill } from '@/components/chat/QueuedMessagePill'
 import { QuoteStrip } from '@/components/chat/quote/QuoteCards'
@@ -30,7 +31,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import type { QueuedMessage } from '@/lib/chat/queued-message'
 import { isLongMessage } from '@/lib/composer'
 import type { UploadEntry } from '@/lib/files/upload'
-import { Maximize2Icon, SendIcon, SquareIcon } from '@/lib/icons'
+import { Maximize2Icon, SendIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 // A refused send has to throw: PromptInput clears the composer on any submit that resolves, which
@@ -65,6 +66,8 @@ export type ComposerGate = {
     /** A refused send or a refused recording: the caller arms whatever it shows to explain why. */
     onBlocked: () => void
     hint?: ReactNode
+    /** Nothing can be sent for now (the machine is away): the send button says why, the draft stays. */
+    disabledReason?: string
 }
 
 export type ChatComposerHandle = {
@@ -422,19 +425,8 @@ export function ChatComposer({
     // are a valid message, so with them it sits next to Send and the recording carries them along.
     const composerHasContent = !composerEmpty || Object.keys(attachmentUploads).length > 0 || !!quote
     const recording = voice.status !== 'idle'
-    const voiceControlsVisible = voiceEnabled && !sideMode && (recording || (composerEmpty && status === 'ready' && !uploading && !busy))
+    const voiceControlsVisible = voiceEnabled && !sideMode && (recording || (!gate?.disabledReason && composerEmpty && status === 'ready' && !uploading && !busy))
     const submitVisible = !recording && !(voiceControlsVisible && !composerHasContent)
-
-    // The submit button reads the conversation, not this tab's stream. After a reload `status` is
-    // `ready` while the conversation is still busy, and the composer used to offer Send (or the
-    // microphone) with no way to stop the run holding it. With something to send it goes back to
-    // being a submit button, which is also what lets Enter queue the message; the Stop it displaced
-    // reappears next to it rather than leaving the run unstoppable.
-    const canQueue = busy && (composerHasContent || sideMode) && !uploading
-    const submitStatus: ChatStatus = uploading ? 'submitted' : canQueue ? 'ready' : busy && status === 'ready' ? 'streaming' : status
-    // A Stop of its own only when the send button cannot take that shape, which is when there is
-    // something to send over the run in flight.
-    const showStop = Boolean(onStop) && busy && !uploading && canQueue
 
     return (
         <>
@@ -555,12 +547,7 @@ export function ChatComposer({
                                 onDiscard={discardVoice}
                             />
                         )}
-                        {showStop && (
-                            <PromptInputButton tooltip={t('stop')} aria-label={t('stop')} onClick={onStop}>
-                                <SquareIcon className="size-4" />
-                            </PromptInputButton>
-                        )}
-                        {submitVisible && <PromptInputSubmit status={submitStatus} onStop={busy && !uploading ? onStop : undefined} />}
+                        <ComposerSend status={status} busy={busy} uploading={uploading} hasContent={composerHasContent} sideMode={sideMode} submitVisible={submitVisible} onStop={onStop} disabledReason={gate?.disabledReason} />
                     </div>
                 </PromptInputFooter>
             </PromptInput>

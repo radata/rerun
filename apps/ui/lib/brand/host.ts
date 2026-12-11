@@ -1,7 +1,7 @@
 import { APP_URL } from '@/lib/app-url'
-import { extractPublishedSlug, publishHostname } from '@/lib/published/host'
+import { extractPublishedSlug, sharedPublishHostnames } from '@/lib/published/host'
 import { hostnameOf, isInternalHostname } from '@/lib/request-host'
-import { organizationRootDomain } from './root-domain'
+import { legacyRootDomains, organizationRootDomain } from './root-domain'
 
 export type HostKind =
     // Rerun's own app, whatever the host on an install without organizations.
@@ -9,6 +9,8 @@ export type HostKind =
     | { kind: 'published'; slug: string }
     // May be an organization's: its default address, or a domain of its own.
     | { kind: 'organization'; slug: string }
+    // An organization's address under a root it no longer has one under: redirected.
+    | { kind: 'legacy'; slug: string }
     | { kind: 'domain'; hostname: string }
     | { kind: 'unknown' }
 
@@ -37,8 +39,12 @@ export function classifyHost(host: string | null): HostKind {
         const label = hostname.slice(0, -(root.length + 1))
         return ORGANIZATION_LABEL.test(label) ? { kind: 'organization', slug: label } : UNKNOWN
     }
-    const publish = publishHostname()
-    if (publish && isUnder(hostname, publish)) return UNKNOWN
+    for (const legacy of legacyRootDomains()) {
+        if (!isUnder(hostname, legacy)) continue
+        const label = hostname.slice(0, -(legacy.length + 1))
+        return ORGANIZATION_LABEL.test(label) ? { kind: 'legacy', slug: label } : UNKNOWN
+    }
+    if (sharedPublishHostnames().some(publish => isUnder(hostname, publish))) return UNKNOWN
     return { kind: 'domain', hostname }
 }
 
@@ -70,4 +76,10 @@ export function organizationOrigin(slug: string, hostname: string | null): strin
 export function edgeHostname(): string | null {
     const root = organizationRootDomain()
     return root && `edge.${root}`
+}
+
+// Every name of the edge, the current one first: a domain pointed here before the root changed still is.
+export function edgeHostnames(): string[] {
+    const edge = edgeHostname()
+    return edge ? [edge, ...legacyRootDomains().map(legacy => `edge.${legacy}`)] : []
 }

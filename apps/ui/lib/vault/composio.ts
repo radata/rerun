@@ -2,7 +2,8 @@ import 'server-only'
 
 import { isVaultItemId, parseServiceRegistryKey, type VaultItemSummary } from '@rerun/contracts'
 
-import { composioUserId, composioVaultOwnUserId, deleteConnectedAccount, getConnectedAccount, parseCoworkerComposioUserId } from '@/lib/composio/client'
+import { composioUserId, composioVaultOwnUserId, deleteConnectedAccount, parseCoworkerComposioUserId } from '@/lib/composio/client'
+import { findConnectedAccount } from '@/lib/composio/project'
 import type { EngineConnection } from '@/lib/engine/types'
 import { getVaultItem } from '@/lib/engine/vault-client'
 import { readRegistry } from '@/lib/services/registry'
@@ -32,12 +33,12 @@ export async function composioVaultUserId(workspaceId: number, item: Pick<VaultI
 export async function revokeVaultComposioAccount(workspaceId: number, item: Pick<VaultItemSummary, 'id' | 'composio'>): Promise<void> {
     const connectedAccountId = item.composio?.connectedAccountId
     if (!connectedAccountId) return
-    const [account, userId] = await Promise.all([getConnectedAccount(connectedAccountId), composioVaultUserId(workspaceId, item)])
+    const [{ project, account }, userId] = await Promise.all([findConnectedAccount(workspaceId, connectedAccountId), composioVaultUserId(workspaceId, item)])
     if (account.userId !== userId) {
         console.warn(`[vault] entry ${item.id} of workspace ${workspaceId} names a Composio account that is not its own, left as it is`)
         return
     }
-    await deleteConnectedAccount(connectedAccountId)
+    await deleteConnectedAccount(project, connectedAccountId)
 }
 
 // The Composio user behind a coworker's connector key: the entry's when the Vault lends it, the

@@ -15,6 +15,7 @@ import { HOST_UNAVAILABLE_ROUTE, isRerunOnlyPath } from '@/lib/brand/host-paths'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { hostSite } from '@/lib/brand/site'
 import { PUBLISHED_SITE_ROUTE } from '@/lib/published/host'
+import { publishedOriginOf } from '@/lib/published/origin'
 import { requestHost, requestProtocol } from '@/lib/request-host'
 import { PAGE_HEADER } from '@/lib/workspace/workspace-header'
 import { STAGING_GATE_CHALLENGE, stagingGateVerdict } from '@/lib/staging-gate'
@@ -77,11 +78,20 @@ function rewriteTo(request: NextRequest, pathname: string, params: Record<string
 // file, or the gate when the visitor may not open it yet. The reserved `/__rerun/` paths (the gate's
 // forms, the raw file, the preview image) always reach the route, which checks for itself, and the
 // app's own `/_next/` assets serve the gate and the viewer unless the site has a file of that name.
-async function publishedHost(request: NextRequest, slug: string): Promise<NextResponse> {
-    const { pathname } = request.nextUrl
+// A page answers on its own host only: the one its workspace publishes under (publishBaseOf). Asked on
+// another shared host, a white label page asked on Rerun's or the reverse, it moves for good; asked on
+// another organization's pages domain, it does not exist there.
+async function publishedHost(request: NextRequest, site: { slug: string; organizationId?: string }, host: string): Promise<NextResponse> {
+    const { slug } = site
+    const { pathname, search } = request.nextUrl
+    const entry = await loadPublished(slug)
+    const canonical = entry && (await publishedOriginOf(entry))
+    if (canonical && new URL(canonical).host !== host.toLowerCase()) {
+        if (site.organizationId) return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: 'gone' }, 404)
+        return NextResponse.redirect(`${canonical}${pathname}${search}`, 308)
+    }
     if (pathname.startsWith(RESERVED_PREFIX)) return rewriteTo(request, `${PUBLISHED_SITE_ROUTE}/${slug}${pathname}`)
 
-    const entry = await loadPublished(slug)
     if (pathname.startsWith('/_next/') && !(entry && siteFileExists(entry, pathname))) return NextResponse.next()
     if (!entry) return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: 'gone' }, 404)
 
@@ -103,8 +113,10 @@ async function publishedHost(request: NextRequest, slug: string): Promise<NextRe
 // Whose app the host is decides before anything else: a page published by a coworker, an
 // organization's app, or Rerun's. A name pointed here that is nobody's gets nothing, never a sign-in.
 export async function proxy(request: NextRequest) {
-    const site = await hostSite(requestHost(request.headers) ?? request.nextUrl.host)
-    if (site.kind === 'published') return publishedHost(request, site.slug)
+    const host = requestHost(request.headers) ?? request.nextUrl.host
+    const site = await hostSite(host)
+    if (site.kind === 'published') return publishedHost(request, site, host)
+    if (site.kind === 'organization' && site.movedTo) return NextResponse.redirect(`${site.movedTo}${request.nextUrl.pathname}${request.nextUrl.search}`, 308)
     if (site.kind === 'unknown') return notFoundResponse()
     if (site.kind === 'organization') {
         if (isRerunOnlyPath(request.nextUrl.pathname)) return notFoundResponse()
@@ -190,6 +202,8 @@ export const config = {
          *   published host: a visitor without a session is sent to sign in, never handed one)
          * - desktop-view (the screen of a coworker in the iOS app's web view: the ticket in its
          *   fragment is the only key, there is no session to refresh nor one to provision)
+         * - rewind/ and rewind-embed (a shared Rewind, and the story the mobile app's web view draws
+         *   from the year it hands over: anyone, no session)
          * - api/edge (asked by the edge before it gets a certificate, with a key of its own)
          * - api/desktop/config (asked by the desktop app before it shows the server, staging
          *   included: it carries no session and must answer before anyone signs in)
@@ -197,7 +211,7 @@ export const config = {
          *   domain: fetched by their servers, with no session)
          * Feel free to modify this pattern to include more paths.
          */
-        '/((?!_next/static|_next/image|favicon.ico|\\.well-known/|api/version|api/desktop/config|api/t/|api/files|api/llm/|api/v1/|api/host-metrics|api/edge/|api/public/|og/|render/|email/|r/|p/|published-auth|desktop-view|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+        '/((?!_next/static|_next/image|favicon.ico|\\.well-known/|api/version|api/desktop/config|api/t/|api/files|api/llm/|api/v1/|api/host-metrics|api/edge/|api/public/|og/|render/|email/|r/|p/|rewind/|rewind-embed|published-auth|desktop-view|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
         // The labs put back in, for the gate alone: proxy() returns before it ever reaches
         // updateSession(). The UI kit (/render/kit) and the OG renders, /render/brand and
         // /render/templates, stay out: the screenshot service captures those on every card.
@@ -206,6 +220,10 @@ export const config = {
         // Every path of a published site, images and favicon.ico included, which the exclusions
         // above would otherwise hand to the app's own files instead of the site's.
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.rerun\\.site' }] },
+        // The pages of white label workspaces, and those of an agency's own pages domain, always named
+        // `pages.<domain>` for this line (isPagesHostname).
+        { source: '/:path*', has: [{ type: 'host', value: '.+\\.sharedpage\\.space' }] },
+        { source: '/:path*', has: [{ type: 'host', value: '.+\\.pages\\..+' }] },
         { source: '/:path*', has: [{ type: 'host', value: '.+\\.localhost' }] },
     ],
 }

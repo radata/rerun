@@ -7,6 +7,8 @@ import { appendAttachmentsRef, attachmentDisplayName, buildAttachmentsRef, parse
 import { isToolPart, stripBridgePrefix, toolNameOf } from './chat-tool-name.js'
 import type { TakeoverResult } from './desktop.js'
 import { readSpendQuote } from './paid-data.js'
+import { pendingSecretVault } from './chat-hitl-vault.js'
+import { coerceJsonArray } from './json-input.js'
 
 export type QuestionOption = { label: string; description?: string }
 
@@ -27,17 +29,6 @@ export type SecretRequestItem = {
     label: string
     help?: string
     docsUrl?: string
-}
-
-// Where the Chief of Staff's form sends the values instead of its own variables: a new secret of the
-// Vault, a custom MCP server whose headers they fill, or the keys of an entry already there.
-export type SecretVaultTarget = {
-    entryId?: string
-    name?: string
-    agentIds?: string[]
-    sharedWithAll?: boolean
-    // `prefix`: a word the header carries before the value typed, like Bearer.
-    mcpServer?: { url: string; headers: { header: string; key: string; prefix?: string }[] }
 }
 
 // `computer`: the site the agent can open on its own computer instead, signed in to the user's account.
@@ -122,15 +113,6 @@ export const HITL_CANCELLED = {
     feature: '[User chose not to send the request to the Rerun team]',
     computerLink: '[User chose not to link a computer for now]',
 } as const
-
-function coerceJsonArray(value: unknown): unknown {
-    if (typeof value !== 'string') return value
-    try {
-        return JSON.parse(value)
-    } catch {
-        return value
-    }
-}
 
 const HITL_INPUT_KEYS: Record<HitlKind, string[]> = {
     // The singular keys are the legacy shapes persisted before these tools took batches.
@@ -276,38 +258,6 @@ export function pendingSecrets(input: Record<string, unknown>): SecretRequestIte
             }
         })
         .filter(item => item.key.length > 0)
-}
-
-const SECRET_KEY = /^[A-Z][A-Z0-9_]*$/
-
-export function pendingSecretVault(input: Record<string, unknown>): SecretVaultTarget | null {
-    const raw = coerceJsonArray(input.vault)
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
-    const vault = raw as Record<string, unknown>
-    const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : undefined)
-    const agentIds = coerceJsonArray(vault.agentIds)
-    const server = (coerceJsonArray(vault.mcpServer) ?? null) as Record<string, unknown> | null
-    const headers = server && typeof server === 'object' ? coerceJsonArray(server.headers) : null
-    const mcpServer =
-        server && typeof server === 'object' && text(server.url) && Array.isArray(headers)
-            ? {
-                  url: text(server.url) as string,
-                  headers: headers.flatMap(value => {
-                      const item = (value ?? {}) as { header?: unknown; key?: unknown; prefix?: unknown }
-                      const header = text(item.header)
-                      const key = text(item.key)
-                      const prefix = text(item.prefix)
-                      return header && key && SECRET_KEY.test(key) ? [{ header, key, ...(prefix ? { prefix } : {}) }] : []
-                  }),
-              }
-            : undefined
-    return {
-        ...(text(vault.entryId) ? { entryId: text(vault.entryId) } : {}),
-        ...(text(vault.name) ? { name: text(vault.name) } : {}),
-        ...(Array.isArray(agentIds) ? { agentIds: agentIds.filter((id): id is string => typeof id === 'string' && id.length > 0) } : {}),
-        ...(typeof vault.sharedWithAll === 'boolean' ? { sharedWithAll: vault.sharedWithAll } : {}),
-        ...(mcpServer?.headers.length ? { mcpServer } : {}),
-    }
 }
 
 export function pendingServices(input: Record<string, unknown>): ServiceSuggestionItem[] {

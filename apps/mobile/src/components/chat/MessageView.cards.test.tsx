@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native'
+import { fireEvent, render, screen } from '@testing-library/react-native'
 import type { UIMessage } from 'ai'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
@@ -8,6 +8,8 @@ jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://hub.t
 jest.mock('@/auth/AuthProvider', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => ({ status: 'signedIn', workspaceId: 1, caller: {} }), useIsWorkspaceAdmin: () => false }))
 jest.mock('@/data/useWorkspaceAgents', () => ({ useWorkspaceAgents: () => ({ agents: [], loading: false }) }))
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null, Circle: () => null, Rect: () => null, G: () => null }))
+const mockOpenViewer = jest.fn()
+jest.mock('@/components/viewer/viewer-store', () => ({ ...jest.requireActual('@/components/viewer/viewer-store'), openViewer: (...args: unknown[]) => mockOpenViewer(...args) }))
 // The address a picture loads from, written out so the test can read which files it points at.
 jest.mock('./cards/CardParts', () => {
     const { Text: Label } = jest.requireActual('react-native')
@@ -63,5 +65,38 @@ describe("the Chief of Staff's cards", () => {
         expect(screen.getByText('Write the launch email')).toBeTruthy()
         await show(answer('card_file', picture), 'agent-1')
         expect(screen.getByText('image https://hub.test/api/files/raw?agentId=agent-1&path=out%2Fchart.png')).toBeTruthy()
+    })
+})
+
+describe("a coworker's audio files", () => {
+    it('plays an audio file in its row instead of opening the viewer', async () => {
+        await show(
+            answer('card_file', {
+                kind: 'file',
+                files: [
+                    { path: 'out/intro.mp3', name: 'intro.mp3', size: 2048, scope: 'agent' },
+                    { path: 'out/script.pdf', name: 'script.pdf', size: 2048, scope: 'agent' },
+                ],
+            }),
+            'agent-1'
+        )
+        expect(screen.getByLabelText('Play intro.mp3')).toBeTruthy()
+        expect(screen.queryByLabelText('Open intro.mp3')).toBeNull()
+        expect(screen.getByLabelText('Open script.pdf')).toBeTruthy()
+    })
+
+    it('leaves the audio out of the viewer the other files open in', async () => {
+        await show(
+            answer('card_file', {
+                kind: 'file',
+                files: [
+                    { path: 'out/intro.mp3', name: 'intro.mp3', size: 2048, scope: 'agent' },
+                    { path: 'out/script.pdf', name: 'script.pdf', size: 2048, scope: 'agent' },
+                ],
+            }),
+            'agent-1'
+        )
+        fireEvent.press(screen.getByLabelText('Open script.pdf'))
+        expect(mockOpenViewer).toHaveBeenCalledWith([expect.objectContaining({ name: 'script.pdf' })], 0)
     })
 })

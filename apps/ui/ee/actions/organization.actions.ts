@@ -1,6 +1,7 @@
 'use server'
 
 import { ADDON_MAX_QUANTITIES, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
+import { getLocale } from 'next-intl/server'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
@@ -59,7 +60,7 @@ const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATI
 const stripeIdSchema = z.string().trim().min(1).max(200)
 const seqSchema = z.number().int().positive().optional()
 const proAppSlotSchema = z.number().int().min(0).max(ADDON_MAX_QUANTITIES.whatsapp_slot)
-const proAppSlotsSchema = z.object({ whatsapp: proAppSlotSchema, linkedin: proAppSlotSchema })
+const proAppSlotsSchema = z.object({ whatsapp: proAppSlotSchema, linkedin: proAppSlotSchema, slack: proAppSlotSchema })
 const newApiKeySchema = z.object({ name: z.string().max(1_000), access: z.enum(ORGANIZATION_API_ACCESS), expiresInDays: z.number().int().positive().nullable() })
 
 // What a person in an agency reads is one of ours: a database or a machine error stays in the logs.
@@ -89,7 +90,7 @@ export async function loadOrganizationOverviewAction(): Promise<Result<Organizat
 export async function listOrganizationChangelogAction(): Promise<Result<ChangelogFeed>> {
     try {
         const ctx = await requireOrganizationContext()
-        return { ok: true, ...(await readChangelogFeed(ctx.supabase, ctx.userId, 'console')) }
+        return { ok: true, ...(await readChangelogFeed(ctx.supabase, ctx.userId, 'console', await getLocale())) }
     } catch (err) {
         return refused(err)
     }
@@ -410,6 +411,16 @@ export async function addOrganizationDomainAction(hostname: string): Promise<Res
     try {
         const ctx = await requireActiveOrganization('owner')
         await addOrganizationDomain(ctx, hostnameSchema.parse(hostname))
+        return { ok: true }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+export async function addOrganizationPagesDomainAction(hostname: string): Promise<Result> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        await addOrganizationDomain(ctx, hostnameSchema.parse(hostname), 'pages')
         return { ok: true }
     } catch (err) {
         return refused(err)

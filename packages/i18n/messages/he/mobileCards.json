@@ -53,6 +53,9 @@
     },
     "file": {
         "open": "לפתוח את {name}",
+        "play": "להפעיל את {name}",
+        "pause": "להשהות את {name}",
+        "seek": "לדלג בתוך {name}",
         "title": "{count, plural, =0 {קובץ} one {קובץ} two {# קבצים} other {# קבצים}}",
         "size": {
             "b": "{value} B",

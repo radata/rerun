@@ -8,6 +8,7 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { allowsPrivateWebhookUrls } from './private-urls'
 import { webhookSecretSealer } from './secret'
 import { webhookSignatureHeader } from './signature'
+import { discardBody } from '@/lib/net/discard-body'
 
 type DeliveryUpdate = Database['public']['Tables']['webhook_deliveries']['Update']
 
@@ -68,7 +69,7 @@ export async function attemptDelivery(deliveryId: string): Promise<AttemptOutcom
     try {
         const res = await post(endpoint.url, { method: 'POST', headers: webhookRequestHeaders({ type: event.type, deliveryId, signature }), body })
         code = res.status
-        await res.body?.cancel().catch(() => {})
+        discardBody(res)
     } catch {
         // No answer: a time out, a refused connection, or a host that resolves to a private address.
     }

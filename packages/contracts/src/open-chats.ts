@@ -3,9 +3,6 @@ import { z } from 'zod'
 // The threads a person left open on a coworker, the same on all their devices. General is never one of
 // them: it is always there, and stands as null wherever a conversation is named.
 
-// Past this many the oldest are closed, and reopened from the coworker's threads list.
-export const MAX_OPEN_CHATS = 8
-
 const MAX_CHANGES = 100
 
 // How many times an answer that crossed a change made here is asked for again.
@@ -36,8 +33,13 @@ export const openChatsSchema = z.object({
 export type OpenChats = z.infer<typeof openChatsSchema>
 
 // Selecting a thread opens it. One change at a time, never the whole list: a device left behind would
-// write its old list back, and open again what was closed elsewhere.
-export const openChatChangeSchema = z.discriminatedUnion('type', [z.object({ type: z.literal('select'), sessionId: z.guid().nullable() }), z.object({ type: z.literal('close'), sessionId: z.guid() })])
+// write its old list back, and open again what was closed elsewhere. A move puts a thread right after
+// `afterId`, or first (after General) when it is null.
+export const openChatChangeSchema = z.discriminatedUnion('type', [
+    z.object({ type: z.literal('select'), sessionId: z.guid().nullable() }),
+    z.object({ type: z.literal('close'), sessionId: z.guid() }),
+    z.object({ type: z.literal('move'), sessionId: z.guid(), afterId: z.guid().nullable() }),
+])
 export type OpenChatChange = z.infer<typeof openChatChangeSchema>
 
 // `merge`: what the device held before its first sync, added to what the person has open.
@@ -53,6 +55,40 @@ export type ChangeOpenChatsInput = z.input<typeof changeOpenChatsSchema>
 export function afterClosing(openIds: string[], closedId: string): string | null {
     const rest = openIds.filter(id => id !== closedId)
     return rest[Math.min(Math.max(openIds.indexOf(closedId), 0), rest.length - 1)] ?? null
+}
+
+export type OpenChatMove = Extract<OpenChatChange, { type: 'move' }>
+
+// The order once the moves are made one after the other. A move of a thread not in it, or after one
+// not in it, is left out.
+export function applyMoves(order: string[], moves: Pick<OpenChatMove, 'sessionId' | 'afterId'>[]): string[] {
+    const result = [...order]
+    for (const { sessionId, afterId } of moves) {
+        if (!result.includes(sessionId) || sessionId === afterId || (afterId !== null && !result.includes(afterId))) continue
+        result.splice(result.indexOf(sessionId), 1)
+        result.splice(afterId === null ? 0 : result.indexOf(afterId) + 1, 0, sessionId)
+    }
+    return result
+}
+
+// The fewest moves from `before` to `after`, among the threads both hold: the longest run already in
+// order stays, every other thread goes right after the one before it. One drag is one move.
+export function movesBetween(before: string[], after: string[]): OpenChatMove[] {
+    const kept = after.filter(id => before.includes(id))
+    const places = kept.map(id => before.indexOf(id))
+    const runs = places.map(() => 1)
+    const previous = places.map(() => -1)
+    places.forEach((place, i) => {
+        for (let j = 0; j < i; j++) {
+            if (places[j] < place && runs[j] + 1 > runs[i]) {
+                runs[i] = runs[j] + 1
+                previous[i] = j
+            }
+        }
+    })
+    const stays = new Set<number>()
+    for (let i = runs.indexOf(Math.max(...runs)); i !== -1; i = previous[i]) stays.add(i)
+    return kept.flatMap((sessionId, i): OpenChatMove[] => (stays.has(i) ? [] : [{ type: 'move', sessionId, afterId: i === 0 ? null : kept[i - 1] }]))
 }
 
 export type ResumeChat = { sessionId: string; title: string | null; deviceKind: DeviceKind; changedAt: string }

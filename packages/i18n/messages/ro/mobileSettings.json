@@ -14,7 +14,7 @@
         "groupByBox": "După Box",
         "openLinksIn": "Deschideți linkurile în",
         "linksBrowser": "Browser",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "Limbă",
         "notifications": "Notificări",
         "pushOff": "Push dezactivat",
@@ -138,7 +138,7 @@
             "deny": "Refuzat. {agent} nu va face acest lucru.",
             "reply": "Trimis. {agent} se ocupă.",
             "failed": "Netrimis: {reason}",
-            "signedOut": "Deschideți Rerun ca să vă reconectați.",
+            "signedOut": "Deschideți {brand} ca să vă reconectați.",
             "fallbackAgent": "Coworkerul dumneavoastră"
         }
     }

@@ -8,7 +8,7 @@ import { toast } from 'sonner'
 
 import { findForemanThreadAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { renameForemanAction } from '@/app/api/_actions/foreman-name.actions'
-import { AgentCard, type CardDestination } from '@/components/agent/sheet/AgentCard'
+import { AgentCard } from '@/components/agent/sheet/AgentCard'
 import { AgentView } from '@/components/agent/sheet/AgentView'
 import { WELCOME_ORB_SIZE } from '@/components/foreman/constants'
 import { ForemanCheckinsRow, ForemanCheckinsScreen } from '@/components/foreman/ForemanCheckins'
@@ -21,15 +21,12 @@ import type { AgentViewTab } from '@/lib/board/agent-sheet-views'
 import type { IsoAgent } from '@/lib/board/types'
 import { FOREMAN_NAME_MAX } from '@/lib/foreman/name'
 import { useDesktopStore } from '@/stores/desktop.store'
-import { foremanOrbState, selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
+import { FOREMAN_AGENT_SCREENS, foremanOrbState, selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
 
 // The Chief of Staff installs nothing. Its runs are its members' own conversations: its activity shows
 // their sum, never the list.
-const WITHOUT_TABS: readonly AgentViewTab[] = ['setup', 'logs']
-
-// An engine from before `foreman.agent` refuses the Chief of Staff's activity and settings.
-const WITHOUT_AGENT_SCREENS: readonly CardDestination[] = ['monitoring', 'settings']
+const WITHOUT_TABS: readonly AgentViewTab[] = ['logs']
 
 const BREADCRUMB_ORB_SIZE = 16
 
@@ -124,7 +121,7 @@ export function ForemanCard({ onClose, active = true, children }: { onClose: () 
                     servicesNeedConfig={servicesNeedConfig}
                     needsMachineReason={null}
                     presentation="docked"
-                    withoutDestinations={hasAgentScreens ? undefined : WITHOUT_AGENT_SCREENS}
+                    withoutDestinations={hasAgentScreens ? undefined : FOREMAN_AGENT_SCREENS}
                     extraRows={admin && <ForemanCheckinsRow active={active} onOpen={() => setScreen('checkins')} />}
                 >
                     {children}

@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Rewind {year} của bạn",
+        "close": "Đóng",
+        "previous": "Trước",
+        "next": "Tiếp",
+        "soundOn": "Bật nhạc",
+        "soundOff": "Tắt nhạc"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Một năm cùng {workspace}",
+        "firstDays": "{days, plural, other {# ngày}} đầu tiên của bạn với {maker}",
+        "team": "{count, plural, other {# coworker}} trong nhóm"
+    },
+    "hours": {
+        "kicker": "Thời gian làm việc",
+        "unit": "giờ",
+        "weeks": "Tương đương {weeks, plural, other {# tuần}} làm việc toàn thời gian.",
+        "people": "Tương đương {people} người làm việc toàn thời gian suốt cả năm.",
+        "runs": "Qua {runs} lượt chạy.",
+        "legend": "Một hình người là một người làm việc toàn thời gian trong một năm"
+    },
+    "night": {
+        "kicker": "Trong lúc bạn ngủ",
+        "unit": "lượt chạy từ 23:00 đến 07:00",
+        "share": "{percent}% mọi việc nhóm bạn đã làm.",
+        "midnight": "00:00",
+        "noon": "12:00"
+    },
+    "mvp": {
+        "kicker": "Coworker của năm",
+        "runs": "{runs} lượt chạy · {hours} giờ",
+        "busiest": "Ngày bận nhất: {date}, {runs} lượt chạy",
+        "rest": "Phần còn lại của nhóm"
+    },
+    "marathon": {
+        "kicker": "Cuộc marathon",
+        "lead": "{coworker} đã dành",
+        "on": "cho một tác vụ"
+    },
+    "apps": {
+        "kicker": "Bộ công cụ của bạn",
+        "title": "{app} được dùng {calls} lần",
+        "calls": "{calls} lượt gọi"
+    },
+    "reading": {
+        "kicker": "Đọc và viết",
+        "pages": "trang web đã đọc",
+        "words": "từ đã viết",
+        "books": "Dài bằng {books, plural, other {# bản}} Chiến tranh và Hòa bình.",
+        "files": "{files} tệp đã bàn giao"
+    },
+    "memory": {
+        "kicker": "Điều họ nhớ nhất",
+        "recalls": "{coworker} đã nhớ lại {recalls} lần"
+    },
+    "persona": {
+        "kicker": "Nhóm của bạn là",
+        "top": "Top {percent}% workspace {maker}",
+        "night-shift": {
+            "title": "Ca đêm",
+            "line": "Phần lớn công việc diễn ra khi đèn đã tắt."
+        },
+        "lead-machine": {
+            "title": "Cỗ máy lead",
+            "line": "Khách tiềm năng vào, pipeline ra, ngày nào cũng vậy."
+        },
+        "conductor": {
+            "title": "Nhạc trưởng",
+            "line": "Các coworker chuyền việc cho nhau như một dàn nhạc."
+        },
+        "researcher": {
+            "title": "Nhà nghiên cứu",
+            "line": "Đọc hết mọi thứ, rồi ghi lại."
+        }
+    },
+    "share": {
+        "kicker": "Chia sẻ Rewind của bạn",
+        "download": "Tải xuống",
+        "copyLink": "Sao chép liên kết",
+        "share": "Chia sẻ",
+        "hours": "giờ làm việc",
+        "runs": "lượt chạy",
+        "mvp": "Coworker của năm",
+        "apps": "Ứng dụng hàng đầu",
+        "made": "Tạo bằng {maker}",
+        "shareTitle": "Rewind {year} của chúng tôi",
+        "copied": "Đã sao chép liên kết",
+        "copyFailed": "Không thể sao chép liên kết.",
+        "shareFailed": "Không thể cập nhật liên kết. Hãy thử lại.",
+        "downloadFailed": "Không thể tạo thẻ. Hãy thử lại.",
+        "stopSharing": "Ngừng chia sẻ",
+        "stopped": "Liên kết công khai đã tắt",
+        "publicTitle": "Công khai Rewind của bạn?",
+        "publicDescription": "Bất kỳ ai có liên kết đều xem được câu chuyện của năm: giờ làm việc, lượt chạy, coworker và ứng dụng. Bộ nhớ của năm vẫn riêng tư. Bạn có thể tắt liên kết bất cứ lúc nào.",
+        "publicConfirm": "Công khai"
+    },
+    "corner": {
+        "title": "Rewind {year} của bạn đã sẵn sàng",
+        "dismiss": "Ẩn",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year} của {workspace}",
+        "description": "{hours, plural, other {# giờ}} làm việc và {runs, plural, other {# lượt chạy}}, kể như một câu chuyện."
+    }
+}

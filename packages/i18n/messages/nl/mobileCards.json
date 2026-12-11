@@ -53,6 +53,9 @@
     },
     "file": {
         "open": "{name} openen",
+        "play": "{name} afspelen",
+        "pause": "{name} pauzeren",
+        "seek": "Spoelen in {name}",
         "title": "{count, plural, =0 {Bestand} one {Bestand} other {# bestanden}}",
         "size": {
             "b": "{value} B",

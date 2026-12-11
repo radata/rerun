@@ -175,5 +175,57 @@
         "title": "Mașină saturată timp de {duration}",
         "details": "în ultimele 24 de ore{count, plural, =0 {} one { · # sarcină eșuată} few { · # sarcini eșuate} other { · # de sarcini eșuate}}",
         "dismiss": "Închideți"
+    },
+    "rewind": {
+        "title": "Rewind-ul dumneavoastră {year} este gata",
+        "body": "Povestea anului echipei dumneavoastră, în aproximativ un minut.",
+        "dismiss": "Ascundeți",
+        "failed": "Nu am putut deschide Rewind-ul.",
+        "publicTitle": "Faceți Rewind-ul public?",
+        "publicBody": "Oricine are linkul vede povestea anului dumneavoastră: ore, rulări, coworkeri și aplicații. Memoria anului rămâne privată. Puteți dezactiva linkul oricând.",
+        "publicConfirm": "Faceți public",
+        "cancel": "Anulați",
+        "shareFailed": "Linkul nu a putut fi actualizat. Încercați din nou.",
+        "downloadFailed": "Cardul nu a putut fi creat. Încercați din nou."
+    },
+    "split": {
+        "pick": "Alegeți un coworker din stânga."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Copie de siguranță nocturnă în curs",
+            "description": "Coworkerii dorm cât timp datele lor sunt salvate."
+        },
+        "updating": {
+            "title": "Se actualizează mașina",
+            "description": "Coworkerii primesc ultima versiune a motorului."
+        },
+        "restarting": {
+            "title": "Se repornește mașina",
+            "description": "Coworkerii se trezesc în scurt timp."
+        },
+        "archived": {
+            "title": "Mașina este arhivată",
+            "description": "Coworkerii și datele lor sunt în siguranță."
+        },
+        "restoring": {
+            "title": "Se reactivează mașina",
+            "description": "Datele revin, apoi coworkerii se trezesc."
+        },
+        "back": {
+            "title": "Mașina a revenit",
+            "description": "Coworkerii sunt din nou treji."
+        },
+        "eta": "Revine în aproximativ {minutes, plural, one {# minut} few {# minute} other {# de minute}}",
+        "etaSoon": "Revine în scurt timp",
+        "etaUnknown": "Revine în câteva minute",
+        "tile": {
+            "backup": "Doarme în timpul copierii",
+            "updating": "Doarme în timpul actualizării",
+            "restarting": "Se trezește după repornire",
+            "archived": "Arhivat odată cu mașina",
+            "restoring": "Se trezește"
+        },
+        "composer": "Puteți trimite mesajul după ce mașina revine."
     }
 }

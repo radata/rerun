@@ -24,6 +24,7 @@ import {
     setOrganizationWorkspaceMemberRoleAction,
     takeBackOrganizationCreditAction,
 } from '@/ee/actions/organization.actions'
+import { resizeOrganizationWorkspaceAction } from '@/ee/actions/organization-billing.actions'
 import { installOrganizationTemplatesAction } from '@/ee/actions/organization-templates.actions'
 import { creditBalance, type CreditUsage } from '@/ee/lib/billing/credit-usage'
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
@@ -37,7 +38,7 @@ import { clearTabWorkspace, readTabWorkspace } from '@/lib/workspace/tab-workspa
 import { enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
 
 import { attempt } from './attempt'
-import { consoleMachineOf, consoleMembersOf, consoleWorkspaceOf, type WorkspacePeople } from './console-data'
+import { consoleMachineOf, consoleMachinePerformanceOf, consoleMembersOf, consoleWorkspaceOf, type WorkspacePeople } from './console-data'
 import { useConsole, useWriteBlock } from './ConsoleProvider'
 import { useBlockReason } from './useBlockReason'
 import { WorkspaceProApps } from './ProApps'
@@ -57,7 +58,8 @@ type Loaded = { workspace: OrganizationWorkspaceDetail }
 
 type WorkspaceDetailScreenProps = { initial: Loaded; initialPeople: WorkspacePeople; usage: Promise<CreditUsage | null>; templates: PickableTemplate[] }
 
-const isWaiting = ({ workspace }: Loaded) => isBusy(consoleStatusOf(workspace))
+// A machine being resized is read again until it runs at its new size.
+const isWaiting = ({ workspace }: Loaded) => isBusy(consoleStatusOf(workspace)) || workspace.sizing.resizing
 
 export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates }: WorkspaceDetailScreenProps) {
     const workspaceId = initial.workspace.id
@@ -72,6 +74,9 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
     const { pending, run } = useConsoleChange<DetailAction>(reload)
     const templating = useConsoleChange(reload)
     const credit = useConsoleChange(reload)
+    const resizeChange = useConsoleChange(reload)
+    // A larger machine is billed to the organization: owners only, like its Pro apps.
+    const resizeBlock = useBlockReason(useWriteBlock('owner'))
     const access = useConsoleChange(() => Promise.all([people.reload(), reload()]))
     const noticeTakeBack = useTakeBackNotice()
 
@@ -132,6 +137,20 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
             {...consoleMembersOf(people.data, userId)}
             reserveMicros={reserveMicros}
             machine={consoleMachineOf(workspace)}
+            performance={consoleMachinePerformanceOf(workspace)}
+            resize={{
+                current: workspace.sizing.size,
+                machine: workspace.sizing.reading,
+                storagePacks: workspace.sizing.storagePacks,
+                giftedStorageGib: workspace.sizing.giftedStorageGib,
+                resizing: workspace.sizing.resizing,
+                blockReason: resizeBlock,
+                onResize: async size => {
+                    const result = await resizeChange.change(() => resizeOrganizationWorkspaceAction(workspaceId, size, randomUuid()))
+                    if (result.ok) toast.success(t('machine.size.resizing'))
+                    return result
+                },
+            }}
             access={<AccessOfWorkspace workspaceId={workspace.id} block={block} />}
             models={<ModelsOfWorkspace workspaceId={workspace.id} />}
             proApps={<ProAppsOfWorkspace workspaceId={workspace.id} />}
@@ -214,5 +233,5 @@ function ProAppsOfWorkspace({ workspaceId }: { workspaceId: number }) {
         if (result.ok) read.update(() => result.proApps)
         return result
     }
-    return <WorkspaceProApps apps={read.data.apps} slotCents={read.data.slotCents} manual={read.data.manual} blockReason={blockReason} onSave={save} />
+    return <WorkspaceProApps apps={read.data.apps} manual={read.data.manual} blockReason={blockReason} onSave={save} />
 }

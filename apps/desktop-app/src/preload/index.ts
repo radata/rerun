@@ -22,6 +22,7 @@ if (bootstrap?.audience === 'app') {
         version: bootstrap.version,
         platform: bootstrap.platform,
         channel: bootstrap.channel,
+        productName: bootstrap.productName,
         capabilities: bootstrap.capabilities,
         window: {
             getState: () => ipcRenderer.invoke(IPC.windowGetState) as Promise<DesktopWindowState>,
@@ -65,6 +66,9 @@ if (bootstrap?.audience === 'app') {
         },
         locale: {
             set: (locale) => void ipcRenderer.invoke(IPC.localeSet, String(locale)),
+        },
+        brand: {
+            set: (name) => void ipcRenderer.invoke(IPC.brandSet, name === null ? null : String(name)),
         },
         server: {
             openPicker: () => void ipcRenderer.invoke(IPC.serverOpenPicker),
@@ -165,6 +169,7 @@ if (bootstrap?.audience === 'app') {
 if (bootstrap?.audience === 'local') {
     contextBridge.exposeInMainWorld('rerunShellLocal', {
         locale: bootstrap.locale,
+        brandName: bootstrap.brandName,
         platform: bootstrap.platform,
         retry: () => ipcRenderer.invoke(IPC.localRetry) as Promise<boolean>,
         updateState: () => ipcRenderer.invoke(IPC.updateGetState) as Promise<DesktopUpdateState>,

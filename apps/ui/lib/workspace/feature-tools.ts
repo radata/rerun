@@ -137,7 +137,6 @@ const TAB_NEEDS: Partial<Record<AgentFocusTab, FeatureNeed>> = {
     skills: reads,
     memories: reads,
     tools: reads,
-    setup: reads,
     settings: reads,
     files: feature('computer'),
     published: feature('publish'),

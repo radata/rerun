@@ -47,8 +47,6 @@
     },
     "history": {
         "title": "Conversations",
-        "close": "Close",
-        "empty": "No thread yet.",
         "moreForGeneral": "More for General",
         "clear": "Clear conversation",
         "clearEmpty": "Nothing to clear yet",
@@ -169,7 +167,6 @@
         "tools": "Capabilities",
         "monitoring": "Monitoring",
         "logs": "Logs",
-        "setup": "Install",
         "settings": "Settings"
     },
     "teamPulse": {

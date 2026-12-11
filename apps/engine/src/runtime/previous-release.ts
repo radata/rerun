@@ -1,5 +1,5 @@
 import { lstatSync } from 'node:fs'
-import { dropPreviousRelease, previousLink, ROLLBACK_WINDOW_SECONDS, trimRootFilesystem } from '../cli/commands/release.js'
+import { previousLink, ROLLBACK_WINDOW_SECONDS, runCliAsRoot, trimRootFilesystem } from '../cli/commands/release.js'
 import { logger } from '../lib/logger.js'
 import { isBuildCommit } from './build-info.js'
 import { detectLayout, type Layout } from './layout.js'
@@ -26,14 +26,16 @@ export function dropPreviousReleaseOnceSettled(
     layout: Layout = detectLayout(),
     delayMs: number = ROLLBACK_WINDOW_SECONDS * 1000,
     trim: () => void = trimRootFilesystem,
+    // The release folders belong to root (RER-979): the engine asks its own CLI to drop them, as root.
+    drop: (root: string) => void = () => runCliAsRoot(['release', 'drop-previous']),
 ): NodeJS.Timeout | null {
     if (layout.kind !== 'release' || lastUpdate?.status !== 'success') return null
     if (!linkExists(previousLink(layout.root))) return null
     const timer = setTimeout(() => {
         if (!stillSettledOnThisBuild()) return
         try {
-            const removed = dropPreviousRelease(layout.root)
-            logger.info({ removed }, 'update settled: previous release dropped')
+            drop(layout.root)
+            logger.info('update settled: previous release dropped')
         } catch (err) {
             logger.warn({ err }, 'previous release not dropped')
             return

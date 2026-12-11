@@ -761,5 +761,11 @@
         },
         "captureGone": "캡처가 더 이상 보관되지 않아요",
         "captureAlt": "동료가 본 창"
+    },
+    "audio": {
+        "play": "{name} 재생",
+        "pause": "{name} 일시 정지",
+        "seek": "{name} 재생 위치 이동",
+        "download": "{name} 다운로드"
     }
 }

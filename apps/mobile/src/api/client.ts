@@ -190,6 +190,9 @@ const salvage: HubClientOptions = {
 
 export const hub = createHubClient(api, salvage)
 
+// Who calls the hub, and for which workspace: what every read and write of the app passes along.
+export type Caller = { accessToken: string; workspaceId: number }
+
 // The answer of an upload, read as leniently as every other answer of the hub.
 const reportUploadSalvage = reportingOnce(salvage.onSalvage)
 export const readUploadAnswer = <E extends AnswerEndpoint>(endpoint: E, payload: unknown): HubResponse<E> => readAnswer(endpoint, payload, reportUploadSalvage)

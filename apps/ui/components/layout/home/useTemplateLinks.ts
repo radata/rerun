@@ -1,56 +1,28 @@
 'use client'
 
 import { clearSearchParams } from '@/lib/clear-search-params'
-import { purchaseReturnStepOf, templateLinkStepOf } from '@/lib/deep-links/template-link'
+import { templateLinkStepOf } from '@/lib/deep-links/template-link'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useOnboardingStore } from '@/stores/onboarding.store'
 import { useTemplateFlowStore } from '@/stores/template-flow.store'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { confirmTemplatePurchaseAction } from '@rerun/cloud/marketplace.client'
-import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef } from 'react'
-import { toast } from 'sonner'
 
 function clearTemplateParam() {
     clearSearchParams('template')
 }
 
 export function useTemplateLinks() {
-    const t = useTranslations('layout')
     const searchParams = useSearchParams()
     const { user, workspace } = useSession()
     const foremanFunnel = useForemanStore(state => state.funnel)
     const foremanWaitlisted = useForemanStore(state => state.waitlisted)
 
-    // Back from the checkout of a paid template. The slug stays in the URL so the dialog knows what
-    // was just bought, and `session_id` confirms the session without waiting for the webhook. A
-    // cancel brings back the template's page where it was left, rather than a bare board and a toast.
-    const purchaseStarted = useRef(false)
-    useEffect(() => {
-        const outcome = searchParams.get('purchase')
-        if (!outcome || purchaseStarted.current) return
-        purchaseStarted.current = true
-
-        const step = purchaseReturnStepOf({ outcome, slug: searchParams.get('template'), sessionId: searchParams.get('session_id'), pendingTemplateLink: useOnboardingStore.getState().pendingTemplateLink })
-        if (step.kind === 'cancelled') {
-            toast(t('purchaseCancelled'))
-            if (step.reopenSlug) useTemplateFlowStore.getState().openLink(step.reopenSlug)
-        } else if (step.kind === 'confirm') {
-            void confirmTemplatePurchaseAction(step.sessionId)
-        } else if (step.kind === 'show_purchase') {
-            useTemplateFlowStore.getState().openPurchase({ slug: step.slug, sessionId: step.sessionId })
-        }
-        clearSearchParams('purchase', 'template', 'session_id')
-    }, [searchParams, t])
-
     // A template share link `?template=<slug>` skips the whole recruiting wizard and puts its page
     // alone on screen. The slug goes into the store BEFORE the param is cleared: it tells the board
     // an install flow holds the screen, and the slightest gap is enough for the library to open on
     // top. The ref guards the effect against a remount.
-    //
-    // The checkout return carries `?template=` too, hence the guard on `purchase`: without it both
-    // dialogs would stack.
     //
     // Until the visitor has an account, the auth wall is alone on screen: the slug is kept aside
     // (persisted, since the return from Google loses the query string) and the effect replays by
@@ -58,7 +30,7 @@ export function useTemplateLinks() {
     const templateLinkStarted = useRef(false)
     useEffect(() => {
         const slug = searchParams.get('template') ?? useOnboardingStore.getState().pendingTemplateLink
-        if (!slug || searchParams.has('purchase') || templateLinkStarted.current || !workspace || !user) return
+        if (!slug || templateLinkStarted.current || !workspace || !user) return
         const step = templateLinkStepOf(workspace, { waitlisted: foremanWaitlisted, funnel: foremanFunnel })
         if (step === 'park') {
             useOnboardingStore.getState().setPendingTemplateLink(slug)

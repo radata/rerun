@@ -16,6 +16,7 @@ import { SWITCHED_OFF_BY_HAND } from '@/lib/board/types'
 import { participantIdOf, recordSessionParticipant, recordSessionRead, type MessageSender } from './notification-audience.service'
 import { recordSentMessage } from './session-preview.service'
 import { findWorkspaceEngine, NoEngineError, type WorkspaceEngine } from './workspace-engine.service'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { MEMBER_MENTIONED_EVENT } from '@/lib/notifications/mention'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { conversationUrl } from '@/lib/webhooks/payload'
@@ -49,6 +50,7 @@ async function resolveTarget(agentId: string, accessFor: (kind: AgentKind) => Ac
     const resolvedActor = actor ?? (await requireLightSessionActor())
     const [row, engine] = await Promise.all([agentRowIdOf(agentId, resolvedActor.workspaceId).then(fetchAgentRow), findWorkspaceEngine(resolvedActor.workspaceId)])
     if (!row) throw new AuthorizationError(COWORKER_NOT_FOUND)
+    if (row.kind === 'foreman' && !(await workspaceHasChiefOfStaff(row.workspace_id))) throw new AuthorizationError(COWORKER_NOT_FOUND)
     enforce(await agentAccessFor(resolvedActor, row), accessFor(row.kind), COWORKER_NOT_FOUND)
     return buildTarget(row, engine)
 }
@@ -95,6 +97,7 @@ function buildTarget(row: NonNullable<Awaited<ReturnType<typeof fetchAgentRow>>>
 export async function resolveAgentTargetForTrigger(segment: string): Promise<AgentChatTarget | null> {
     const target = parseTriggerTarget(segment)
     if (target.kind === 'foreman') {
+        if (!(await workspaceHasChiefOfStaff(target.workspaceId))) return null
         const engine = await findWorkspaceEngine(target.workspaceId)
         return engine ? { engineAgentId: FOREMAN_AGENT_ID, conn: engine.conn } : null
     }

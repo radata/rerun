@@ -728,7 +728,7 @@ describe('BrandView', () => {
     const view = (onSave = vi.fn(ok), block: 'ownerOnly' | null = null) => (
         <>
             <a href="#elsewhere">Elsewhere</a>
-            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} coworkerImages={[]} chiefOfStaffImageUrl={null} block={block} onSave={onSave} />
+            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} coworkerImages={[]} block={block} onSave={onSave} />
         </>
     )
 
@@ -833,7 +833,7 @@ describe('BrandView', () => {
 
 describe('DomainsView', () => {
     const SHARED: ConsoleEmailSending = { domain: null, address: 'hey@rerun.work', available: true }
-    const sending = (email: ConsoleEmailSending = SHARED, handlers: { onSetEmail?: (domain: string) => Promise<{ ok: true }>; onCheckEmail?: () => void; onRemoveEmail?: () => void } = {}) => ({ email, onSetEmail: vi.fn(ok), onCheckEmail: noop, onRemoveEmail: noop, ...handlers })
+    const sending = (email: ConsoleEmailSending = SHARED, handlers: { onSetEmail?: (domain: string) => Promise<{ ok: true }>; onCheckEmail?: () => void; onRemoveEmail?: () => void } = {}) => ({ email, onSetEmail: vi.fn(ok), onCheckEmail: noop, onRemoveEmail: noop, pages: null, pagesDefaultHostname: null, onAddPages: vi.fn(ok), ...handlers })
     const view = (onAdd = vi.fn(ok), block: 'ownerOnly' | null = null) => (
         <DomainsView
             {...sending()}
@@ -850,6 +850,23 @@ describe('DomainsView', () => {
             onRemove={noop}
         />
     )
+
+    it('says where the published pages open, then what to publish for a pages domain of their own', async () => {
+        const pending = { id: 'p1', hostname: 'pages.nordlys.agency', status: 'pending' as const, error: null, records: [{ type: 'CNAME' as const, name: '*.pages.nordlys.agency', value: 'edge.teamhq.cloud' }], lastCheckedAt: null }
+        await render(<DomainsView {...sending()} pagesDefaultHostname="sharedpage.space" brand={BRAND} defaultHostname="nordlys.teamhq.cloud" domains={[]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={noop} onRemove={noop} />)
+        expect(container.textContent).toContain('Published pages')
+        expect(container.textContent).toContain('your-page.sharedpage.space')
+        expect(buttons().filter(candidate => candidate.textContent === 'Use your domain')).toHaveLength(2)
+
+        await render(<DomainsView {...sending()} pages={pending} pagesDefaultHostname="sharedpage.space" brand={BRAND} defaultHostname="nordlys.teamhq.cloud" domains={[]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={noop} onRemove={noop} />)
+        expect(container.textContent).toContain('*.pages.nordlys.agency')
+        expect(container.textContent).toContain('Moving to pages.nordlys.agency')
+    })
+
+    it('has no pages section where pages have no host', async () => {
+        await render(view())
+        expect(container.textContent).not.toContain('Published pages')
+    })
 
     it('shows the record and the reason until the domain is live', async () => {
         await render(view())

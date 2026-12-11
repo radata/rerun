@@ -9,8 +9,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import type { ReactNode } from 'react'
 
-// Cards land one after the other, but the tail is capped: at this step a filter that lets thirty
-// templates through would take more than a second to finish drawing itself.
+// Cards land one after the other, but only the first rows, the ones in view when the grid opens: past
+// them a card lands still. A whole catalogue clearing its blur at once froze "See all" on modest
+// machines (RER-1004).
 const STAGGER_STEP = 0.04
 const MAX_STAGGERED = 12
 
@@ -22,6 +23,7 @@ export function TemplateLibraryGrid({
     empty,
     filtered,
     revealKey,
+    searching,
     onScratch,
 }: {
     templates: LibraryTemplate[]
@@ -36,9 +38,15 @@ export function TemplateLibraryGrid({
     // one changes on every keystroke, and re-staggering the grid under a typing cursor is the
     // opposite of settled. Under a search, cards leave and arrive one by one instead.
     revealKey: string
+    // Only a search moves cards that stay: it is the one time the cells measure their layout again.
+    searching: boolean
     onScratch?: () => void
 }) {
     const reduceMotion = usePrefersReducedMotion()
+    // motion reads `layout` once, when the cell mounts, so it stays on and this bounds when the cells
+    // measure: never while browsing (an undefined dependency would measure all of them on every
+    // render), on every change of the list under a search.
+    const layoutDependency = searching ? templates.map(template => template.slug).join(',') : ''
 
     const cells = (
         // relative because popLayout takes a leaving card out of the flow and positions it
@@ -47,12 +55,12 @@ export function TemplateLibraryGrid({
         <div className="relative grid grid-cols-1 gap-x-5 gap-y-8 @min-[28rem]:grid-cols-2 @min-[46rem]:grid-cols-3 @min-[62rem]:grid-cols-4">
             <AnimatePresence mode="popLayout">
                 {templates.map((template, index) => (
-                    <GridCell key={template.slug} reduceMotion={reduceMotion} delay={Math.min(index, MAX_STAGGERED) * STAGGER_STEP}>
+                    <GridCell key={template.slug} reduceMotion={reduceMotion} enters={index < MAX_STAGGERED} layoutDependency={layoutDependency} delay={Math.min(index, MAX_STAGGERED) * STAGGER_STEP}>
                         <TemplateTile className="h-full w-full" template={template} selected={selectedSlug === template.slug} showStatus={showStatus(template)} onSelect={() => onSelectTemplate(template.slug)} />
                     </GridCell>
                 ))}
                 {empty && (
-                    <GridCell key="empty" reduceMotion={reduceMotion} delay={0} className="col-span-full">
+                    <GridCell key="empty" reduceMotion={reduceMotion} enters layoutDependency={layoutDependency} delay={0} className="col-span-full">
                         <TemplateLibraryEmpty filtered={filtered} onScratch={onScratch} />
                     </GridCell>
                 )}
@@ -76,13 +84,14 @@ export function TemplateLibraryGrid({
 
 // The card no longer is the grid item, this wrapper is, so it carries the stretch the cards of one
 // row need to share a height.
-function GridCell({ reduceMotion, delay, className, children }: { reduceMotion: boolean; delay: number; className?: string; children: ReactNode }) {
+function GridCell({ reduceMotion, enters, layoutDependency, delay, className, children }: { reduceMotion: boolean; enters: boolean; layoutDependency: string; delay: number; className?: string; children: ReactNode }) {
     return (
         <motion.div
             // "position" and not the full layout animation: every cell is the same size, so only the
             // position ever changes, and translating alone spares the cover and the text a stretch.
             layout={reduceMotion ? false : 'position'}
-            initial={reduceMotion ? false : SETTLE_FROM}
+            layoutDependency={layoutDependency}
+            initial={reduceMotion || !enters ? false : SETTLE_FROM}
             // The delay rides on the enter target rather than on `transition`, which the layout
             // reflow reads too: a reflow that waited its turn would tear the grid apart.
             animate={{ ...SETTLED, transition: { ...LIBRARY_SETTLE, delay: reduceMotion ? 0 : delay } }}

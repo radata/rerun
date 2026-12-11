@@ -4,15 +4,13 @@ import { APP_URL } from '@/lib/app-url'
 import type { Brand } from '@rerun/contracts'
 
 // The pages of Rerun's documentation that hold for the clients of an organization too. A page that is
-// not named here (billing, self-hosting, selling templates, Rerun's own apps and sign-up) never
+// not named here (billing, self-hosting, Rerun's own apps and sign-up) never
 // reaches them, and neither does one written tomorrow until someone puts it here.
-const SHARED_PAGES = ['/agents/', '/api/', '/brain', '/chief-of-staff', '/concepts', '/teams', '/vault', '/templates/install']
-const RERUN_ONLY_PAGES = ['/api/tools/templates']
+const SHARED_PAGES = ['/agents/', '/api/', '/brain', '/concepts', '/teams', '/vault', '/templates/install']
 
 export function isSharedDocsPage(url: string): boolean {
     const path = URL.canParse(url) ? new URL(url).pathname : url
-    const under = (pages: string[]) => pages.some(page => (page.endsWith('/') ? path.startsWith(page) : path === page))
-    return under(SHARED_PAGES) && !under(RERUN_ONLY_PAGES)
+    return SHARED_PAGES.some(page => (page.endsWith('/') ? path.startsWith(page) : path === page))
 }
 
 // What an organization sells, and what Rerun does for its own customers alone: never said to its clients.
@@ -22,6 +20,8 @@ const RERUN_ONLY = [
     /\bplan(?:'s)? (?:quotas?|limits?)\b|\bneeds an active plan\b|\b(?:Pro|Rerun|your) plan\b|\*\*Subscribe\*\*/i,
     /\(\/billing|\(\/self-host|self-host/i,
     /\b(?:mobile|iphone|android|desktop) app\b|linked computers?/i,
+    // Rerun's own assistant: an organization's workspace has none.
+    /\bChief of Staff\b/i,
 ]
 
 // Asking Rerun for a feature or an app goes with the whole line that explains how.

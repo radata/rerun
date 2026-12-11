@@ -1,7 +1,6 @@
 import ArchiveExpiring from "../../emails/archive-expiring";
 import PaymentFailed from "../../emails/payment-failed";
 import RenewalReminder from "../../emails/renewal-reminder";
-import SandboxIdle from "../../emails/sandbox-idle";
 import SubscriptionEnding from "../../emails/subscription-ending";
 import TrialEnded from "../../emails/trial-ended";
 import TrialEnding from "../../emails/trial-ending";
@@ -260,36 +259,6 @@ export const TRIAL_AND_BILLING_PREVIEWS: EmailPreview[] = [
         deletionLabel="10 June"
         agentCount={0}
         billingUrl={BILLING_URL}
-        appUrl={APP_URL}
-      />
-    ),
-  },
-  {
-    id: "archive-expiring/sandbox",
-    group: "Archive expiring",
-    label: "Archived sandbox",
-    element: (
-      <ArchiveExpiring
-        workspaceName="Sandbox"
-        pausedLabel="12 March"
-        deletionLabel="10 June"
-        agentCount={2}
-        billingUrl={APP_URL}
-        sandbox
-        appUrl={APP_URL}
-      />
-    ),
-  },
-  {
-    id: "sandbox-idle/notice",
-    group: "Sandbox idle",
-    label: "Two days before the archive",
-    element: (
-      <SandboxIdle
-        lastActiveLabel="4 September"
-        archiveLabel="6 October"
-        agentCount={2}
-        sandboxUrl={APP_URL}
         appUrl={APP_URL}
       />
     ),

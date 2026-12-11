@@ -109,7 +109,7 @@
         },
         "7": {
             "question": "Şablonlar dahil mi?",
-            "answer": "Kütüphanedeki şablonlar dahildir; yalnızca oluşturanın fiyat koyduğu şablonlar planınızdan ayrı faturalandırılır ve sayfalarında bu belirtilir."
+            "answer": "Evet. Kütüphanedeki tüm şablonlar planınıza dahildir."
         },
         "8": {
             "question": "Görev ya da çalıştırma başına ücret alıyor musunuz?",

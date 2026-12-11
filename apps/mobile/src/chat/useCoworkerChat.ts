@@ -1,13 +1,14 @@
 import { useChat } from '@ai-sdk/react'
-import { engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, messageText, turnOpenerId, turnsToCover, withOlderPage } from '@rerun/contracts'
+import { engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, MESSAGE_SEEK_PAGES, messageText, turnOpenerId, turnsToCover, withOlderPage } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 
+import type { Caller } from '@/api/client'
 import { useAuth } from '@/auth/AuthProvider'
 import { BackgroundGrace } from '@/chat/background-grace'
 import type { ChatEndpoints } from '@/chat/endpoints'
-import { createChatTransport, type ChatCaller } from '@/chat/transport'
+import { createChatTransport } from '@/chat/transport'
 import { loadTranscript, loadTranscriptPage, readTranscript, sameTranscript } from '@/data/local-cache'
 
 export type HistoryState = 'loading' | 'ready' | 'error'
@@ -15,8 +16,6 @@ export type HistoryState = 'loading' | 'ready' | 'error'
 // Let go of the stream this long before iOS takes its time back, while the app can still run.
 const GRACE_MARGIN_S = 5
 
-// How far back a link to a message reads: 20 pages of turns, as on the web.
-const SEEK_PAGE_LIMIT = 20
 // A page of older turns that could not be read is asked again only after this long, at the next scroll.
 const OLDER_RETRY_MS = 5_000
 
@@ -34,7 +33,7 @@ const OLDER_RETRY_MS = 5_000
 // with `loadOlder`; `seekId`, a message a link opened it on, is read back to.
 export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = null, onScreen = true, seekId, onSessionCreated, onRefused, onRunStarted }: { endpoints: ChatEndpoints; initialSessionId: string | null; knownUpdatedAt?: string | null; onScreen?: boolean; seekId?: string; onSessionCreated?: (sessionId: string) => void; onRefused?: (text: string, behindRunId: string | null) => void; onRunStarted?: (runId: string) => void }) {
     const { session, me } = useAuth()
-    const callerRef = useRef<ChatCaller | null>(null)
+    const callerRef = useRef<Caller | null>(null)
     const sessionRef = useRef(initialSessionId)
     const runRef = useRef<string | null>(null)
     const createdRef = useRef(onSessionCreated)
@@ -157,7 +156,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         if (!seekId || !engineMessageIdOf(seekId) || !olderLeft || loadingOlder) return
         if (chat.messages.some(message => message.id === seekId)) return
         if (seeking.current.id !== seekId) seeking.current = { id: seekId, pages: 0 }
-        if (seeking.current.pages >= SEEK_PAGE_LIMIT) return
+        if (seeking.current.pages >= MESSAGE_SEEK_PAGES) return
         seeking.current.pages++
         void loadOlder()
     }, [seekId, olderLeft, loadingOlder, chat.messages, loadOlder])

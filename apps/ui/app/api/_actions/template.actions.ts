@@ -5,9 +5,8 @@ import { z } from 'zod'
 import { getAdminEmail } from '@/lib/auth/admin'
 import { assertSpaceAccess } from '@/app/api/_auth/access'
 import { getServerSession } from '@/supabase/session/getServerSession'
+import { onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { loadServiceCatalog, type CatalogEntry } from '@/lib/templates/catalog'
-import { templateAccessByWorkspace } from '@/lib/templates/entitlement'
-import { loadLibraryCreators } from '@/lib/templates/library-creators'
 import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryRow, type LibraryTemplate } from '@/lib/templates/library'
 import { installTemplate, type TemplateInstallOutcome } from '@/lib/templates/install'
 import { assertTemplateInstallable } from '@/lib/templates/install-guard'
@@ -17,45 +16,26 @@ import type { GridPosition } from '@/lib/board/types'
 import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
 // The library is the app's recruiting surface, so everyone reads it: a visitor gets what is
-// published and flagged for the library, an author also gets their own work whatever its status,
-// and an admin gets everything, so a submission can be reviewed in the app before it is published.
-// `unlisted` is deliberately absent from the public list — it stays reachable by its shared link,
-// which is the whole point of the status. The read goes through the service role because
-// `agent_archives` and `creator_id` sit outside the anon grant and everything private outside RLS,
-// which is why the status filter is what enforces the rule here.
+// published and flagged for the library, and an admin gets everything, so a draft can be checked in
+// the app before it is published. `unlisted` is deliberately absent from the public list — it stays
+// reachable by its shared link, which is the whole point of the status. The read goes through the
+// service role because `agent_archives` sits outside the anon grant and everything private outside
+// RLS, which is why the status filter is what enforces the rule here.
 // What an admin is handed is not what an admin sees: the library shows them the public catalogue
 // until they ask for a status, which is the client-side Status filter's job.
 export async function listLibraryTemplatesAction(): Promise<LibraryTemplate[]> {
     const isAdmin = (await getAdminEmail()) !== null
-    const { user, workspace } = await getServerSession()
     const supabase = createServiceRoleClient()
-    const order = { column: 'published_at', ascending: false } as const
 
-    // One read for the whole grid rather than one per card. A visitor with no workspace holds
-    // nothing, so the map stays empty and every paid template reads as "not owned".
-    const access = user?.workspace_id ? await templateAccessByWorkspace(supabase, user.workspace_id) : new Map()
-
-    // Being an admin only widens the statuses read; everything else, their own templates included,
-    // works the same for them as for anybody else.
-    const statuses: TemplateStatus[] = isAdmin ? ['published', 'unlisted', 'in_review', 'draft'] : ['published']
-
-    // The library of this workspace, then the author's own work whatever its status (never an
-    // organization's template: those stay in their organization). Merged on the id, listed first wins.
-    const [listed, mine] = await Promise.all([
-        sessionLibraryScope(supabase).then(scope => libraryRowsInScope(supabase, scope, statuses)),
-        user?.id ? selectMany(supabase, 'templates', LIBRARY_COLUMNS, { creator_id: user.id, organization_id: { isNull: true } }, order) : Promise.resolve({ data: [] }),
-    ])
-    const byId = new Map<string, LibraryRow>()
-    for (const row of [...listed, ...((mine.data ?? []) as LibraryRow[])]) byId.set(row.id, row)
-    const rows = [...byId.values()]
-    const creators = await loadLibraryCreators(supabase, rows.flatMap(row => (row.creator_id ? [row.creator_id] : [])))
-    const templates = toLibraryTemplates(rows, user?.id, access, creators)
-    return isManagedWorkspace(workspace) ? templates.filter(template => template.owned) : templates
+    // Being an admin only widens the statuses read; everything else works the same for them as for
+    // anybody else.
+    const statuses: TemplateStatus[] = isAdmin ? ['published', 'unlisted', 'draft'] : ['published']
+    const rows = await libraryRowsInScope(supabase, await sessionLibraryScope(supabase), statuses)
+    return toLibraryTemplates(rows)
 }
 
 // The New agent dialog draws its logos and searches by name over the whole catalog. Nothing here is
@@ -63,20 +43,20 @@ export async function listLibraryTemplatesAction(): Promise<LibraryTemplate[]> {
 // service role.
 export async function listConnectorCatalogAction(): Promise<CatalogEntry[]> {
     const supabase = await createClient()
-    return [...(await loadServiceCatalog(supabase)).values()]
+    const [catalog, { workspace }] = await Promise.all([loadServiceCatalog(supabase), getServerSession()])
+    return onlyServedInWorkspace([...catalog.values()], workspace?.id)
 }
 
 // A shared template link is not a listing: `show_in_library` gates the in-app browser and has no
 // say here, and an unlisted template is exactly the case this serves. The status filter is what
 // enforces the rule, so an unpublished slug reads as "no longer available" rather than confirming
-// it exists — unless the caller is the admin or its author, who both need to preview their own
-// link. LIBRARY_COLUMNS reads `agent_archives` and `creator_id`, but toLibraryTemplates only keeps
-// a length and a boolean, so neither the private bucket paths nor the author's id cross the wire.
+// it exists — unless the caller is the admin, who needs to preview the link. LIBRARY_COLUMNS reads
+// `agent_archives`, but toLibraryTemplates only keeps the agent names, so the private bucket paths
+// never cross the wire.
 export async function getSharedTemplateAction(slug: string): Promise<LibraryTemplate | null> {
     const parsed = z.string().trim().min(1).max(200).safeParse(slug)
     if (!parsed.success) return null
     const isAdmin = (await getAdminEmail()) !== null
-    const { user, workspace } = await getServerSession()
     const supabase = createServiceRoleClient()
     const { data } = await selectMaybeSingle(supabase, 'templates', [...LIBRARY_COLUMNS, ...ORGANIZATION_REACH_COLUMNS] as const, { slug: parsed.data })
     if (!data) return null
@@ -84,12 +64,8 @@ export async function getSharedTemplateAction(slug: string): Promise<LibraryTemp
     // own are gone where the organization switched them off.
     if ((data.organization_id || !isAdmin) && !isInLibraryScope(data, await sessionLibraryScope(supabase))) return null
     const row = data as LibraryRow
-    const isMine = !!user?.id && row.creator_id === user.id
-    if (!isAdmin && !isMine && !isPublicStatus(row.status as TemplateStatus)) return null
-
-    const [access, creators] = await Promise.all([user?.workspace_id ? templateAccessByWorkspace(supabase, user.workspace_id) : new Map(), loadLibraryCreators(supabase, row.creator_id ? [row.creator_id] : [])])
-    const template = toLibraryTemplates([row], user?.id, access, creators)[0] ?? null
-    return isManagedWorkspace(workspace) && !template?.owned ? null : template
+    if (!isAdmin && !isPublicStatus(row.status as TemplateStatus)) return null
+    return toLibraryTemplates([row])[0] ?? null
 }
 
 // The anchors are where the user dropped each agent, in the template's own install order. They are

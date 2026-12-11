@@ -1,8 +1,10 @@
+import { MAX_MEMORY_CHARS } from '@rerun/contracts'
 import { writeMemoryFile, updateMemoryFile, deleteMemoryFile, deleteAllMemoryFiles, readMemoryFile } from './files.js'
 import { embedText } from './embed.js'
 import { computeStrength, DORMANT_THRESHOLD } from './decay.js'
 import { ftsRecall, indexMemory, reindexMemory, deleteMemory as repoDeleteMemory, deleteMemoriesForAgent, vectorRecall, bumpMemoryAccess, type MemoryHit } from '../db/repos/memories.js'
 import type { LoadedAgent } from '../agents/types.js'
+import { badRequest } from '../lib/errors.js'
 
 // Below this cosine a memory has nothing to do with the message. Measured on the memory benchmark
 // (text-embedding-3-small): every memory that answers a question sits above it, and a message with
@@ -28,7 +30,12 @@ export type RecalledMemory = {
     strength: number
 }
 
+function assertMemorySize(content: string): void {
+    if (content.trim().length > MAX_MEMORY_CHARS) throw badRequest(`A memory is ${MAX_MEMORY_CHARS} characters at most: split this one into several memories, or keep the document as a file.`)
+}
+
 export async function writeMemory(agent: LoadedAgent, content: string, kind = 'note', tags: string[] = []): Promise<string> {
+    assertMemorySize(content)
     const file = await writeMemoryFile(agent.id, content, kind, tags)
     const embedding = await embedText(content).catch(() => null)
     await indexMemory({ id: file.id, agentId: agent.id, path: file.path, content: file.content, kind: file.kind, createdAt: file.createdAt, lastAccessedAt: file.createdAt, accessCount: 0 }, embedding)
@@ -36,6 +43,7 @@ export async function writeMemory(agent: LoadedAgent, content: string, kind = 'n
 }
 
 export async function updateMemory(agent: LoadedAgent, id: string, content: string): Promise<void> {
+    assertMemorySize(content)
     const file = await updateMemoryFile(agent.id, id, content)
     const embedding = await embedText(content).catch(() => null)
     await reindexMemory({ id: file.id, agentId: agent.id, path: file.path, content: file.content, kind: file.kind, createdAt: file.createdAt, lastAccessedAt: null, accessCount: 0 }, embedding)

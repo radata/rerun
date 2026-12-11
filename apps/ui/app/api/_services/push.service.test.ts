@@ -241,7 +241,7 @@ describe('pushNotification', () => {
             const [subscription, , options] = sendNotification.mock.calls[0]
             expect(subscription).toEqual({ endpoint: BROWSER.token, keys: { p256dh: 'BPkey', auth: 'secret' } })
             expect(options).toMatchObject({ vapidDetails: { publicKey: 'public-key', privateKey: 'private-key', subject: 'mailto:push@example.com' }, urgency: 'high', timeout: 10_000 })
-            expect(payloadOf()).toEqual({ title: 'Scout · Question', body: 'Which list first?', tag: 'notif-1', url: expect.stringMatching(/\/\?notification=notif-1$/), silent: false, workspaceId: 1 })
+            expect(payloadOf()).toEqual({ title: 'Scout · Question', body: 'Which list first?', tag: 'notif-1', badge: '/icon-192.png', url: expect.stringMatching(/\/\?notification=notif-1$/), silent: false, workspaceId: 1 })
             expect(inserted).toEqual([{ table: 'notification_push_dispatches', row: { user_id: 'user-1', source_key: 'question:agent-1' } }])
         })
 

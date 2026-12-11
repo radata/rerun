@@ -56,7 +56,7 @@ export function KpiRow({ totals, previous, format }: { totals: Totals; previous:
     return (
         <div className="grid grid-cols-2 gap-2 @2xl:grid-cols-4">
             <Kpi label={t('runs')} value={format.count(totals.runs)} detail={<Delta now={totals.runs} before={previous.runs} />} />
-            <Kpi label={t('tokens')} value={t('inOut', { input: format.tokens(totals.input), output: format.tokens(totals.output) })} detail={t('tokensDetail')} />
+            <Kpi label={t('tokens')} value={t('inOut', { input: format.tokens(totals.input), output: format.tokens(totals.output) })} detail={totals.cached > 0 ? t('cachedDetail', { cached: format.tokens(totals.cached) }) : t('tokensDetail')} />
             <Kpi label={t('notPriced')} value={format.count(totals.unpriced)} detail={t('notPricedDetail')} />
             <Kpi label={t('notRecorded')} value={format.count(totals.unattributed)} detail={t('notRecordedDetail')} />
         </div>
@@ -127,7 +127,7 @@ function SortHead({ label, sortKey, sort, onSort, end }: { label: string; sortKe
 }
 
 const PAGE = 15
-const GRID = 'grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)_4rem_4rem_5rem]'
+const GRID = 'grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)_4rem_4rem_4rem_5rem]'
 
 export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now: number; labels: UsageLabels; format: UsageFormat }) {
     const t = useTranslations('usage.runs')
@@ -165,6 +165,7 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                     <span>{t('startedBy')}</span>
                     <span>{t('model')}</span>
                     <SortHead label={t('input')} sortKey="input" sort={sort} onSort={onSort} end />
+                    <SortHead label={t('cached')} sortKey="cached" sort={sort} onSort={onSort} end />
                     <SortHead label={t('output')} sortKey="output" sort={sort} onSort={onSort} end />
                     <SortHead label={t('cost')} sortKey="cost" sort={sort} onSort={onSort} end />
                 </div>
@@ -192,6 +193,7 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                                         <span className="truncate">{model.label}</span>
                                     </span>
                                     <span className="text-end text-xs tabular-nums">{format.tokens(row.inputTokens)}</span>
+                                    <span className={cn('text-end text-xs tabular-nums', !row.cachedInputTokens && 'text-muted-foreground')}>{format.tokens(row.cachedInputTokens)}</span>
                                     <span className="text-end text-xs tabular-nums">{format.tokens(row.outputTokens)}</span>
                                     <RunCost row={row} className="justify-self-end text-xs" />
                                 </div>
@@ -202,10 +204,10 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                                             <span className="truncate font-medium">{labels.coworkerName(row.coworkerId)}</span>
                                             <RunCost row={row} className="shrink-0 text-xs" />
                                         </div>
-                                        <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
+                                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
                                             {starterCell}
                                             <span className="shrink-0">·</span>
-                                            <span className="shrink-0 tabular-nums">{t('inOut', { input: format.tokens(row.inputTokens), output: format.tokens(row.outputTokens) })}</span>
+                                            <span className="tabular-nums">{format.tokenSplit(row)}</span>
                                         </div>
                                         <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                                             <span className="flex min-w-0 items-center gap-1.5">

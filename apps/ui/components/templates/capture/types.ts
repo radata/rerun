@@ -5,7 +5,7 @@ export type CapturePlanResult = { ok: true; plans: AgentCapturePlan[] } | { ok: 
 export type CaptureRunResult = { ok: true; captured: number; warnings: string[] } | { ok: false; error: string }
 
 // One action per prop, each answering a discriminated result instead of throwing: the same flow is
-// mounted by the admin console and by an expert's sandbox panel, which authorize the caller in
+// mounted by the admin console and by an organization's console, which authorize the caller in
 // completely different ways and address the template by slug on one side, by id on the other.
 export type CaptureActions = {
     listSources: () => Promise<CaptureSourcesResult>

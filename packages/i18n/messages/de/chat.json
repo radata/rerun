@@ -761,5 +761,11 @@
         },
         "captureGone": "Die Aufnahme wird nicht mehr aufbewahrt",
         "captureAlt": "Das Fenster, das der Coworker gesehen hat"
+    },
+    "audio": {
+        "play": "{name} abspielen",
+        "pause": "{name} pausieren",
+        "seek": "In {name} springen",
+        "download": "{name} herunterladen"
     }
 }

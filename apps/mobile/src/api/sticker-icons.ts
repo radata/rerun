@@ -1,8 +1,6 @@
 import { mobileApi, type CoworkerSticker, type StickerIconPage } from '@rerun/contracts'
 
-import { ApiError, hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { ApiError, hub, type Caller } from '@/api/client'
 
 // The icon a sticker names, as an SVG document drawn in currentColor; null when the pack of the
 // install has no icon of that name.

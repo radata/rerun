@@ -8,13 +8,18 @@ import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useTranslations } from 'next-intl'
+import { hasChiefOfStaff } from '@rerun/contracts'
+import { useBrand } from '@/components/brand/BrandProvider'
 
 type ShortcutAction = 'controlCenter' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
 type Shortcut = { keys: string[]; action: ShortcutAction }
 type ShortcutGroup = { title: 'general' | 'chat' | 'files' | 'board'; shortcuts: Shortcut[] }
 
-function buildGroups(mod: string): ShortcutGroup[] {
-    return [
+// What speaks to the Chief of Staff, gone where the workspace has none.
+const CHIEF_OF_STAFF_ACTIONS: ReadonlySet<ShortcutAction> = new Set(['askRerun', 'askRerunAnywhere', 'holdToTalk'])
+
+function buildGroups(mod: string, chiefOfStaff: boolean): ShortcutGroup[] {
+    const groups: ShortcutGroup[] = [
         {
             title: 'general',
             shortcuts: [
@@ -59,6 +64,7 @@ function buildGroups(mod: string): ShortcutGroup[] {
             ],
         },
     ]
+    return chiefOfStaff ? groups : groups.map(group => ({ ...group, shortcuts: group.shortcuts.filter(shortcut => !CHIEF_OF_STAFF_ACTIONS.has(shortcut.action)) }))
 }
 
 export function ShortcutsDialog() {
@@ -67,7 +73,7 @@ export function ShortcutsDialog() {
     const { open, setOpen } = useShortcutsStore()
     const mod = useModKeyLabel()
 
-    const groups = buildGroups(mod)
+    const groups = buildGroups(mod, hasChiefOfStaff(useBrand()))
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>

@@ -1,10 +1,6 @@
 {
     "price": {
-        "free": "무료",
-        "monthly": "{amount}/월",
-        "useForFree": "무료로 사용",
-        "hire": "{count, plural, one {이 동료 채용 · {price}} other {동료 #명 채용 · {price}}}",
-        "hireCard": "채용 · {price}"
+        "useForFree": "무료로 사용"
     },
     "categories": {
         "agencies": "에이전시",

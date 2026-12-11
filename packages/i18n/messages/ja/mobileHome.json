@@ -175,5 +175,57 @@
         "title": "マシンが満杯：{duration}",
         "details": "過去24時間{count, plural, =0 {} other { · #件のタスクが失敗}}",
         "dismiss": "閉じる"
+    },
+    "rewind": {
+        "title": "{year}年のRewindができました",
+        "body": "チームの1年のストーリーを、約1分でご覧いただけます。",
+        "dismiss": "非表示",
+        "failed": "Rewindを開けませんでした。",
+        "publicTitle": "Rewindを公開しますか?",
+        "publicBody": "リンクを知っている人は誰でも、1年のストーリーを見られます。作業時間、実行、コワーカー、アプリが対象です。1年のメモリは非公開のままです。リンクはいつでもオフにできます。",
+        "publicConfirm": "公開する",
+        "cancel": "キャンセル",
+        "shareFailed": "リンクを更新できませんでした。もう一度お試しください。",
+        "downloadFailed": "カードを作成できませんでした。もう一度お試しください。"
+    },
+    "split": {
+        "pick": "左側でコワーカーを選んでください。"
+    },
+    "machineState": {
+        "backup": {
+            "title": "夜間バックアップ中",
+            "description": "データを保存する間、コワーカーは眠っています。"
+        },
+        "updating": {
+            "title": "マシンを更新中",
+            "description": "コワーカーが最新のエンジンを受け取ります。"
+        },
+        "restarting": {
+            "title": "マシンを再起動中",
+            "description": "コワーカーはまもなく目を覚まします。"
+        },
+        "archived": {
+            "title": "マシンはアーカイブされています",
+            "description": "コワーカーとデータは安全に保管されています。"
+        },
+        "restoring": {
+            "title": "マシンを再有効化中",
+            "description": "データが戻り、そのあとコワーカーが目を覚まします。"
+        },
+        "back": {
+            "title": "マシンが復帰しました",
+            "description": "コワーカーが再び目を覚ましました。"
+        },
+        "eta": "あと約{minutes, plural, other {#分}}で復帰します",
+        "etaSoon": "まもなく復帰します",
+        "etaUnknown": "数分で復帰します",
+        "tile": {
+            "backup": "バックアップ中は休止中",
+            "updating": "更新中は休止中",
+            "restarting": "再起動後に起動中",
+            "archived": "マシンと一緒にアーカイブ済み",
+            "restoring": "起動中"
+        },
+        "composer": "マシンが復帰したらメッセージを送れます。"
     }
 }

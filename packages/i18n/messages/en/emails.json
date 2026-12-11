@@ -9,9 +9,6 @@
         "agentIdle.createdYesterday": "Value of the \"Created\" row of a table: how long ago a coworker was created.",
         "agentIdle.createdDaysAgo": "Value of the \"Created\" row of a table: how long ago a coworker was created. Never 1, which reads createdYesterday.",
         "automateAgent.periods": "Used as {period} in automateAgent.body: \"in the last week\".",
-        "archiveExpiring": "{kind} is \"sandbox\" for a creator's free sandbox, anything else for a paid workspace that was paused.",
-        "creatorInvite.button": "\"Box\" is the coworkers' machine, a product name kept as is.",
-        "creatorInvite.signoff": "Signature at the bottom of the email.",
         "trialStarted.perMonth": "{price} is an amount with its currency (\"$49\").",
         "runFailed": "Email sent when a coworker's run broke. The heading is both the subject and the title; the error follows in a bubble.",
         "accountSignedOut": "Email to the admins of a workspace when the AI account its coworkers run on stopped working. {account} is a provider (\"Claude\", \"ChatGPT\", \"OpenAI\"), {coworkers} an already formatted list of names, {workspace} the workspace's name.",
@@ -38,7 +35,6 @@
             "accessEnds": "Access ends",
             "amount": "Amount",
             "archivedOn": "Archived on",
-            "archivedSince": "Archived since",
             "coworker": "Coworker",
             "coworkers": "Coworkers",
             "coworkersSaved": "Coworkers saved",
@@ -78,10 +74,8 @@
         "trialEndedNoCard": "Your {brand} trial has ended, your workspace is paused in 2 hours",
         "paymentFailed": "Payment declined: your workspace pauses in {days, plural, =1 {a day} other {# days}}",
         "subscriptionEnding": "{daysLeft, plural, =1 {Your {brand} subscription ends tomorrow} other {Your {brand} subscription ends in # days}}",
-        "archiveExpiring": "{kind, select, sandbox {Your archived {brand} sandbox is deleted on {date}} other {Your paused {brand} workspace is deleted on {date}}}",
-        "sandboxIdle": "Your {brand} sandbox is archived on {date} unless you open it",
+        "archiveExpiring": "Your paused {brand} workspace is deleted on {date}",
         "renewalReminder": "{daysLeft, plural, =1 {Your {brand} plan renews tomorrow} other {Your {brand} plan renews in # days}}",
-        "creatorPitch": "Sell the coworkers you build on Rerun",
         "organizationCreditOut": "{workspaceName} is out of credits",
         "organizationBillingWelcome": "{organization} is ready on {brand}",
         "organizationBillingPaymentFailed": "Payment declined for {organization}",
@@ -238,39 +232,13 @@
         "footnote": "The questions reopen on their own when you land on your workspace."
     },
     "archiveExpiring": {
-        "preview": "{kind, select, sandbox {Your archived {brand} sandbox is deleted on {date}} other {Your paused {brand} workspace is deleted on {date}}}",
-        "heading": "{kind, select, sandbox {Your archived sandbox is deleted on {date}} other {Your paused workspace is deleted on {date}}}",
-        "statusNamed": "{kind, select, sandbox {<strong>{workspaceName}</strong> has been archived since <strong>{pausedOn}</strong>. Its coworkers and everything they know are still saved, and this is the last week they will be.} other {<strong>{workspaceName}</strong> has been paused since <strong>{pausedOn}</strong>. Its coworkers and everything they know are still saved, and this is the last week they will be.}}",
-        "statusUnnamed": "{kind, select, sandbox {Your workspace has been archived since <strong>{pausedOn}</strong>. Its coworkers and everything they know are still saved, and this is the last week they will be.} other {Your workspace has been paused since <strong>{pausedOn}</strong>. Its coworkers and everything they know are still saved, and this is the last week they will be.}}",
-        "deletion": "{kind, select, sandbox {On <strong>{date}</strong>, the saved copy is deleted for good and cannot be recovered. Open your sandbox and request its reactivation before then to get it back exactly as you left it.} other {On <strong>{date}</strong>, the saved copy is deleted for good and cannot be recovered. Subscribe before then and your workspace comes back exactly as you left it.}}",
-        "button": "{kind, select, sandbox {Open my sandbox} other {Bring my workspace back}}",
-        "footnote": "{kind, select, sandbox {This is the last email about this sandbox.} other {This is the last email about this workspace.}}"
-    },
-    "creatorInvite": {
-        "previewOutreach": "Built from your public work. Claim your profile and your sandbox.",
-        "previewApplication": "You are in. Claim your sandbox and start building templates.",
-        "headingOutreach": "Congratulations, {firstName}",
-        "headingApplication": "You are in, {firstName}",
-        "introOutreach": "Your profile was just added to our directory of professionals who design and deploy AI coworkers. We pre-filled your listing from your public work.",
-        "introApplication": "We reviewed your application to the Rerun Creator program and we would love to have you on board.",
-        "cardAlt": "{firstName}'s Rerun Expert card",
-        "sandbox": "The link below creates your creator account and hands you a sandbox: an unlimited workspace where you build coworkers, capture them as templates, and publish them to the marketplace. Creators keep the revenue on every paid template they ship.",
-        "button": "Claim my box",
-        "conditions": "You will be asked to accept the program conditions before the sandbox opens. It takes a minute. Your public listing stays yours to edit from the app, whenever you want.",
-        "fallbackLink": "If the button does not work, paste this into your browser: <link>{url}</link>",
-        "signoff": "The Rerun Team",
-        "unsubscribe": "Remove my profile"
-    },
-    "creatorPitch": {
-        "preview": "Sell the coworkers you build on Rerun",
-        "headingNamed": "{firstName}, sell what you built",
-        "heading": "Sell what you built",
-        "bodyWithAgent": "You built <strong>{agentName}</strong> in Rerun. If it solves a problem other people have too, you can package it as a template they install in one click.",
-        "bodyWithoutAgent": "You built working coworkers in Rerun. If one of them solves a problem other people have too, you can package it as a template they install in one click.",
-        "creator": "As a Rerun Creator you set the price, we handle the checkout and the payouts, and buyers land on a setup that already runs.",
-        "button": "Become a Creator",
-        "footnoteWithAgent": "Start with {agentName}, or build something for the marketplace from scratch.",
-        "footnoteWithoutAgent": "Start from a coworker you already have, or build something for the marketplace from scratch."
+        "preview": "Your paused {brand} workspace is deleted on {date}",
+        "heading": "Your paused workspace is deleted on {date}",
+        "statusNamed": "<strong>{workspaceName}</strong> has been paused since <strong>{pausedOn}</strong>. Its coworkers and everything they know are still saved, and this is the last week they will be.",
+        "statusUnnamed": "Your workspace has been paused since <strong>{pausedOn}</strong>. Its coworkers and everything they know are still saved, and this is the last week they will be.",
+        "deletion": "On <strong>{date}</strong>, the saved copy is deleted for good and cannot be recovered. Subscribe before then and your workspace comes back exactly as you left it.",
+        "button": "Bring my workspace back",
+        "footnote": "This is the last email about this workspace."
     },
     "paymentFailed": {
         "heading": "Your payment was declined",
@@ -290,13 +258,6 @@
         "body": "You asked us to remind you before the plan for <strong>{workspace}</strong> renews. It renews on <strong>{date}</strong>, and the card on file is charged then. Until that date your coworkers keep running as they are.",
         "button": "Review my plan",
         "footnote": "Want to cancel? Do it before {date} from Billing, in your workspace menu, and your card is not charged again."
-    },
-    "sandboxIdle": {
-        "preview": "Your {brand} sandbox is archived on {date} unless you open it",
-        "heading": "Your sandbox is archived on {date}",
-        "unused": "Your {brand} sandbox has not been opened since <strong>{lastActive}</strong>. A sandbox keeps a machine running for you, so one that sits unused for 30 days is archived to free it.",
-        "openBefore": "Open your sandbox before <strong>{date}</strong> and nothing changes. After that date its coworkers and their data are saved, but getting it back means asking us to reactivate it.",
-        "button": "Open my sandbox"
     },
     "subscriptionEnding": {
         "preview": "Your {brand} subscription ends on {date}",

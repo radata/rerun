@@ -5,8 +5,8 @@
         "lead": "Nền tảng <keep>AI <chip>agent</chip></keep> white label",
         "tail": "dành cho agency.",
         "first": "Trao cho mỗi khách hàng AI agent riêng, trong một ứng dụng mang thương hiệu và tên miền của bạn.",
-        "sound": "Xem có âm thanh",
-        "mute": "Tắt tiếng",
+        "video": "AI agent white label mang thương hiệu của riêng bạn, Rerun Academy #3",
+        "play": "Phát video",
         "productHuntAlt": "Rerun White Label - Bán coworker AI cho khách hàng của bạn, dưới thương hiệu của bạn | Product Hunt",
         "sources": {
             "lead": "Hoạt động với gói đăng ký AI bạn đang trả tiền, hoặc của khách hàng:",
@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "Tên miền riêng hoạt động thế nào?",
-                "answer": "Tổ chức của bạn có sẵn một địa chỉ kết thúc bằng rerun.work. Bạn có thể thêm tới 10 địa chỉ của riêng mình, mỗi địa chỉ là một tên miền phụ như app.youragency.com, với hai bản ghi DNS mà console cung cấp. Rerun lo phần HTTPS."
+                "answer": "Tổ chức của bạn có sẵn một địa chỉ kết thúc bằng teamhq.cloud, một tên miền trung lập không bao giờ nhắc đến Rerun. Bạn có thể thêm tới 10 địa chỉ của riêng mình, mỗi địa chỉ là một tên miền phụ như app.youragency.com, với hai bản ghi DNS mà console cung cấp. Rerun lo phần HTTPS."
             },
             "visible": {
                 "question": "Tên Rerun có hiện ở đâu không?",
-                "answer": "Tên, biểu tượng, màu sắc, liên kết của bạn (hỗ trợ, trung tâm trợ giúp, điều khoản, quyền riêng tư, thanh toán), hình ảnh của các agent và hình nền máy tính của chúng đều là của bạn. Rerun vẫn hiện ở ba nơi: ứng dụng di động, địa chỉ rerun.work bạn bắt đầu cùng, và các email gửi trước khi bạn thiết lập tên miền gửi riêng."
+                "answer": "Tên, biểu tượng, màu sắc, liên kết của bạn (hỗ trợ, trung tâm trợ giúp, điều khoản, quyền riêng tư, thanh toán), hình ảnh của các agent và hình nền máy tính của chúng đều là của bạn. Rerun chỉ còn hiện ở một nơi: ứng dụng di động. Địa chỉ bạn bắt đầu cùng, các trang khách hàng của bạn xuất bản và các email gửi trước khi bạn thiết lập tên miền gửi riêng đều dùng tên miền trung lập, và các ứng dụng kết nối qua những màn hình không bao giờ nhắc đến Rerun."
             },
             "theme": {
                 "question": "Tôi tùy chỉnh giao diện được đến đâu?",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "Email gửi cho khách hàng của tôi đến từ địa chỉ nào?",
-                "answer": "Xác minh một tên miền phụ gửi thư bằng ba bản ghi DNS, và mã đăng nhập cùng lời mời sẽ được gửi từ hey@ tên miền đó, dưới tên của bạn. Cho đến khi thiết lập xong, chúng được gửi từ một địa chỉ rerun.work dùng chung."
+                "answer": "Xác minh một tên miền phụ gửi thư bằng ba bản ghi DNS, và mã đăng nhập cùng lời mời sẽ được gửi từ hey@ tên miền đó, dưới tên của bạn. Cho đến khi thiết lập xong, chúng được gửi từ một địa chỉ teamhq.cloud dùng chung."
             },
             "mobile": {
                 "question": "Khách hàng của tôi có ứng dụng di động không?",

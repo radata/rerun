@@ -108,27 +108,33 @@ export function toolSearchTool(groups: HeldGroup[]): ToolSet {
     }
 }
 
-function notFound(asked: string, inList: (name: string) => boolean, heldMcp: (name: string) => boolean = () => false): string {
+// The family a person switched off that holds a tool, or null.
+export type SwitchedOffLookup = (name: string) => string | null
+
+function notFound(asked: string, inList: (name: string) => boolean, heldMcp: (name: string) => boolean = () => false, switchedOff: SwitchedOffLookup = () => null): string {
     const name = asked.trim()
     if (inList(name)) return `"${name}" is in your tool list: call it directly, not through ${TOOL_CALL_TOOL}. Nothing was run.`
     if (heldMcp(name)) return `"${name}" is a tool of your MCP servers: run it with ${MCP_CALL_TOOL}, with the input schema ${MCP_SEARCH_TOOL} gives for it. Nothing was run.`
+    const family = switchedOff(name)
+    if (family) return `"${name}" belongs to ${family}, a capability a person switched off for you. Nothing was run. Tell the user, and that they can switch it back on in your Capabilities.`
     return `None of your tools is named "${asked}". Nothing was run. Call ${TOOL_SEARCH_TOOL} with no argument to list the tools you can run this way.`
 }
 
 const TOOL_CALL_DESCRIPTION = `Run one of your tools that is not in your tool list. Give its exact name, and its arguments as the input schema ${TOOL_SEARCH_TOOL} returned for it describes them.`
 const TOOL_CALL_NAME_DESCRIPTION = 'Exact name of the tool, as your instructions list it under tools_on_demand.'
 
-// `inList` tells a tool the model is sent from a name that is no tool at all, and `heldMcp` a tool of
-// the MCP servers the run holds back, which only `mcp_call` runs.
-export function toolCallTool(groups: HeldGroup[], inList: (name: string) => boolean, heldMcp: (name: string) => boolean): ToolSet {
-    return { [TOOL_CALL_TOOL]: heldCallTool({ description: TOOL_CALL_DESCRIPTION, nameDescription: TOOL_CALL_NAME_DESCRIPTION, names: heldToolsOf(groups).map(held => held.name), notFound: asked => notFound(asked, inList, heldMcp) }) }
+// `inList` tells a tool the model is sent from a name that is no tool at all, `heldMcp` a tool of
+// the MCP servers the run holds back, which only `mcp_call` runs, and `switchedOff` a tool a person
+// took away with its family.
+export function toolCallTool(groups: HeldGroup[], inList: (name: string) => boolean, heldMcp: (name: string) => boolean, switchedOff?: SwitchedOffLookup): ToolSet {
+    return { [TOOL_CALL_TOOL]: heldCallTool({ description: TOOL_CALL_DESCRIPTION, nameDescription: TOOL_CALL_NAME_DESCRIPTION, names: heldToolsOf(groups).map(held => held.name), notFound: asked => notFound(asked, inList, heldMcp, switchedOff) }) }
 }
 
 // A CLI runs the engine's tools through its bridge, where no middleware stands between the model and
 // the tool: there the call tool runs the tool it names itself. `heldTool` gives the tool held back
 // under a name, as the run holds it: checking its own arguments, but for a card. A card is checked
 // here, and refused by throwing: a thrown call is stored as a refused one, never as a card pending.
-export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined, inList: (name: string) => boolean): ToolSet {
+export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined, inList: (name: string) => boolean, switchedOff?: SwitchedOffLookup): ToolSet {
     return {
         [TOOL_CALL_TOOL]: tool({
             description: TOOL_CALL_DESCRIPTION,
@@ -139,7 +145,7 @@ export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined
             execute: async ({ tool: asked, arguments: given = {} }, options) => {
                 const name = canonicalBridgeName(asked.trim())
                 const held = heldTool(name)
-                if (!held?.execute) return { error: notFound(asked, candidate => inList(canonicalBridgeName(candidate))) }
+                if (!held?.execute) return { error: notFound(asked, candidate => inList(canonicalBridgeName(candidate)), undefined, candidate => switchedOff?.(canonicalBridgeName(candidate)) ?? null) }
                 const schema = asSchema(held.inputSchema)
                 const checked = schema.validate ? await schema.validate(given) : { success: true as const, value: given }
                 if (!checked.success) throw new Error(`These arguments do not fit ${name}: ${checked.error.message} Nothing was run.`)

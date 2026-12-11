@@ -3,7 +3,6 @@
     "contactShort": "تواصل",
     "pay": "ادفع",
     "removeAsk": "اطلب من {manager} إزالة شخص",
-    "templateUnavailable": "غير متاح في مساحة العمل هذه",
     "paused": {
         "title": "مساحة العمل هذه متوقفة مؤقتًا.",
         "body": "تواصل مع {manager} لإعادتها.",

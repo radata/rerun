@@ -1,9 +1,7 @@
 import { mobileApi, planRings, type AgentModels, type ModelChoice, type ModelPinInput, type Provider, type SetAgentModelInput } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
+import { hub, type Caller } from '@/api/client'
 import type { Model, ModelProvider } from '@/types/model'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 export async function fetchAgentModels(caller: Caller, agentId: string): Promise<AgentModels> {
     return hub(mobileApi.getAgentModels, { ...caller, params: { id: agentId } })

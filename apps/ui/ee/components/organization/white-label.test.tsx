@@ -19,6 +19,7 @@ describe('the console’s Billing', () => {
         activeWorkspaces: 7,
         workspaceCents: 1500,
         proAppsCents: 0,
+        machinesCents: 0,
         monthlyCents: 15_000,
         periodEnd: '2027-01-01T00:00:00.000Z',
         cancelAt: null,
@@ -43,6 +44,13 @@ describe('the console’s Billing', () => {
         await render(<BillingView billing={stripe({ proAppsCents: 2_700, monthlyCents: 17_700 })} block={null} {...handlers()} />)
         expect(text()).toContain('$177 per month')
         expect(text()).toContain('$15 per workspace and $27 for Pro apps')
+    })
+
+    it('adds the larger machines of its workspaces to the split', async () => {
+        await render(<BillingView billing={stripe({ machinesCents: 9_000, monthlyCents: 24_000 })} block={null} {...handlers()} />)
+        expect(text()).toContain('$15 per workspace and $90 for larger machines')
+        await render(<BillingView billing={stripe({ proAppsCents: 900, machinesCents: 2_000, monthlyCents: 17_900 })} block={null} {...handlers()} />)
+        expect(text()).toContain('$15 per workspace, $9 for Pro apps and $20 for larger machines')
     })
 
     it('says an organization billed by hand is', async () => {

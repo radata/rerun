@@ -10,7 +10,7 @@
         },
         "program": {
             "title": "Deveniți expert Rerun",
-            "description": "Intrați în programul de experți Rerun: listare în director, agenți pentru clienți într-un sandbox gratuit, 95% din vânzările de șabloane și 20% recurent."
+            "description": "Intrați în programul de experți Rerun: listare în director, potrivire cu clienți și 20% recurent pentru fiecare client adus."
         }
     },
     "jsonLd": {
@@ -134,8 +134,6 @@
             "title": "Intrați în programul de experți <mark></mark>Rerun",
             "promises": {
                 "listed": "Apăreți în directorul de experți și primiți clienți potriviți",
-                "workspace": "Primiți un spațiu de lucru gratuit pentru a construi tot ce doriți",
-                "templates": "Creați sau importați coworkeri, vindeți-i ca șabloane și păstrați 95% din fiecare vânzare",
                 "revenue": "Câștigați 20% recurent din fiecare plan al clienților aduși"
             },
             "findExpert": "Găsiți un expert",
@@ -151,7 +149,7 @@
         "cta": {
             "label": "Program de experți",
             "title": "Deveniți expert Rerun",
-            "subtitle": "Aplicați o singură dată. Analizăm manual fiecare cerere și vă răspundem prin e-mail cu pasul următor."
+            "subtitle": "Aplicați o singură dată. Analizăm manual fiecare cerere, iar un profil potrivit apare în directorul de experți."
         },
         "valueProps": {
             "badge": "De ce Rerun",
@@ -179,7 +177,7 @@
                     "desc": "Coworkerii rulează 24/7 pe mașina clientului, după program sau la un declanșator. Fără supraveghere, fără apeluri de urgență la 2 noaptea."
                 },
                 "improving": {
-                    "title": "Coworkerul vândut devine tot mai bun",
+                    "title": "Coworkerul livrat devine tot mai bun",
                     "desc": "Notează ce învață despre client, așa că munca livrată devine mai precisă de la sine, în loc să se învechească."
                 }
             }
@@ -187,19 +185,11 @@
         "benefits": {
             "badge": "Ce primiți",
             "title": "Creșteți mai repede ca expert Rerun.",
-            "subtitle": "O singură cerere, patru moduri de a fi plătit pentru munca pe care o faceți deja.",
+            "subtitle": "O singură cerere, două moduri de a fi plătit pentru munca pe care o faceți deja.",
             "items": {
                 "listed": {
                     "title": "Apăreți în directorul de experți",
                     "desc": "Un profil public pe care clienții îl găsesc, îl filtrează după competență și buget și vă contactează cu un clic. Fiecare cerere ajunge direct în inboxul dumneavoastră."
-                },
-                "sandbox": {
-                    "title": "Construiți gratuit în sandbox",
-                    "desc": "Conturile de expert primesc un sandbox fără limită de coworkeri și fără factură. Faceți prototipuri, demonstrații, apoi predați coworkerul finalizat clientului."
-                },
-                "templates": {
-                    "title": "Păstrați 95% din vânzările de șabloane",
-                    "desc": "Transformați un coworker într-un șablon, publicați-l în marketplace și primiți bani de fiecare dată când cineva îl instalează. Dumneavoastră stabiliți prețul, păstrați 95% din fiecare vânzare, iar noi ne ocupăm de plăți."
                 },
                 "revenue": {
                     "title": "Câștigați 20% din fiecare client adus",
@@ -230,16 +220,6 @@
                     "regular": "Vă căutați singur clienții",
                     "expert": "Cereri trimise către dumneavoastră după competență și buget"
                 },
-                "sandbox": {
-                    "label": "Sandbox",
-                    "regular": "Limite de coworkeri și o factură per spațiu de lucru",
-                    "expert": "Nelimitat și gratuit, pentru a crea și prezenta coworkeri pentru clienți"
-                },
-                "marketplace": {
-                    "label": "Marketplace de șabloane",
-                    "regular": "Răsfoiți și instalați șabloane",
-                    "expert": "Publicați-vă coworkerii și păstrați 95% din fiecare vânzare"
-                },
                 "revenue": {
                     "label": "Partajarea veniturilor",
                     "regular": "Niciuna",
@@ -266,11 +246,11 @@
             "button": "Aplicați ca expert",
             "sent": {
                 "title": "Cerere primită",
-                "description": "Analizăm manual fiecare cerere. Dacă se potrivește, primiți un e-mail cu un link pentru a vă revendica contul de creator și sandboxul.",
+                "description": "Analizăm manual fiecare cerere. Dacă se potrivește, profilul dvs. apare în directorul de experți.",
                 "close": "Închideți"
             },
             "title": "Aplicați la programul de experți",
-            "description": "Spuneți-ne cine sunteți. Vă răspundem prin e-mail cu pasul următor.",
+            "description": "Spuneți-ne cine sunteți. Analizăm manual fiecare cerere.",
             "fields": {
                 "name": "Nume sau studio",
                 "namePlaceholder": "Ada Lovelace",

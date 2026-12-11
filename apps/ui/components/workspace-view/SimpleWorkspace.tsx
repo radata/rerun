@@ -1,7 +1,6 @@
 'use client'
 
 import { byRecency } from '@rerun/contracts'
-import { Stripes } from '@rerun/ui/primitives'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { useCoworkerMenu } from '@/components/agent/CoworkerMenuItems'
@@ -11,7 +10,7 @@ import { SidePanelResizeHandle } from '@/components/layout/SidePanelResizeHandle
 import { SimpleChatPane } from '@/components/workspace-view/SimpleChatPane'
 import { SimpleDetailsPane } from '@/components/workspace-view/SimpleDetailsPane'
 import { SimpleSidebar } from '@/components/workspace-view/SimpleSidebar'
-import { useDetailsBesideChat, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
+import { useDetailsBesideChat, useDetailsColumn, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useAgentSheetView, type AgentSheetRequest } from '@/hooks/useAgentSheetView'
 import { cn } from '@/lib/utils'
@@ -19,7 +18,8 @@ import { FOREMAN_OPENED, SIMPLE_LIST_WIDTH, initialOpenOf } from '@/lib/workspac
 import { useBoardStore } from '@/stores/board.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
-import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 const lastOpenedKey = (workspaceId: number) => `rerun:simple-view-coworker:${workspaceId}`
@@ -83,7 +83,7 @@ export function SimpleWorkspace() {
     }, [])
     const { displayedTab, setViewTab } = useAgentSheetView(handleRequest)
 
-    const foremanVisible = useForemanStore(selectForemanVisible)
+    const foremanVisible = useForemanVisible()
     const foremanInCenter = useForemanInCenter()
 
     // Once per workspace: what was open last on this device (`initialOpenOf`). A coworker a link already
@@ -101,10 +101,7 @@ export function SimpleWorkspace() {
     }, [workspaceId, previewsLoaded, restoredFor, foremanVisible])
     const settled = !!workspaceId && restoredFor === workspaceId
 
-    // Mounted the first time it opens, then kept: opening it again only slides it in. Open with the
-    // page, it is simply there.
-    const [details, setDetails] = useState({ mounted: false, slideIn: false })
-    if (agent && detailsOpen && !details.mounted) setDetails({ mounted: true, slideIn: settled })
+    const details = useDetailsColumn(selectedAgentId, detailsOpen, !!agent && detailsOpen)
 
     // Written only once the workspace has been restored: before that, the Chief of Staff's column open
     // by default would replace what is about to be read.
@@ -124,7 +121,10 @@ export function SimpleWorkspace() {
         if (workspaceId && deleted) useBoardStore.getState().selectAgent(mostRecentCoworker())
     }, [workspaceId, selectedAgentId, agents])
 
-    const openCoworker = useCallback((agentId: string) => useBoardStore.getState().selectAgent(agentId), [])
+    const openCoworker = useCallback((agentId: string, unseen?: { sessionId: string; title: string }) => {
+        useBoardStore.getState().selectAgent(agentId)
+        if (unseen) setOpenSessionRequest({ ...unseen, runId: null })
+    }, [])
 
     const consumeNewThread = useCallback(() => setNewThreadFor(null), [])
     const consumeOpenSession = useCallback(() => setOpenSessionRequest(null), [])
@@ -132,7 +132,6 @@ export function SimpleWorkspace() {
 
     return (
         <div className="relative flex h-full min-h-0 w-full overflow-hidden">
-            {workspace?.is_sandbox && <Stripes fade="edges" edgeWidth={104} color="rgb(245 158 11 / 0.16)" />}
             {/* Its widths are the list's track in BoardChatSplit, where the Chief of Staff takes the rest. */}
             {/* With the Chief of Staff in the middle the card is the list's width: its own edge is the line. */}
             <div ref={listRef} className={cn('relative h-full w-[var(--simple-list-w,18rem)] shrink-0 bg-sidebar', !foremanInCenter && 'border-e border-border')}>
@@ -151,11 +150,12 @@ export function SimpleWorkspace() {
                     settling={!settled}
                 />
             </div>
+            {/* Open with the page, before the workspace is restored, it is simply there. */}
             {agent && details.mounted && (
                 <SimpleDetailsPane
                     agent={agent}
                     open={detailsOpen}
-                    slideIn={details.slideIn}
+                    slideIn={settled && details.slides}
                     screen={displayedTab}
                     onScreenChange={setViewTab}
                     onClose={() => setDetailsWanted(false)}

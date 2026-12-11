@@ -37,9 +37,6 @@
         "paused": "Abonnez-vous d'abord pour restaurer votre workspace",
         "restoring": "Disponible une fois votre workspace restauré",
         "paymentFailed": "Mettez d'abord à jour votre paiement pour restaurer votre workspace",
-        "sandboxArchived": "Disponible une fois votre sandbox réactivée",
-        "sandboxNone": "La sandbox d'expert n'en a pas",
-        "adminsOnly": "Réservé aux admins",
-        "sandboxSingleBox": "Une sandbox n'a qu'une seule Box"
+        "adminsOnly": "Réservé aux admins"
     }
 }

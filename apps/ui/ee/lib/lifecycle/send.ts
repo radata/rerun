@@ -16,7 +16,6 @@ import {
     sendAgentRecommendationsEmail,
     sendArchiveExpiringEmail,
     sendAutomateAgentEmail,
-    sendCreatorPitchEmail,
     sendOnboardingResumeEmail,
     sendRenewalReminderEmail,
     sendSubscriptionEndingEmail,
@@ -337,12 +336,8 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             }
         }
 
-        case 'creator_pitch':
-            return { send: () => sendCreatorPitchEmail(to, { firstName: recipient.firstName, agentName, creatorUrl: `${appUrl}/creator` }) }
-
         case 'trial_started':
         case 'payment_failed':
-        case 'sandbox_idle_warning':
             return { skip: 'sent inline, never from the sweeper' }
     }
 }

@@ -1,21 +1,23 @@
 import { HStack, Image, Link, Spacer, Text, VStack, ZStack } from '@expo/ui/swift-ui'
-import { background, clipShape, font, foregroundStyle, frame, lineLimit, monospacedDigit, multilineTextAlignment, offset, padding, resizable, shapes } from '@expo/ui/swift-ui/modifiers'
+import { activityBackgroundTint, background, clipShape, font, foregroundStyle, frame, lineLimit, monospacedDigit, multilineTextAlignment, offset, padding, resizable, shapes } from '@expo/ui/swift-ui/modifiers'
 import { createLiveActivity, type LiveActivityEnvironment } from 'expo-widgets'
 
 import type { CrewWidgetMember, CrewWidgetProps } from './crew-props'
 
-// The lock screen banner is a line-up: one column per coworker on the material iOS draws under every
-// notification, the column of whoever waits opening its conversation. The Dynamic Island shows the
-// crew as an island. The clocks are SwiftUI's own timers: they run without any update from the app.
-// Everything lives inside the function: it ships to the widget as text.
+// The lock screen banner is a line-up: one column per coworker on a light glass tint, the column of
+// whoever waits opening its conversation. The Dynamic Island shows the crew as an island.
+// The clocks are SwiftUI's own timers: they run without any update from the app. Everything lives
+// inside the function: it ships to the widget as text.
 const CrewActivity = (props: CrewWidgetProps, environment: LiveActivityEnvironment) => {
     'widget'
     // iOS cuts a lock screen Live Activity taller than 160 pt: crew-activity-height.test.ts reads these sizes and
     // checks both layouts stay under it (141 pt in columns, 90 pt for a lone coworker).
     const SIZE = { pad: 12, gap: 8, header: 12, logo: 16, face: 38, name: 14, state: 14, column: 6, corner: 16, soloName: 16, soloClock: 22 }
-    // The material iOS draws behind the banner does not follow `environment.colorScheme` (dark glass on a light
-    // phone): each colour is resolved by SwiftUI against what is really drawn, as DynamicColorIOS does.
+    // The banner does not follow `environment.colorScheme`: each colour is resolved by SwiftUI against the
+    // appearance the lock screen really has, as DynamicColorIOS does.
     const adaptive = (light: string, dark: string) => ({ dynamic: { light, dark } }) as unknown as string
+    // Without a tint iOS draws the banner opaque black, whatever the appearance.
+    const GLASS = adaptive('#ffffff4d', '#1e1e204d')
     const dim = environment.isLuminanceReduced
     const TINT = dim ? '#ffffff' : adaptive('#4d34f7', '#a99cff')
     const TINT_FILL = adaptive('#4d34f71f', '#a99cff2e')
@@ -105,10 +107,10 @@ const CrewActivity = (props: CrewWidgetProps, environment: LiveActivityEnvironme
             </HStack>
         )
         return (
-            <VStack alignment="leading" spacing={SIZE.gap} modifiers={[padding({ all: SIZE.pad })]}>
+            <VStack alignment="leading" spacing={SIZE.gap} modifiers={[activityBackgroundTint(GLASS), padding({ all: SIZE.pad })]}>
                 <HStack spacing={6}>
                     {logo}
-                    {headerText('Rerun')}
+                    {headerText(props.brandName || 'Rerun')}
                     <Spacer />
                     <Text modifiers={[font({ size: SIZE.header, weight: 'medium' }), lineLimit(1), foregroundStyle(SECONDARY), padding({ horizontal: 8, vertical: 2 }), background(FILL, shapes.capsule())]}>{props.headline}</Text>
                 </HStack>
@@ -118,10 +120,10 @@ const CrewActivity = (props: CrewWidgetProps, environment: LiveActivityEnvironme
     }
 
     const lineup = (
-        <VStack spacing={SIZE.gap} modifiers={[padding({ all: SIZE.pad })]}>
+        <VStack spacing={SIZE.gap} modifiers={[activityBackgroundTint(GLASS), padding({ all: SIZE.pad })]}>
             <HStack spacing={6}>
                 {logo}
-                {headerText(`Rerun · ${props.headline}`)}
+                {headerText(`${props.brandName || 'Rerun'} · ${props.headline}`)}
             </HStack>
             {props.members.length ? <HStack spacing={0}>{props.members.map(column)}</HStack> : null}
         </VStack>

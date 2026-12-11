@@ -1,3 +1,4 @@
+import { formatClock } from '@rerun/i18n/format'
 import { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
@@ -8,7 +9,6 @@ import { useTheme } from '@/theme/theme'
 import { fonts, spacing } from '@/theme/tokens'
 
 import type { VoiceLiveState, VoiceMessageError, VoiceMessageStatus } from './useVoiceMessage'
-import { formatVoiceDuration } from './voice-duration'
 import { LiveWaveform } from './VoiceWaveform'
 
 const REFRESH_MS = 50
@@ -70,7 +70,7 @@ export function VoiceRecorderBar({ status, error, getLiveState }: VoiceRecorderB
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <RecordingDot />
                     <AppText variant="caption" style={{ fontFamily: fonts.mono, color: theme.mutedForeground, fontVariant: ['tabular-nums'] }}>
-                        {formatVoiceDuration(durationMs)}
+                        {formatClock(durationMs)}
                     </AppText>
                 </View>
             )}

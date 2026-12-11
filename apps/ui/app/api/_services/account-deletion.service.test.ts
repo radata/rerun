@@ -21,10 +21,10 @@ const { accountDeletionBlockers, anonymizeAccount, ACCOUNT_DELETED_REASON } = aw
 const USER = 'user-leaving'
 const TEAMMATE = 'user-staying'
 
-type WorkspaceRow = { id: number; name: string; is_sandbox: boolean; stripe_customer_id: string | null; stripe_subscription_id: string | null; subscription_status: string | null; organization_id?: string | null }
+type WorkspaceRow = { id: number; name: string; stripe_customer_id: string | null; stripe_subscription_id: string | null; subscription_status: string | null; organization_id?: string | null }
 
-const SHARED: WorkspaceRow = { id: 1, name: 'Acme', is_sandbox: false, stripe_customer_id: 'cus_acme', stripe_subscription_id: 'sub_acme', subscription_status: 'active' }
-const OWN: WorkspaceRow = { id: 2, name: 'Side project', is_sandbox: false, stripe_customer_id: 'cus_side', stripe_subscription_id: 'sub_side', subscription_status: 'trialing' }
+const SHARED: WorkspaceRow = { id: 1, name: 'Acme', stripe_customer_id: 'cus_acme', stripe_subscription_id: 'sub_acme', subscription_status: 'active' }
+const OWN: WorkspaceRow = { id: 2, name: 'Side project', stripe_customer_id: 'cus_side', stripe_subscription_id: 'sub_side', subscription_status: 'trialing' }
 
 type MemberRow = { workspace_id: number; user_id: string; role?: 'admin' | 'member'; organization_staff?: boolean }
 
@@ -121,7 +121,7 @@ describe('anonymizeAccount', () => {
             ['user_id', USER],
         ])
 
-        expect(mocks.stopWorkspaceCharges).toHaveBeenCalledExactlyOnceWith(db.client, expect.objectContaining({ id: OWN.id, stripeCustomerId: 'cus_side', isSandbox: false }))
+        expect(mocks.stopWorkspaceCharges).toHaveBeenCalledExactlyOnceWith(db.client, expect.objectContaining({ id: OWN.id, stripeCustomerId: 'cus_side' }))
         expect(mocks.uninstallWorkspaceApps).toHaveBeenCalledExactlyOnceWith(db.client, OWN.id)
         const [agents] = db.writes('agents')
         expect(agents.payload).toMatchObject({ disabled_reason: ACCOUNT_DELETED_REASON })

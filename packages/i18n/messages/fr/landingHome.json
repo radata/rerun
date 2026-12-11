@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, one {# tâche} other {# tâches}}",
             "noApps": "Aucune app requise",
             "apps": "Apps : {list}",
-            "run": "Lancer le coworker",
-            "priceMonthly": "{price}/mois"
+            "run": "Lancer le coworker"
         }
     },
     "coworker": {

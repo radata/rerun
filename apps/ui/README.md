@@ -29,7 +29,7 @@ default and what happens when it is empty: `apps/docs/self-host/configuration.md
 What Rerun Cloud runs differently is imported from `@rerun/cloud/<domain>`. Without the private
 `cloud/` folder in the checkout, that resolves to `apps/ui/cloud-oss/<domain>`, the behaviour of a
 self-hosted install (`paths` in `tsconfig.json`, the alias in `vitest.config.ts`).
-`ee/` and `app/(ee)/` (billing and plans, the Rerun credit, the template marketplace) are under the
+`ee/` and `app/(ee)/` (billing and plans, the Rerun credit, the white label of organizations) are under the
 commercial license of `ee/LICENSE`, and the open source build never switches them on.
 
 ## Scripts

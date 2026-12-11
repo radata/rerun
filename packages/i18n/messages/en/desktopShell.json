@@ -9,7 +9,7 @@
         "handoff.codeHint": "Shown after confirming, in case the desktop app did not open by itself.",
         "signIn.waitingTitle": "Shown in the desktop app after it opened the web browser to sign in.",
         "signIn.codeLabel": "Label of the field where the person pastes the code shown by the browser.",
-        "settings.version": "Under the Updates row of the desktop app settings. {version} is like 0.4.0.",
+        "settings.version": "Version line of the desktop app in its settings. {app} is its name as the computer lists it, {version} is like 0.4.0.",
         "openInApp.title": "Toast in the web browser, offering to open the current page in the Rerun desktop app. {app} is the app name.",
         "quickAsk.placeholder": "Placeholder of the small floating window of the desktop app where the person types a question for the Chief of Staff (the workspace assistant).",
         "settings.quickAskHint": "{shortcut} is the keyboard shortcut, like ⌘⇧Space.",
@@ -25,15 +25,21 @@
         "quickAsk.holdToTalk": "Hint in the Quick ask window, next to 'Enter to send, Esc to close'. <key>Space</key> is drawn as a keyboard key with a microphone.",
         "quickAsk.releaseToSend": "Shown while the Quick ask window records the person's voice, with Space held down.",
         "quickAsk.sent": "Badge shown for a second once the spoken question left for the Chief of Staff (the workspace assistant).",
-        "quickAsk.micDeniedBody": "The computer does not let Rerun use the microphone. A button next to it opens the system settings.",
+        "quickAsk.micDeniedBody": "The computer does not let the desktop app use the microphone. {app} is its name as the computer lists it. A button next to it opens the system settings.",
         "quickAsk.toggleHint": "Shown while the Quick ask window records the person's voice after the voice keyboard shortcut was pressed.",
         "coworkerDock.move": "Accessible name of the grip at the top of the coworker dock, a small bar of coworker avatars on the edge of the screen: drag it to move the bar.",
         "coworkerDock.show": "Accessible name of the folded coworker dock, a small tab on the edge of the screen: a click unfolds it.",
         "coworkerDock.resize": "Accessible name of the thin band on the top or the bottom edge of the coworker dock, a small bar of coworker avatars on the edge of the screen: drag it to make the bar taller or shorter.",
-        "settings.coworkerDock": "Setting of the desktop app: a small bar of the person's AI coworkers on the edge of the screen, above every other app."
+        "settings.coworkerDock": "Setting of the desktop app: a small bar of the person's AI coworkers on the edge of the screen, above every other app.",
+        "quickAsk.unavailable": "Shown in the Quick ask window of the desktop app when the open workspace, run by an organization under its own brand, has no Chief of Staff to ask. What was typed stays in the field.",
+        "settings.openAtLoginMac": "{app} is the name of the desktop app as the computer lists it (Rerun, Rerun Staging).",
+        "settings.openAtLoginOther": "{app} is the name of the desktop app as the computer lists it (Rerun, Rerun Staging).",
+        "settings.closeToTrayHint": "{app} is the name of the desktop app as the computer lists it (Rerun, Rerun Staging).",
+        "settings.shortcut.permission": "{app} is the name of the desktop app as System Settings lists it (Rerun, Rerun Staging). {key} is a key, like Control.",
+        "quickAsk.micDeniedTitle": "The computer does not let the desktop app use the microphone. {app} is its name as the computer lists it."
     },
     "update": {
-        "ready": "Rerun {version} is ready",
+        "ready": "{brand} {version} is ready",
         "description": "Restart the app to use the new version.",
         "restart": "Restart"
     },
@@ -67,18 +73,18 @@
             "expired": "This code has expired. Start again.",
             "invalid": "This code isn’t valid. Start again.",
             "state-mismatch": "This sign-in was started from another window. Start again.",
-            "network": "Couldn’t reach Rerun. Check your connection.",
+            "network": "Couldn’t reach {brand}. Check your connection.",
             "cancelled": "The sign-in was cancelled."
         }
     },
     "settings": {
         "openAtLogin": "Open at login",
-        "openAtLoginMac": "Rerun starts with your Mac, in the menu bar.",
-        "openAtLoginOther": "Rerun starts with your computer, in the notification area.",
+        "openAtLoginMac": "{app} starts with your Mac, in the menu bar.",
+        "openAtLoginOther": "{app} starts with your computer, in the notification area.",
         "closeToTray": "Keep running when closed",
-        "closeToTrayHint": "Closing the window leaves Rerun in the notification area, so notifications still arrive.",
+        "closeToTrayHint": "Closing the window leaves {app} in the notification area, so notifications still arrive.",
         "updates": "Updates",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Checking for updates…",
         "downloading": "Downloading the update… {percent}%",
         "updateFailed": "Couldn’t check for updates.",
@@ -98,7 +104,7 @@
             "needsModifier": "Add a modifier key, like {key}",
             "reserved": "{keys} is used by {owner, select, spotlight {Spotlight} finder {Finder search} inputSources {input sources} appSwitcher {the app switcher} screenshot {screenshots} windowMenu {the window menu} system {the system} other {every app}}",
             "taken": "{keys} is used by another app",
-            "permission": "Allow Rerun in System Settings, Privacy & Security, Accessibility, then tap {key} twice again"
+            "permission": "Allow {app} in System Settings, Privacy & Security, Accessibility, then tap {key} twice again"
         },
         "quickAskVoice": "Voice quick ask",
         "quickAskVoiceOn": "Talk to your Chief of Staff from any app.",
@@ -106,7 +112,7 @@
         "coworkerDockHint": "Your coworkers on the edge of the screen, above every app.",
         "links": "Open links",
         "linksHint": "Where a link of a chat opens. Signing in to an app always uses your browser.",
-        "linksInApp": "In Rerun",
+        "linksInApp": "In {brand}",
         "linksInBrowser": "In your browser"
     },
     "browser": {
@@ -132,12 +138,13 @@
         "sent": "Sent to your Chief of Staff",
         "nothingHeard": "Nothing heard. Hold Space and talk.",
         "transcriptionFailed": "Couldn’t turn that into text. Try again, or type.",
-        "micDeniedTitle": "Rerun can’t hear you",
-        "micDeniedBody": "Allow the microphone for Rerun in your system settings.",
+        "micDeniedTitle": "{app} can’t hear you",
+        "micDeniedBody": "Allow the microphone for {app} in your system settings.",
         "openSettings": "Open Settings",
         "typeInstead": "Type instead",
         "toggleHint": "Enter to send, Esc to cancel",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "unavailable": "Quick ask isn't available in this workspace."
     },
     "server": {
         "otherServer": "Use another Rerun server"
@@ -150,7 +157,7 @@
         "allNotifications": "All notifications",
         "allCoworkers": "All coworkers",
         "nothingWaiting": "Nothing waiting for you.",
-        "openInRerun": "Open in Rerun",
+        "openInRerun": "Open in {brand}",
         "replyTo": "Reply to {name}",
         "send": "Send",
         "markRead": "Mark as read",

@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} 已準備就緒",
+        "ready": "{brand} {version} 已準備就緒",
         "description": "重新啟動 App 即可使用新版本。",
         "restart": "重新啟動"
     },
@@ -34,18 +34,18 @@
             "expired": "這組代碼已過期。請重新開始。",
             "invalid": "這組代碼無效。請重新開始。",
             "state-mismatch": "這次登入是從其他視窗開始的。請重新開始。",
-            "network": "無法連線到 Rerun。請檢查您的網路連線。",
+            "network": "無法連線到 {brand}。請檢查您的網路連線。",
             "cancelled": "登入已取消。"
         }
     },
     "settings": {
         "openAtLogin": "登入時開啟",
-        "openAtLoginMac": "Rerun 會隨 Mac 一起啟動，並顯示在選單列。",
-        "openAtLoginOther": "Rerun 會隨電腦一起啟動，並顯示在通知區域。",
+        "openAtLoginMac": "{app} 會隨 Mac 一起啟動，並顯示在選單列。",
+        "openAtLoginOther": "{app} 會隨電腦一起啟動，並顯示在通知區域。",
         "closeToTray": "關閉後繼續執行",
-        "closeToTrayHint": "關閉視窗後，Rerun 會留在通知區域，您仍會收到通知。",
+        "closeToTrayHint": "關閉視窗後，{app} 會留在通知區域，您仍會收到通知。",
         "updates": "更新",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "正在檢查更新…",
         "downloading": "正在下載更新… {percent}%",
         "updateFailed": "無法檢查更新。",
@@ -65,7 +65,7 @@
             "needsModifier": "請加上輔助鍵，例如 {key}",
             "reserved": "{keys} 已被{owner, select, spotlight { Spotlight } finder { Finder 搜尋} inputSources {輸入法} appSwitcher { App 切換器} screenshot {螢幕截圖} windowMenu {視窗選單} system {系統} other {所有 App }}使用",
             "taken": "{keys} 已被其他 App 使用",
-            "permission": "請在「系統設定」>「隱私權與安全性」>「輔助使用」中允許 Rerun，然後再連按兩下 {key}"
+            "permission": "請在「系統設定」>「隱私權與安全性」>「輔助使用」中允許 {app}，然後再連按兩下 {key}"
         },
         "quickAskVoice": "語音快速提問",
         "quickAskVoiceOn": "在任何 App 中與您的 Chief of Staff 對話。",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "您的同事會顯示在螢幕邊緣，位於所有 App 上方。",
         "links": "開啟連結",
         "linksHint": "聊天中的連結在哪裡開啟。登入 App 一律使用您的瀏覽器。",
-        "linksInApp": "在 Rerun 中",
+        "linksInApp": "在 {brand} 中",
         "linksInBrowser": "在您的瀏覽器中"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "已傳送給您的 Chief of Staff",
         "nothingHeard": "沒有聽到聲音。請按住 Space 說話。",
         "transcriptionFailed": "無法轉成文字。請再試一次，或改用輸入。",
-        "micDeniedTitle": "Rerun 聽不到您的聲音",
-        "micDeniedBody": "請在系統設定中允許 Rerun 使用麥克風。",
+        "micDeniedTitle": "{app} 聽不到您的聲音",
+        "micDeniedBody": "請在系統設定中允許 {app} 使用麥克風。",
         "openSettings": "開啟設定",
         "typeInstead": "改用輸入",
         "toggleHint": "按 Enter 傳送，按 Esc 取消",
-        "cancel": "取消"
+        "cancel": "取消",
+        "unavailable": "此工作區無法使用快速提問。"
     },
     "server": {
         "otherServer": "使用其他 Rerun 伺服器"
@@ -117,7 +118,7 @@
         "allNotifications": "所有通知",
         "allCoworkers": "所有同事",
         "nothingWaiting": "目前沒有待處理的事項。",
-        "openInRerun": "在 Rerun 中開啟",
+        "openInRerun": "在 {brand} 中開啟",
         "replyTo": "回覆 {name}",
         "send": "傳送",
         "markRead": "標示為已讀",

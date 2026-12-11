@@ -5,7 +5,6 @@
         "settings.fallbackName": "Shown in place of the workspace's name when it has none.",
         "settings.showAll": "Button expanding the grid of illustrations. {count} is how many there are.",
         "access.paused": "Tooltip of a disabled control while the workspace is paused (its plan ended and its machine was archived).",
-        "access.sandboxNone": "Why a settings command is disabled in an expert's sandbox workspace: it has no settings, members or billing of its own.",
         "settings.illustrationOption": "Screen reader label of one tile in a grid of abstract illustrations to pick as the workspace icon. {number} is its position in the grid.",
         "settings.delete.buttonShort": "The same button as \"Delete workspace\", on a phone screen where the full label does not fit. Keep it one short word.",
         "settings.delete.blocked.only": "Why the button is disabled: this is the last workspace of the account, so the user should delete the whole account instead."
@@ -48,9 +47,6 @@
         "paused": "Subscribe to restore your workspace first",
         "restoring": "Available once your workspace is restored",
         "paymentFailed": "Update your payment to restore your workspace first",
-        "sandboxArchived": "Available once your sandbox is reactivated",
-        "sandboxNone": "The expert sandbox has none of its own",
-        "adminsOnly": "Admins only",
-        "sandboxSingleBox": "A sandbox has a single Box"
+        "adminsOnly": "Admins only"
     }
 }

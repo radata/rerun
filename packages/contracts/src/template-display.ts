@@ -44,11 +44,9 @@ export function isPublicStatus(status: TemplateStatus): boolean {
     return status === 'published' || status === 'unlisted'
 }
 
-// A template is sold by its author, who picks one of three models. `recurring` is monthly: access
-// lasts as long as the subscription does, which is the only model where a template can be taken
-// back from a workspace that already installed it.
+// The values of the price columns, read and written back as they are until they are dropped: no
+// template is sold any more.
 export const TEMPLATE_PRICING_MODELS = ['free', 'one_time', 'recurring'] as const
-export type TemplatePricingModel = (typeof TEMPLATE_PRICING_MODELS)[number]
 
 // The product floor. The DB constraint sits lower on purpose: it is the last line of defence,
 // this is the rule.
@@ -103,14 +101,6 @@ export function playableStory(story: readonly TemplateStoryStep[], agentKeys: re
     return steps.length >= TEMPLATE_STORY_MIN_STEPS ? steps : []
 }
 
-// What a template costs, as every surface reads it. Kept apart from the document so a card, a
-// landing page or a checkout can carry a price without carrying the whole editorial page.
-export type TemplatePricing = { model: TemplatePricingModel; amountCents: number; currency: string }
-
-export function isPaid(pricing: TemplatePricing): boolean {
-    return pricing.model !== 'free' && pricing.amountCents > 0
-}
-
 export const AMOUNT_LOCALE = 'en-US'
 
 // Whole dollars stay whole: $29, not $29.00. A price with cents is rare enough that showing them
@@ -134,58 +124,4 @@ export function amountFormat(cents: number, currency: string = TEMPLATE_CURRENCY
 
 export function formatAmount(cents: number, currency: string = TEMPLATE_CURRENCY, locale: string = AMOUNT_LOCALE): string {
     return new Intl.NumberFormat(locale, amountFormat(cents, currency)).format(cents / 100)
-}
-
-// The `templates.price` catalog, or the landing's copy of it.
-export type TemplatePriceCopy = (key: 'free' | 'monthly' | 'useForFree' | 'hire' | 'hireCard', values?: Record<string, string | number>) => string
-
-export function priceLabel(pricing: TemplatePricing, t: TemplatePriceCopy, locale: string): string {
-    if (!isPaid(pricing)) return t('free')
-    const amount = formatAmount(pricing.amountCents, pricing.currency, locale)
-    return pricing.model === 'recurring' ? t('monthly', { amount }) : amount
-}
-
-export function priceCtaLabel(pricing: TemplatePricing, agentCount: number, t: TemplatePriceCopy, locale: string): string {
-    if (!isPaid(pricing)) return t('useForFree')
-    return t('hire', { count: Math.max(agentCount, 1), price: priceLabel(pricing, t, locale) })
-}
-
-// The label a card reveals under the cursor, where the price it replaces already said the amount.
-// Shorter than priceCtaLabel, which stands alone at the bottom of a detail page and has to name
-// who is being hired, not just what it costs. Kept short: a longer label starts squeezing the meta
-// line beside it on a narrow card.
-export function templateCardCtaLabel(pricing: TemplatePricing, t: TemplatePriceCopy, locale: string): string {
-    return isPaid(pricing) ? t('hireCard', { price: priceLabel(pricing, t, locale) }) : t('useForFree')
-}
-
-// What Rerun keeps on a sale. Plain constants rather than env vars: the creator UI quotes the
-// figures back to the author before they price anything, so the browser has to know them too, and a
-// number that differs between the two would be worse than one that needs a deploy to change.
-// The fixed part is what makes the fee cover Stripe's own per-transaction cost on small sales.
-export const MARKETPLACE_FEE_PERCENT = 5
-export const MARKETPLACE_FEE_FIXED_CENTS = 30
-
-// Every figure here is computed on the amount left once the tax Rerun owes has been taken out of
-// the charge, never on the total the buyer paid.
-export function rerunFeeCents(netOfTaxCents: number): number {
-    if (netOfTaxCents <= 0) return 0
-    const fee = Math.round((netOfTaxCents * MARKETPLACE_FEE_PERCENT) / 100) + MARKETPLACE_FEE_FIXED_CENTS
-    return Math.min(fee, netOfTaxCents)
-}
-
-export function creatorNetCents(netOfTaxCents: number): number {
-    return Math.max(0, netOfTaxCents - rerunFeeCents(netOfTaxCents))
-}
-
-export function marketplaceFeeLabel(currency: string = TEMPLATE_CURRENCY): string {
-    return `${MARKETPLACE_FEE_PERCENT}% + ${formatAmount(MARKETPLACE_FEE_FIXED_CENTS, currency)}`
-}
-
-// How one paid amount divides into the tax Rerun owes, the fee it keeps, and what the creator gets.
-export type SaleSplit = { taxCents: number; feeCents: number; netCents: number }
-
-export function splitSale(grossCents: number, taxCents: number): SaleSplit {
-    const netOfTax = Math.max(0, grossCents - taxCents)
-    const feeCents = rerunFeeCents(netOfTax)
-    return { taxCents, feeCents, netCents: netOfTax - feeCents }
 }

@@ -37,9 +37,6 @@
         "paused": "請先訂閱以恢復您的工作區",
         "restoring": "工作區還原後即可使用",
         "paymentFailed": "請先更新付款方式以恢復您的工作區",
-        "sandboxArchived": "沙盒重新啟用後即可使用",
-        "sandboxNone": "專家沙盒沒有自己的設定",
-        "adminsOnly": "僅限管理員",
-        "sandboxSingleBox": "沙盒只能有一個 Box"
+        "adminsOnly": "僅限管理員"
     }
 }

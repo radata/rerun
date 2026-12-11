@@ -75,7 +75,6 @@
         "plan.yourRenewal": "Stands in for the renewal date when it is unknown, inside sentences like \"until {renewal}\".",
         "postPayment.button.placeOne": "Button. Place = put the coworker on the workspace board.",
         "stripe.percentOff": "Discount of a promo code.",
-        "templatePurchase.fallbackTitle": "Stands in for the template name while it loads, inside \"You own {title}\".",
         "usage.bar.aiSpent": "Tooltip on a segment of the credit bar. {figure} is a number of credits, already formatted.",
         "usage.card.usedOf": "{used} and {whole} are numbers of credits, already formatted.",
         "usage.chart.ai": "Tooltip on a day of the chart: credits spent on AI models. <value> wraps the number.",
@@ -325,20 +324,6 @@
             "startingMany": "Starting your {count} coworkers",
             "finalizing": "Finalizing subscription"
         }
-    },
-    "templatePurchase": {
-        "title": "Thank you for your purchase",
-        "waiting": "Finalizing your purchase, this only takes a moment.",
-        "timeout": "Your payment went through. It is taking longer than usual to appear, refresh in a moment.",
-        "fallbackTitle": "your template",
-        "readyOne": "You own \"{title}\". Ready to place its coworker?",
-        "readyMany": "You own \"{title}\". Ready to place its {count} coworkers?",
-        "needsPlan": "You own \"{title}\". An active {brand} plan is required to install it.",
-        "finalizing": "Finalizing purchase",
-        "close": "Close",
-        "placeOne": "Place its coworker",
-        "placeMany": "Place {count} coworkers",
-        "subscribe": "Subscribe"
     },
     "checkout": {
         "trialEndFallback": "the end of your trial",

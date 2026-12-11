@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, one {משימה אחת} two {שתי משימות} other {# משימות}}",
             "noApps": "לא צריך אפליקציות",
             "apps": "אפליקציות: {list}",
-            "run": "להריץ את העמית",
-            "priceMonthly": "{price} לחודש"
+            "run": "להריץ את העמית"
         }
     },
     "coworker": {

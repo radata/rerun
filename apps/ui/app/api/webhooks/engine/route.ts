@@ -50,7 +50,7 @@ export async function POST(req: Request) {
         after(() => emitConnectionEvent({ workspaceId: engine.workspaceId }, 'connection.expired', { kind: 'vault', key, label: message ?? null }))
         const itemId = typeof metadata?.itemId === 'string' ? metadata.itemId : null
         // After the response: it reads the entry on the machine that is waiting for it.
-        if (itemId && !engine.isSandbox) after(() => alertLostVaultEntry(engine.workspaceId, itemId))
+        if (itemId) after(() => alertLostVaultEntry(engine.workspaceId, itemId))
         return Response.json({ ok: true }, { status: 202 })
     }
 

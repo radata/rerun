@@ -20,6 +20,7 @@ export const IPC = {
     settingsGet: 'rerun-shell:settings:get',
     settingsSet: 'rerun-shell:settings:set',
     localeSet: 'rerun-shell:locale:set',
+    brandSet: 'rerun-shell:brand:set',
     serverOpenPicker: 'rerun-shell:server:open-picker',
     quickAskClose: 'rerun-shell:quick-ask:close',
     quickAskSent: 'rerun-shell:quick-ask:sent',
@@ -97,10 +98,12 @@ export type AppBootstrap = {
     version: string
     platform: DesktopShellPlatform
     channel: DesktopShellChannel
+    productName: string
     capabilities: readonly DesktopShellCapability[]
 }
 
-export type ShellBootstrap = AppBootstrap | { audience: 'local'; locale: string; platform: DesktopShellPlatform } | null
+// `brandName`: what the shell's own pages call the product (main/messages.ts).
+export type ShellBootstrap = AppBootstrap | { audience: 'local'; locale: string; brandName: string; platform: DesktopShellPlatform } | null
 
 export type FindRequest = { text: string; forward: boolean; findNext: boolean }
 

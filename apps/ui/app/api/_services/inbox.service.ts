@@ -1,6 +1,7 @@
 import { actorFromContext, keepVisible, visibleSpaceIds } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
-import { markSessionsHandled, NOT_ARCHIVED } from '@/app/api/_services/conversation.service'
+import { markSessionsHandled } from '@/app/api/_services/conversation.service'
+import { NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { markMentionsRead } from '@/app/api/_services/mention.service'
 import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import type { Database } from '@/app/api/database.types'

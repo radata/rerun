@@ -5,7 +5,7 @@ import { browserProfileDir } from '../config/paths.js'
 import { withKeyedLock } from '../lib/lock.js'
 import { logger } from '../lib/logger.js'
 import { INTERACTIVE_ENV } from '../runtime/resources/cgroups.js'
-import { dropProfileCaches, launchContext } from '../tools/builtin/browser.js'
+import { browserRegionOf, dropProfileCaches, launchContext } from '../tools/builtin/browser.js'
 import { assertOpenableUrl } from '../tools/url.js'
 import { ensureDesktop, holdDesktop, viewersOf } from './session.js'
 
@@ -48,9 +48,6 @@ async function openable(url: string): Promise<boolean> {
     }
 }
 
-// Read when the window opens: a list changed while it is open applies from the next one.
-const allowedSitesOf = (agentId: string): Promise<string[]> => readAgentConfig(agentId).then(config => config.browserAllowedSites)
-
 // The person drives the agent's own profile, so a sign-in they complete is the agent's from then on.
 // The profile lock is held for the whole session: a browser_navigate of the same agent waits behind
 // it rather than clearing the lock files of a Chromium that is still running.
@@ -87,7 +84,9 @@ export async function startTakeover(agentId: string, url?: string, { endWhenUnwa
         let watch: NodeJS.Timeout | undefined
         let unwatchedChecks = 0
         try {
-            context = await launchContext(browserProfileDir(agentId), display, { viewport: null, args: ['--start-maximized'], env: { RERUN_AGENT_ID: agentId, ...INTERACTIVE_ENV } }, { agentId, allowedSites: await allowedSitesOf(agentId) })
+            // Read when the window opens: a list or a language changed while it is open applies from the next one.
+            const config = await readAgentConfig(agentId)
+            context = await launchContext(browserProfileDir(agentId), display, { viewport: null, args: ['--start-maximized'], env: { RERUN_AGENT_ID: agentId, ...INTERACTIVE_ENV } }, { agentId, allowedSites: config.browserAllowedSites }, browserRegionOf(config))
             context.once('close', finish)
             const page = context.pages()[0] ?? (await context.newPage())
             if (url && (await openable(url))) await page.goto(url, { waitUntil: 'domcontentloaded', timeout: OPEN_TIMEOUT_MS }).catch(() => {})

@@ -1,7 +1,6 @@
 {
     "installFeedback": {
         "noLongerAvailable": "\"{title}\" 템플릿은 더 이상 이용할 수 없어요",
-        "buyFailed": "\"{title}\" 템플릿을 구매하지 못했어요",
         "alreadyOnBoard": "\"{title}\" 템플릿이 이미 보드에 있어요",
         "alreadyOnBoardHint": "동료가 마지막 위치에서 열리고 있어요.",
         "notImported": "가져오지 못했어요: {name}",
@@ -18,17 +17,6 @@
         "settingUp": "\"{title}\" 설정 중",
         "settingUpHint": "잠시 후 보드에 동료가 나타나요.",
         "setUpFailed": "\"{title}\" 템플릿을 설정하지 못했어요"
-    },
-    "price": {
-        "free": "무료",
-        "monthly": "{amount}/월",
-        "useForFree": "무료로 사용",
-        "hire": "{count, plural, other {동료 #명 채용 · {price}}}",
-        "hireCard": "채용 · {price}",
-        "purchased": "구매함",
-        "expired": "만료됨",
-        "install": "설치",
-        "renew": "갱신"
     },
     "connectors": {
         "none": "필요한 앱 없음",
@@ -50,7 +38,6 @@
         "more": "+{count}개 더"
     },
     "detail": {
-        "price": "가격",
         "coworkers": "동료",
         "useCases": "활용 사례",
         "alsoDoes": "{coworker}의 다른 업무",
@@ -62,8 +49,7 @@
         "whatYouNeed": "필요한 것",
         "carousel": "이 템플릿의 동료",
         "securityTitle": "보안",
-        "securityBody": "이 템플릿에서 인증 정보와 개인 데이터는 제거되었어요. 앱은 연결 해제 상태로 오고, 가져온 뒤 직접 승인해요.",
-        "cancelAnytime": "결제 설정에서 언제든 취소할 수 있어요."
+        "securityBody": "이 템플릿에서 인증 정보와 개인 데이터는 제거되었어요. 앱은 연결 해제 상태로 오고, 가져온 뒤 직접 승인해요."
     },
     "library": {
         "title": "템플릿 라이브러리",
@@ -289,206 +275,6 @@
             "done": "완료"
         }
     },
-    "expert": {
-        "agents": {
-            "title": "동료 ({count})",
-            "empty": "아직 캡처된 동료가 없어요. 다른 사람이 이 구성을 설치할 수 있게 샌드박스에서 캡처하세요.",
-            "noRole": "아직 역할 없음",
-            "connectors": "{count, plural, other {커넥터 #개}}",
-            "setup": {
-                "guided": "안내형 설치",
-                "none": "설치 없음",
-                "missing": "설치 답변 없음"
-            },
-            "removeTitle": "{name} 삭제할까요?",
-            "removeDescription": "폴더에서 캡처한 아카이브도 함께 삭제돼요. 동료를 다시 추가하려면 다시 캡처해야 해요.",
-            "removeConfirm": "삭제",
-            "removeLabel": "{name} 삭제",
-            "capture": "샌드박스에서 캡처",
-            "removeNote": "동료를 삭제하면 폴더에서 캡처한 아카이브도 삭제돼요. 다시 추가하려면 다시 캡처해야 해요."
-        },
-        "list": {
-            "newTemplate": "새 템플릿",
-            "emptyTitle": "아직 템플릿이 없어요",
-            "emptyDescription": "동료 구성을 한 번 설명하면, 마켓플레이스에 올리기 전에 저희가 검토해요."
-        },
-        "row": {
-            "agents": "{count, plural, other {에이전트 #개}}"
-        },
-        "tabs": {
-            "details": "세부 정보",
-            "pricing": "가격",
-            "media": "미디어",
-            "faq": "FAQ",
-            "agents": "동료"
-        },
-        "dialog": {
-            "title": "내 템플릿",
-            "description": "샌드박스에서 템플릿 초안을 만들어 제출하세요. 공개 전에 저희가 검토해요.",
-            "pickTitle": "템플릿 선택",
-            "pickDescription": "또는 새 템플릿을 시작해 샌드박스의 동료를 캡처해 넣으세요."
-        },
-        "toasts": {
-            "saved": "템플릿을 저장했어요.",
-            "submitted": "제출했어요. 곧 연락드릴게요."
-        },
-        "footer": {
-            "requirements": {
-                "title": "제목",
-                "tagline": "한 줄 소개",
-                "description": "설명",
-                "metaDescription": "{min}~{max}자의 메타 설명",
-                "agent": "캡처된 동료 한 명 이상",
-                "installAnswers": "모든 동료의 설치 답변",
-                "payouts": "정산을 받을 수 있는 Stripe 계정"
-            },
-            "live": "이 템플릿은 마켓플레이스에 공개되어 있어요. 바꾸려면 Rerun 팀에 연락하세요.",
-            "inReview": "이 템플릿을 검토하고 있어요. 계속 수정하려면 철회하세요.",
-            "withdraw": "철회",
-            "completeChecklist": "먼저 체크리스트를 완료하세요",
-            "saveFirst": "먼저 변경 사항을 저장하세요",
-            "sentBack": "반려된 템플릿이에요",
-            "deleteTitle": "이 템플릿을 영구 삭제할까요?",
-            "deleteDescription": "템플릿, 미디어, 이 템플릿용으로 캡처한 모든 동료가 삭제돼요. 되돌릴 수 없어요.",
-            "deleteTooltip": "이 템플릿 영구 삭제",
-            "deleteLabel": "템플릿 삭제",
-            "checklistLabel": "제출 체크리스트: {total}개 중 {met}개 완료",
-            "ready": "제출 준비 완료",
-            "checklistHint": "검토 전에 템플릿에 필요한 것.",
-            "setUpPayouts": "정산 설정",
-            "save": "저장",
-            "submit": "검토 요청"
-        }
-    },
-    "pricing": {
-        "title": "가격",
-        "models": {
-            "free": "무료",
-            "one_time": "일회성 구매",
-            "recurring": "월 구독"
-        },
-        "helpers": {
-            "free": "Rerun 요금제가 있으면 누구나 설치할 수 있어요.",
-            "one_time": "한 번 결제해요. 구매자가 영구히 보유해요.",
-            "recurring": "매달 결제해요. 구매자가 취소하면 이용이 끝나요."
-        },
-        "modelHelp": "{helper} 구매자가 템플릿을 설치하려면 활성 Rerun 요금제도 필요해요.",
-        "priceLabel": "가격 (USD)",
-        "priceHelp": "최소 {min}. 나중에 바꾸면 새 구매자에게만 적용돼요.",
-        "payoutsTitle": "정산이 활성화되지 않았어요",
-        "payoutsBody": "지금 가격을 저장할 수는 있지만, Stripe 정산을 활성화하기 전에는 유료 템플릿 검토를 요청할 수 없어요.",
-        "setUpPayouts": "정산 설정",
-        "payout": {
-            "yourPrice": "내 가격{recurring, select, true { (월)} other {}}",
-            "fee": "Rerun 수수료 ({fee})",
-            "earn": "내 수익{recurring, select, true { (월)} other {}}",
-            "vat": "부가세는 결제 시 가격에 더해져 구매자가 내므로 내 몫에서 빠지지 않아요. 구매자가 어디에 있든 내 수익은 같아요."
-        }
-    },
-    "payouts": {
-        "expired": "설정 링크가 만료되어 Stripe를 다시 열어요.",
-        "title": "정산",
-        "subtitle": "유료 템플릿 수익이 입금되는 곳.",
-        "yourPrice": "내 가격",
-        "yourPriceValue": "템플릿마다 설정, 부가세 제외",
-        "commission": "Rerun 수수료",
-        "schedule": "정산 주기",
-        "scheduleValue": "Stripe 기본",
-        "planNote": "구매자가 템플릿을 설치하려면 활성 Rerun 요금제도 필요하므로, 구매하면 템플릿만 이용할 수 있어요.",
-        "states": {
-            "not_started": {
-                "headline": "템플릿으로 수익 얻기",
-                "body": "Rerun은 판매마다 {fee} 수수료를 받아요. 수익은 Stripe를 통해 은행 계좌로 입금돼요.",
-                "cta": "정산 설정"
-            },
-            "incomplete": {
-                "headline": "Stripe 설정을 마치세요",
-                "body": "정산하려면 Stripe에 몇 가지 정보가 더 필요해요.",
-                "cta": "설정 마치기"
-            },
-            "pending_verification": {
-                "headline": "Stripe에서 정보를 확인하고 있어요",
-                "body": "보통 몇 분 걸려요. 그동안 템플릿 초안을 계속 작성할 수 있어요.",
-                "cta": "상태 확인"
-            },
-            "restricted": {
-                "headline": "정산이 일시 중지되었어요",
-                "body": "Stripe에서 이 계정을 제한했어요. 게시한 템플릿은 계속 공개되지만, 해결될 때까지 아무도 구매할 수 없어요.",
-                "cta": "Stripe에서 해결"
-            },
-            "ready": {
-                "headline": "정산 준비가 끝났어요",
-                "body": "템플릿에 가격을 정하면 검토 후 판매가 시작돼요. Rerun은 판매마다 {fee} 수수료를 받아요.",
-                "cta": "Stripe 대시보드 열기"
-            }
-        },
-        "stripeReported": "Stripe 알림: {reason}",
-        "terms": "계속하면 환불 및 지불 거절 처리 방식을 포함한 <link>마켓플레이스 크리에이터 약관</link>에 동의하게 돼요.",
-        "sidebar": {
-            "payouts": "정산",
-            "revenue": "수익"
-        },
-        "stateLabels": {
-            "not_started": "설정 안 됨",
-            "incomplete": "조치 필요",
-            "pending_verification": "검토 중",
-            "restricted": "제한됨",
-            "ready": "준비됨"
-        },
-        "requirements": {
-            "business_profile": {
-                "url": "사업 웹사이트",
-                "mcc": "업종"
-            },
-            "external_account": "은행 계좌",
-            "individual": {
-                "verification": {
-                    "document": "신분증",
-                    "additional_document": "주소 증명서"
-                },
-                "id_number": "신분증 번호",
-                "address": {
-                    "line1": "주소"
-                },
-                "dob": {
-                    "day": "생년월일"
-                }
-            },
-            "tos_acceptance": {
-                "date": "Stripe 약관 동의"
-            }
-        },
-        "saleKinds": {
-            "one_time": "일회성",
-            "recurring": "월간",
-            "refund": "환불"
-        }
-    },
-    "revenue": {
-        "ranges": {
-            "30d": "30일",
-            "12m": "12개월",
-            "all": "전체 기간"
-        },
-        "noAccountTitle": "아직 정산 계정이 없어요",
-        "noAccountDescription": "템플릿 판매를 시작하려면 정산을 설정하세요.",
-        "setUpPayouts": "정산 설정",
-        "title": "수익",
-        "openDashboard": "Stripe 대시보드 열기",
-        "youEarned": "내 수익",
-        "noSales": "이 기간에 판매가 없어요.",
-        "recentSales": "최근 판매",
-        "date": "날짜",
-        "template": "템플릿",
-        "type": "유형",
-        "sales": "판매",
-        "gross": "총액",
-        "fee": "Rerun 수수료",
-        "pending": "정산 대기",
-        "available": "지금 사용 가능",
-        "subscriptions": "{count, plural, other {활성 구독 #개}}",
-        "perMonth": "{amount}/월"
-    },
     "categories": {
         "agencies": "에이전시",
         "ecommerce": "이커머스",
@@ -512,26 +298,12 @@
         "place": "{count, plural, other {동료 #명 배치}}",
         "placeCaption": "{count, plural, other {보드로 끌어다 놓으면 바로 실행할 수 있어요.}}",
         "trialInstall": "무료 체험 시작 및 설치",
-        "trialThenSubscribe": "무료 체험 시작 후 월 {price} 구독",
-        "trialThenPay": "무료 체험 시작 후 {price} 결제",
         "planInstall": "월 {plan} 구독 및 설치",
-        "planThenSubscribe": "월 {plan} 구독 후 월 {price} 구독",
-        "planThenPay": "월 {plan} 구독 후 {price} 결제",
-        "subscribe": "월 {price} 구독",
-        "pay": "{price} 결제",
-        "payCaption": "이 템플릿은 별도로 청구돼요.",
         "useTemplate": "이 템플릿 사용",
         "nothingCaptured": "아직 이 템플릿에 캡처된 동료가 없어요.",
         "open": "{name} 열기",
         "alreadyOnBoard": "이미 보드에 있어요.",
-        "installAgain": "다시 설치",
-        "sandboxCannotBuy": "템플릿을 구매하려면 워크스페이스로 전환하세요.",
-        "trialBilledSeparately": "{terms} 이 템플릿은 별도로 청구돼요.",
-        "trialUsedBilledSeparately": "무료 체험을 이미 사용했어요. 오늘 청구되며, 이 템플릿은 별도로 청구돼요.",
-        "resubscribe": "월 {price} 다시 구독",
-        "lapsed": "구독이 끝났어요. 이 템플릿으로 설치한 동료는 비활성화되었어요.",
-        "billedTo": "청구 대상: {workspace}. {brand} 요금제는 이미 활성 상태예요.",
-        "yours": "내 템플릿이라 무료예요."
+        "installAgain": "다시 설치"
     },
     "boardAlt": "{title} 동료 보드"
 }

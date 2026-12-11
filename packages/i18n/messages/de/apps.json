@@ -247,7 +247,10 @@
         "slots": "vergeben von {organization}",
         "given": "Vergeben von {organization}",
         "full": "Alle Konten sind belegt",
+        "fullCoworkers": "Alle Slack-Slots sind belegt",
         "askMore": "Bitte {organization}, ein Konto hinzuzufügen",
-        "disconnectDescription": "Die Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt für ein anderes Konto frei."
+        "askMoreCoworker": "Bitte {organization} um einen weiteren Slack-Slot",
+        "disconnectDescription": "Die Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt für ein anderes Konto frei.",
+        "disconnectDescriptionCoworker": "Er verlässt dein Slack sofort. Sein Slot bleibt für einen anderen Coworker frei."
     }
 }

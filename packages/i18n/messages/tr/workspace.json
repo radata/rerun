@@ -37,9 +37,6 @@
         "paused": "Önce çalışma alanınızı geri yüklemek için abone olun",
         "restoring": "Çalışma alanınız geri yüklendiğinde kullanılabilir",
         "paymentFailed": "Önce çalışma alanınızı geri yüklemek için ödeme bilginizi güncelleyin",
-        "sandboxArchived": "Sandbox'ınız yeniden etkinleştirildiğinde kullanılabilir",
-        "sandboxNone": "Uzman sandbox'ının kendine ait bir ayarı yok",
-        "adminsOnly": "Yalnızca yöneticiler",
-        "sandboxSingleBox": "Bir sandbox'ta tek bir Box bulunur"
+        "adminsOnly": "Yalnızca yöneticiler"
     }
 }

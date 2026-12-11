@@ -1,4 +1,4 @@
-import { mobileApi, type ForemanIntakeRequest } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, mobileApi, type ForemanIntakeRequest } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -116,7 +116,7 @@ function industryDecision(choice: string, confidence: number): Response {
 describe('the onboarding of the mobile app', () => {
     beforeEach(() => {
         tables = {
-            workspaces: [{ id: 7, name: 'My workspace', icon_url: null, is_sandbox: false, subscription_status: null, trial_ends_at: null, boxes_archived_at: null, waitlisted_at: null, onboarded_at: null }],
+            workspaces: [{ id: 7, name: 'My workspace', icon_url: null, subscription_status: null, trial_ends_at: null, boxes_archived_at: null, waitlisted_at: null, onboarded_at: null }],
             workspace_members: [{ user_id: 'user-ada', workspace_id: 7, role: 'admin', box_scope: 'all', created_at: '2026-11-18T09:00:00.000Z' }],
             workspace_onboarding: [{ workspace_id: 7, answers: {}, company_findings: null }],
             engine_pool: [],
@@ -277,6 +277,42 @@ describe('the onboarding of the mobile app', () => {
                 { id: 'fc-thread', title: 'Find me twenty agencies in Lille', status: 'awaiting_approval', kind: 'thread', unseen: false, limitResumesAt: null },
                 { id: 'fc-general', title: 'General', status: 'idle', kind: 'general', unseen: true, limitResumesAt: '2026-11-18T11:00:00.000Z' },
             ])
+        })
+
+        // RER-927: as the web's tile, the app's New section stays empty under « Only when I am needed ».
+        it('marks nothing unseen under « Only when I am needed », unless the Chief of Staff is set to « All activity »', async () => {
+            tables.agents = [{ id: 'agent-cos', name: 'Chief of Staff', kind: 'foreman', workspace_id: 7, space_id: null, engine_agent_id: 'foreman' }]
+            tables.sessions = [{ id: 'fc-general', agent_id: 'agent-cos', owner_user_id: 'user-ada', kind: 'general', title: 'General', status: 'idle', first_message: null, engine_session_id: 'engine-general', created_at: '2026-11-18T09:00:00.000Z', updated_at: '2026-11-18T10:30:00.000Z' }]
+            tables['rpc:unseen_runs'] = [{ session_id: 'fc-general', agent_id: 'agent-cos', source: 'dashboard', slug: null, title: 'General', message: 'Done.', run_count: 1, last_at: '2026-11-18T10:30:00.000Z', automation_name: null }]
+            const { GET } = await import('@/app/api/v1/foreman/conversations/route')
+            const unseenOf = async () => ((await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations))) as { unseen?: boolean }[]).map(conversation => conversation.unseen)
+
+            tables.workspace_members[0].notification_prefs = { version: 2, scope: 'needed' }
+            expect(await unseenOf()).toEqual([false])
+
+            tables.workspace_members[0].notification_prefs = { version: 2, scope: 'needed', coworkers: { [FOREMAN_AGENT_ID]: { mode: 'everything' } } }
+            expect(await unseenOf()).toEqual([true])
+        })
+
+        it('reads them a page at a time, General, what waits on the person and the conversation on screen on the page whatever their date', async () => {
+            tables.agents = [{ id: 'agent-cos', name: 'Chief of Staff', kind: 'foreman', workspace_id: 7, space_id: null, engine_agent_id: 'foreman' }]
+            const thread = (id: string, updatedAt: string) => ({ id, agent_id: 'agent-cos', owner_user_id: 'user-ada', kind: 'thread' as 'thread' | 'general', title: id, status: 'idle' as const, first_message: null, engine_session_id: `engine-${id}`, created_at: updatedAt, updated_at: updatedAt })
+            const onScreen = '00000000-0000-4000-8000-000000000001'
+            tables.sessions = [
+                { ...thread('fc-general', '2026-11-01T09:00:00.000Z'), kind: 'general' as const, title: 'General' },
+                thread('fc-new', '2026-11-18T12:00:00.000Z'),
+                thread('fc-mid', '2026-11-18T11:00:00.000Z'),
+                thread(onScreen, '2026-11-02T09:00:00.000Z'),
+                { ...thread('fc-waiting', '2026-11-03T09:00:00.000Z'), status: 'awaiting_question' as const },
+            ]
+            tables['rpc:unseen_runs'] = []
+            const { GET } = await import('@/app/api/v1/foreman/conversations/route')
+
+            const first = (await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations, { query: { limit: '1', with: onScreen } }))) as { id: string }[]
+            expect(first.map(conversation => conversation.id).sort()).toEqual([onScreen, 'fc-general', 'fc-new', 'fc-waiting'].sort())
+
+            const next = (await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations, { query: { limit: '1', before: '2026-11-18T11:30:00.000Z' } }))) as { id: string }[]
+            expect(next.map(conversation => conversation.id)).toEqual(['fc-mid'])
         })
     })
 })

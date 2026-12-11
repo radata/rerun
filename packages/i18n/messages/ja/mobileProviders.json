@@ -14,7 +14,7 @@
         "agentsFallBack": "{agents}はワークスペースのデフォルトモデルに切り替わります。",
         "automationsFallBack": "{count, plural, other {#件の自動化}}はワークスペースのデフォルトモデルに切り替わります。",
         "agentsAndAutomationsFallBack": "{agents}と{count, plural, other {#件の自動化}}はワークスペースのデフォルトモデルに切り替わります。",
-        "holdsDefault": "これはワークスペースのデフォルトモデルのため、デフォルトは解除されます。モデルを選んでいないコワーカーはすべてRerunに切り替わります。",
+        "holdsDefault": "これはワークスペースのデフォルトモデルのため、デフォルトは解除されます。モデルを選んでいないコワーカーはすべて{brand}に切り替わります。",
         "nothingRuns": "認証情報は削除されます。これを使って実行されるものはありません。"
     },
     "list": {
@@ -29,8 +29,8 @@
         "apiKeysPitch": "プロバイダーにトークン単位で直接お支払いください。",
         "addApiKey": "APIキーを追加",
         "via": "{name}経由",
-        "creditsUsedUpPickModel": "Rerunのクレジットを使い切りました（{backOn}に戻ります）。独自のモデルを持たないコワーカーは一時停止中です。動かし続けるには別のモデルを選んでください。",
-        "creditsUsedUpAddSource": "Rerunのクレジットを使い切りました（{backOn}に戻ります）。独自のモデルを持たないコワーカーは一時停止中です。動かし続けるにはプランかAPIキーを追加してください。",
+        "creditsUsedUpPickModel": "{brand}のクレジットを使い切りました（{backOn}に戻ります）。独自のモデルを持たないコワーカーは一時停止中です。動かし続けるには別のモデルを選んでください。",
+        "creditsUsedUpAddSource": "{brand}のクレジットを使い切りました（{backOn}に戻ります）。独自のモデルを持たないコワーカーは一時停止中です。動かし続けるにはプランかAPIキーを追加してください。",
         "defaultBroken": "独自のモデルを持たないコワーカーは停止しています。{name}を修正するか、別のモデルを選んでください。",
         "signInAgain": "再ログイン",
         "addKey": "キーを追加"
@@ -60,8 +60,8 @@
     "credit": {
         "title": "今月のクレジット",
         "percent": "{percent}%",
-        "usedUp": "Rerunで動くコワーカーは、クレジットが戻る{backOn}まで一時停止中です。動かし続けるには別のデフォルトモデルを選んでください。",
-        "included": "Rerunのプランに含まれています。キーも設定も不要です。"
+        "usedUp": "{brand}で動くコワーカーは、クレジットが戻る{backOn}まで一時停止中です。動かし続けるには別のデフォルトモデルを選んでください。",
+        "included": "{brand}のプランに含まれています。キーも設定も不要です。"
     },
     "reconnect": {
         "signInRejected": "このログインは拒否されました。再ログインするまで、これを使うコワーカーは停止します。",
@@ -139,7 +139,7 @@
     "claude": {
         "claudeTokenIsApiKey": "これはAnthropicのAPIキーです。代わりにAnthropic（API）の接続として追加してください。",
         "claudeTokenIsCode": "それはClaudeのコードです。先に「トークンを取得」をクリックしてから、ここにコードを貼り付けてください。",
-        "approve": "ClaudeでRerunを承認",
+        "approve": "Claudeで{brand}を承認",
         "open": "Claudeを開く",
         "openAgain": "もう一度Claudeを開く",
         "pasteStep": "コードを貼り付け",
@@ -158,7 +158,7 @@
         "enterStep": "OpenAIでコードを入力",
         "copied": "コピーしました",
         "copyAdminMessage": "管理者へのメッセージをコピー",
-        "adminMessage": "こんにちは。ChatGPTワークスペースの設定で「Device code authorization for Codex」をオンにしていただけますか？ChatGPTのプランをRerunに接続するために必要です。",
+        "adminMessage": "こんにちは。ChatGPTワークスペースの設定で「Device code authorization for Codex」をオンにしていただけますか？ChatGPTのプランを{brand}に接続するために必要です。",
         "copyCode": "コードをコピー",
         "openOpenAI": "OpenAIを開く",
         "enterHint": "OpenAIのページでコードを入力して承認してください。この画面は自動で検知します。",

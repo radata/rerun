@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "Rerunに接続できません",
+        "title": "{brand}に接続できません",
         "body": "接続を確認してください。アプリは{host}に自動で再接続します。",
         "unavailable": "{host}が現在応答していません。アプリが自動で再試行します。",
         "retry": "再試行"
     },
     "incompatible": {
-        "title": "続けるにはRerunをアップデートしてください",
+        "title": "続けるには{brand}をアップデートしてください",
         "body": "このバージョンのアプリは{host}に対して古すぎます。",
         "download": "最新バージョンをダウンロード",
         "downloading": "アップデートをダウンロード中… {percent}%",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "最新の状態です",
-        "upToDateDetail": "Rerun {version}が最新バージョンです。",
+        "upToDateDetail": "{brand} {version}が最新バージョンです。",
         "failed": "アップデートを確認できませんでした",
-        "readyToInstall": "Rerun {version}をインストールする準備ができました",
+        "readyToInstall": "{brand} {version}をインストールする準備ができました",
         "readyDetail": "アップデートを完了するため、アプリが再起動します。",
         "restartNow": "今すぐ再起動",
         "later": "あとで"
@@ -122,7 +122,7 @@
         "pause": "このコンピューターでコワーカーを一時停止",
         "resume": "このコンピューターでコワーカーを再開",
         "quitWithJobs": "{count, plural, other {このコンピューターでコワーカーのジョブが#件実行中です}}",
-        "quitWithJobsDetail": "Rerunを終了すると停止します。実行を続けるには、代わりにウインドウを閉じてください。",
+        "quitWithJobsDetail": "{brand}を終了すると停止します。実行を続けるには、代わりにウインドウを閉じてください。",
         "quitAnyway": "終了する",
         "keepRunning": "実行を続ける"
     },

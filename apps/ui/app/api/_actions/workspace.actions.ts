@@ -4,7 +4,6 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
 import { AuthorizationError, requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { hasPendingCreatorTerms, isExpertAccount, requireSandboxWorkspaceId } from '@/app/api/_auth/expert'
 import { BASE_PLAN_SLUG, baseLimitsToColumns, SIGNUP_BUDGET_MICROS } from '@rerun/cloud/billing'
 import { grantRerunTopup } from '@rerun/cloud/billing.server'
 import { BLOB_ILLUSTRATIONS, randomBlob } from '@/lib/blobs/catalog'
@@ -12,7 +11,6 @@ import { requestHostScope } from '@/lib/brand/host-scope'
 import { isRerunHost } from '@/lib/brand/request-site'
 import { opensOnHost } from '@/lib/workspace/host-workspace'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { enterSandbox, ensureSandboxSpace } from '@/app/api/_services/sandbox.service'
 import { accountFirstName } from '@/lib/naming/account-first-name'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { WORKSPACE_NAME_MAX, workspaceNameFrom } from '@/lib/naming/workspace-name'
@@ -142,28 +140,6 @@ export async function createWorkspaceAction(name: string, iconUrl?: string): Pro
     if (switchError) return { ok: false, error: switchError.message }
 
     return { ok: true, workspaceId }
-}
-
-// Enters the caller's sandbox, creating it on first use. Restricted to expert accounts server-side —
-// the switcher gate is only cosmetic.
-export async function enterSandboxAction(): Promise<ActionResult<{ workspaceId: number }>> {
-    const userId = await requireUserId()
-
-    if (!(await isRerunHost())) return failure('sandboxExpertOnly')
-    if (!(await isExpertAccount(userId))) return failure('sandboxExpertOnly')
-    // The creator flow claims the sandbox itself, before the conditions screen. Everywhere else the
-    // wall holds: no switching into a sandbox whose program conditions are still unsigned.
-    if (await hasPendingCreatorTerms(userId)) return failure('acceptCreatorTermsFirst')
-
-    return enterSandbox(userId)
-}
-
-// Restores the sandbox invariant — an active sandbox always has its Space — for a caller who is
-// already inside it: a reload lands straight on `users.workspace_id` without going through the
-// switcher, so enterSandboxAction never gets a chance to re-claim an engine.
-export async function ensureSandboxSpaceAction(): Promise<ActionResult | { ok: false; error: string; locked: true }> {
-    const workspaceId = await requireSandboxWorkspaceId()
-    return (await ensureSandboxSpace(workspaceId)) ?? { ok: true }
 }
 
 // Why the open workspace cannot be deleted from its settings, if it cannot.

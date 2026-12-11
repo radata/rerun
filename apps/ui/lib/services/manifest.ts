@@ -68,12 +68,18 @@ export type Managed = z.infer<typeof managedSchema>
 // A composio service authenticates via Composio (which holds the third-party token) and
 // proxies its tool calls through Rerun (/api/mcp/composio/<slug>), scoped by a server-derived
 // per-agent user_id. `authConfigId` selects the Composio auth config (OAuth app + scopes) for
-// the toolkit; `allowedTools` optionally trims the toolkit's tool list.
-export const composioSchema = z.object({
-    toolkit: z.string(),
-    authConfigId: z.string(),
-    allowedTools: z.array(z.string()).optional(),
-})
+// the toolkit in Rerun's project, `whiteLabelAuthConfigId` the one in the unbranded project white
+// label workspaces sign in through: a method offers the editions it has a config for.
+// `allowedTools` optionally trims the toolkit's tool list.
+export const composioSchema = z
+    .object({
+        toolkit: z.string(),
+        authConfigId: z.string().optional(),
+        whiteLabelAuthConfigId: z.string().optional(),
+        allowedTools: z.array(z.string()).optional(),
+    })
+    // Empty is still an edition: a self-hosted install gets the catalog with its ids blanked, to fill in.
+    .refine(composio => composio.authConfigId !== undefined || composio.whiteLabelAuthConfigId !== undefined, { message: 'A Composio method needs an auth config in at least one project' })
 export type Composio = z.infer<typeof composioSchema>
 
 // A paid Rerun app (LinkedIn Pro first): the account belongs to the workspace and is billed by the

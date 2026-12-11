@@ -1,9 +1,8 @@
 import { errorMessage } from '@rerun/contracts'
 import { spawn } from 'node:child_process'
-import { existsSync, lstatSync, mkdirSync, readlinkSync, renameSync, rmSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readlinkSync, realpathSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { basename, dirname, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { basename, dirname, resolve } from 'node:path'
 import { prepareDataDir } from '../../datadir/ladder.js'
 import { desktopEnabled } from '../../config/env.js'
 import { detectLayout, type Layout } from '../../runtime/layout.js'
@@ -12,27 +11,26 @@ import { CODEX_VERSION, installedCodexVersion } from '../../runtime/codex-cli.js
 import { asRoot, canSudo, hasCommand, isRoot, run } from './exec.js'
 import {
     type Artifact,
+    CLI_ENTRY,
     cleanAptCache,
+    currentLink,
+    defaultLayoutOptions,
     downloadArtifact,
-    extractArtifact,
     installLayout,
+    layoutEnv,
+    legacyConfigFile,
+    lockReleaseTree,
+    moveConfigOutOfDataDir,
     parseArtifactArgs,
     pruneReleases,
     releaseBin,
     releaseDir,
-    releasesDir,
     requireFreeSpace,
-    rollbackRelease,
-    sweepLegacyCheckout,
+    runCliAsRoot,
     sweepRootCaches,
     switchCurrent,
     trimRootFilesystem,
-    verifyRelease,
 } from './release.js'
-
-// Resolved through symlinks by Node, so this is the bin.js of the release that is running, even
-// when the process was started through `current/`.
-const CLI_ENTRY = fileURLToPath(new URL('../bin.js', import.meta.url))
 
 const continuing = (what: string, err: unknown): void => {
     process.stdout.write(`${what} failed (continuing): ${errorMessage(err)}\n`)
@@ -309,9 +307,9 @@ async function updateFromGit(layout: Layout, noRestart: boolean): Promise<void> 
 // The space the updater owns, freed only when the disk is short: a box filled by its coworkers' data
 // would otherwise fail every wave without ever giving back what is ours (RER-91). The customer's home
 // is never touched.
-function freeRegenerableSpace(root: string): void {
+function freeRegenerableSpace(): void {
     try {
-        for (const name of pruneReleases(root)) process.stdout.write(`removed release ${name}\n`)
+        runCliAsRoot(['release', 'prune'])
     } catch (err) {
         continuing('release prune', err)
     }
@@ -330,6 +328,10 @@ function freeRegenerableSpace(root: string): void {
     }
 }
 
+// On disk, unlike /tmp on a box, and writable by the service user: the download lands here before
+// `rerun release place` hashes it again and unpacks it, as root, under the root-owned releases.
+const UPDATE_STAGING_DIR = '/var/tmp'
+
 // Every step that runs code runs the NEW release's bin.js: this process is the old release, and its
 // own CLI_ENTRY resolves into the old folder. The updater dies with the restart it triggers, so the
 // `restarting` mark is its last word; the engine that comes up on the new build settles it.
@@ -338,38 +340,35 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
     const root = layout.root
     const previousUpdate = readLastUpdate()
     writeLastUpdate({ status: 'running', commit: artifact.commit })
-    const tmp = resolve(releasesDir(root), `.tmp-${artifact.commit}`)
+    const staging = resolve(UPDATE_STAGING_DIR, `rerun-update-${artifact.commit}`)
     try {
         if (!isRoot() && !canSudo()) throw new Error('passwordless sudo is required to install a release')
-        mkdirSync(releasesDir(root), { recursive: true })
         // Before the free-space check, which the checkout alone can fail. A `release` updater runs from
         // a release that already serves; only a swap not yet confirmed (`restarting`) or an updater cut
         // short (`running`) leaves the checkout as the last build known to boot.
         if (layout.kind === 'release' && previousUpdate?.status !== 'restarting' && previousUpdate?.status !== 'running') {
-            for (const path of sweepLegacyCheckout(root)) process.stdout.write(`removed legacy ${path}\n`)
+            runCliAsRoot(['release', 'sweep-legacy', '--home', homedir()])
         }
         try {
-            requireFreeSpace(releasesDir(root), artifact.bytes)
+            requireFreeSpace(root, artifact.bytes)
         } catch (err) {
             process.stdout.write(`${errorMessage(err)}, freeing regenerable space\n`)
-            freeRegenerableSpace(root)
-            requireFreeSpace(releasesDir(root), artifact.bytes)
+            freeRegenerableSpace()
+            requireFreeSpace(root, artifact.bytes)
         }
 
         const target = releaseDir(root, artifact.commit)
         if (existsSync(target)) {
             process.stdout.write(`release ${artifact.commit} already on disk\n`)
         } else {
-            rmSync(tmp, { recursive: true, force: true })
-            mkdirSync(tmp)
-            const tarball = resolve(tmp, 'engine.tar.gz')
+            rmSync(staging, { recursive: true, force: true })
+            mkdirSync(staging, { recursive: true })
+            const tarball = resolve(staging, 'engine.tar.gz')
             process.stdout.write(`downloading ${artifact.url}\n`)
             const bytes = await downloadArtifact(artifact.url, tarball, artifact.sha256)
             process.stdout.write(`downloaded ${bytes} bytes, checksum ok\n`)
-            extractArtifact(tarball, tmp)
-            rmSync(tarball, { force: true })
-            verifyRelease(tmp, artifact)
-            renameSync(tmp, target)
+            runCliAsRoot(['release', 'place', '--tarball', tarball, '--commit', artifact.commit, '--sha256', artifact.sha256])
+            rmSync(staging, { recursive: true, force: true })
         }
 
         const bin = releaseBin(target)
@@ -398,11 +397,14 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
             continuing('pip install', err)
         }
 
-        const previous = switchCurrent(root, target)
-        process.stdout.write(`current -> releases/${artifact.commit}${previous ? ` (previous: ${basename(previous)})` : ''}\n`)
+        runCliAsRoot(['release', 'switch', '--commit', artifact.commit])
         // The launcher and the units are the new release's: this process would write its own, older ones.
         run(process.execPath, [bin, 'install-layout'])
-        for (const name of pruneReleases(root)) process.stdout.write(`removed release ${name}\n`)
+        try {
+            runCliAsRoot(['release', 'prune'])
+        } catch (err) {
+            continuing('release prune', err)
+        }
         try {
             for (const path of sweepRootCaches()) process.stdout.write(`removed cache ${path}\n`)
         } catch (err) {
@@ -416,7 +418,7 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
         }
         writeLastUpdate({ status: 'restarting', commit: artifact.commit })
     } catch (err) {
-        rmSync(tmp, { recursive: true, force: true })
+        rmSync(staging, { recursive: true, force: true })
         writeLastUpdate({ status: 'error', commit: artifact.commit, error: errorMessage(err) })
         throw err
     }
@@ -436,17 +438,23 @@ function linkExists(path: string): boolean {
 export function rollbackCommand(): void {
     const layout = detectLayout()
     if (layout.kind !== 'release') throw new Error('rollback needs a release layout (releases/ beside a current link)')
-    const previous = rollbackRelease(layout.root)
-    process.stdout.write(`current -> ${relative(layout.root, previous)}\n`)
-    writeLastUpdate({ status: 'restarting', commit: basename(previous) })
+    runCliAsRoot(['release', 'rollback'])
+    writeLastUpdate({ status: 'restarting', commit: basename(realpathSync(currentLink(layout.root))) })
     restartService()
 }
 
-// Run by the installer on a fresh machine, from the release it just unpacked: points `current` at it
-// when nothing does yet and writes the launcher and the units.
+// Run by the installer on a fresh machine, from the release it just unpacked, and by every update
+// from the release it brings in: points `current` at it when nothing does yet, then sets the layout
+// a coworker's `rm` without sudo cannot break (RER-979): the releases owned by root, the config
+// outside the data-dir, the launcher and the units.
 export function installLayoutCommand(): void {
     const layout = detectLayout()
     if (layout.kind !== 'release') throw new Error('install-layout runs from a release under <root>/releases/<commit>/')
-    if (!linkExists(resolve(layout.root, 'current'))) switchCurrent(layout.root, layout.packageDir)
-    for (const path of installLayout(layout.root)) process.stdout.write(`wrote ${path}\n`)
+    const options = defaultLayoutOptions()
+    if (!isRoot()) return runCliAsRoot(['install-layout'], layoutEnv(options))
+    if (!linkExists(currentLink(layout.root))) switchCurrent(layout.root, layout.packageDir)
+    for (const name of pruneReleases(layout.root)) process.stdout.write(`removed release ${name}\n`)
+    moveConfigOutOfDataDir(legacyConfigFile(), options.config, options.user)
+    lockReleaseTree(layout.root, options.user)
+    for (const path of installLayout(layout.root, options)) process.stdout.write(`wrote ${path}\n`)
 }

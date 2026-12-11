@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { RERUN_CONNECTION_ID, tightestPlanWindow, type PlanLimitWindow } from '@rerun/contracts'
-import { creditResetPhrase, creditWindowView, isCreditUsedUp, isUsable, livePlanWindows, pillUsage, planLimitTone, planWindowName, providerPitch, rerunCreditOf, sourceSummary, type RerunCredit } from './ai-sources'
+import { creditResetPhrase, creditWindowView, isCreditUsedUp, isUsable, livePlanWindows, pillUsage, planWindowName, providerPitch, rerunCreditOf, sourceSummary, type RerunCredit } from './ai-sources'
 import { englishTranslator } from '@/lib/i18n/english-translator'
 import type { BoxConnection } from './types'
 
@@ -87,12 +87,6 @@ describe('tightestPlanWindow', () => {
     it('picks the window closest to running out', () => {
         expect(tightestPlanWindow([session, weekly])).toBe(weekly)
         expect(tightestPlanWindow([])).toBeNull()
-    })
-})
-
-describe('planLimitTone', () => {
-    it('warns from 75% and alarms from 90%', () => {
-        expect([0, 74, 75, 89, 90, 100].map(planLimitTone)).toEqual(['brand', 'brand', 'warning', 'warning', 'destructive', 'destructive'])
     })
 })
 

@@ -123,9 +123,10 @@ export async function fetchAgentArchive(conn: EngineConnection, agentId: string,
 
 // The tarball is the body rather than a multipart field, so it travels from private storage to
 // the engine without being copied into a form. The engine allocates the id and answers with what
-// the copy is missing: `.env` keys to fill in and MCP servers to re-authorize.
-export async function importAgentArchive(conn: EngineConnection, archive: Blob, name: string, displayName: string): Promise<AgentImportResult> {
-    const query = new URLSearchParams({ name, displayName })
+// the copy is missing: `.env` keys to fill in and MCP servers to re-authorize. `rerunTexts`: the archive
+// is one of Rerun's own templates, whose texts the engine says under the workspace's brand.
+export async function importAgentArchive(conn: EngineConnection, archive: Blob, name: string, displayName: string, { rerunTexts = false }: { rerunTexts?: boolean } = {}): Promise<AgentImportResult> {
+    const query = new URLSearchParams({ name, displayName, ...(rerunTexts ? { rerunTexts: '1' } : {}) })
     const res = await fetchEngine(`${conn.baseUrl}/agents/import?${query}`, { method: 'POST', headers: { 'Content-Type': 'application/gzip', ...authHeaders(conn) }, body: archive, signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) })
     if (!res.ok) throw await refusedRequest(res, 'POST', '/agents/import')
     return agentImportResultSchema.parse(await res.json())

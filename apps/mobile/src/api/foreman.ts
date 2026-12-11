@@ -1,8 +1,6 @@
-import { foremanEngineConversationSchema, mobileApi, type Conversation, type ForemanStateResponse } from '@rerun/contracts'
+import { conversationListQueryOf, foremanEngineConversationSchema, mobileApi, type Conversation, type ConversationListPage, type ForemanStateResponse } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export type ForemanConversation = NonNullable<ReturnType<typeof foremanEngineConversationSchema.parse>>
 
@@ -20,9 +18,9 @@ export async function fetchForemanConversation(caller: Caller): Promise<ForemanC
     return reply && 'sessionId' in reply ? reply : null
 }
 
-// General and its threads, newest first, in the shape a coworker's conversations have.
-export async function fetchForemanConversations(caller: Caller): Promise<Conversation[]> {
-    return hub(mobileApi.listForemanConversations, caller)
+// General and a page of its threads, the latest updated first, in the shape a coworker's conversations have.
+export async function fetchForemanConversations(caller: Caller, page: ConversationListPage): Promise<Conversation[]> {
+    return hub(mobileApi.listForemanConversations, { ...caller, query: conversationListQueryOf(page) })
 }
 
 

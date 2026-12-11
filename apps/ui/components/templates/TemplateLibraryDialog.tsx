@@ -214,13 +214,13 @@ export function TemplateLibraryDialog({
                                 {shown?.useCase ? (
                                     <TemplateUseCasePanel
                                         useCase={shown.useCase}
-                                        showStatus={isAdmin || shown.template.isMine}
+                                        showStatus={isAdmin}
                                         onSelectUseCase={selectUseCase}
                                         onSelectCoworker={() => selectTemplate(shown.template.slug)}
                                         onImported={() => onOpenChange(false)}
                                     />
                                 ) : shown ? (
-                                    <TemplateDetailPanel template={shown.template} showStatus={isAdmin || shown.template.isMine} onImported={() => onOpenChange(false)} onSelectUseCase={selectUseCase} />
+                                    <TemplateDetailPanel template={shown.template} showStatus={isAdmin} onImported={() => onOpenChange(false)} onSelectUseCase={selectUseCase} />
                                 ) : (
                                     <TemplateDetailPanelSkeleton />
                                 )}

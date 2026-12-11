@@ -20,11 +20,10 @@ const mocks = vi.hoisted(() => ({
     visibleAgentIds: vi.fn(),
 }))
 
+vi.mock('./session-history.service', () => ({ listAgentSessions: mocks.listAgentSessions, listArchivedAgentSessions: mocks.listArchivedAgentSessions }))
 vi.mock('./conversation.service', () => ({
-    listAgentSessions: mocks.listAgentSessions,
     readSessionTranscript: mocks.readSessionTranscript,
     searchConversationsAs: mocks.searchConversationsAs,
-    listArchivedAgentSessions: mocks.listArchivedAgentSessions,
     archiveConversation: mocks.archiveConversation,
     restoreConversation: mocks.restoreConversation,
     deleteConversation: mocks.deleteConversation,

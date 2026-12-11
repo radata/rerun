@@ -657,6 +657,7 @@ export type Database = {
           published_at: string | null
           slug: string
           title: string
+          translations: Json
           updated_at: string
         }
         Insert: {
@@ -673,6 +674,7 @@ export type Database = {
           published_at?: string | null
           slug: string
           title: string
+          translations?: Json
           updated_at?: string
         }
         Update: {
@@ -689,6 +691,7 @@ export type Database = {
           published_at?: string | null
           slug?: string
           title?: string
+          translations?: Json
           updated_at?: string
         }
         Relationships: []
@@ -2128,18 +2131,21 @@ export type Database = {
         Row: {
           agent_id: string
           opened_at: string
+          position: number
           session_id: string
           user_id: string
         }
         Insert: {
           agent_id: string
           opened_at?: string
+          position?: number
           session_id: string
           user_id: string
         }
         Update: {
           agent_id?: string
           opened_at?: string
+          position?: number
           session_id?: string
           user_id?: string
         }
@@ -2310,6 +2316,7 @@ export type Database = {
           failing_since: string | null
           hostname: string
           id: string
+          kind: string
           last_checked_at: string | null
           organization_id: string
           problem: string | null
@@ -2322,6 +2329,7 @@ export type Database = {
           failing_since?: string | null
           hostname: string
           id?: string
+          kind?: string
           last_checked_at?: string | null
           organization_id: string
           problem?: string | null
@@ -2334,6 +2342,7 @@ export type Database = {
           failing_since?: string | null
           hostname?: string
           id?: string
+          kind?: string
           last_checked_at?: string | null
           organization_id?: string
           problem?: string | null
@@ -4939,6 +4948,8 @@ export type Database = {
           rerun_period_anchor: string | null
           rerun_topup_micros: number
           rerun_used_micros: number
+          rewind_share: Json | null
+          rewind_share_slug: string | null
           storage_packs: number
           stripe_addons_subscription_id: string | null
           stripe_customer_id: string | null
@@ -4991,6 +5002,8 @@ export type Database = {
           rerun_period_anchor?: string | null
           rerun_topup_micros?: number
           rerun_used_micros?: number
+          rewind_share?: Json | null
+          rewind_share_slug?: string | null
           storage_packs?: number
           stripe_addons_subscription_id?: string | null
           stripe_customer_id?: string | null
@@ -5043,6 +5056,8 @@ export type Database = {
           rerun_period_anchor?: string | null
           rerun_topup_micros?: number
           rerun_used_micros?: number
+          rewind_share?: Json | null
+          rewind_share_slug?: string | null
           storage_packs?: number
           stripe_addons_subscription_id?: string | null
           stripe_customer_id?: string | null
@@ -5388,7 +5403,7 @@ export type Database = {
         | "failed"
       workspace_backup_kind: "daily" | "weekly"
       workspace_backup_restore_status: "restoring" | "restored" | "failed"
-      workspace_backup_status: "running" | "done" | "skipped" | "failed"
+      workspace_backup_status: "running" | "done" | "skipped" | "failed" | "suspect"
       workspace_role: "admin" | "member"
     }
     CompositeTypes: {
@@ -5599,7 +5614,7 @@ export const Constants = {
       ],
       workspace_backup_kind: ["daily", "weekly"],
       workspace_backup_restore_status: ["restoring", "restored", "failed"],
-      workspace_backup_status: ["running", "done", "skipped", "failed"],
+      workspace_backup_status: ["running", "done", "skipped", "failed", "suspect"],
       workspace_role: ["admin", "member"],
     },
   },

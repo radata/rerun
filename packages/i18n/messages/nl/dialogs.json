@@ -348,7 +348,6 @@
         "description": "Bekijk wat deze template installeert en zet de coworkers dan op je bord."
     },
     "createTemplate": {
-        "defaultDescription": "Maak een template op basis van je sandbox. Het Rerun-team bekijkt hem voordat hij live gaat.",
         "title": "Nieuwe template",
         "doneLabel": "Template openen",
         "titleField": "Titel",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · Het openbare adres volgt uit de titel.",
         "titleRequired": "Een titel is verplicht",
         "continue": "Doorgaan"
-    },
-    "expertProfile": {
-        "title": "Je openbare profiel",
-        "submit": "Opslaan en publiceren",
-        "submitting": "Opslaan…",
-        "saved": "Je openbare profiel is bijgewerkt."
     },
     "apiKeys": {
         "title": "API-sleutels",
@@ -735,33 +728,6 @@
         "subtitle": "Er zijn vandaag te veel teams bijgekomen en elke machine is bezet. Je staat op de wachtlijst: je antwoorden zijn opgeslagen, en deze pagina gaat vanzelf open zodra er een machine vrijkomt.",
         "signedInAs": "Ingelogd als <b>{email}</b>",
         "signOut": "Uitloggen"
-    },
-    "sandboxReactivation": {
-        "title": "Heractivering aanvragen",
-        "description": "Je sandbox komt terug zodra we je aanvraag hebben goedgekeurd.",
-        "asideTitle": "Waarom is mijn sandbox gearchiveerd?",
-        "points": {
-            "archived": {
-                "label": "Gearchiveerd na 30 dagen ongebruikt",
-                "description": "Een sandbox houdt een machine draaiende, dus een sandbox die niemand opent geeft hem terug."
-            },
-            "kept": {
-                "label": "Er is niets weggegooid",
-                "description": "Je coworkers, hun geheugen en hun bestanden zijn met het archief bewaard."
-            },
-            "reviewed": {
-                "label": "We bekijken elke aanvraag",
-                "description": "Vertel ons wat je bouwt en we brengen je sandbox terug."
-            },
-            "restored": {
-                "label": "Terug precies zoals je hem achterliet",
-                "description": "Na goedkeuring duurt het herstellen een paar minuten."
-            }
-        },
-        "noteLabel": "Wat wil je bouwen?",
-        "noteHint": "Een zin of twee is genoeg.",
-        "submit": "Aanvraag versturen",
-        "failed": "Kon je aanvraag niet versturen. Probeer het opnieuw."
     },
     "paidApp": {
         "slotAdded": "Plek toegevoegd aan je abonnement.",

@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
-import { MAX_OPEN_CHATS, type ChangeOpenChatsInput, type OpenChats } from '@rerun/contracts'
+import { type ChangeOpenChatsInput, type OpenChats, type ThreadRow } from '@rerun/contracts'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+
 import type { useForemanStore as ForemanStore } from '@/stores/foreman.store'
 
 import type { ForemanTabs } from './useForemanTabs'
@@ -137,8 +137,22 @@ describe('the Chief of Staff conversations as its column comes on screen', () =>
         expect(threadIds()).toEqual([ON_PHONE, KEPT])
     })
 
+    it('closes the other threads from one tab, shows that one, and keeps one still working', async () => {
+        onHub = { chats: [ON_PHONE, KEPT, ASKED].map(id => ({ id, title: id })), last: null }
+        await show({ onScreen: true })
+        await act(async () => store.getState().openThread(ON_PHONE))
+        await wait(1000)
+        bodies = []
+        await act(async () => conversations.closeOthers(2, tab => tab.id === ASKED))
+        await wait(1000)
+        expect(screenId()).toBe(KEPT)
+        expect(threadIds()).toEqual([KEPT, ASKED])
+        expect(bodies.flatMap(body => body.changes ?? [])).toContainEqual({ type: 'close', sessionId: ON_PHONE })
+        expect(onHub.chats.map(chat => chat.id)).toEqual([KEPT, ASKED])
+    })
+
     it('closes none of them for a new conversation nobody has written in', async () => {
-        const full = Array.from({ length: MAX_OPEN_CHATS }, (_, n) => `dddddddd-dddd-4ddd-8ddd-dddddddddd${String(n).padStart(2, '0')}`)
+        const full = Array.from({ length: 15 }, (_, n) => `dddddddd-dddd-4ddd-8ddd-dddddddddd${String(n).padStart(2, '0')}`)
         onHub = { chats: full.map(id => ({ id, title: id })), last: null }
         await show({ onScreen: true })
         await wait(1000)

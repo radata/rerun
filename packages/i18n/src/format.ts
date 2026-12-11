@@ -141,8 +141,10 @@ export function formatNumber(value: number, locale: string = DEFAULT_LOCALE, opt
 }
 
 // "Claude Code, Codex or Grok Build" in the reader's language: names joined the way the language
-// joins them, never with a comma and an "or" glued in English.
+// joins them, never with a comma and an "or" glued in English. Hermes, the mobile app's engine, has no
+// Intl.ListFormat: there they are only separated by commas (RER-992).
 export function formatList(items: string[], locale: string = DEFAULT_LOCALE, type: 'conjunction' | 'disjunction' = 'conjunction'): string {
+    if (typeof Intl.ListFormat !== 'function') return items.join(', ')
     return new Intl.ListFormat(tag(locale, 'en-US'), { type, style: 'long' }).format(items)
 }
 
@@ -182,6 +184,12 @@ export function formatDuration(ms: number, locale: string = DEFAULT_LOCALE): str
 export function formatClock(ms: number): string {
     const total = Number.isFinite(ms) && ms > 0 ? Math.round(ms / SECOND) : 0
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}
+
+/** An audio player's clock: the length alone at rest, `0:07 / 0:18` once played, `–:––` (or the elapsed time alone) while the length is unknown. */
+export function formatPlaybackClock({ started, elapsedMs, durationMs }: { started: boolean; elapsedMs: number; durationMs: number }): string {
+    if (started) return durationMs > 0 ? `${formatClock(elapsedMs)} / ${formatClock(durationMs)}` : formatClock(elapsedMs)
+    return durationMs > 0 ? formatClock(durationMs) : '–:––'
 }
 
 /** Any date with its own options: the English reading keeps the US form it always had. */

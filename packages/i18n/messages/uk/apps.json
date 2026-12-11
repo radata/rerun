@@ -247,7 +247,10 @@
         "slots": "надано {organization}",
         "given": "Надано {organization}",
         "full": "Усі облікові записи використано",
+        "fullCoworkers": "Усі слоти Slack зайнято",
         "askMore": "Попросіть {organization} додати обліковий запис",
-        "disconnectDescription": "Його coworker-и одразу втрачають інструменти {provider}. Місце залишається вільним для іншого облікового запису."
+        "askMoreCoworker": "Попросіть {organization} додати ще один слот Slack",
+        "disconnectDescription": "Його coworker-и одразу втрачають інструменти {provider}. Місце залишається вільним для іншого облікового запису.",
+        "disconnectDescriptionCoworker": "Він одразу залишає ваш Slack. Його місце лишається вільним для іншого колеги."
     }
 }

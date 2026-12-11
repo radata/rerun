@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEARCH, ENGINE_CAPABILITY_MEMORY_UPDATE, brainSlugSchema, normalizeBrainTags, type BrainPageSummary, type Memory } from '@rerun/contracts'
+import { BRAIN_SEARCH_MAX_HITS, brainPageTypeSchema, ENGINE_CAPABILITY_BRAIN_SEARCH, ENGINE_CAPABILITY_MEMORY_UPDATE, MAX_MEMORY_CHARS, brainSlugSchema, normalizeBrainTags, type BrainPageSummary, type Memory } from '@rerun/contracts'
 
 import { assertSpaceAccess, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { brainAuthorOf } from '@/app/api/_auth/signature'
@@ -8,7 +8,7 @@ import { agentFilesBase, deleteBrainPage, deleteMemory, EngineRequestError, getE
 import type { EngineConnection } from '@/lib/engine/types'
 import { readTextFilePage } from '@/lib/files/text-page'
 import { asNumber, asString, asStringArray, clamp, requireConfirmation, requireString } from '@/lib/mcp/args'
-import { MAX_BRAIN_PAGE_CHARS, MAX_MEMORIES_LISTED, MAX_MEMORIES_RECALLED, MAX_MEMORY_CHARS } from '@/lib/mcp/knowledge-tools'
+import { MAX_BRAIN_PAGE_CHARS, MAX_MEMORIES_LISTED, MAX_MEMORIES_RECALLED } from '@/lib/mcp/knowledge-tools'
 import { memberBehindKey, memberEmailOf } from '@/lib/mcp/member'
 import { isTextSkillFile } from '@/lib/skills/folder-import'
 import { resolveAgentTarget } from './chat.service'

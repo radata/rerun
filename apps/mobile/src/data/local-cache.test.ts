@@ -1,4 +1,4 @@
-import type { Me } from '@rerun/contracts'
+import { MESSAGE_PAGE_TURNS, type Me } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { cachedBoard, cachedDraft, cachedForeman, cachedMe, clearLocalCache, loadCoworkerDetail, loadTranscript, loadTranscriptPage, readCoworkerDetails, readCoworkerScreen, readTranscript, sameTranscript, saveCoworkerScreen, saveTranscript } from './local-cache'
@@ -61,12 +61,23 @@ describe('chat cache', () => {
         expect(readTranscript(8, 's1')).toBeNull()
     })
 
-    it('keeps only the end of a long transcript', () => {
-        saveTranscript(7, 's1', Array.from({ length: 250 }, (_, index) => message(`m${index}`)))
+    it('keeps only the last turns of a long transcript, as a page of them reads it', () => {
+        const reply = (id: string): UIMessage => ({ id, role: 'assistant', parts: [{ type: 'text', text: id }] })
+        saveTranscript(7, 's1', Array.from({ length: 60 }, (_, index) => [message(`u${index}`), reply(`a${index}`), reply(`b${index}`)]).flat())
+
+        const kept = readTranscript(7, 's1')
+        expect(kept?.messages).toHaveLength(MESSAGE_PAGE_TURNS * 3)
+        expect(kept?.messages[0].id).toBe(`u${60 - MESSAGE_PAGE_TURNS}`)
+        expect(kept?.olderLeft).toBe(true)
+    })
+
+    it('keeps no more than the end of a turn that never ends', () => {
+        const reply = (id: string): UIMessage => ({ id, role: 'assistant', parts: [{ type: 'text', text: id }] })
+        saveTranscript(7, 's1', [message('u0'), ...Array.from({ length: 250 }, (_, index) => reply(`a${index}`))])
 
         const kept = readTranscript(7, 's1')
         expect(kept?.messages).toHaveLength(200)
-        expect(kept?.messages[0].id).toBe('m50')
+        expect(kept?.messages[0].id).toBe('a50')
     })
 
     it('lets the least recently opened conversations go first', () => {

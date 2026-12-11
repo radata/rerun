@@ -247,7 +247,10 @@
         "slots": "cedido por {organization}",
         "given": "Cedido por {organization}",
         "full": "Todas las cuentas están en uso",
+        "fullCoworkers": "Todos los espacios de Slack están en uso",
         "askMore": "Pide a {organization} que añada una cuenta",
-        "disconnectDescription": "Sus coworkers pierden sus herramientas de {provider} al instante. Su lugar queda libre para otra cuenta."
+        "askMoreCoworker": "Pide a {organization} otro espacio de Slack",
+        "disconnectDescription": "Sus coworkers pierden sus herramientas de {provider} al instante. Su lugar queda libre para otra cuenta.",
+        "disconnectDescriptionCoworker": "Sale de tu Slack al instante. Su espacio queda libre para otro coworker."
     }
 }

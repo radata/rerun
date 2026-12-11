@@ -110,12 +110,12 @@ describe('the Composio account of an entry that goes', () => {
     it('is revoked, under the user the entry was connected with', async () => {
         vi.mocked(getConnectedAccount).mockResolvedValue(account('local_vault_7_item-1'))
         await revokeVaultComposioAccount(WORKSPACE_ID, { id: 'item-1', composio: { ...gmail(), connectedAccountId: 'ca-1' } })
-        expect(deleteConnectedAccount).toHaveBeenCalledWith('ca-1')
+        expect(deleteConnectedAccount).toHaveBeenCalledWith('rerun', 'ca-1')
 
         vi.mocked(deleteConnectedAccount).mockClear()
         vi.mocked(getConnectedAccount).mockResolvedValue(account(`local_agent_${OWN_COWORKER}`))
         await revokeVaultComposioAccount(WORKSPACE_ID, { id: 'item-1', composio: { ...gmail(`local_agent_${OWN_COWORKER}`), connectedAccountId: 'ca-1' } })
-        expect(deleteConnectedAccount).toHaveBeenCalledWith('ca-1')
+        expect(deleteConnectedAccount).toHaveBeenCalledWith('rerun', 'ca-1')
     })
 
     it('asks Composio nothing for an entry that never connected one', async () => {

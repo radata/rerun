@@ -125,8 +125,8 @@
     "error": {
         "connectChatGpt": "Kết nối ChatGPT",
         "connectClaude": "Kết nối Claude",
-        "creditsBody": "Bạn đã dùng hết credit Rerun trong kỳ này. Đã trả tiền cho Claude hoặc ChatGPT? Hãy chạy coworker của bạn bằng gói đó, không tốn thêm chi phí ở đây.",
-        "creditsTitle": "Credit Rerun",
+        "creditsBody": "Bạn đã dùng hết credit {brand} trong kỳ này. Đã trả tiền cho Claude hoặc ChatGPT? Hãy chạy coworker của bạn bằng gói đó, không tốn thêm chi phí ở đây.",
+        "creditsTitle": "Credit {brand}",
         "fallbackTitle": "Đã xảy ra lỗi",
         "reconnect": "Kết nối lại",
         "switchModel": "Đổi model",
@@ -345,7 +345,7 @@
         "openInBrowser": "Mở trong trình duyệt",
         "copyLink": "Sao chép liên kết",
         "backToChat": "Quay lại cuộc trò chuyện",
-        "brand": "Rerun"
+        "brand": "{brand}"
     },
     "quote": {
         "placeholder": "Trả lời đoạn này…",

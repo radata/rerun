@@ -168,7 +168,36 @@
             "confirm": "重启"
         },
         "restarting": "机器正在重启",
-        "summary": "{state}，磁盘 {percent}%"
+        "summary": "{state}，磁盘 {percent}%",
+        "size": {
+            "title": "机器规格",
+            "description": "{name} 的运行配置：内存、处理器和磁盘。",
+            "rows": {
+                "organization": "您的组织支付",
+                "machine": "机器"
+            },
+            "cost": {
+                "more": "从今天起每月多付 {amount}",
+                "less": "从下一期账单起每月少付 {amount}"
+            },
+            "grows": "重启一次，用时不到一分钟",
+            "shrinks": "迁移到新机器，离线几分钟",
+            "keeps": "文件、同事和聊天都会保留。",
+            "move": "改为{size}",
+            "tooFull": "已占用 {used} GB，超出 {disk} GB。",
+            "resizing": "正在调整规格，几分钟后就绪",
+            "changeSize": "更改规格"
+        },
+        "perf": {
+            "title": "机器",
+            "now": "当前",
+            "day": "过去 24 小时",
+            "overloaded": "过去 24 小时内过载 {duration}{count, plural, =0 {} other { · # 个任务失败}}",
+            "calm": "过去 24 小时内无过载",
+            "notRunning": "机器运行后显示数据",
+            "ago": "24 小时前",
+            "nowTick": "现在"
+        }
     },
     "danger": {
         "archive": "归档",
@@ -335,13 +364,6 @@
             "name": "图片名称",
             "namePlaceholder": "名称",
             "remove": "移除 {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "显示在您运营的每个工作区中。",
-            "chiefOfStaffInitials": "没有图片时，显示其首字母。",
-            "upload": "上传",
-            "replace": "替换",
-            "useInitials": "使用首字母",
             "problems": {
                 "type": "{name} 不是 PNG、JPEG 或 WebP 图片。",
                 "tooLarge": "{name} 超过 {max} MB。"
@@ -401,6 +423,22 @@
             "records": "在您购买域名的地方添加这些记录",
             "seen": "我们检测到它指向这里",
             "https": "可通过 HTTPS 打开"
+        },
+        "pages": {
+            "title": "已发布的页面",
+            "add": "使用您的域名",
+            "address": "your-page.{hostname}",
+            "shared": "共享域名",
+            "own": "您的域名",
+            "removeDescription": "页面将回到共享域名，其在您域名下的链接将失效。",
+            "dialog": {
+                "title": "在您的域名下发布页面",
+                "description": "您的客户发布的每个页面，都会在此域名下获得自己的地址。",
+                "domain": "域名",
+                "invalid": "请输入以 pages. 开头的域名，例如 pages.acme.com",
+                "apex": "请使用子域名，例如 pages.{hostname}",
+                "submit": "添加域名"
+            }
         },
         "email": {
             "title": "邮件",
@@ -567,7 +605,6 @@
         "admin": "管理员",
         "search": "搜索",
         "inbox": "收件箱",
-        "chief": "Chief of Staff",
         "credits": "积分",
         "creditsLeft": "剩余 {amount}",
         "tier": "均衡",
@@ -581,7 +618,6 @@
         "optionSmall": "38 个小团队",
         "optionHiring": "7 家正在招聘的公司",
         "lines": {
-            "chief": "早间例行查看已完成。",
             "nova": "草稿已就绪：900 字，三个部分。",
             "ledger": "十月发票",
             "pulse": "批准里昂的潜在客户",
@@ -731,6 +767,8 @@
         "monthly": "每月 {amount}",
         "perWorkspace": "每个工作区 {amount}，不含税",
         "perWorkspaceAndApps": "每个工作区 {workspace}，Pro 应用 {apps}，不含税",
+        "perWorkspaceAndMachines": "每个工作区 {workspace}，更大的机器 {machines}，不含税",
+        "perWorkspaceAppsAndMachines": "每个工作区 {workspace}，Pro 应用 {apps}，更大的机器 {machines}，不含税",
         "renews": "将于 {date} 续订",
         "pastDue": "您上一次付款失败",
         "endsOn": "将于 {date} 结束",
@@ -1196,11 +1234,17 @@
         "discard": "放弃",
         "fewer": "{app} 少一个账号",
         "more": "{app} 多一个账号",
+        "fewerCoworker": "{app} 少一位同事",
+        "moreCoworker": "{app} 多一位同事",
         "workspace": {
             "connected": "已连接 {accounts} / {slots, plural, other {# 个账号}}",
             "none": "尚未连接任何账号",
-            "hint": "每个账号每月 {price}，计入您的白标账单。您的客户最多可连接这么多账号，使用您的品牌。",
-            "hintManual": "每个账号每月 {price}，计入您的合同账单。您的客户最多可连接这么多账号，使用您的品牌。"
+            "coworkers": "Slack 中已有 {coworkers} / {slots, plural, other {# 位同事}}",
+            "noCoworker": "Slack 中还没有同事",
+            "price": "每个账号每月 {price}",
+            "pricePerCoworker": "每位同事每月 {price}",
+            "hint": "每月计入您的白标账单。您的客户最多可使用您提供的数量，使用您的品牌。",
+            "hintManual": "每月计入您的合同账单。您的客户最多可使用您提供的数量，使用您的品牌。"
         }
     }
 }

@@ -24,6 +24,8 @@ export type CrewWidgetMember = {
 
 // Everything a widget draws, worded here: a widget runs apart from the app, with no translations.
 export type CrewWidgetProps = {
+    // What the Live Activity's header calls the app: the organization's name in a workspace it runs.
+    brandName: string
     headline: string
     crewLabel: string
     needsYouLabel: string
@@ -37,7 +39,7 @@ export type CrewWidgetProps = {
     members: CrewWidgetMember[]
 }
 
-export const EMPTY_CREW_WIDGET: CrewWidgetProps = { headline: '', crewLabel: '', needsYouLabel: '', reviewLabel: '', count: 0, countCaption: '', asksLine: '', othersLine: '', logo: '', members: [] }
+export const EMPTY_CREW_WIDGET: CrewWidgetProps = { brandName: '', headline: '', crewLabel: '', needsYouLabel: '', reviewLabel: '', count: 0, countCaption: '', asksLine: '', othersLine: '', logo: '', members: [] }
 
 // The buddy drawn for the widgets, in points. iOS saves it at the screen's scale: 192 px on a 3x iPhone, the
 // largest seen drawn in the Live Activity (RER-221). At 264, 312 and 720 px it shows a grey block instead, so
@@ -91,7 +93,7 @@ function badgeOf(member: CrewMember, now: number, t: HomeTranslator): string {
     return t('widgets.minutes', { count: minutesSince(member.since, now) ?? 0 })
 }
 
-export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTranslator, facesDirectory: string | null, now = Date.now()): CrewWidgetProps {
+export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTranslator, facesDirectory: string | null, brandName: string, now = Date.now()): CrewWidgetProps {
     const snapshot = crewSnapshotOf(coworkers, t)
     const conversationOf = new Map(coworkers.map(coworker => [coworker.id, coworker.latest?.id ?? coworker.generalSessionId ?? 'new']))
     const lookOf = new Map(coworkers.map(coworker => [coworker.id, coworker.look]))
@@ -110,6 +112,7 @@ export function crewWidgetPropsOf(coworkers: readonly HomeCoworker[], t: HomeTra
     const first = members[0]
     const others = snapshot.working - (first?.state === 'working' ? 1 : 0)
     return {
+        brandName,
         headline: headlineOf(snapshot.waiting, snapshot.working, t),
         crewLabel: t('widgets.crew'),
         needsYouLabel: t('widgets.needsYou'),

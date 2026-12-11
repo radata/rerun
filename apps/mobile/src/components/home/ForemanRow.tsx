@@ -6,6 +6,7 @@ import { AVATAR, HOME_GUTTER, PinSwipe, ROW_LINE, ROW_LINE_GAP, ROW_PADDING, ROW
 import type { ForemanLast } from '@/components/home/useForemanLast'
 import { AppText } from '@/components/ui/AppText'
 import { CoworkerAvatar } from '@/components/ui/CoworkerAvatar'
+import { useMachineAway } from '@/data/machine-transition'
 import { foremanLabel, useForemanName } from '@/data/useForemanName'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
@@ -14,7 +15,9 @@ import { spacing } from '@/theme/tokens'
 export function ForemanRow({ last, selected = false, onPress, pin }: { last: ForemanLast; selected?: boolean; onPress: () => void; pin?: PinControl }) {
     const theme = useTheme()
     const t = useTranslations('mobileHome')
-    const line = last.title || t('foreman.askAnything')
+    // The Chief of Staff runs on the same machine: while it is away, it sleeps like the coworkers.
+    const machineAway = useMachineAway()
+    const line = machineAway ? t(`machineState.tile.${machineAway}`) : last.title || t('foreman.askAnything')
     const name = foremanLabel(useForemanName())
     const row = (
         <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t('row.label', { name, line })} accessibilityHint={t('row.opensConversation')} accessibilityState={{ selected }} accessibilityActions={pin ? [{ name: 'togglePin', label: pin.pinned ? t('row.unpin') : t('row.pinToTop') }] : undefined} onAccessibilityAction={event => event.nativeEvent.actionName === 'togglePin' && pin?.onToggle()} style={selected ? { backgroundColor: theme.muted } : pin ? { backgroundColor: theme.background } : undefined}>

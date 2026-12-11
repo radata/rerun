@@ -442,8 +442,7 @@
             "tasks": "· {count, plural, other {# 項任務}}",
             "noApps": "不需要應用程式",
             "apps": "應用程式：{list}",
-            "run": "執行同事",
-            "priceMonthly": "{price}/月"
+            "run": "執行同事"
         }
     },
     "coworker": {

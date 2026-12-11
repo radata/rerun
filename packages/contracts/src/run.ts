@@ -19,6 +19,8 @@ export const runSchema = z.object({
     cachedInputTokens: z.number().nullable(),
     reasoningTokens: z.number().nullable(),
     totalTokens: z.number().nullable(),
+    // Absent on an engine that predates the `run-cache-write` migration (system.db v18).
+    cacheWriteTokens: z.number().nullable().optional(),
     startedAt: z.string(),
     finishedAt: z.string().nullable(),
     error: z.string().nullable(),

@@ -1,18 +1,11 @@
 {
     "_context": {
-        "price.monthly": "{amount} is a price in its currency, like \"$29\". /mo = per month.",
-        "price.hire": "Button on a paid template's page. {count} is the number of coworkers it installs, {price} its price like \"$29\" or \"$29/mo\".",
-        "price.hireCard": "Short button revealed on a paid template card. {price} is its price like \"$29\" or \"$29/mo\".",
         "categories.legal": "A template category: the businesses it serves.",
         "connectors.none": "Shown on a template card instead of the app logos when the template connects no app.",
         "connectors.label": "Screen reader label of the row of app logos on a template card. {apps} is a comma separated list of app names (Gmail, HubSpot)."
     },
     "price": {
-        "free": "Free",
-        "monthly": "{amount}/mo",
-        "useForFree": "Use for free",
-        "hire": "{count, plural, one {Hire this coworker · {price}} other {Hire these # coworkers · {price}}}",
-        "hireCard": "Hire · {price}"
+        "useForFree": "Use for free"
     },
     "categories": {
         "agencies": "Agencies",

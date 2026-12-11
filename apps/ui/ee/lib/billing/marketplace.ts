@@ -1,13 +1,12 @@
 import type Stripe from 'stripe'
 import { isBasePriceId, isPlanPriceId } from './stripe'
 
-// Two kinds of subscription now live on the same Stripe customer: the workspace's Rerun plan, and
-// any number of template subscriptions bought from the marketplace. They arrive through the same
-// `customer.subscription.*` events, and `applySubscriptionToWorkspace` resolves its workspace by
-// falling back to `stripe_customer_id` — so without this discriminator a template subscription
-// would overwrite the workspace's own billing snapshot.
+// A template subscription bought from the retired marketplace can still sit on the customer of a
+// workspace's plan. It arrives through the same `customer.subscription.*` events, and
+// `applySubscriptionToWorkspace` resolves its workspace by falling back to `stripe_customer_id` — so
+// without this discriminator it would overwrite the workspace's own billing snapshot.
 
-export const TEMPLATE_PURCHASE_KIND = 'template_purchase'
+const TEMPLATE_PURCHASE_KIND = 'template_purchase'
 
 // Three layers, in order of trust. The metadata is written by our own checkout, so it is
 // authoritative for anything created from now on; `metadata.plan` positively identifies a plan
@@ -19,10 +18,6 @@ export function isTemplateSubscription(subscription: Stripe.Subscription): boole
 
     const items = subscription.items?.data ?? []
     return items.length > 0 && !items.some(item => isPlanPriceId(item.price?.id))
-}
-
-export function isTemplateCheckoutSession(session: Stripe.Checkout.Session): boolean {
-    return session.metadata?.kind === TEMPLATE_PURCHASE_KIND
 }
 
 // current_period_end moved from the subscription to its items in recent API versions. Shared with

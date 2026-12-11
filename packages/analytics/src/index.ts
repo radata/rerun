@@ -27,8 +27,8 @@ export type ExpertProps = {
     expert_slug: string
 }
 
-// One PostHog person per expert, shared by the admin app and the landing claim flow: the invite
-// address is the stable key across both. Reads of `email` must happen before a claim can rewrite it.
+// One PostHog person per expert, shared by the admin app and the landing (application, unsubscribe):
+// the application address is the stable key across both.
 export function expertDistinctId(expert: { id: string; email?: string | null }): string {
     return expert.email?.trim().toLowerCase() || `expert:${expert.id}`
 }
@@ -187,19 +187,13 @@ export interface AnalyticsEventMap {
     signup_abandoned: { last_step: SignupStep; seconds_spent: number; surface?: SignupSurface; trigger: SignupAbandonTrigger }
 
     expert_application_submitted: ExpertProps & { expert_type: string }
-    expert_invite_sent: ExpertProps & { email_id?: string }
-    expert_profile_published: ExpertProps
     expert_invite_declined: ExpertProps
 
-    creator_application_accepted: ExpertProps & { email_id?: string }
+    creator_application_accepted: ExpertProps
     creator_application_rejected: ExpertProps
-    creator_sandbox_claimed: ExpertProps
-    creator_terms_accepted: ExpertProps
 
     template_link_opened: { slug: string; has_space: boolean }
     template_import_completed: { slug: string; imported: number; failed: number }
-    template_purchase_started: { slug: string; price_kind: string; amount_cents: number }
-    template_purchase_completed: { slug: string }
 
     // Sending an agent to someone by link. `carries_*` is what will say, in a month, whether the
     // safe defaults held or whether everybody turns everything on.

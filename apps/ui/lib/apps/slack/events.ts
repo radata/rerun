@@ -122,7 +122,7 @@ export function readableSlackText(text: string, names: { botUserId: string | nul
  * webhook payload.
  */
 export function frameSlackMessage({ text, sender, channelLabel, at, reason, files, thread }: { text: string; sender: SlackSender; channelLabel: string; at: Date; reason: WakeReason; files: SlackFile[]; thread?: { channel: string; threadTs: string } }): string {
-    const who = sender.bot ? 'another Rerun coworker' : sender.member ? 'a member of this workspace' : sender.external ? 'someone outside the company, in a shared channel' : sender.guest ? 'a guest of the Slack' : 'someone in the Slack who is not a member of this workspace'
+    const who = sender.bot ? 'another AI coworker' : sender.member ? 'a member of this workspace' : sender.external ? 'someone outside the company, in a shared channel' : sender.guest ? 'a guest of the Slack' : 'someone in the Slack who is not a member of this workspace'
     const attachments = files.length ? `\nFiles attached (not downloaded): ${files.map(file => file.name ?? file.title ?? 'file').join(', ')}` : ''
     const body = `${text}${attachments}`.replaceAll(CLOSING_TAG, '<\\/slack_message>')
     const where = reason === 'dm' ? 'a direct message' : reason === 'mention' ? `a mention in ${channelLabel}` : `a reply in a thread of ${channelLabel}`

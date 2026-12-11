@@ -1,4 +1,4 @@
-import { contextTexts } from '@rerun/contracts'
+import { clipMemoryContent, contextTexts } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 import { AUTO_RECALL_MIN_SIMILARITY, recallMemory, type RecalledMemory } from '../../memory/store.js'
 import type { LoadedAgent } from '../types.js'
@@ -13,7 +13,7 @@ function alreadyInHistory(history: ModelMessage[]): string {
         .join('\n')
 }
 
-const memoryLine = (m: { kind: string; content: string }) => `- (${m.kind}) ${m.content}`
+const memoryLine = (m: { kind: string; content: string }) => `- (${m.kind}) ${clipMemoryContent(m.content)}`
 
 // The model is not called before this recall is back, so a hub or a provider having a slow moment
 // costs the person at most this much: past it, the turn goes on with what the keywords found.

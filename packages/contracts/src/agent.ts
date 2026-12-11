@@ -119,7 +119,7 @@ export type RerunUpstreamModels = z.infer<typeof rerunUpstreamModelsSchema>
 export const DEFAULT_PROVIDER_MODEL: Record<Provider, string> = {
     rerun: RERUN_MODEL,
     anthropic: 'claude-sonnet-4-6',
-    claude: 'claude-opus-5-5',
+    claude: 'claude-sonnet-5-5',
     codex: 'gpt-6-sol',
     openai: 'gpt-5.4',
     google: 'gemini-3.6-flash',

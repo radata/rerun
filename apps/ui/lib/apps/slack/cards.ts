@@ -3,7 +3,7 @@ import { markdownToMrkdwn } from './mrkdwn'
 
 // A card the coworker raises in a conversation started in Slack, as Slack Block Kit: what can be
 // answered with a click (an approval, a spend, a question with one choice) gets buttons, anything
-// else a link to the conversation in Rerun. Pure.
+// else a link to the conversation in the app, named after the workspace's brand. Pure.
 
 export type CardKind = 'approval' | 'spend' | 'question'
 
@@ -47,17 +47,17 @@ function button(text: string, action: CardAction, position: number, style?: 'pri
 
 export type SlackCard = { text: string; blocks: object[] }
 
-type CardInput = { toolName: string; toolCallId: string; input: Record<string, unknown>; summary: string; conversationId: string; conversationUrl: string }
+type CardInput = { toolName: string; toolCallId: string; input: Record<string, unknown>; summary: string; conversationId: string; conversationUrl: string; brandName: string }
 
 /**
  * The Slack message of a card. Null when the notification is no card at all. A card Slack cannot
  * answer (a key to give, an app to connect, several questions or several choices at once) still says
- * what the coworker waits for, with the way to answer it in Rerun.
+ * what the coworker waits for, with the way to answer it in the app.
  */
-export function slackCardOf({ toolName, toolCallId, input, summary, conversationId, conversationUrl }: CardInput): SlackCard | null {
+export function slackCardOf({ toolName, toolCallId, input, summary, conversationId, conversationUrl, brandName }: CardInput): SlackCard | null {
     const kind = hitlKindOf(toolName)
     if (!kind) return null
-    const openInRerun = `<${conversationUrl}|Open in Rerun>`
+    const openInApp = `<${conversationUrl}|Open in ${brandName}>`
 
     if (kind === 'approval') {
         const items = pendingApprovals(input)
@@ -65,7 +65,7 @@ export function slackCardOf({ toolName, toolCallId, input, summary, conversation
         const base = { conversationId, toolCallId, kind: 'approval' as const }
         return {
             text: `I need an approval: ${summary}`,
-            blocks: [section(`*I need an approval*\n${lines.join('\n')}`), { type: 'actions', elements: [button('Approve', { ...base, decision: 'approve' }, 0, 'primary'), button('Deny', { ...base, decision: 'deny' }, 1, 'danger')] }, context(`Anyone of this Slack can answer. ${openInRerun}`)],
+            blocks: [section(`*I need an approval*\n${lines.join('\n')}`), { type: 'actions', elements: [button('Approve', { ...base, decision: 'approve' }, 0, 'primary'), button('Deny', { ...base, decision: 'deny' }, 1, 'danger')] }, context(`Anyone of this Slack can answer. ${openInApp}`)],
         }
     }
 
@@ -74,7 +74,7 @@ export function slackCardOf({ toolName, toolCallId, input, summary, conversation
         const base = { conversationId, toolCallId, kind: 'spend' as const }
         return {
             text: `I need an approval to spend: ${spend.purpose}`,
-            blocks: [section(`*I need an approval to spend*\n${markdownToMrkdwn(spend.purpose)}${spend.soFar ? `\n_${markdownToMrkdwn(spend.soFar)}_` : ''}`), { type: 'actions', elements: [button('Approve', { ...base, decision: 'approve' }, 0, 'primary'), button('Deny', { ...base, decision: 'deny' }, 1, 'danger')] }, context(`Only a member of the Rerun workspace can approve a spend. ${openInRerun}`)],
+            blocks: [section(`*I need an approval to spend*\n${markdownToMrkdwn(spend.purpose)}${spend.soFar ? `\n_${markdownToMrkdwn(spend.soFar)}_` : ''}`), { type: 'actions', elements: [button('Approve', { ...base, decision: 'approve' }, 0, 'primary'), button('Deny', { ...base, decision: 'deny' }, 1, 'danger')] }, context(`Only a member of the ${brandName} workspace can approve a spend. ${openInApp}`)],
         }
     }
 
@@ -87,15 +87,15 @@ export function slackCardOf({ toolName, toolCallId, input, summary, conversation
                 blocks: [
                     section(`*${markdownToMrkdwn(single.question)}*`),
                     { type: 'actions', elements: single.options.map((option, position) => button(option.label, { conversationId, toolCallId, kind: 'question', decision: 'answer', answer: option.label }, position)) },
-                    context(`Pick one, or answer in Rerun with your own words. ${openInRerun}`),
+                    context(`Pick one, or answer in ${brandName} with your own words. ${openInApp}`),
                 ],
             }
         }
         const asked = questions.map(question => `• ${markdownToMrkdwn(question.question)}`).join('\n')
-        return { text: `I have a question: ${summary}`, blocks: [section(`*I have ${questions.length > 1 ? 'a few questions' : 'a question'}*\n${asked}`), context(`Answer them in Rerun: ${openInRerun}`)] }
+        return { text: `I have a question: ${summary}`, blocks: [section(`*I have ${questions.length > 1 ? 'a few questions' : 'a question'}*\n${asked}`), context(`Answer them in ${brandName}: ${openInApp}`)] }
     }
 
-    return { text: `I need something only Rerun can give me: ${summary}`, blocks: [section(`*I need something only Rerun can give me*\n${markdownToMrkdwn(summary)}`), context(openInRerun)] }
+    return { text: `I need something only ${brandName} can give me: ${summary}`, blocks: [section(`*I need something only ${brandName} can give me*\n${markdownToMrkdwn(summary)}`), context(openInApp)] }
 }
 
 const VERDICT: Record<CardAction['decision'], string> = { approve: 'Approved', deny: 'Denied', answer: 'Answered' }

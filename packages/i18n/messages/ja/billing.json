@@ -213,20 +213,6 @@
             "finalizing": "サブスクリプションを確定中"
         }
     },
-    "templatePurchase": {
-        "title": "ご購入ありがとうございます",
-        "waiting": "ご購入を確定しています。少々お待ちください。",
-        "timeout": "お支払いは完了しました。表示まで通常より時間がかかっています。しばらくしてから再読み込みしてください。",
-        "fallbackTitle": "テンプレート",
-        "readyOne": "「{title}」を購入しました。コワーカーを配置しますか？",
-        "readyMany": "「{title}」を購入しました。{count}人のコワーカーを配置しますか？",
-        "needsPlan": "「{title}」を購入しました。インストールするには、有効な{brand}プランが必要です。",
-        "finalizing": "購入を確定中",
-        "close": "閉じる",
-        "placeOne": "コワーカーを配置",
-        "placeMany": "{count}人のコワーカーを配置",
-        "subscribe": "購読する"
-    },
     "checkout": {
         "trialEndFallback": "トライアル終了日",
         "badge": {

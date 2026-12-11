@@ -3,7 +3,7 @@ title: "Template library"
 description: "Find a ready-made team of coworkers and install it into a Box."
 ---
 
-The [template library](/templates/install) holds ready-made teams of coworkers, each installed with its prompts, skills, scheduled tasks and apps in one call. These two tools are the installing side of it. The [template tools](/api/tools/templates) are the author's side, and need an expert sandbox account.
+The [template library](/templates/install) holds ready-made teams of coworkers, each installed with its prompts, skills, scheduled tasks and apps in one call. These two tools find and install them. Templates are made in the app, not over the API: see [Create a template](/templates/create).
 
 ## search_template_library
 
@@ -20,13 +20,13 @@ Searches the library, featured templates first, 20 results at most. `total` says
 ```json Response
 {
   "templates": [
-    { "slug": "linkedin-ghostwriter", "title": "LinkedIn ghostwriter", "tagline": "…", "category": "creators", "coworkers": ["Writer"], "apps": ["linkedin"], "setupMinutes": 5, "pricing": { "model": "free", "amountCents": 0, "currency": "usd" }, "owned": true }
+    { "slug": "linkedin-ghostwriter", "title": "LinkedIn ghostwriter", "tagline": "…", "category": "creators", "coworkers": ["Writer"], "apps": ["linkedin"], "setupMinutes": 5 }
   ],
   "total": 1
 }
 ```
 
-`owned` says whether this workspace can install the template now: it is free, bought, or yours. A workspace an organization manages only sees the templates it already holds: the ones its organization offers it, and Rerun's free ones unless the organization turned them off.
+A workspace an organization manages sees the templates its organization offers it, and Rerun's unless the organization turned them off.
 
 ## install_template
 
@@ -40,7 +40,7 @@ Installs a template into a Box. Its coworkers land on the board with everything 
   The Box to install it into, from `list_spaces`.
 </ParamField>
 
-It needs **Can manage** on the Box, a workspace with an active plan or trial, and, for a paid template, a purchase for this workspace. A template already installed in the workspace is not installed twice: its coworkers come back with `alreadyInstalled: true`.
+It needs **Can manage** on the Box, and a workspace with an active plan or trial. A template already installed in the workspace is not installed twice: its coworkers come back with `alreadyInstalled: true`.
 
 ```json Response
 { "installed": 2, "inactive": 0, "agentIds": ["…", "…"] }

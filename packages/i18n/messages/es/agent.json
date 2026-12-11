@@ -30,10 +30,6 @@
         "title": "Hilos",
         "newThread": "Nuevo hilo",
         "close": "Cerrar",
-        "filters": {
-            "all": "Todos",
-            "needs": "Te necesita"
-        },
         "places": {
             "needsYou": "Te necesita",
             "chats": "Chats",
@@ -51,6 +47,7 @@
         "emptyChats": "Aún no hay chats.",
         "emptyThreads": "Aún no hay hilos.",
         "running": "En curso",
+        "notOpened": "Aún sin abrir",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Más opciones de {title}",
         "loadOlderFailed": "No se pudieron cargar los hilos anteriores. Reintentar",
@@ -105,16 +102,15 @@
             "monitoring": "Monitoreo",
             "logs": "Registros",
             "settings": "General",
-            "tools": "Capacidades",
-            "setup": "Instalación"
+            "tools": "Capacidades"
         }
     },
     "openChatsTabs": {
         "closeTab": "Cerrar {title}",
         "closeTabMenu": "Cerrar pestaña",
+        "closeOtherTabs": "Cerrar las demás pestañas",
         "newThread": "Nuevo hilo",
-        "general": "General",
-        "moreTabs": "{count, plural, one {# hilo abierto más} other {# hilos abiertos más}}"
+        "general": "General"
     },
     "resumeChat": {
         "continue": "<verb>Continuar</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "Logs",
             "description": "Actividad y logs de ejecución"
         },
-        "setup": {
-            "label": "Instalación",
-            "description": "Lo que hace este coworker la primera vez que alguien lo instala"
-        },
         "settings": {
             "label": "Ajustes",
             "description": "Configura este coworker"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "Actualiza tu pago y {name} retoma exactamente donde se quedó.",
             "updatePayment": "Actualizar pago",
             "subscribe": "Suscribirse para restaurar"
-        },
-        "sandboxArchived": {
-            "title": "{name} está archivado junto con tu sandbox",
-            "requestReactivation": "Pide una reactivación desde el board y {name} retoma exactamente donde se quedó."
         },
         "restoring": {
             "title": "{name} está volviendo",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "Este coworker aún no está configurado",
         "setUp": "Configurarlo"
-    },
-    "agentPanelSetup": {
-        "unreachable": "No se pudo conectar con el motor de este coworker.",
-        "saveFailed": "No se pudo guardar",
-        "intro": "Una copia de este agente llega a la cuenta de otra persona sin credenciales y sin nada conectado. Estas instrucciones son lo que ejecuta, por su cuenta, la primera vez que esa persona lo abre.",
-        "saved": "Guardado",
-        "saving": "Guardando...",
-        "save": "Guardar"
     },
     "agentPanelSettings": {
         "unreachable": "No se pudo conectar con el motor de este coworker.",
@@ -1219,7 +1199,7 @@
             "description": "Cada ejecución de tu coworker queda registrada aquí, para que veas paso a paso qué hizo y por qué."
         },
         "tokens": "{total} tokens",
-        "tokensShort": "{total} tok",
+        "cacheWrite": "{total} escritos en caché",
         "stepCount": "{count, plural, one {# paso} other {# pasos}}",
         "step": "Paso {number}",
         "noSteps": "No hay pasos registrados para esta ejecución.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "El usuario prefiere respuestas concisas.",
             "kindPlaceholder": "tipo (p. ej. preferencia)",
             "tagsPlaceholder": "etiquetas, separadas,por comas",
-            "save": "Guardar recuerdo"
+            "save": "Guardar recuerdo",
+            "tooLong": "{count, number} / {max, number} caracteres. Divide este texto en varios recuerdos."
         },
         "empty": {
             "noMatches": "Sin resultados",

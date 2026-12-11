@@ -395,3 +395,14 @@ export async function limitResumes(client: Client): Promise<void> {
 export async function triggerConversations(client: Client): Promise<void> {
     await client.executeMultiple(TRIGGER_CONVERSATIONS_DDL)
 }
+
+// What a run wrote into the prompt cache, beside what it read from it (`cached_input_tokens`): the
+// usage dashboard reads runs, not their steps. A run from before this step finds it in the usage the
+// SDK totalled, kept whole in `usage_json`.
+export async function runCacheWrite(client: Client): Promise<void> {
+    await ensureColumns(client, 'runs', ['cache_write_tokens INTEGER'])
+    await client.execute(`
+        UPDATE runs SET cache_write_tokens = json_extract(usage_json, '$.inputTokenDetails.cacheWriteTokens')
+        WHERE cache_write_tokens IS NULL AND CASE WHEN json_valid(usage_json) THEN json_type(usage_json, '$.inputTokenDetails.cacheWriteTokens') IN ('integer', 'real') END
+    `)
+}

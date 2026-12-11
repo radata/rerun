@@ -25,7 +25,7 @@
         "faq": {
             "1": {
                 "question": "这些功能都在同一个套餐里吗？",
-                "answer": "是的。Pro 包含本页的所有功能，同事和成员席位不限数量，每月还有 {monthlyCredits} Rerun 积分。只有 LinkedIn Pro、WhatsApp Pro、额外积分和单独定价的模板另行计费。"
+                "answer": "是的。Pro 包含本页的所有功能，同事和成员席位不限数量，每月还有 {monthlyCredits} Rerun 积分。只有 LinkedIn Pro、WhatsApp Pro 和额外积分另行计费。"
             },
             "2": {
                 "question": "付费前可以先试用吗？",

@@ -17,8 +17,6 @@ export interface ArchiveExpiringProps {
   deletionLabel: string;
   agentCount: number;
   billingUrl: string;
-  /** An archived sandbox comes back through a request to us, not through a subscription. */
-  sandbox?: boolean;
   /** A capture of the workspace's board, signed by the sender. Without it the usual banner shows. */
   boardUrl?: string;
   appUrl: string;
@@ -38,7 +36,6 @@ export default function ArchiveExpiring({
   deletionLabel,
   agentCount,
   billingUrl,
-  sandbox = false,
   boardUrl,
   appUrl,
   unsubscribeUrl,
@@ -46,12 +43,11 @@ export default function ArchiveExpiring({
   brand,
 }: ArchiveExpiringProps) {
   const t = emailTranslator(locale, brand?.name);
-  const kind = sandbox ? "sandbox" : "workspace";
   const workspace = workspaceName ?? t("common.yourWorkspace");
 
   return (
     <Layout
-      preview={t("archiveExpiring.preview", { kind, date: deletionLabel })}
+      preview={t("archiveExpiring.preview", { date: deletionLabel })}
       hero={{ scene: "trial-ended", board: boardUrl }}
       appUrl={appUrl}
       unsubscribeUrl={unsubscribeUrl}
@@ -59,15 +55,15 @@ export default function ArchiveExpiring({
       brand={brand}
     >
       <Heading style={text.heading}>
-        {t("archiveExpiring.heading", { kind, date: deletionLabel })}
+        {t("archiveExpiring.heading", { date: deletionLabel })}
       </Heading>
       <Text style={text.paragraph}>
         {workspaceName
-          ? t.rich("archiveExpiring.statusNamed", { kind, workspaceName, pausedOn: pausedLabel, strong })
-          : t.rich("archiveExpiring.statusUnnamed", { kind, pausedOn: pausedLabel, strong })}
+          ? t.rich("archiveExpiring.statusNamed", { workspaceName, pausedOn: pausedLabel, strong })
+          : t.rich("archiveExpiring.statusUnnamed", { pausedOn: pausedLabel, strong })}
       </Text>
       <Text style={text.paragraph}>
-        {t.rich("archiveExpiring.deletion", { kind, date: deletionLabel, strong })}
+        {t.rich("archiveExpiring.deletion", { date: deletionLabel, strong })}
       </Text>
 
       <Section style={meta}>
@@ -75,7 +71,7 @@ export default function ArchiveExpiring({
           locale={locale}
           rows={[
             { label: t("common.meta.workspace"), value: workspace },
-            { label: sandbox ? t("common.meta.archivedSince") : t("common.meta.pausedSince"), value: pausedLabel },
+            { label: t("common.meta.pausedSince"), value: pausedLabel },
             ...(agentCount > 0
               ? [{ label: t("common.meta.coworkersSaved"), value: formatNumber(agentCount, locale) }]
               : []),
@@ -85,9 +81,9 @@ export default function ArchiveExpiring({
       </Section>
 
       <Section style={cta}>
-        <Button brand={brand} href={billingUrl}>{t("archiveExpiring.button", { kind })}</Button>
+        <Button brand={brand} href={billingUrl}>{t("archiveExpiring.button")}</Button>
       </Section>
-      <Text style={text.footnote}>{t("archiveExpiring.footnote", { kind })}</Text>
+      <Text style={text.footnote}>{t("archiveExpiring.footnote")}</Text>
     </Layout>
   );
 }

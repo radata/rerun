@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type LibraryCreator, type LibraryRow, type LibraryTemplate, toLibraryTemplates } from './library'
+import { type LibraryRow, type LibraryTemplate, toLibraryTemplates } from './library'
 import { appCounts, categoryCounts, COWORKERS_VIEW, matchesQuery, rankForViewer, templateHeadline, templatesInView } from './library-view'
 
 const BASE_ROW: LibraryRow = {
@@ -18,10 +18,6 @@ const BASE_ROW: LibraryRow = {
     agents: [],
     connectors: [],
     agent_archives: [],
-    creator_id: null,
-    pricing_model: 'free',
-    price_amount_cents: 0,
-    price_currency: 'usd',
     published_at: null,
     card_image_dark_url: null,
     card_image_light_url: null,
@@ -30,8 +26,6 @@ const BASE_ROW: LibraryRow = {
 function template(overrides: Partial<LibraryTemplate> = {}): LibraryTemplate {
     return { ...toLibraryTemplates([BASE_ROW])[0], ...overrides }
 }
-
-const creator = (slug: string): LibraryCreator => ({ slug, name: slug.toUpperCase(), avatarUrl: null })
 
 describe('rankForViewer', () => {
     it("ranks the viewer's industry and apps above the editorial order", () => {
@@ -50,11 +44,6 @@ describe('templatesInView', () => {
 })
 
 describe('matchesQuery', () => {
-    it('finds a template by the name of who made it', () => {
-        expect(matchesQuery(template({ creator: creator('ada') }), 'ADA')).toBe(true)
-        expect(matchesQuery(template(), 'ada')).toBe(false)
-    })
-
     it('finds a template by the name of an app it uses', () => {
         expect(matchesQuery(template({ connectors: [{ slug: 'gmail', name: 'Gmail', icon: null }] }), 'gmail')).toBe(true)
         expect(matchesQuery(template(), 'gmail')).toBe(false)

@@ -1,5 +1,5 @@
 import { assertAgentAccess, type Actor } from '@/app/api/_auth/access'
-import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/conversation.service'
+import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/session-history.service'
 import { routineFilter, sourcesOf } from '@/lib/chat/history-filter'
 import { routineRefOf, type ThreadPlaces, type ThreadRoutine } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'

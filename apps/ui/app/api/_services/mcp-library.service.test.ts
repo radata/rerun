@@ -4,7 +4,6 @@ import type { Actor } from '@/app/api/_auth/access'
 
 const mocks = vi.hoisted(() => ({
     assertSpaceAccess: vi.fn(),
-    templateAccessByWorkspace: vi.fn(),
     installTemplate: vi.fn(),
     assertTemplateInstallable: vi.fn(),
     libraryScopeOf: vi.fn(),
@@ -13,12 +12,11 @@ const mocks = vi.hoisted(() => ({
 }))
 
 vi.mock('@/app/api/_auth/access', () => ({ assertSpaceAccess: mocks.assertSpaceAccess }))
-vi.mock('@/lib/templates/entitlement', () => ({ templateAccessByWorkspace: mocks.templateAccessByWorkspace }))
 vi.mock('@/lib/templates/install', () => ({ installTemplate: mocks.installTemplate }))
 vi.mock('@/lib/templates/install-guard', () => ({ assertTemplateInstallable: mocks.assertTemplateInstallable }))
 vi.mock('@/lib/templates/library', () => ({
     LIBRARY_COLUMNS: ['slug'],
-    toLibraryTemplates: (rows: Record<string, unknown>[]) => rows.map(row => ({ tags: [], connectors: [], pricing: { model: 'free', amountCents: 0, currency: 'usd' }, setupMinutes: 5, featured: false, owned: true, archiveAgentNames: ['Scout'], ...row })),
+    toLibraryTemplates: (rows: Record<string, unknown>[]) => rows.map(row => ({ tags: [], connectors: [], setupMinutes: 5, featured: false, archiveAgentNames: ['Scout'], ...row })),
 }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({ service: true }) }))
 vi.mock('@/lib/templates/library-scope', () => ({ libraryScopeOf: mocks.libraryScopeOf, libraryRowsInScope: mocks.libraryRowsInScope }))
@@ -31,23 +29,19 @@ const SCOPE = { workspaceId: 7, organizationId: null, organizationStaff: false, 
 
 beforeEach(() => {
     vi.clearAllMocks()
-    mocks.templateAccessByWorkspace.mockResolvedValue(new Map())
     mocks.libraryScopeOf.mockResolvedValue(SCOPE)
     mocks.libraryRowsInScope.mockResolvedValue([
         { slug: 'linkedin-ghostwriter', title: 'LinkedIn ghostwriter', tagline: 'Posts every week', category: 'creators' },
-        { slug: 'crm', title: 'CRM', tagline: 'Leads', category: 'sales', featured: true, owned: false, pricing: { model: 'one_time', amountCents: 4900, currency: 'usd' } },
+        { slug: 'crm', title: 'CRM', tagline: 'Leads', category: 'sales', featured: true },
         { slug: 'editorial', title: 'Editorial only', tagline: '', category: 'sales', archiveAgentNames: [] },
     ])
 })
 
 describe('search_template_library', () => {
-    it('lists what can be installed, featured first, with its price and whether it is owned', async () => {
-        const out = (await dispatchLibraryTool(MEMBER, 'search_template_library', {})) as { templates: { slug: string; owned: boolean }[]; total: number }
+    it('lists what can be installed, featured first', async () => {
+        const out = (await dispatchLibraryTool(MEMBER, 'search_template_library', {})) as { templates: { slug: string }[]; total: number }
         expect(out.total).toBe(2)
-        expect(out.templates.map(({ slug, owned }) => ({ slug, owned }))).toEqual([
-            { slug: 'crm', owned: false },
-            { slug: 'linkedin-ghostwriter', owned: true },
-        ])
+        expect(out.templates.map(({ slug }) => slug)).toEqual(['crm', 'linkedin-ghostwriter'])
         expect(mocks.libraryScopeOf).toHaveBeenCalledWith({ service: true }, { workspaceId: 7, organizationStaff: false, userId: 'u-ada' })
         expect(mocks.libraryRowsInScope).toHaveBeenCalledWith({ service: true }, SCOPE)
     })
@@ -57,10 +51,6 @@ describe('search_template_library', () => {
         await expect(dispatchLibraryTool(MEMBER, 'search_template_library', { category: 'sales' })).resolves.toMatchObject({ total: 1, templates: [{ slug: 'crm' }] })
     })
 
-    it('shows a workspace an organization manages only what it already holds', async () => {
-        mocks.libraryScopeOf.mockResolvedValue({ ...SCOPE, organizationId: 'org-1' })
-        await expect(dispatchLibraryTool(MEMBER, 'search_template_library', {})).resolves.toMatchObject({ total: 1, templates: [{ slug: 'linkedin-ghostwriter' }] })
-    })
 })
 
 describe('install_template', () => {
@@ -73,8 +63,8 @@ describe('install_template', () => {
     })
 
     it('installs nothing when a check refuses', async () => {
-        mocks.assertTemplateInstallable.mockRejectedValueOnce(new Error('This template requires a purchase.'))
-        await expect(dispatchLibraryTool(MEMBER, 'install_template', { slug: 'crm', spaceId: 'box-sales' })).rejects.toThrow('purchase')
+        mocks.assertTemplateInstallable.mockRejectedValueOnce(new Error('No active plan.'))
+        await expect(dispatchLibraryTool(MEMBER, 'install_template', { slug: 'crm', spaceId: 'box-sales' })).rejects.toThrow('No active plan')
         mocks.assertSpaceAccess.mockRejectedValueOnce(new Error('Box not found'))
         await expect(dispatchLibraryTool(MEMBER, 'install_template', { slug: 'crm', spaceId: 'elsewhere' })).rejects.toThrow('Box not found')
         expect(mocks.installTemplate).not.toHaveBeenCalled()

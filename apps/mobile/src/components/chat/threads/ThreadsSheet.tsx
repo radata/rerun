@@ -30,7 +30,7 @@ export function ThreadsSheet({ agentId, name }: { agentId: string; name: string 
     const t = useTranslations('mobileChat.threadsSheet')
     const { session, me } = useAuth()
     const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
-    const { conversations: listed, loaded, reload } = useCoworkerConversations(agentId)
+    const { conversations: listed, loaded, reload, complete } = useCoworkerConversations(agentId)
     const { titled } = useConversationRename(reload)
     const conversations = useMemo(() => listed.map(titled), [listed, titled])
     const held = useMemo(() => generalThreadsOf(conversations), [conversations])
@@ -66,7 +66,7 @@ export function ThreadsSheet({ agentId, name }: { agentId: string; name: string 
     const routines: (HeldRoutine & { runs: number | null })[] = places ? places.routines : placesFailed ? fallback.routines.map(routine => ({ ...routine, runs: null })) : []
     const fromCoworkers = places ? places.fromCoworkers > 0 : placesFailed && fallback.fromCoworkers
     const place = picked ?? (waiting.length > 0 ? 'needs' : 'chat')
-    const feed = useGeneralThreads(caller, agentId, conversations, filterOf(place, routines))
+    const feed = useGeneralThreads(caller, agentId, conversations, complete, filterOf(place, routines))
     const threads = place === 'needs' ? waiting : feed.threads
 
     const chips: PlaceChip[] = [

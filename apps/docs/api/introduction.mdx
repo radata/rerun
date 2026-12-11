@@ -9,7 +9,7 @@ A workspace exposes two programmatic surfaces, and only two. An agency that runs
 
 <CardGroup cols={2}>
   <Card title="The MCP server" icon="plug" href="/api/protocol">
-    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 95 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links, the template library and template authoring.
+    A single endpoint, `POST https://app.rerun.build/api/mcp/account`, that speaks the Model Context Protocol. It carries 84 tools covering Boxes, coworkers, team status, skills, memory and files, the Brain, scheduled tasks, webhook triggers, apps, the Vault, databases, runs, conversations and cards, the Chief of Staff, published pages, share links and the template library.
   </Card>
   <Card title="Webhook triggers" icon="bolt" href="/api/webhooks">
     A public URL per trigger. Anything that can send an HTTP request can start a coworker run, with no SDK and no key exchange.
@@ -91,9 +91,6 @@ An API key belongs to one workspace and acts with the access of the member who c
   <Card title="Template library" icon="layout-grid" href="/api/tools/template-library">
     `search_template_library` `install_template`
   </Card>
-  <Card title="Templates" icon="box" href="/api/tools/templates">
-    12 authoring tools, reserved for expert sandbox accounts
-  </Card>
 </Columns>
 
 ## What the API cannot do
@@ -103,7 +100,7 @@ Some things are deliberately left to the app, mostly because they involve a secr
 - No credential ever goes through the API. `attach_connector` and `add_vault_entry` declare an app, and the account owner finishes the sign-in in the app.
 - No billing, no plan change, no member management. An organization manages the members of its clients' workspaces through the [Organization API](/api/organization/overview).
 - No API key management. You cannot mint or revoke a key over MCP.
-- No template publication. You submit a draft, the Rerun team publishes it.
+- No template authoring. Templates are made in the app: see [Create a template](/templates/create).
 
 ## Next steps
 

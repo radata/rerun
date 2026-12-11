@@ -14,7 +14,7 @@
         "groupByBox": "Box別",
         "openLinksIn": "リンクを開く場所",
         "linksBrowser": "ブラウザ",
-        "linksRerun": "Rerun",
+        "linksRerun": "{brand}",
         "language": "言語",
         "notifications": "通知",
         "pushOff": "プッシュオフ",
@@ -138,7 +138,7 @@
             "deny": "却下しました。{agent}は実行しません。",
             "reply": "送信しました。{agent}が対応します。",
             "failed": "送信できませんでした：{reason}",
-            "signedOut": "Rerunを開いて再度サインインしてください。",
+            "signedOut": "{brand}を開いて再度サインインしてください。",
             "fallbackAgent": "あなたのコワーカー"
         }
     }

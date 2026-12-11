@@ -310,3 +310,29 @@ describe('system.db v16 to v17', () => {
         expect((await client.execute('SELECT count(*) AS n FROM limit_resumes')).rows[0].n).toBe(1)
     })
 })
+
+describe('system.db v17 to v18', () => {
+    it('adds the cache writes of a run, reads those of the runs already there from their usage, and replays without harm', async () => {
+        const client = freshFile('v17-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 17), 'v17-system.db')
+        expect(await columns(client, 'runs')).not.toContain('cache_write_tokens')
+        const usage = (cacheWriteTokens?: number) => JSON.stringify({ inputTokens: 5000, cachedInputTokens: 4200, inputTokenDetails: { cacheReadTokens: 4200, cacheWriteTokens } })
+        await client.execute({
+            sql: `INSERT INTO runs (id, agent_id, session_id, status, started_at, usage_json) VALUES
+                  ('r1', 'a1', 's1', 'done', '2026-12-08T00:00:00.000Z', ?),
+                  ('r2', 'a1', 's1', 'done', '2026-12-08T00:01:00.000Z', ?),
+                  ('r3', 'a1', 's1', 'running', '2026-12-08T00:02:00.000Z', NULL),
+                  ('r4', 'a1', 's1', 'done', '2026-12-08T00:03:00.000Z', 'not json')`,
+            args: [usage(800), usage()],
+        })
+        await migrateSystemDb(client, 'v17-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[17].up(client)
+        expect((await client.execute('SELECT id, cache_write_tokens FROM runs ORDER BY id')).rows.map(row => ({ ...row }))).toEqual([
+            { id: 'r1', cache_write_tokens: 800 },
+            { id: 'r2', cache_write_tokens: null },
+            { id: 'r3', cache_write_tokens: null },
+            { id: 'r4', cache_write_tokens: null },
+        ])
+    })
+})

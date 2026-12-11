@@ -15,9 +15,8 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { AppError, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
-// Unlike a template capture, none of this is gated on the sandbox: a share is a transfer to one
-// person behind an unguessable, revocable token, not a page anyone installs from. What replaces
-// that gate is the freeze (the snapshot cannot grow after it is sent), the redaction (the engine
+// A share is a transfer to one person behind an unguessable, revocable token, not a page anyone
+// installs from. What keeps it safe is the freeze (the snapshot cannot grow after it is sent), the redaction (the engine
 // strips every credential on the way out) and revocation (the object is deleted, not flagged).
 
 type ActionResult<T = unknown> = ({ ok: true } & T) | ActionFailure

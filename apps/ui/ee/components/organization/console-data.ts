@@ -7,6 +7,7 @@ import type { OrganizationWorkspaceDetail, OrganizationWorkspaceSummary } from '
 import type { MemberEntry, InviteEntry } from '@/app/api/_services/members.service'
 
 import { consoleStatusOf, type ConsoleDomain, type ConsoleEmailSending, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleWorkspace, type OrganizationRole } from './types'
+import type { MachinePerformance } from './MachineSection'
 import type { ClientRole } from './WorkspaceDetailView'
 
 // What the services answer, as the views draw it.
@@ -18,6 +19,11 @@ export function consoleWorkspaceOf(summary: OrganizationWorkspaceSummary, unname
 
 export function consoleMachineOf({ machine, hardware }: OrganizationWorkspaceDetail): ConsoleMachine {
     return { state: machine === 'running' && hardware?.running === false ? 'stopped' : machine, disk: hardware?.disk ?? null }
+}
+
+// Until the machine has run, there is no day to draw; once it has, a day it was never full is all zeros.
+export function consoleMachinePerformanceOf({ sizing: { reading, saturation } }: OrganizationWorkspaceDetail): MachinePerformance {
+    return { reading, hours: saturation?.hours ?? (reading ? Array<number>(24).fill(0) : null), failedTasks: saturation?.failedTasks ?? 0 }
 }
 
 export type WorkspacePeople = { members: MemberEntry[]; invites: InviteEntry[] }

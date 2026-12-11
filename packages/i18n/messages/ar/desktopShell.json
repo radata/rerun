@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} جاهز",
+        "ready": "{brand} {version} جاهز",
         "description": "أعد تشغيل التطبيق لاستخدام الإصدار الجديد.",
         "restart": "إعادة التشغيل"
     },
@@ -34,18 +34,18 @@
             "expired": "انتهت صلاحية هذا الرمز. ابدأ من جديد.",
             "invalid": "هذا الرمز غير صالح. ابدأ من جديد.",
             "state-mismatch": "بدأ تسجيل الدخول هذا من نافذة أخرى. ابدأ من جديد.",
-            "network": "تعذّر الوصول إلى Rerun. تحقق من اتصالك.",
+            "network": "تعذّر الوصول إلى {brand}. تحقق من اتصالك.",
             "cancelled": "تم إلغاء تسجيل الدخول."
         }
     },
     "settings": {
         "openAtLogin": "الفتح عند تسجيل الدخول",
-        "openAtLoginMac": "يبدأ Rerun مع جهاز Mac الخاص بك، في شريط القوائم.",
-        "openAtLoginOther": "يبدأ Rerun مع جهاز الكمبيوتر، في منطقة الإشعارات.",
+        "openAtLoginMac": "يبدأ {app} مع جهاز Mac الخاص بك، في شريط القوائم.",
+        "openAtLoginOther": "يبدأ {app} مع جهاز الكمبيوتر، في منطقة الإشعارات.",
         "closeToTray": "مواصلة العمل عند الإغلاق",
-        "closeToTrayHint": "إغلاق النافذة يُبقي Rerun في منطقة الإشعارات، فتستمر الإشعارات في الوصول.",
+        "closeToTrayHint": "إغلاق النافذة يُبقي {app} في منطقة الإشعارات، فتستمر الإشعارات في الوصول.",
         "updates": "التحديثات",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "جارٍ البحث عن تحديثات…",
         "downloading": "جارٍ تنزيل التحديث… {percent}%",
         "updateFailed": "تعذّر البحث عن تحديثات.",
@@ -65,7 +65,7 @@
             "needsModifier": "أضف مفتاح تعديل، مثل {key}",
             "reserved": "{keys} مستخدم من قِبل {owner, select, spotlight {Spotlight} finder {بحث Finder} inputSources {مصادر الإدخال} appSwitcher {مبدّل التطبيقات} screenshot {لقطات الشاشة} windowMenu {قائمة النوافذ} system {النظام} other {كل التطبيقات}}",
             "taken": "{keys} مستخدم من قِبل تطبيق آخر",
-            "permission": "اسمح لـ Rerun في إعدادات النظام، الخصوصية والأمن، تسهيلات الاستخدام، ثم اضغط {key} مرتين من جديد"
+            "permission": "اسمح لـ {app} في إعدادات النظام، الخصوصية والأمن، تسهيلات الاستخدام، ثم اضغط {key} مرتين من جديد"
         },
         "quickAskVoice": "سؤال سريع بالصوت",
         "quickAskVoiceOn": "تحدّث إلى Chief of Staff من أي تطبيق.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "زملاؤك على حافة الشاشة، فوق كل التطبيقات.",
         "links": "فتح الروابط",
         "linksHint": "مكان فتح رابط من محادثة. تسجيل الدخول إلى تطبيق يتم دائمًا عبر متصفحك.",
-        "linksInApp": "في Rerun",
+        "linksInApp": "في {brand}",
         "linksInBrowser": "في متصفحك"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "أُرسل إلى Chief of Staff",
         "nothingHeard": "لم يُسمع شيء. اضغط مطولًا على المسافة وتحدّث.",
         "transcriptionFailed": "تعذّر تحويل ذلك إلى نص. حاول مرة أخرى، أو اكتب.",
-        "micDeniedTitle": "لا يستطيع Rerun سماعك",
-        "micDeniedBody": "اسمح لـ Rerun باستخدام الميكروفون في إعدادات النظام.",
+        "micDeniedTitle": "لا يستطيع {app} سماعك",
+        "micDeniedBody": "اسمح لـ {app} باستخدام الميكروفون في إعدادات النظام.",
         "openSettings": "فتح الإعدادات",
         "typeInstead": "الكتابة بدلًا من ذلك",
         "toggleHint": "Enter للإرسال، Esc للإلغاء",
-        "cancel": "إلغاء"
+        "cancel": "إلغاء",
+        "unavailable": "السؤال السريع غير متاح في مساحة العمل هذه."
     },
     "server": {
         "otherServer": "استخدام خادم Rerun آخر"
@@ -117,7 +118,7 @@
         "allNotifications": "كل الإشعارات",
         "allCoworkers": "كل الزملاء",
         "nothingWaiting": "لا شيء بانتظارك.",
-        "openInRerun": "فتح في Rerun",
+        "openInRerun": "فتح في {brand}",
         "replyTo": "الرد على {name}",
         "send": "إرسال",
         "markRead": "تعليم كمقروء",

@@ -48,13 +48,13 @@
         }
     },
     "offline": {
-        "title": "Rerun is niet bereikbaar",
+        "title": "{brand} is niet bereikbaar",
         "body": "Controleer je verbinding. De app maakt vanzelf weer verbinding met {host}.",
         "unavailable": "{host} reageert nu niet. De app probeert het vanzelf opnieuw.",
         "retry": "Opnieuw proberen"
     },
     "incompatible": {
-        "title": "Werk Rerun bij om door te gaan",
+        "title": "Werk {brand} bij om door te gaan",
         "body": "Deze versie van de app is te oud voor {host}.",
         "download": "Nieuwste versie downloaden",
         "downloading": "Update downloaden… {percent}%",
@@ -89,9 +89,9 @@
     },
     "updates": {
         "upToDate": "Je bent helemaal bij",
-        "upToDateDetail": "Rerun {version} is de nieuwste versie.",
+        "upToDateDetail": "{brand} {version} is de nieuwste versie.",
         "failed": "Kon niet zoeken naar updates",
-        "readyToInstall": "Rerun {version} is klaar om te installeren",
+        "readyToInstall": "{brand} {version} is klaar om te installeren",
         "readyDetail": "De app herstart om de update af te ronden.",
         "restartNow": "Nu herstarten",
         "later": "Later"
@@ -122,7 +122,7 @@
         "pause": "Pauzeer coworkers op deze computer",
         "resume": "Hervat coworkers op deze computer",
         "quitWithJobs": "{count, plural, one {Er draait een coworker-taak op deze computer} other {Er draaien # coworker-taken op deze computer}}",
-        "quitWithJobsDetail": "Als je Rerun stopt, stopt de taak ook. Sluit liever het venster om hem door te laten lopen.",
+        "quitWithJobsDetail": "Als je {brand} stopt, stopt de taak ook. Sluit liever het venster om hem door te laten lopen.",
         "quitAnyway": "Toch stoppen",
         "keepRunning": "Laten draaien"
     },

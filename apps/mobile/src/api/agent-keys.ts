@@ -1,8 +1,6 @@
 import { mobileApi, type AgentKeysList } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 // The names of the variables already on the Box, so a form can say which one it would replace. A
 // value never comes back.

@@ -30,10 +30,6 @@
         "title": "المحادثات",
         "newThread": "محادثة جديدة",
         "close": "إغلاق",
-        "filters": {
-            "all": "الكل",
-            "needs": "تحتاجك"
-        },
         "places": {
             "needsYou": "تحتاجك",
             "chats": "الدردشات",
@@ -51,6 +47,7 @@
         "emptyChats": "لا توجد دردشات بعد.",
         "emptyThreads": "لا توجد محادثات بعد.",
         "running": "قيد التشغيل",
+        "notOpened": "لم يُفتح بعد",
         "startedBy": "بدأها {name}",
         "moreFor": "المزيد لـ {title}",
         "loadOlderFailed": "تعذّر تحميل المحادثات الأقدم. حاول مجددًا",
@@ -105,16 +102,15 @@
             "monitoring": "المراقبة",
             "logs": "السجلات",
             "settings": "عام",
-            "tools": "القدرات",
-            "setup": "التثبيت"
+            "tools": "القدرات"
         }
     },
     "openChatsTabs": {
         "closeTab": "إغلاق {title}",
         "closeTabMenu": "إغلاق علامة التبويب",
+        "closeOtherTabs": "إغلاق علامات التبويب الأخرى",
         "newThread": "محادثة جديدة",
-        "general": "عام",
-        "moreTabs": "{count, plural, zero {لا محادثات مفتوحة أخرى} one {محادثة مفتوحة أخرى} two {محادثتان مفتوحتان أخريان} few {# محادثات مفتوحة أخرى} many {# محادثة مفتوحة أخرى} other {# محادثة مفتوحة أخرى}}"
+        "general": "عام"
     },
     "resumeChat": {
         "continue": "<verb>متابعة</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "السجلات",
             "description": "سجلات النشاط والتشغيل"
         },
-        "setup": {
-            "label": "التثبيت",
-            "description": "ما يفعله هذا الزميل أول مرة يثبّته فيها أحد"
-        },
         "settings": {
             "label": "الإعدادات",
             "description": "تهيئة هذا الزميل"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "حدّث وسيلة الدفع وسيكمل {name} من حيث توقف تمامًا.",
             "updatePayment": "تحديث وسيلة الدفع",
             "subscribe": "الاشتراك للاستعادة"
-        },
-        "sandboxArchived": {
-            "title": "{name} مؤرشف مع بيئتك التجريبية",
-            "requestReactivation": "اطلب إعادة التفعيل من اللوحة وسيكمل {name} من حيث توقف تمامًا."
         },
         "restoring": {
             "title": "{name} في طريق العودة",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "لم يُعدّ هذا الزميل بعد",
         "setUp": "إعداده"
-    },
-    "agentPanelSetup": {
-        "unreachable": "تعذّر الوصول إلى محرك هذا الزميل.",
-        "saveFailed": "فشل الحفظ",
-        "intro": "تصل نسخة من هذا الزميل إلى حساب شخص آخر بلا بيانات اعتماد ولا شيء مرتبط. هذه التعليمات هي ما يشغّله بنفسه أول مرة يفتحه فيها.",
-        "saved": "تم الحفظ",
-        "saving": "جارٍ الحفظ...",
-        "save": "حفظ"
     },
     "agentPanelSettings": {
         "unreachable": "تعذّر الوصول إلى محرك هذا الزميل.",
@@ -1219,7 +1199,7 @@
             "description": "يُسجَّل هنا كل تشغيل لزميلك، لتتمكن من فحص ما فعله ولماذا خطوة بخطوة."
         },
         "tokens": "{total} رمز",
-        "tokensShort": "{total} رمز",
+        "cacheWrite": "{total} كُتبت في الذاكرة المؤقتة",
         "stepCount": "{count, plural, zero {# خطوة} one {خطوة واحدة} two {خطوتان} few {# خطوات} many {# خطوة} other {# خطوة}}",
         "step": "الخطوة {number}",
         "noSteps": "لم تُسجّل أي خطوات لهذا التشغيل.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "يفضّل المستخدم الإجابات الموجزة.",
             "kindPlaceholder": "النوع (مثل تفضيل)",
             "tagsPlaceholder": "وسوم، مفصولة،بفواصل",
-            "save": "حفظ الذكرى"
+            "save": "حفظ الذكرى",
+            "tooLong": "{count, number} / {max, number} حرف. قسّم هذا النص إلى عدة ذكريات."
         },
         "empty": {
             "noMatches": "لا تطابقات",

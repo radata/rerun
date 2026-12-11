@@ -19,8 +19,10 @@ import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import type { AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
-import { loadManifest, toAuthMethodSummaries } from './services.service'
+import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
+import { composioProjectOf } from '@/lib/composio/project'
+import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
 import type { EngineConnection } from '@/lib/engine/types'
 
@@ -49,12 +51,13 @@ const typedKey = (method: AuthMethod, values: Record<string, string>) => method.
 
 // The key just stored in an entry, dialed with the entry's own variables before any coworker draws
 // on it. `undo` takes back what the call stored when the app refuses it.
-async function testVaultEntry(conn: EngineConnection, name: string, item: VaultItemSummary, custom: boolean, undo: () => Promise<void>): Promise<ConnectionTest | null> {
+async function testVaultEntry(conn: EngineConnection, name: string, item: VaultItemSummary, custom: boolean, { undo, waitForSignIn }: Pick<Parameters<typeof testConnection>[0], 'undo' | 'waitForSignIn'>): Promise<ConnectionTest | null> {
     const servers = item.mcpServers.filter(server => server.url).map(server => ({ name: server.name, url: server.url }))
     return testConnection({
         name,
         custom,
         servers,
+        waitForSignIn,
         probe: () =>
             getVaultItemMcpStatuses(
                 conn,
@@ -77,11 +80,11 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
     const ctx = await vaultContext(actor)
     await assertCanAdd(ctx.actor)
     const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
-    const manifest = await loadManifest(input.slug)
+    const manifest = await loadWorkspaceManifest(input.slug, ctx.actor.workspaceId)
     if (!manifest) throw new Error(`Service not found: ${input.slug}`)
     const method = getMethod(manifest, input.authMethodId)
     if (!VAULT_METHOD_KINDS.has(method.kind)) throw new AccessDeniedError('vaultMethodUnsupported')
-    assertSignInConfigured(manifest, method)
+    assertSignInConfigured(manifest, method, await composioProjectOf(ctx.actor.workspaceId))
 
     const sameApp = (await listVaultItems(ctx.conn)).filter(item => item.slug === manifest.slug)
     const instance = sameApp.length > 0 ? nextServiceInstance(manifest, sameApp) : null
@@ -106,8 +109,10 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
         const compiled = (await rethrowConflict(ctx, () => compileIntoVault({ conn: ctx.conn, manifest, values: checked, authMethodId: method.id, instance: instance ?? undefined, createdBy }))).item
         item = compiled
         if (typedKey(method, checked))
-            test = await testVaultEntry(ctx.conn, manifest.name, compiled, false, async () => {
-                await deleteVaultItem(ctx.conn, compiled.id)
+            test = await testVaultEntry(ctx.conn, manifest.name, compiled, false, {
+                undo: async () => {
+                    await deleteVaultItem(ctx.conn, compiled.id)
+                },
             })
     }
     for (const coworker of coworkers) item = await rethrowConflict(ctx, () => attachVaultItem(ctx.conn, item.id, coworker.engineAgentId))
@@ -131,7 +136,7 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
     const checked = await checkFileCredentials(manifest, method, await checkShopifyCredentials(manifest.slug, method.id, values), async () => ctx.conn)
     const instance = current.instanceId ? { key: `${current.slug}@${current.instanceId}`, instanceId: current.instanceId, label: current.label } : undefined
     const { item } = await rethrowConflict(ctx, () => compileIntoVault({ conn: ctx.conn, manifest, values: checked, authMethodId: method.id, instance, itemId }))
-    const test = typedKey(method, checked) ? await testVaultEntry(ctx.conn, manifest.name, item, false, () => emptyVaultEntry(ctx.conn, item)) : null
+    const test = typedKey(method, checked) ? await testVaultEntry(ctx.conn, manifest.name, item, false, { undo: () => emptyVaultEntry(ctx.conn, item) }) : null
     return resultOf(item, toAuthMethodSummaries(manifest), test)
 }
 
@@ -144,20 +149,21 @@ type CatalogRow = { slug: string; name: string; icon: string | null; category: s
 
 // The catalog as the Vault offers it: no coworker to read installs from, and only the sign-in methods
 // the Vault holds, plus the paid apps the plan sells.
-function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>): VaultCatalogApp[] {
+function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition: Edition): VaultCatalogApp[] {
     return rows.flatMap(row => {
         const parsed = serviceManifestSchema.safeParse(row.manifest)
-        if (!parsed.success) return []
-        const app = { slug: row.slug, name: row.name, icon: row.icon, category: row.category, summary: row.summary, multiInstance: takesSeveralAccounts(parsed.data), thirdParty: goesThroughThirdParty(parsed.data.authMethods) }
-        const paidApp = parsed.data.authMethods.map(method => appTarget(method)?.appSlug).find(isAppSlug)
+        const manifest = parsed.success ? manifestForEdition(parsed.data, edition) : null
+        if (!manifest) return []
+        const app = { slug: row.slug, name: row.name, icon: row.icon, category: row.category, summary: row.summary, multiInstance: takesSeveralAccounts(manifest), thirdParty: goesThroughThirdParty(manifest.authMethods) }
+        const paidApp = manifest.authMethods.map(method => appTarget(method)?.appSlug).find(isAppSlug)
         if (paidApp) return paidApps.has(paidApp) ? [{ ...app, authMethods: [], paidApp }] : []
-        const authMethods = toAuthMethodSummaries(parsed.data).filter(method => VAULT_METHOD_KINDS.has(method.kind))
+        const authMethods = toAuthMethodSummaries(manifest).filter(method => VAULT_METHOD_KINDS.has(method.kind))
         if (authMethods.length === 0) return []
         return [{ ...app, authMethods }]
     })
 }
 
-export async function vaultCatalog(query?: string): Promise<VaultCatalogApp[]> {
+export async function vaultCatalog(workspaceId: number, query?: string): Promise<VaultCatalogApp[]> {
     const supabase = createServiceRoleClient()
     const text = sanitizeIlike(query ?? '')
     const pattern = `%${text}%`
@@ -171,16 +177,16 @@ export async function vaultCatalog(query?: string): Promise<VaultCatalogApp[]> {
         pinnedSlugs.length ? selectMany(supabase, 'services', CATALOG_COLUMNS, { enabled: true, slug: pinnedSlugs }) : Promise.resolve({ data: [] }),
     ])
     const rows = [...(pinned ?? []), ...(page ?? []).filter(row => !pinnedSlugs.includes(row.slug))]
-    return toVaultCatalogApps(rows, new Set(paidApps))
+    return toVaultCatalogApps(rows, new Set(paidApps), await workspaceEdition(workspaceId))
 }
 
 // What an empty Vault offers first. The catalog is sorted by name, so its own first apps would be
 // whatever starts with an A.
 const VAULT_POPULAR_SLUGS = ['notion', 'slack', 'hubspot', 'linear', 'github', 'airtable']
 
-export async function vaultPopularApps(): Promise<VaultCatalogApp[]> {
+export async function vaultPopularApps(workspaceId: number): Promise<VaultCatalogApp[]> {
     const { data } = await selectMany(createServiceRoleClient(), 'services', CATALOG_COLUMNS, { enabled: true, slug: VAULT_POPULAR_SLUGS })
-    const apps = toVaultCatalogApps(data ?? [], new Set())
+    const apps = toVaultCatalogApps(data ?? [], new Set(), await workspaceEdition(workspaceId))
     return VAULT_POPULAR_SLUGS.flatMap(slug => apps.filter(app => app.slug === slug))
 }
 
@@ -223,21 +229,26 @@ async function replaceVaultKeys(entryId: string, values: Record<string, string>,
     const known = keys.every(key => current.envKeys.includes(key))
     const single = !known && keys.length === 1 && current.envKeys.length === 1
     if (!known && !single) throw new AccessDeniedError('vaultKeysUnknown')
-    await updateVaultItemEnv(ctx.conn, entryId, { set: single ? { [current.envKeys[0]]: values[keys[0]] } : values })
+    const set = single ? { [current.envKeys[0]]: values[keys[0]] } : values
+    const inAddress = new Set(current.mcpServers.flatMap(server => (server.url ? mcpPlaceholderNames(server.url) : [])))
+    await updateVaultItemEnv(ctx.conn, entryId, { set: Object.fromEntries(Object.entries(set).map(([key, value]) => [key, inAddress.has(key) ? encodeURIComponent(value) : value])) })
     return getVaultItem(ctx.conn, entryId)
 }
 
 // What the Chief of Staff's form typed, sent where it asked, with the rights of the person who typed
-// it: the keys of an entry replaced, a custom MCP server whose headers they fill, or a new secret.
+// it: the keys of an entry replaced, a custom MCP server whose headers or address they fill, or a new
+// secret.
 // The share goes in with the creation, never after it: a refusal leaves the form answerable, so an
 // entry already kept would come back as a duplicate on the next try.
 export async function saveSecretsToVault(target: SecretVaultTarget, values: Record<string, string>, actor: Actor): Promise<VaultItemSummary> {
     if (target.entryId) return replaceVaultKeys(target.entryId, values, actor)
     const { agentIds, sharedWithAll, mcpServer: server } = target
-    if (server && (server.headers.some(({ key }) => !values[key]) || Object.keys(values).some(key => !server.headers.some(header => header.key === key)))) throw new AccessDeniedError('vaultHeaderValueMissing')
+    const filled = server ? [...server.headers, ...(server.params ?? [])].map(place => place.key) : []
+    if (server && (filled.some(key => !values[key]) || Object.keys(values).some(key => !filled.includes(key)))) throw new AccessDeniedError('vaultHeaderValueMissing')
     if (!server) return addVaultSecrets({ name: target.name ?? Object.keys(values).join(', '), env: values, agentIds, sharedWithAll }, actor)
     const headers = server.headers.map(({ header, key, prefix }) => ({ name: header, value: prefix ? `${prefix.trim()} ${values[key]}` : values[key] }))
-    return addVaultMcp({ name: target.name ?? 'MCP server', url: server.url, headers, agentIds, sharedWithAll }, actor)
+    const query = (server.params ?? []).map(({ param, key }) => ({ name: param, value: values[key] }))
+    return addVaultMcp({ name: target.name ?? 'MCP server', url: server.url, headers, query, agentIds, sharedWithAll }, actor)
 }
 
 export type AddVaultMcpInput = {
@@ -255,6 +266,9 @@ export type AddVaultMcpInput = {
     // server only names them.
     headers?: Array<{ name: string; value: string }>
     env?: Array<{ name: string; value: string }>
+    // Parameters of the address that carry a key (`?api_key=…`): kept in the entry's `.env` like a
+    // header, the address only names them.
+    query?: Array<{ name: string; value: string }>
     agentIds?: string[]
     // Admins only.
     sharedWithAll?: boolean
@@ -269,6 +283,22 @@ export function vaultServerName(name: string): string {
 
 function entryVariable(server: string, key: string): string {
     return `VAULT_${server}_${key}`.toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 120)
+}
+
+// Appended as text: `URL.searchParams` would encode the `${…}` the engine resolves.
+function withQueryRefs(url: string, refs: Record<string, string>): string {
+    const pairs = Object.entries(refs).map(([name, ref]) => `${encodeURIComponent(name)}=${ref}`)
+    if (pairs.length === 0) return url
+    const hash = url.indexOf('#')
+    const [base, fragment] = hash === -1 ? [url, ''] : [url.slice(0, hash), url.slice(hash)]
+    return `${base}${base.includes('?') ? (base.endsWith('?') || base.endsWith('&') ? '' : '&') : '?'}${pairs.join('&')}${fragment}`
+}
+
+// A server that carries its own key, in a header or in its address, is never offered a browser
+// sign-in: a 401 from it is that key refused.
+function signInUrlOf(url: string | undefined, headers: Record<string, string>): string | null {
+    if (!url || Object.keys(headers).length > 0 || mcpPlaceholderNames(url).length > 0) return null
+    return url
 }
 
 // A custom MCP server: its secret headers go to the entry's `.env`, and a remote one with no key of
@@ -302,13 +332,15 @@ export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor):
     }
     const headers = toVariables(input.headers)
     const serverEnv = toVariables(input.env)
-    const server = { name: serverName, ...(url ? { url, ...(input.transport ? { transport: input.transport } : {}) } : { command, args: input.args ?? [], ...(input.runsOn ? { runsOn: input.runsOn } : {}) }), headers, ...(Object.keys(serverEnv).length > 0 ? { env: serverEnv } : {}) }
+    // The engine puts a variable into the address as it is: a key of the address is kept encoded.
+    const address = url ? withQueryRefs(url, toVariables((input.query ?? []).map(({ name, value }) => ({ name, value: encodeURIComponent(value) })))) : undefined
+    const server = { name: serverName, ...(address ? { url: address, ...(input.transport ? { transport: input.transport } : {}) } : { command, args: input.args ?? [], ...(input.runsOn ? { runsOn: input.runsOn } : {}) }), headers, ...(Object.keys(serverEnv).length > 0 ? { env: serverEnv } : {}) }
     // Only a header has to fit what fetch can send; a variable of a command may hold any character.
-    if (url) refuseMaskedKey(input.name, (input.headers ?? []).map(pair => pair.value))
-    const signInUrl = url && Object.keys(headers).length === 0 ? url : null
+    if (url) refuseMaskedKey(input.name, [...(input.headers ?? []), ...(input.query ?? [])].map(pair => pair.value))
+    const signInUrl = signInUrlOf(address, headers)
     const signInFirst = signInUrl ? await asksForSignIn(signInUrl) : false
     const createdBy = signerIdOf(ctx.actor)
-    const item = await rethrowConflict(ctx, () =>
+    let item = await rethrowConflict(ctx, () =>
         createVaultItem(ctx.conn, {
             kind: 'mcp',
             name: input.name,
@@ -322,18 +354,26 @@ export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor):
         }),
     )
     // A server the test turns away is taken back and throws: only one kept is logged.
-    const test = !url || signInFirst ? null : await testVaultEntry(ctx.conn, input.name, item, true, async () => {
-        await deleteVaultItem(ctx.conn, item.id)
-    })
+    const created = item
+    const test =
+        !url || signInFirst
+            ? null
+            : await testVaultEntry(ctx.conn, input.name, item, true, {
+                  undo: async () => {
+                      await deleteVaultItem(ctx.conn, created.id)
+                  },
+                  // Called without a key, the server wants one: it waits on the sign-in offered.
+                  ...(signInUrl ? { waitForSignIn: async () => void (item = await patchVaultItem(ctx.conn, created.id, { status: 'needs_auth' })) } : {}),
+              })
     recordVaultAdded(ctx, item)
     return { item, test }
 }
 
-export type EditVaultMcpInput = Omit<AddVaultMcpInput, 'agentIds' | 'sharedWithAll'>
+export type EditVaultMcpInput = Omit<AddVaultMcpInput, 'agentIds' | 'sharedWithAll' | 'query'>
 
 type McpServerOf = VaultItemSummary['mcpServers'][number]
 
-const referencedVariables = (server: Pick<McpServerOf, 'headers' | 'env'>) => [...Object.values(server.headers), ...Object.values(server.env)].flatMap(mcpPlaceholderNames)
+const referencedVariables = (server: Pick<McpServerOf, 'headers' | 'env' | 'url'>) => [...(server.url ? [server.url] : []), ...Object.values(server.headers), ...Object.values(server.env)].flatMap(mcpPlaceholderNames)
 
 function freeVariable(base: string, taken: Set<string>): string {
     if (!taken.has(base)) return base
@@ -388,7 +428,7 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
 
     if (sameTarget && sameRecord(headers, server.headers) && sameRecord(env, server.env)) return { item: await patchVaultItem(ctx.conn, itemId, { name }), test: null }
 
-    const signInUrl = url && Object.keys(headers).length === 0 ? url : null
+    const signInUrl = signInUrlOf(url, headers)
     const keepsToken = !!signInUrl && signInUrl === current.oauth?.url
     const signInFirst = signInUrl && !keepsToken ? await asksForSignIn(signInUrl) : false
     const dropsToken = !keepsToken && current.tokens.includes(server.name)
@@ -411,9 +451,16 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
         throw err
     })
 
-    const test = !url || signInFirst ? null : await testVaultEntry(ctx.conn, name, item, true, restore)
-    const stillUsed = new Set(referencedVariables({ headers, env }))
+    let edited = item
+    const test =
+        !url || signInFirst
+            ? null
+            : await testVaultEntry(ctx.conn, name, item, true, {
+                  undo: restore,
+                  ...(signInUrl && !keepsToken ? { waitForSignIn: async () => void (edited = await patchVaultItem(ctx.conn, itemId, { status: 'needs_auth' })) } : {}),
+              })
+    const stillUsed = new Set(referencedVariables({ url, headers, env }))
     const unused = referencedVariables(server).filter(variable => !stillUsed.has(variable))
     if (unused.length > 0) await updateVaultItemEnv(ctx.conn, itemId, { remove: unused })
-    return { item, test }
+    return { item: edited, test }
 }

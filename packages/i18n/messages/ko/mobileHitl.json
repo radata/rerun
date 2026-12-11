@@ -47,7 +47,7 @@
     },
     "fallback": {
         "replyBelow": "아래에 답하거나",
-        "typeOnWeb": "웹의 Rerun에서 입력하세요. 이 대화에는 절대 입력하지 마세요.",
+        "typeOnWeb": "웹의 {brand}에서 입력하세요. 이 대화에는 절대 입력하지 마세요.",
         "needsYou": "{name}님이 기다리고 있어요"
     },
     "steps": {

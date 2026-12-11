@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} 已就绪",
+        "ready": "{brand} {version} 已就绪",
         "description": "重启应用以使用新版本。",
         "restart": "重启"
     },
@@ -34,18 +34,18 @@
             "expired": "此代码已过期，请重新开始。",
             "invalid": "此代码无效，请重新开始。",
             "state-mismatch": "此次登录是从另一个窗口发起的，请重新开始。",
-            "network": "无法连接到 Rerun，请检查您的网络连接。",
+            "network": "无法连接到 {brand}，请检查您的网络连接。",
             "cancelled": "登录已取消。"
         }
     },
     "settings": {
         "openAtLogin": "登录时打开",
-        "openAtLoginMac": "Rerun 随 Mac 启动，显示在菜单栏中。",
-        "openAtLoginOther": "Rerun 随电脑启动，显示在通知区域中。",
+        "openAtLoginMac": "{app} 随 Mac 启动，显示在菜单栏中。",
+        "openAtLoginOther": "{app} 随电脑启动，显示在通知区域中。",
         "closeToTray": "关闭后保持运行",
-        "closeToTrayHint": "关闭窗口后 Rerun 仍保留在通知区域，通知照常送达。",
+        "closeToTrayHint": "关闭窗口后 {app} 仍保留在通知区域，通知照常送达。",
         "updates": "更新",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "正在检查更新…",
         "downloading": "正在下载更新… {percent}%",
         "updateFailed": "无法检查更新。",
@@ -65,7 +65,7 @@
             "needsModifier": "请添加修饰键，例如 {key}",
             "reserved": "{keys} 已被{owner, select, spotlight { Spotlight } finder {访达搜索} inputSources {输入法} appSwitcher {应用切换器} screenshot {截屏} windowMenu {窗口菜单} system {系统} other {所有应用}}占用",
             "taken": "{keys} 已被其他应用占用",
-            "permission": "请在“系统设置”>“隐私与安全性”>“辅助功能”中允许 Rerun，然后再连按两次 {key}"
+            "permission": "请在“系统设置”>“隐私与安全性”>“辅助功能”中允许 {app}，然后再连按两次 {key}"
         },
         "quickAskVoice": "语音快速提问",
         "quickAskVoiceOn": "在任何应用中与您的 Chief of Staff 对话。",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "您的同事显示在屏幕边缘，位于所有应用之上。",
         "links": "打开链接",
         "linksHint": "聊天中的链接在哪里打开。登录应用始终使用您的浏览器。",
-        "linksInApp": "在 Rerun 中",
+        "linksInApp": "在 {brand} 中",
         "linksInBrowser": "在您的浏览器中"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "已发送给您的 Chief of Staff",
         "nothingHeard": "没有听到声音。请按住空格键说话。",
         "transcriptionFailed": "无法转换为文字。请重试，或改为输入。",
-        "micDeniedTitle": "Rerun 听不到您的声音",
-        "micDeniedBody": "请在系统设置中允许 Rerun 使用麦克风。",
+        "micDeniedTitle": "{app} 听不到您的声音",
+        "micDeniedBody": "请在系统设置中允许 {app} 使用麦克风。",
         "openSettings": "打开设置",
         "typeInstead": "改为输入",
         "toggleHint": "Enter 发送，Esc 取消",
-        "cancel": "取消"
+        "cancel": "取消",
+        "unavailable": "此工作区不提供快速提问。"
     },
     "server": {
         "otherServer": "使用其他 Rerun 服务器"
@@ -117,7 +118,7 @@
         "allNotifications": "所有通知",
         "allCoworkers": "所有同事",
         "nothingWaiting": "没有待您处理的事项。",
-        "openInRerun": "在 Rerun 中打开",
+        "openInRerun": "在 {brand} 中打开",
         "replyTo": "回复 {name}",
         "send": "发送",
         "markRead": "标记为已读",

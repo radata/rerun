@@ -13,8 +13,6 @@ const mocks = vi.hoisted(() => ({
 }))
 
 vi.mock('@/components/layout/HomeContent', () => ({ HomeContent: () => null }))
-vi.mock('@/app/api/_auth/expert', () => ({ hasPendingCreatorTerms: async () => false }))
-vi.mock('@/app/api/_services/sandbox.service', () => ({ resolveCreatorLandingWorkspace: async (_user: string, workspaceId: number) => workspaceId }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: async () => null }))
 vi.mock('@/lib/onboarding/welcome.server', () => ({ readWelcomeState: async () => ({ needed: false }) }))
 vi.mock('@/lib/brand/host-scope', () => ({ requestHostScope: async () => mocks.scope }))
@@ -26,7 +24,7 @@ vi.mock('@/supabase/session/getServerSession', () => ({
     getSessionWorkspace: async () => ({ user: { id: TEAM_MEMBER, workspace_id: mocks.requested ?? CLIENT_WORKSPACE }, membership: mocks.membership }),
 }))
 vi.mock('@/supabase/supabase-helpers', () => ({
-    selectMaybeSingle: async () => ({ data: { workspace_id: CLIENT_WORKSPACE, account_role: null } }),
+    selectMaybeSingle: async () => ({ data: { workspace_id: CLIENT_WORKSPACE } }),
     selectMany: async () => ({ data: [] }),
 }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ isInOrganizationTeam: mocks.inTeam }))

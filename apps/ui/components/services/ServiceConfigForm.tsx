@@ -31,6 +31,9 @@ type ServiceConfigFormProps = {
     authMethods: AuthMethodSummary[]
     // Pre-select a method (e.g. the one a previous install used); defaults to recommended.
     initialMethodId?: string
+    // What an account already set up keeps of its form, filled back in for that method. A secret
+    // field always opens empty.
+    initialValues?: Record<string, string>
     // Open straight on the sign-in step for a service already compiled and waiting on auth,
     // so the user doesn't walk through the config form again just to reach Connect.
     initialAuthTarget?: { oauth?: OAuthTarget; managed?: ManagedTarget; composio?: ComposioTarget; app?: AppTarget }
@@ -80,7 +83,7 @@ export function connectsInOneClick(authMethods: AuthMethodSummary[], initialMeth
 // When a service offers several auth methods, a picker swaps the fields; submitting compiles
 // the selected method into engine primitives. OAuth methods surface an inline sign-in step,
 // so the form handles both credential and browser-sign-in flows end-to-end.
-export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint }: ServiceConfigFormProps) {
+export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, name, authMethods, initialMethodId, initialValues, initialAuthTarget, onInstalled, autoConnect, vault, onTestChange, signInHint }: ServiceConfigFormProps) {
     const t = useTranslations('services')
     const errorText = useErrorText()
     const driver = useServiceSetupDriver()
@@ -93,7 +96,7 @@ export function ServiceConfigForm({ agentId, slug, instanceKey, newInstance, nam
     // picks one first.
     const [choosing, setChoosing] = useState(() => hasChoice && !initialMethodId)
 
-    const form = useForm<Record<string, string>>({ defaultValues: Object.fromEntries(method.inputs.map(i => [i.key, ''])) })
+    const form = useForm<Record<string, string>>({ defaultValues: Object.fromEntries(method.inputs.map(i => [i.key, i.secret ? '' : (initialValues?.[i.key] ?? '')])) })
     const values = form.watch()
     const [installed, setInstalled] = useState(false)
     const [authStep, setAuthStep] = useState<OAuthStep | null>(() => initialAuthTarget?.oauth ?? null)

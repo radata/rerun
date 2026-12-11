@@ -191,3 +191,33 @@ describe('LinkedIn Pro dialog', () => {
         expect(backButtons().map(button => button.getAttribute('aria-label'))).toEqual(['Back to Connect LinkedIn'])
     })
 })
+
+describe('Slack Pro dialog', () => {
+    // A client workspace of an agency takes a coworker out of its Slack: the slot frees for a coworker.
+    it('tells the client of an agency the slot stays free for another coworker', async () => {
+        const { SlackProDialogView } = await import('./SlackProDialogView')
+        const connection = { id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [{ id: 'agent-1', name: 'Léa' }] }
+        act(() =>
+            root.render(
+                <SlackProDialogView
+                    open
+                    {...handlers}
+                    overview={{ ...overview('slack'), managed: true, allowance: 'buy_slot', connections: [connection] }}
+                    teamName="Acme"
+                    tokenReady
+                    candidates={[]}
+                    screen={{ kind: 'accounts' }}
+                    pending={null}
+                    error={null}
+                    onRenewToken={noop}
+                    onSubmitToken={noop}
+                    onPick={noop}
+                />
+            )
+        )
+        await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Disconnect Léa"]')?.click())
+        const text = document.body.textContent ?? ''
+        expect(text).toContain('It leaves your Slack right away. Its slot stays free for another coworker.')
+        expect(text).not.toContain('another account')
+    })
+})

@@ -17,7 +17,6 @@ export type LifecycleSnapshot = {
     // Whether this account is the workspace's earliest member. What the workspace as a whole is doing,
     // its trial and its team, is told to one person only; the others hear about their agents.
     isFounder: boolean
-    isSandbox: boolean
     signedUpAt: Date | null
     onboardingCompletedAt: Date | null
     trialEndsAt: Date | null
@@ -157,14 +156,8 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null
             return { agentId: null, agentName: null, at: snapshot.onboardingCompletedAt }
         }
-        case 'creator_pitch': {
-            if (!snapshot.isFounder || !snapshot.trialEndsAt || snapshot.trialEndsAt > now) return null
-            if (snapshot.agentCount === 0 && !snapshot.firstSuccessfulRunAt) return null
-            return { agentId: null, agentName: null, at: snapshot.trialEndsAt }
-        }
         case 'trial_started':
         case 'payment_failed':
-        case 'sandbox_idle_warning':
             return null
     }
 }
@@ -203,8 +196,6 @@ function wantsCategory(snapshot: LifecycleSnapshot, category: EmailCategory): bo
  * that a workspace is about to be paused, which no email preference can be read as declining.
  */
 export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): LifecycleCandidate | null {
-    if (snapshot.isSandbox) return null
-
     for (const key of LIFECYCLE_LADDER) {
         const sequence = LIFECYCLE_SEQUENCES[key]
         if (!sequence.mandatory && !wantsCategory(snapshot, sequence.category)) continue

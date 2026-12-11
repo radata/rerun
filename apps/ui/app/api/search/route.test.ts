@@ -28,7 +28,7 @@ describe('POST /api/search', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.spyOn(console, 'error').mockImplementation(() => undefined)
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(searchTheWeb).mockResolvedValue({ status: 200, ok: true, results: RESULTS })
         insert.mockResolvedValue({ error: null })
         vi.mocked(readCachedSearch).mockResolvedValue(null)
@@ -167,7 +167,7 @@ describe('POST /api/search', () => {
     })
 
     it('holds back a workspace past its searches of the minute, before any provider is asked', async () => {
-        vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: 4242, isSandbox: false })
+        vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: 4242 })
         for (let made = 0; made < 300; made += 1) await POST(searchRequest())
         vi.mocked(searchTheWeb).mockClear()
 

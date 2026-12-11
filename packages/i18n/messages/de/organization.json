@@ -168,7 +168,36 @@
             "confirm": "Neu starten"
         },
         "restarting": "Die Maschine startet neu",
-        "summary": "{state}, Speicher {percent} %"
+        "summary": "{state}, Speicher {percent} %",
+        "size": {
+            "title": "Maschinengröße",
+            "description": "Worauf {name} läuft: Arbeitsspeicher, Prozessoren und Speicherplatz.",
+            "rows": {
+                "organization": "Deine Organisation zahlt",
+                "machine": "Die Maschine"
+            },
+            "cost": {
+                "more": "{amount} mehr pro Monat, ab heute",
+                "less": "{amount} weniger pro Monat, ab der nächsten Rechnung"
+            },
+            "grows": "Startet einmal neu, in unter einer Minute",
+            "shrinks": "Zieht auf eine neue Maschine um, ein paar Minuten offline",
+            "keeps": "Dateien, Coworker und Chats bleiben erhalten.",
+            "move": "Auf {size} wechseln",
+            "tooFull": "Sie belegt {used} GB, zu viel für {disk} GB.",
+            "resizing": "Wird angepasst, in ein paar Minuten bereit",
+            "changeSize": "Größe ändern"
+        },
+        "perf": {
+            "title": "Maschine",
+            "now": "Aktuell",
+            "day": "Letzte 24 Stunden",
+            "overloaded": "In den letzten 24 Stunden {duration} lang überlastet{count, plural, =0 {} one { · # Aufgabe fehlgeschlagen} other { · # Aufgaben fehlgeschlagen}}",
+            "calm": "Keine Überlastung in den letzten 24 Stunden",
+            "notRunning": "Die Werte erscheinen, sobald die Maschine läuft",
+            "ago": "Vor 24 Std.",
+            "nowTick": "Jetzt"
+        }
     },
     "danger": {
         "archive": "Archivieren",
@@ -335,13 +364,6 @@
             "name": "Bildname",
             "namePlaceholder": "Name",
             "remove": "{name} entfernen",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Wird in jedem Workspace angezeigt, den du betreibst.",
-            "chiefOfStaffInitials": "Ohne Bild zeigt er seine Initialen.",
-            "upload": "Hochladen",
-            "replace": "Ersetzen",
-            "useInitials": "Initialen verwenden",
             "problems": {
                 "type": "{name} ist kein PNG-, JPEG- oder WebP-Bild.",
                 "tooLarge": "{name} ist größer als {max} MB."
@@ -401,6 +423,22 @@
             "records": "Füge diese Einträge dort hinzu, wo du die Domain gekauft hast",
             "seen": "Wir sehen, dass sie hierher zeigt",
             "https": "Sie öffnet sich über HTTPS"
+        },
+        "pages": {
+            "title": "Veröffentlichte Seiten",
+            "add": "Deine Domain nutzen",
+            "address": "deine-seite.{hostname}",
+            "shared": "Gemeinsame Domain",
+            "own": "Deine Domain",
+            "removeDescription": "Die Seiten kehren zur gemeinsamen Domain zurück. Ihre Links unter deiner Domain funktionieren dann nicht mehr.",
+            "dialog": {
+                "title": "Seiten unter deiner Domain veröffentlichen",
+                "description": "Jede Seite, die deine Kunden veröffentlichen, bekommt unter dieser Domain eine eigene Adresse.",
+                "domain": "Domain",
+                "invalid": "Gib eine Domain ein, die mit pages. beginnt, etwa pages.acme.com",
+                "apex": "Nimm eine Subdomain, etwa pages.{hostname}",
+                "submit": "Domain hinzufügen"
+            }
         },
         "email": {
             "title": "E-Mails",
@@ -567,7 +605,6 @@
         "admin": "Admin",
         "search": "Suchen",
         "inbox": "Posteingang",
-        "chief": "Chief of Staff",
         "credits": "Guthaben",
         "creditsLeft": "{amount} übrig",
         "tier": "Ausgewogen",
@@ -581,7 +618,6 @@
         "optionSmall": "Die 38 kleinen Teams",
         "optionHiring": "Die 7, die gerade einstellen",
         "lines": {
-            "chief": "Morgendlicher Check-in erledigt.",
             "nova": "Der Entwurf ist fertig: 900 Wörter, drei Abschnitte.",
             "ledger": "Rechnungen für Oktober",
             "pulse": "Lyon-Interessenten freigeben",
@@ -731,6 +767,8 @@
         "monthly": "{amount} pro Monat",
         "perWorkspace": "{amount} pro Workspace, zzgl. Steuern",
         "perWorkspaceAndApps": "{workspace} pro Workspace und {apps} für Pro-Apps, zzgl. Steuern",
+        "perWorkspaceAndMachines": "{workspace} pro Workspace und {machines} für größere Maschinen, zzgl. Steuern",
+        "perWorkspaceAppsAndMachines": "{workspace} pro Workspace, {apps} für Pro-Apps und {machines} für größere Maschinen, zzgl. Steuern",
         "renews": "Verlängert sich am {date}",
         "pastDue": "Deine letzte Zahlung ist fehlgeschlagen",
         "endsOn": "Endet am {date}",
@@ -1196,11 +1234,17 @@
         "discard": "Verwerfen",
         "fewer": "Ein Konto weniger für {app}",
         "more": "Ein Konto mehr für {app}",
+        "fewerCoworker": "Ein Coworker weniger für {app}",
+        "moreCoworker": "Ein Coworker mehr für {app}",
         "workspace": {
             "connected": "{accounts} von {slots, plural, one {# Konto} other {# Konten}} verbunden",
             "none": "Noch kein Konto verbunden",
-            "hint": "{price} pro Konto und Monat, zusätzlich zu deiner White-Label-Rechnung. Dein Kunde verbindet bis zu so viele Konten, unter deiner Marke.",
-            "hintManual": "{price} pro Konto und Monat, zusätzlich zur Rechnung deines Vertrags. Dein Kunde verbindet bis zu so viele Konten, unter deiner Marke."
+            "coworkers": "{coworkers} von {slots, plural, one {# Coworker} other {# Coworkern}} in Slack",
+            "noCoworker": "Noch kein Coworker in Slack",
+            "price": "{price} pro Konto und Monat",
+            "pricePerCoworker": "{price} pro Coworker und Monat",
+            "hint": "Wird jeden Monat zu deiner White-Label-Rechnung addiert. Dein Kunde nutzt höchstens so viel, wie du ihm gibst, unter deiner Marke.",
+            "hintManual": "Wird jeden Monat zur Rechnung deines Vertrags addiert. Dein Kunde nutzt höchstens so viel, wie du ihm gibst, unter deiner Marke."
         }
     }
 }

@@ -175,5 +175,57 @@
         "title": "Makine {duration} boyunca aşırı yüklü kaldı",
         "details": "son 24 saatte{count, plural, =0 {} one { · # görev başarısız oldu} other { · # görev başarısız oldu}}",
         "dismiss": "Kapat"
+    },
+    "rewind": {
+        "title": "{year} Rewind'iniz hazır",
+        "body": "Ekibinizin yılının hikâyesi, yaklaşık bir dakikada.",
+        "dismiss": "Gizle",
+        "failed": "Rewind'iniz açılamadı.",
+        "publicTitle": "Rewind herkese açık yapılsın mı?",
+        "publicBody": "Bağlantıya sahip olan herkes yılınızın hikâyesini görür: saatler, çalıştırmalar, coworker'lar ve uygulamalar. Yılın hafızası gizli kalır. Bağlantıyı istediğiniz zaman kapatabilirsiniz.",
+        "publicConfirm": "Herkese açık yap",
+        "cancel": "İptal",
+        "shareFailed": "Bağlantı güncellenemedi. Lütfen tekrar deneyin.",
+        "downloadFailed": "Kart oluşturulamadı. Lütfen tekrar deneyin."
+    },
+    "split": {
+        "pick": "Soldan bir coworker seçin."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Gece yedeklemesi sürüyor",
+            "description": "Verileri kaydedilirken coworker'larınız uyuyor."
+        },
+        "updating": {
+            "title": "Makineniz güncelleniyor",
+            "description": "Coworker'larınız en yeni altyapıyı alıyor."
+        },
+        "restarting": {
+            "title": "Makineniz yeniden başlatılıyor",
+            "description": "Coworker'larınız birazdan uyanacak."
+        },
+        "archived": {
+            "title": "Makineniz arşivlendi",
+            "description": "Coworker'larınız ve verileri güvende."
+        },
+        "restoring": {
+            "title": "Makineniz yeniden etkinleştiriliyor",
+            "description": "Verileriniz geri geliyor, ardından coworker'larınız uyanıyor."
+        },
+        "back": {
+            "title": "Makineniz geri döndü",
+            "description": "Coworker'larınız yeniden uyanık."
+        },
+        "eta": "Yaklaşık {minutes, plural, one {# dakika} other {# dakika}} içinde geri dönecek",
+        "etaSoon": "Birazdan geri dönecek",
+        "etaUnknown": "Birkaç dakika içinde geri dönecek",
+        "tile": {
+            "backup": "Yedekleme sırasında uyuyor",
+            "updating": "Güncelleme sırasında uyuyor",
+            "restarting": "Yeniden başlatmanın ardından uyanıyor",
+            "archived": "Makineyle birlikte arşivlendi",
+            "restoring": "Uyanıyor"
+        },
+        "composer": "Makine geri döndüğünde mesajınızı gönderebilirsiniz."
     }
 }

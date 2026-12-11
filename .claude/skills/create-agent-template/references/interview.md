@@ -67,11 +67,10 @@ Ask only if the topic includes an outgoing action or a constraint I cannot infer
 
 - **Approval before acting**: "Does the agent post / send / spend on its own, or show first?"; I always recommend "show first" for a first version of a template; the engine already enforces agreement before a final send on a site.
 - **Real business constraint** cited by the author (a country, a deliverable language, a volume).
-- **Price**: only if the author mentioned a paid template. Otherwise `free` without a question.
 
 ## What I never ask
 
-- The agent's name, the description, the marketplace title, the category, the tags: I propose them in the brief, the author corrects them if they want.
+- The agent's name, the description, the template title, the category, the tags: I propose them in the brief, the author corrects them if they want.
 - The future owner's preferences (their tone, their target): that is the INSTALL.md's job.
 - Thresholds, scores or formats that the topic does not give.
 - A confirmation of each build step: a single OK, on the brief.

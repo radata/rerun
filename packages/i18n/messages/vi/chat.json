@@ -761,5 +761,11 @@
         },
         "captureGone": "Ảnh chụp không còn được giữ",
         "captureAlt": "Cửa sổ mà coworker đã thấy"
+    },
+    "audio": {
+        "play": "Phát {name}",
+        "pause": "Tạm dừng {name}",
+        "seek": "Tua trong {name}",
+        "download": "Tải xuống {name}"
     }
 }

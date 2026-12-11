@@ -4,12 +4,11 @@ import { useState } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
-import { contactSupport, initialsOf } from '@/components/home/account-actions'
+import { initialsOf, supportAction } from '@/components/home/account-actions'
 import { WorkspaceSubmenu } from '@/components/home/WorkspaceMenu'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
-import { onCustomServer } from '@/config/environment'
 import { useTheme } from '@/theme/theme'
 
 // Outside the app's Stack (onboarding, no plan), a push piles up a copy of the root layout whose
@@ -18,6 +17,7 @@ export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
     const theme = useTheme()
     const { me, signOut } = useAuth()
     const initials = initialsOf(me?.user)
+    const contactSupport = supportAction(me)
     const avatarUrl = me?.user?.avatarUrl
     const [brokenAvatar, setBrokenAvatar] = useState<string | null>(null)
     const t = useTranslations('mobileHome')
@@ -41,7 +41,7 @@ export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
         >
             <WorkspaceSubmenu />
             {preferences && <MenuItem label={t('account.preferences')} icon="settings" onPress={() => router.push('/settings')} />}
-            {!onCustomServer && <MenuItem label={t('account.contactSupport')} icon="message-circle" onPress={() => contactSupport(me?.user)} />}
+            {contactSupport && <MenuItem label={t('account.contactSupport')} icon="message-circle" onPress={contactSupport} />}
             <MenuItem label={t('account.signOut')} icon="log-out" destructive onPress={signOut} />
         </NativeMenu>
     )

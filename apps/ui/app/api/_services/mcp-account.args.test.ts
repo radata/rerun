@@ -149,8 +149,8 @@ describe('dispatchAccountTool arguments', () => {
             await call('list_connectors', { limit: 999, offset: -5, category: '' }).catch(() => undefined)
             await call('list_connectors', { offset: 12.7, category: 'crm' }).catch(() => undefined)
             expect(vi.mocked(listCatalogServices).mock.calls.map(args => args[0])).toEqual([
-                { category: undefined, limit: 200, offset: 0 },
-                { category: 'crm', limit: 60, offset: 12 },
+                { category: undefined, limit: 200, offset: 0, except: expect.any(Array) },
+                { category: 'crm', limit: 60, offset: 12, except: expect.any(Array) },
             ])
         })
 

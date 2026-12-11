@@ -5,7 +5,6 @@
         "mobileApp.playStore": "Button opening the app's page on Google's store: the store's own name, usually left as is.",
         "power.menuItem": "Admin menu item: restart the machine (server) the workspace runs on.",
         "paused.savedUntil": "{date} is a short date (\"Nov 12\").",
-        "sandboxArchived.savedUntil": "{date} is a short date (\"Nov 12\").",
         "restoring.steps.machine": "Step of a workspace restore, done.",
         "restoring.steps.machineActive": "Same step, in progress.",
         "workspaceMenu.summary.trial": "{limits} is the summary.limits text.",
@@ -50,11 +49,11 @@
         "machineRecap.summary": "One-line reminder at the top of the app: the machine of the workspace was saturated this long in total over the last 24 hours, then how many tasks of the coworkers failed meanwhile (nothing when none). {duration} is a duration such as \"7h 26m\". <strong> is the bold part, <extra> the part hidden on a narrow screen.",
         "machineRecap.action": "Button for an admin: opens billing on the next machine size. {size} is the name of that size (Medium, Large).",
         "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away.",
-        "settings.scopes.account": "Group of the settings dialog that holds the personal settings of the signed-in person, as opposed to the workspace."
+        "settings.scopes.account": "Group of the settings dialog that holds the personal settings of the signed-in person, as opposed to the workspace.",
+        "controlCenter.descriptionWithoutAssistant": "Read by screen readers when the control center opens, in a workspace run by an organization, which has no Chief of Staff to ask."
     },
     "loading": "Loading...",
     "signIn": "Sign in",
-    "purchaseCancelled": "Purchase cancelled",
     "help": {
         "label": "Help",
         "contactSupport": "Contact support"
@@ -100,30 +99,14 @@
         "resize": "Resize panel"
     },
     "paused": {
-        "title": "Workspace paused.",
         "paymentFailed": "Payment failed, workspace paused.",
-        "saved": "Your coworkers and their data are saved.",
         "savedUntil": "Your coworkers and their data are saved until {date}.",
-        "updatePayment": "Update payment",
-        "subscribe": "Subscribe to restore"
-    },
-    "sandboxArchived": {
-        "title": "Sandbox archived after 30 days unused.",
-        "requested": "Reactivation requested.",
-        "declined": "Reactivation declined.",
-        "declinedHint": "Contact us if you think this is a mistake.",
-        "savedUntil": "Your coworkers and their data are saved until {date}.",
-        "expired": "Its saved data has expired, a reactivation starts from an empty sandbox.",
-        "requestedReason": "We are reviewing your request",
-        "request": "Request reactivation"
+        "updatePayment": "Update payment"
     },
     "restoring": {
-        "title": "Restoring your workspace…",
-        "waitingApproved": "Reactivation approved, you're first in line.",
         "waitingPaid": "Payment received, you're first in line.",
         "waitingHint": "It comes back on its own within minutes.",
         "failed": "Your restore needs a check on our side.",
-        "failedApproved": "We've been alerted and are bringing your sandbox back by hand.",
         "failedPaid": "Payment received. We've been alerted and are bringing your workspace back by hand.",
         "steps": {
             "machine": "Machine assigned",
@@ -136,7 +119,6 @@
         "defaultName": "Workspace",
         "rename": "Rename workspace",
         "summary": {
-            "sandbox": "Expert sandbox",
             "seats": "{count, plural, one {# seat} other {# seats}}",
             "unlimitedSeats": "unlimited seats",
             "limits": "{agents} coworkers · {seats}",
@@ -166,13 +148,6 @@
         "inviteFriends": "Invite friends",
         "freeMonth": "Free month",
         "newWorkspace": "New workspace",
-        "templates": "Templates",
-        "myTemplates": "My templates",
-        "newTemplate": "New template",
-        "expert": "Expert",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Preparing sandbox…",
-        "publicProfile": "Public profile",
         "admin": "Admin",
         "adminPanel": "Admin panel",
         "account": "Account",
@@ -192,6 +167,7 @@
     "controlCenter": {
         "title": "Control center",
         "description": "{named, select, yes {Jump to an agent, a setting or a conversation, or ask {name}.} other {Jump to an agent, a setting or a conversation, or ask your Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Jump to a coworker, a setting or a conversation.",
         "back": "Back",
         "askRerun": "{named, select, yes {Ask {name}} other {Ask your Chief of Staff}}",
         "quotedQuery": "“{query}”",
@@ -436,5 +412,44 @@
             "display": "Display",
             "desktop": "Desktop app"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nightly backup in progress",
+            "description": "Your coworkers sleep while their data is saved."
+        },
+        "updating": {
+            "title": "Updating your machine",
+            "description": "Your coworkers get the latest engine."
+        },
+        "restarting": {
+            "title": "Restarting your machine",
+            "description": "Your coworkers wake up in a moment."
+        },
+        "archived": {
+            "title": "Your machine is archived",
+            "description": "Your coworkers and their data are kept safe. Reactivate it to wake them up."
+        },
+        "restoring": {
+            "title": "Reactivating your machine",
+            "description": "Your data comes back, then your coworkers wake up."
+        },
+        "back": {
+            "title": "Your machine is back",
+            "description": "Your coworkers are awake again."
+        },
+        "eta": "Back in about {minutes, plural, one {# minute} other {# minutes}}",
+        "etaSoon": "Back in a moment",
+        "etaUnknown": "Back within minutes",
+        "reactivate": "Reactivate",
+        "tile": {
+            "backup": "Asleep during the backup",
+            "updating": "Asleep during the update",
+            "restarting": "Waking up after the restart",
+            "archived": "Archived with the machine",
+            "restoring": "Waking up"
+        },
+        "modelWaiting": "Waiting for the machine",
+        "composer": "You can send your message once the machine is back."
     }
 }

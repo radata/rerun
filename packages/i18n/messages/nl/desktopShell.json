@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} staat klaar",
+        "ready": "{brand} {version} staat klaar",
         "description": "Start de app opnieuw om de nieuwe versie te gebruiken.",
         "restart": "Opnieuw starten"
     },
@@ -34,18 +34,18 @@
             "expired": "Deze code is verlopen. Begin opnieuw.",
             "invalid": "Deze code is ongeldig. Begin opnieuw.",
             "state-mismatch": "Dit inloggen is in een ander venster gestart. Begin opnieuw.",
-            "network": "Kan Rerun niet bereiken. Controleer je verbinding.",
+            "network": "Kan {brand} niet bereiken. Controleer je verbinding.",
             "cancelled": "Het inloggen is geannuleerd."
         }
     },
     "settings": {
         "openAtLogin": "Openen bij inloggen",
-        "openAtLoginMac": "Rerun start mee met je Mac, in de menubalk.",
-        "openAtLoginOther": "Rerun start mee met je computer, in het systeemvak.",
+        "openAtLoginMac": "{app} start mee met je Mac, in de menubalk.",
+        "openAtLoginOther": "{app} start mee met je computer, in het systeemvak.",
         "closeToTray": "Actief blijven na sluiten",
-        "closeToTrayHint": "Als je het venster sluit, blijft Rerun in het systeemvak, zodat meldingen blijven binnenkomen.",
+        "closeToTrayHint": "Als je het venster sluit, blijft {app} in het systeemvak, zodat meldingen blijven binnenkomen.",
         "updates": "Updates",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Zoeken naar updates…",
         "downloading": "Update downloaden… {percent}%",
         "updateFailed": "Kan niet zoeken naar updates.",
@@ -65,7 +65,7 @@
             "needsModifier": "Voeg een speciale toets toe, zoals {key}",
             "reserved": "{keys} wordt gebruikt door {owner, select, spotlight {Spotlight} finder {zoeken in Finder} inputSources {invoerbronnen} appSwitcher {de appwisselaar} screenshot {schermafbeeldingen} windowMenu {het venstermenu} system {het systeem} other {elke app}}",
             "taken": "{keys} wordt gebruikt door een andere app",
-            "permission": "Sta Rerun toe in Systeeminstellingen, Privacy en beveiliging, Toegankelijkheid en tik daarna opnieuw twee keer op {key}"
+            "permission": "Sta {app} toe in Systeeminstellingen, Privacy en beveiliging, Toegankelijkheid en tik daarna opnieuw twee keer op {key}"
         },
         "quickAskVoice": "Snelle vraag met stem",
         "quickAskVoiceOn": "Praat vanuit elke app met je Chief of Staff.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "Je coworkers aan de rand van het scherm, boven elke app.",
         "links": "Links openen",
         "linksHint": "Waar een link uit een chat opent. Inloggen bij een app gaat altijd via je browser.",
-        "linksInApp": "In Rerun",
+        "linksInApp": "In {brand}",
         "linksInBrowser": "In je browser"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Verstuurd naar je Chief of Staff",
         "nothingHeard": "Niets gehoord. Houd Spatie ingedrukt en praat.",
         "transcriptionFailed": "Kan dit niet omzetten naar tekst. Probeer het opnieuw of typ.",
-        "micDeniedTitle": "Rerun kan je niet horen",
-        "micDeniedBody": "Geef Rerun toegang tot de microfoon in je systeeminstellingen.",
+        "micDeniedTitle": "{app} kan je niet horen",
+        "micDeniedBody": "Geef {app} toegang tot de microfoon in je systeeminstellingen.",
         "openSettings": "Instellingen openen",
         "typeInstead": "Liever typen",
         "toggleHint": "Enter verstuurt, Esc annuleert",
-        "cancel": "Annuleren"
+        "cancel": "Annuleren",
+        "unavailable": "Snelle vraag is niet beschikbaar in deze workspace."
     },
     "server": {
         "otherServer": "Andere Rerun-server gebruiken"
@@ -117,7 +118,7 @@
         "allNotifications": "Alle meldingen",
         "allCoworkers": "Alle coworkers",
         "nothingWaiting": "Er wacht niets op je.",
-        "openInRerun": "Openen in Rerun",
+        "openInRerun": "Openen in {brand}",
         "replyTo": "Antwoorden aan {name}",
         "send": "Versturen",
         "markRead": "Markeren als gelezen",

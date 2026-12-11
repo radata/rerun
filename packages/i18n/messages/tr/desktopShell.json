@@ -1,6 +1,6 @@
 {
     "update": {
-        "ready": "Rerun {version} hazır",
+        "ready": "{brand} {version} hazır",
         "description": "Yeni sürümü kullanmak için uygulamayı yeniden başlatın.",
         "restart": "Yeniden başlat"
     },
@@ -34,18 +34,18 @@
             "expired": "Bu kodun süresi doldu. Yeniden başlayın.",
             "invalid": "Bu kod geçerli değil. Yeniden başlayın.",
             "state-mismatch": "Bu oturum açma başka bir pencereden başlatıldı. Yeniden başlayın.",
-            "network": "Rerun'a ulaşılamadı. Bağlantınızı kontrol edin.",
+            "network": "{brand}'a ulaşılamadı. Bağlantınızı kontrol edin.",
             "cancelled": "Oturum açma iptal edildi."
         }
     },
     "settings": {
         "openAtLogin": "Oturum açılışında başlat",
-        "openAtLoginMac": "Rerun Mac'inizle birlikte menü çubuğunda başlar.",
-        "openAtLoginOther": "Rerun bilgisayarınızla birlikte bildirim alanında başlar.",
+        "openAtLoginMac": "{app} Mac'inizle birlikte menü çubuğunda başlar.",
+        "openAtLoginOther": "{app} bilgisayarınızla birlikte bildirim alanında başlar.",
         "closeToTray": "Kapatınca çalışmaya devam et",
-        "closeToTrayHint": "Pencereyi kapatmak Rerun'ı bildirim alanında bırakır, böylece bildirimler gelmeye devam eder.",
+        "closeToTrayHint": "Pencereyi kapatmak {app}'ı bildirim alanında bırakır, böylece bildirimler gelmeye devam eder.",
         "updates": "Güncellemeler",
-        "version": "Rerun {version}",
+        "version": "{app} {version}",
         "checking": "Güncellemeler denetleniyor…",
         "downloading": "Güncelleme indiriliyor… %{percent}",
         "updateFailed": "Güncellemeler denetlenemedi.",
@@ -65,7 +65,7 @@
             "needsModifier": "{key} gibi bir değiştirici tuş ekleyin",
             "reserved": "{keys} şunun tarafından kullanılıyor: {owner, select, spotlight {Spotlight} finder {Finder araması} inputSources {giriş kaynakları} appSwitcher {uygulama değiştirici} screenshot {ekran görüntüleri} windowMenu {pencere menüsü} system {sistem} other {tüm uygulamalar}}",
             "taken": "{keys} başka bir uygulama tarafından kullanılıyor",
-            "permission": "Sistem Ayarları, Gizlilik ve Güvenlik, Erişilebilirlik bölümünde Rerun'a izin verin, sonra {key} tuşuna yeniden iki kez basın"
+            "permission": "Sistem Ayarları, Gizlilik ve Güvenlik, Erişilebilirlik bölümünde {app}'a izin verin, sonra {key} tuşuna yeniden iki kez basın"
         },
         "quickAskVoice": "Sesli hızlı soru",
         "quickAskVoiceOn": "Herhangi bir uygulamadan Chief of Staff'ınızla konuşun.",
@@ -73,7 +73,7 @@
         "coworkerDockHint": "Coworker'larınız ekranın kenarında, tüm uygulamaların üstünde.",
         "links": "Bağlantıları aç",
         "linksHint": "Bir sohbetteki bağlantının açıldığı yer. Bir uygulamaya giriş her zaman tarayıcınızda yapılır.",
-        "linksInApp": "Rerun içinde",
+        "linksInApp": "{brand} içinde",
         "linksInBrowser": "Tarayıcınızda"
     },
     "browser": {
@@ -99,12 +99,13 @@
         "sent": "Chief of Staff'ınıza gönderildi",
         "nothingHeard": "Hiçbir şey duyulmadı. Space tuşunu basılı tutup konuşun.",
         "transcriptionFailed": "Metne dönüştürülemedi. Tekrar deneyin ya da yazın.",
-        "micDeniedTitle": "Rerun sizi duyamıyor",
-        "micDeniedBody": "Sistem ayarlarınızdan Rerun için mikrofona izin verin.",
+        "micDeniedTitle": "{app} sizi duyamıyor",
+        "micDeniedBody": "Sistem ayarlarınızdan {app} için mikrofona izin verin.",
         "openSettings": "Ayarları aç",
         "typeInstead": "Bunun yerine yazın",
         "toggleHint": "Göndermek için Enter, iptal için Esc",
-        "cancel": "İptal"
+        "cancel": "İptal",
+        "unavailable": "Hızlı soru bu çalışma alanında kullanılamıyor."
     },
     "server": {
         "otherServer": "Başka bir Rerun sunucusu kullan"
@@ -117,7 +118,7 @@
         "allNotifications": "Tüm bildirimler",
         "allCoworkers": "Tüm coworker'lar",
         "nothingWaiting": "Sizi bekleyen bir şey yok.",
-        "openInRerun": "Rerun'da aç",
+        "openInRerun": "{brand}'da aç",
         "replyTo": "{name} adlı coworker'a yanıt verin",
         "send": "Gönder",
         "markRead": "Okundu olarak işaretle",

@@ -30,10 +30,6 @@
         "title": "שרשורים",
         "newThread": "שרשור חדש",
         "close": "סגירה",
-        "filters": {
-            "all": "הכול",
-            "needs": "מחכה לך"
-        },
         "places": {
             "needsYou": "מחכה לך",
             "chats": "צ'אטים",
@@ -51,6 +47,7 @@
         "emptyChats": "עדיין אין צ'אטים.",
         "emptyThreads": "עדיין אין שרשורים.",
         "running": "פועל",
+        "notOpened": "עדיין לא נפתח",
         "startedBy": "הותחל על ידי {name}",
         "moreFor": "עוד עבור {title}",
         "loadOlderFailed": "לא הצלחנו לטעון שרשורים ישנים יותר. כדאי לנסות שוב",
@@ -105,16 +102,15 @@
             "monitoring": "ניטור",
             "logs": "יומנים",
             "settings": "כללי",
-            "tools": "יכולות",
-            "setup": "התקנה"
+            "tools": "יכולות"
         }
     },
     "openChatsTabs": {
         "closeTab": "לסגור את {title}",
         "closeTabMenu": "לסגור את הלשונית",
+        "closeOtherTabs": "לסגור את שאר הלשוניות",
         "newThread": "שרשור חדש",
-        "general": "כללי",
-        "moreTabs": "{count, plural, one {שרשור פתוח נוסף} two {# שרשורים פתוחים נוספים} other {# שרשורים פתוחים נוספים}}"
+        "general": "כללי"
     },
     "resumeChat": {
         "continue": "<verb>להמשיך</verb> <name>{title}</name>",
@@ -938,10 +934,6 @@
             "label": "יומנים",
             "description": "יומני פעילות והרצות"
         },
-        "setup": {
-            "label": "התקנה",
-            "description": "מה העמית הזה עושה בפעם הראשונה שמישהו מתקין אותו"
-        },
         "settings": {
             "label": "הגדרות",
             "description": "להגדיר את העמית הזה"
@@ -966,10 +958,6 @@
             "updatePaymentToResume": "אפשר לעדכן את אמצעי התשלום, ו-{name} ימשיך בדיוק מאיפה שעצר.",
             "updatePayment": "לעדכן תשלום",
             "subscribe": "להירשם כדי לשחזר"
-        },
-        "sandboxArchived": {
-            "title": "{name} בארכיון יחד עם סביבת הניסוי שלך",
-            "requestReactivation": "אפשר לבקש הפעלה מחדש מהלוח, ו-{name} ימשיך בדיוק מאיפה שעצר."
         },
         "restoring": {
             "title": "{name} בדרך חזרה",
@@ -1055,14 +1043,6 @@
     "agentPanelChat": {
         "notSetUp": "העמית הזה עדיין לא הוגדר",
         "setUp": "להגדיר אותו"
-    },
-    "agentPanelSetup": {
-        "unreachable": "לא הצלחנו להגיע למנוע של העמית הזה.",
-        "saveFailed": "השמירה נכשלה",
-        "intro": "עותק של הסוכן הזה מגיע לחשבון של מישהו אחר בלי פרטי גישה ובלי שום דבר מחובר. ההוראות האלה הן מה שהוא מריץ, בעצמו, בפעם הראשונה שהם פותחים אותו.",
-        "saved": "נשמר",
-        "saving": "שומר...",
-        "save": "לשמור"
     },
     "agentPanelSettings": {
         "unreachable": "לא הצלחנו להגיע למנוע של העמית הזה.",
@@ -1219,7 +1199,7 @@
             "description": "כל הרצה של העמית שלך מתועדת כאן, כדי שתוכל לבדוק שלב אחר שלב מה הוא עשה ולמה."
         },
         "tokens": "{total} טוקנים",
-        "tokensShort": "{total} טוק'",
+        "cacheWrite": "{total} נכתבו למטמון",
         "stepCount": "{count, plural, one {שלב אחד} two {שני שלבים} other {# שלבים}}",
         "step": "שלב {number}",
         "noSteps": "לא תועדו שלבים בהרצה הזו.",
@@ -1246,7 +1226,8 @@
             "contentPlaceholder": "המשתמש מעדיף תשובות תמציתיות.",
             "kindPlaceholder": "סוג (לדוגמה העדפה)",
             "tagsPlaceholder": "תגיות, מופרדות,בפסיק",
-            "save": "לשמור זיכרון"
+            "save": "לשמור זיכרון",
+            "tooLong": "{count, number} / {max, number} תווים. יש לפצל את הטקסט הזה לכמה זיכרונות."
         },
         "empty": {
             "noMatches": "אין התאמות",

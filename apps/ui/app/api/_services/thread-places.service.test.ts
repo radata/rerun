@@ -7,7 +7,7 @@ import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 import { listAgentThreadPlaces, ROUTINE_SCAN_LIMIT } from './thread-places.service'
 
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn() }))
-vi.mock('@/app/api/_services/conversation.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } }, ownerFilterOf: () => ({ filter: {} }) }))
+vi.mock('@/app/api/_services/session-history.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } }, ownerFilterOf: () => ({ filter: {} }) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 
 type Source = 'dashboard' | 'agent' | 'delegate' | 'schedule' | 'trigger'

@@ -348,7 +348,6 @@
         "description": "查看此範本會安裝的內容，然後將其同事放到您的看板上。"
     },
     "createTemplate": {
-        "defaultDescription": "從您的沙盒草擬範本。Rerun 團隊會在上線前審閱。",
         "title": "新範本",
         "doneLabel": "開啟範本",
         "titleField": "標題",
@@ -357,12 +356,6 @@
         "helperEmpty": "{length}/{limit} · 公開網址會根據標題產生。",
         "titleRequired": "請輸入標題",
         "continue": "繼續"
-    },
-    "expertProfile": {
-        "title": "您的公開個人檔案",
-        "submit": "儲存並發布",
-        "submitting": "儲存中…",
-        "saved": "您的公開個人檔案已更新。"
     },
     "apiKeys": {
         "title": "API 金鑰",
@@ -735,33 +728,6 @@
         "subtitle": "今天加入的團隊太多，所有機器都已被使用。您已在候補名單中：您的回答已儲存，一有機器空出，此頁面就會自動解鎖。",
         "signedInAs": "已登入為 <b>{email}</b>",
         "signOut": "登出"
-    },
-    "sandboxReactivation": {
-        "title": "申請重新啟用",
-        "description": "我們核准您的申請後，您的沙盒就會恢復。",
-        "asideTitle": "為什麼我的沙盒被封存了？",
-        "points": {
-            "archived": {
-                "label": "30 天未使用即封存",
-                "description": "沙盒會讓一台機器持續運作，因此沒人開啟的沙盒會把機器釋出。"
-            },
-            "kept": {
-                "label": "沒有任何東西被丟棄",
-                "description": "您的同事、他們的記憶與檔案都隨封存一併保存。"
-            },
-            "reviewed": {
-                "label": "我們會審閱每份申請",
-                "description": "告訴我們您正在打造什麼，我們就會恢復您的沙盒。"
-            },
-            "restored": {
-                "label": "完全恢復成您離開時的樣子",
-                "description": "核准後，還原只需幾分鐘。"
-            }
-        },
-        "noteLabel": "您打算打造什麼？",
-        "noteHint": "一兩句話就夠了。",
-        "submit": "送出申請",
-        "failed": "無法送出您的申請，請再試一次。"
     },
     "paidApp": {
         "slotAdded": "已將名額新增至您的方案。",

@@ -78,6 +78,7 @@
         "moreScopes": "コワーカーには、{name}が許可していない権限が{count, plural, other {#件}}必要です。再接続して許可してください。",
         "notSetUp": "{name}はまだ設定されていません。",
         "reconnect": "再接続",
+        "changeCredentials": "認証情報を変更",
         "everyone": "すべてのコワーカー",
         "everyoneHint": "今後追加されるコワーカーにも付与されます。",
         "coworkers": "コワーカー",
@@ -138,7 +139,22 @@
         "addServers": "{count}件のサーバーを追加",
         "incomplete": "各サーバーに名前と、アドレスまたはコマンドを入力してください",
         "partlyAdded": "{count, plural, other {#件のサーバーを追加しましたが、次のサーバーで失敗しました：{reason}}}",
-        "addHeader": "ヘッダーを追加"
+        "addHeader": "ヘッダーを追加",
+        "auth": {
+            "key": "APIキー",
+            "keyPlaceholder": "キーを貼り付け",
+            "keyHint": "呼び出しのたびに送信されます。ブラウザでのサインインは不要です。",
+            "emptyKeyHint": "サーバーから求められた場合にブラウザでサインインするには、空のままにします。",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "アドレスに含める",
+                "bearerShort": "Bearer",
+                "queryShort": "URLに含める"
+            },
+            "param": "パラメーター名",
+            "useHeaders": "代わりにカスタムヘッダーを使う",
+            "useKey": "代わりに API キーを使う"
+        }
     },
     "editMcp": {
         "title": "サーバー",

@@ -8,6 +8,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { answerOnTheSide, sideQuestionError } from '@/lib/chat/side-question.server'
 import { engineSessionOf } from '@/lib/foreman/conversation'
+import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 
 // A quick question to the caller's Chief of Staff beside one of their conversations with it (`/btw`).
@@ -19,6 +20,7 @@ export async function POST(request: Request) {
         return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
     if (ctx.authUser.is_anonymous) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!(await workspaceHasChiefOfStaff(ctx.workspace.id))) return chiefOfStaffRefusal()
     if (await isPhoneStepPending(ctx.supabase, ctx.userId)) return Response.json({ error: PHONE_REQUIRED_MESSAGE }, { status: 403 })
 
     const parsed = hubForemanSideQuestionRequestSchema.safeParse(await request.json().catch(() => null))

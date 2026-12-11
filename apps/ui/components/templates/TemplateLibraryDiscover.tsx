@@ -39,7 +39,7 @@ export function TemplateLibraryDiscover({
     const newest = useMemo(() => newestFirst(templates.filter(t => !picks.includes(t))).slice(0, NEWEST), [templates, picks])
 
     const grid = (items: LibraryTemplate[], key: string) => (
-        <TemplateLibraryGrid templates={items} selectedSlug={selectedSlug} showStatus={t => isAdmin || t.isMine} onSelectTemplate={onSelectTemplate} empty={false} filtered={false} revealKey={key} />
+        <TemplateLibraryGrid templates={items} selectedSlug={selectedSlug} showStatus={() => isAdmin} onSelectTemplate={onSelectTemplate} empty={false} filtered={false} revealKey={key} searching={false} />
     )
     const seeAll = <TemplateLibrarySectionLink onClick={() => onView(COWORKERS_VIEW)}>{t('seeAll')}</TemplateLibrarySectionLink>
 

@@ -21,10 +21,9 @@ export const posthog = new PostHog(POSTHOG_TOKEN || UNSET_TOKEN, {
     disabled: !enabled,
     captureAppLifecycleEvents: true,
     errorTracking: { autocapture: { uncaughtExceptions: true, unhandledRejections: true } },
-    // Masking is spelled out rather than left to the SDK defaults: a replay must never show a conversation,
-    // and console logs may carry message text or tokens.
-    enableSessionReplay: true,
-    sessionReplayConfig: { maskAllTextInputs: true, maskAllImages: true, captureLog: false },
+    // No replay: on iOS it takes a full screenshot on the main thread up to once a second, a 20 to 50 ms
+    // freeze each time, whatever the project's settings ask (RER-982).
+    enableSessionReplay: false,
 })
 posthog.register(SUPER_PROPERTIES)
 

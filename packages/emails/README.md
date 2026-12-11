@@ -41,7 +41,7 @@ render badly.
   newsletters are written in English only.
 - Every template takes a `brand` (`@rerun/contracts`, Rerun's without one) and hands it to `Layout`:
   the lockup, the footer and the origin of the artwork come from it. An organization's email names
-  Rerun nowhere, in the text nor in a link. Only `creator-invite`, `creator-pitch`, `lifetime-code` and
-  the newsletters are Rerun's alone.
+  Rerun nowhere, in the text nor in a link. Only `lifetime-code` and the
+  newsletters are Rerun's alone.
 - A sent email resolves its images against the production host, never `localhost`: only the preview
   overrides `ASSET_ORIGIN` (`assets.ts`). When the artwork changes, bump `ART_VERSION`.

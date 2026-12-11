@@ -1,6 +1,6 @@
 // The cookies the landing and the app share (consent, theme, session hint, experiments, the funnel's
 // `rr_*`) live on the parent domain of Rerun's own sites. Any other host (localhost, a self-hosted
-// install, a white label domain, `*.rerun.work`) keeps them on itself.
+// install, a white label domain, `*.teamhq.cloud`) keeps them on itself.
 export const SHARED_COOKIE_DOMAIN = '.rerun.build'
 
 export function sharedCookieDomain(hostname: string): string | undefined {

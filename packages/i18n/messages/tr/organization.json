@@ -168,7 +168,36 @@
             "confirm": "Yeniden başlat"
         },
         "restarting": "Makine yeniden başlıyor",
-        "summary": "{state}, disk %{percent}"
+        "summary": "{state}, disk %{percent}",
+        "size": {
+            "title": "Makine boyutu",
+            "description": "Çalışma alanı {name} bu makinede çalışır: bellek, işlemciler ve disk.",
+            "rows": {
+                "organization": "Kuruluşunuzun ödediği",
+                "machine": "Makine"
+            },
+            "cost": {
+                "more": "Bugünden itibaren ayda {amount} fazla",
+                "less": "Bir sonraki faturadan itibaren ayda {amount} daha az"
+            },
+            "grows": "Bir kez, bir dakikadan kısa sürede yeniden başlar",
+            "shrinks": "Yeni bir makineye taşınır, birkaç dakika çevrimdışı kalır",
+            "keeps": "Dosyalar, coworker'lar ve sohbetler yerinde kalır.",
+            "move": "{size} boyutuna geçin",
+            "tooFull": "Makinede {used} GB veri var, {disk} GB için fazla.",
+            "resizing": "Boyutu değiştiriliyor, birkaç dakika içinde hazır",
+            "changeSize": "Boyutu değiştir"
+        },
+        "perf": {
+            "title": "Makine",
+            "now": "Şu anda",
+            "day": "Son 24 saat",
+            "overloaded": "Son 24 saatte {duration} boyunca aşırı yüklü{count, plural, =0 {} one { · # görev başarısız oldu} other { · # görev başarısız oldu}}",
+            "calm": "Son 24 saatte aşırı yüklenme yok",
+            "notRunning": "Rakamlar makine çalışınca görünür",
+            "ago": "24 saat önce",
+            "nowTick": "Şimdi"
+        }
     },
     "danger": {
         "archive": "Arşivle",
@@ -335,13 +364,6 @@
             "name": "Görsel adı",
             "namePlaceholder": "Ad",
             "remove": "{name} öğesini kaldır",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Yönettiğiniz her çalışma alanında gösterilir.",
-            "chiefOfStaffInitials": "Görsel yoksa baş harflerini gösterir.",
-            "upload": "Yükle",
-            "replace": "Değiştir",
-            "useInitials": "Baş harfleri kullan",
             "problems": {
                 "type": "{name} bir PNG, JPEG veya WebP görseli değil.",
                 "tooLarge": "{name} {max} MB sınırını aşıyor."
@@ -401,6 +423,22 @@
             "records": "Bu kayıtları alan adını satın aldığınız yere ekleyin",
             "seen": "Buraya işaret ettiğini görüyoruz",
             "https": "HTTPS üzerinden açılıyor"
+        },
+        "pages": {
+            "title": "Yayınlanan sayfalar",
+            "add": "Alan adınızı kullanın",
+            "address": "sayfaniz.{hostname}",
+            "shared": "Ortak alan adı",
+            "own": "Alan adınız",
+            "removeDescription": "Sayfalar ortak alan adına geri döner. Alan adınız altındaki bağlantıları çalışmaz olur.",
+            "dialog": {
+                "title": "Sayfaları alan adınız altında yayınlayın",
+                "description": "Müşterilerinizin yayınladığı her sayfa, bu alan adı altında kendi adresini alır.",
+                "domain": "Alan adı",
+                "invalid": "pages. ile başlayan bir alan adı girin, örneğin pages.acme.com",
+                "apex": "Bir alt alan adı kullanın, örneğin pages.{hostname}",
+                "submit": "Alan adı ekle"
+            }
         },
         "email": {
             "title": "E-postalar",
@@ -567,7 +605,6 @@
         "admin": "Yönetici",
         "search": "Ara",
         "inbox": "Gelen kutusu",
-        "chief": "Chief of Staff",
         "credits": "Kredi",
         "creditsLeft": "{amount} kaldı",
         "tier": "Dengeli",
@@ -581,7 +618,6 @@
         "optionSmall": "38 küçük ekibe",
         "optionHiring": "İşe alım yapan 7 ajansa",
         "lines": {
-            "chief": "Sabah check-in'i tamamlandı.",
             "nova": "Taslak hazır: 900 kelime, üç bölüm.",
             "ledger": "Ekim faturaları",
             "pulse": "Lyon'daki potansiyel müşterileri onaylayın",
@@ -731,6 +767,8 @@
         "monthly": "Aylık {amount}",
         "perWorkspace": "Çalışma alanı başına {amount}, vergiler hariç",
         "perWorkspaceAndApps": "Çalışma alanı başına {workspace} ve Pro uygulamalar için {apps}, vergiler hariç",
+        "perWorkspaceAndMachines": "Çalışma alanı başına {workspace} ve daha büyük makineler için {machines}, vergiler hariç",
+        "perWorkspaceAppsAndMachines": "Çalışma alanı başına {workspace}, Pro uygulamalar için {apps} ve daha büyük makineler için {machines}, vergiler hariç",
         "renews": "{date} tarihinde yenilenir",
         "pastDue": "Son ödemeniz başarısız oldu",
         "endsOn": "{date} tarihinde sona erer",
@@ -1196,11 +1234,17 @@
         "discard": "Vazgeç",
         "fewer": "{app} için bir hesap az",
         "more": "{app} için bir hesap fazla",
+        "fewerCoworker": "{app} için bir coworker daha az",
+        "moreCoworker": "{app} için bir coworker daha fazla",
         "workspace": {
             "connected": "{slots, plural, one {# hesabın} other {# hesabın}} {accounts} tanesi bağlı",
             "none": "Henüz bağlı hesap yok",
-            "hint": "Hesap başına ayda {price}, white label faturanıza eklenir. Müşteriniz bu sayıya kadar hesabı markanız altında bağlar.",
-            "hintManual": "Hesap başına ayda {price}, sözleşme faturanıza eklenir. Müşteriniz bu sayıya kadar hesabı markanız altında bağlar."
+            "coworkers": "{slots, plural, one {# coworker'ın} other {# coworker'ın}} {coworkers} tanesi Slack'te",
+            "noCoworker": "Slack'te henüz coworker yok",
+            "price": "Hesap başına ayda {price}",
+            "pricePerCoworker": "Coworker başına ayda {price}",
+            "hint": "Her ay white label faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında.",
+            "hintManual": "Her ay sözleşme faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında."
         }
     }
 }

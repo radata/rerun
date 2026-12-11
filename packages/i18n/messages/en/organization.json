@@ -37,7 +37,7 @@
         "credit.dialog.change": "Before and after a transfer, as two figures.",
         "preview.signIn": "Title of an agency's sign-in page, in a preview. {name} is the agency's brand.",
         "start.title": "Title of the page where an agency signs up to resell the product under its own brand.",
-        "start.slug": "The first part of the web address of the agency's app, like nordlys.rerun.work.",
+        "start.slug": "The first part of the web address of the agency's app, like nordlys.teamhq.cloud.",
         "start.terms": "Checkbox before paying. <terms> and <partner> are links to two legal documents; keep both tags.",
         "start.summary.line": "{price} is the price of one workspace per month, already formatted with its currency.",
         "start.summary.save": "Discount compared to the price of the smallest plan. {percent} is formatted, like 25%.",
@@ -64,9 +64,17 @@
         "access.features.computer.description": "Each AI coworker has its own computer, whose screen, files and terminal people can open.",
         "models.hint": "Subtitle of the page where an agency (a white-label partner) chooses who pays for the AI models of its clients' workspaces: Rerun credit or its own OpenRouter API key.",
         "models.tiers.fast": "Name of a speed/quality level of AI model the clients pick from (Fast, Balanced, Smart). Keep it short.",
-        "proApps.title": "WhatsApp Pro and LinkedIn Pro: paid apps the agency offers to its client workspaces.",
-        "billing.perWorkspaceAndApps": "Detail under the monthly total of an agency: {workspace} is the price of one client workspace, {apps} what the WhatsApp/LinkedIn accounts it gives its clients cost a month. Both already formatted (\"$15\").",
-        "proApps.workspace.connected": "Accounts of the app (WhatsApp, LinkedIn) a client workspace connected, out of the slots the agency gave it."
+        "proApps.title": "WhatsApp Pro, LinkedIn Pro and Slack Pro: paid apps the agency offers to its client workspaces.",
+        "billing.perWorkspaceAndApps": "Detail under the monthly total of an agency: {workspace} is the price of one client workspace, {apps} what the WhatsApp/LinkedIn/Slack slots it gives its clients cost a month. Both already formatted (\"$15\").",
+        "proApps.workspace.connected": "Accounts of the app (WhatsApp, LinkedIn) a client workspace connected, out of the slots the agency gave it.",
+        "proApps.workspace.coworkers": "Coworkers a client workspace added to its Slack, out of the Slack Pro slots the agency gave it.",
+        "proApps.workspace.price": "Price of one slot of the app, per month. {price} is already formatted (\"$9\").",
+        "proApps.workspace.pricePerCoworker": "Price of one Slack Pro slot (one coworker in the client's Slack), per month. {price} is already formatted (\"$3\").",
+        "billing.perWorkspaceAndMachines": "Detail under the monthly total of an agency: {workspace} is the price of one client workspace, {machines} what the Medium and Large machines (servers) of its clients cost a month. Both already formatted (\"$15\").",
+        "machine.size.description": "Subtitle of the dialog where an agency changes the size of the server a client workspace runs on. {name} is the workspace's name.",
+        "machine.size.cost.less": "What the agency will pay less each month after moving a client to a smaller server. No refund: the lower price starts with its next invoice.",
+        "machine.perf.overloaded": "{duration} is already formatted (\"7h 26m\"): how long the server was at its limit. The tasks are runs of AI coworkers that failed meanwhile.",
+        "machine.perf.ago": "Label at the left end of a 24-hour bar chart: the oldest hour."
     },
     "nav": {
         "label": "Organization",
@@ -237,7 +245,36 @@
             "confirm": "Restart"
         },
         "restarting": "The machine is restarting",
-        "summary": "{state}, disk {percent}%"
+        "summary": "{state}, disk {percent}%",
+        "size": {
+            "title": "Machine size",
+            "description": "What {name} runs on: memory, processors and disk.",
+            "rows": {
+                "organization": "Your organization pays",
+                "machine": "The machine"
+            },
+            "cost": {
+                "more": "{amount} more a month, from today",
+                "less": "{amount} less a month, from the next bill"
+            },
+            "grows": "Restarts once, in under a minute",
+            "shrinks": "Moves to a fresh machine, a few minutes offline",
+            "keeps": "Files, coworkers and chats stay.",
+            "move": "Move to {size}",
+            "tooFull": "It holds {used} GB, too much for {disk} GB.",
+            "resizing": "Being resized, ready in a few minutes",
+            "changeSize": "Change size"
+        },
+        "perf": {
+            "title": "Machine",
+            "now": "Right now",
+            "day": "Last 24 hours",
+            "overloaded": "Overloaded {duration} in the last 24 hours{count, plural, =0 {} one { · # task failed} other { · # tasks failed}}",
+            "calm": "No overload in the last 24 hours",
+            "notRunning": "Figures show once the machine runs",
+            "ago": "24 h ago",
+            "nowTick": "Now"
+        }
     },
     "danger": {
         "archive": "Archive",
@@ -404,13 +441,6 @@
             "name": "Image name",
             "namePlaceholder": "Name",
             "remove": "Remove {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Shown in every workspace you run.",
-            "chiefOfStaffInitials": "Without an image, it shows its initials.",
-            "upload": "Upload",
-            "replace": "Replace",
-            "useInitials": "Use initials",
             "problems": {
                 "type": "{name} is not a PNG, JPEG or WebP image.",
                 "tooLarge": "{name} is over {max} MB."
@@ -470,6 +500,22 @@
             "records": "Add these records where you bought the domain",
             "seen": "We see it point here",
             "https": "It opens over HTTPS"
+        },
+        "pages": {
+            "title": "Published pages",
+            "add": "Use your domain",
+            "address": "your-page.{hostname}",
+            "shared": "Shared domain",
+            "own": "Your domain",
+            "removeDescription": "Pages go back to the shared domain. Their links under your domain stop working.",
+            "dialog": {
+                "title": "Publish pages under your domain",
+                "description": "Every page your clients publish gets its own address under it.",
+                "domain": "Domain",
+                "invalid": "Enter a domain that starts with pages., like pages.acme.com",
+                "apex": "Use a subdomain, like pages.{hostname}",
+                "submit": "Add domain"
+            }
         },
         "email": {
             "title": "Emails",
@@ -636,7 +682,6 @@
         "admin": "Admin",
         "search": "Search",
         "inbox": "Inbox",
-        "chief": "Chief of Staff",
         "credits": "Credits",
         "creditsLeft": "{amount} left",
         "tier": "Balanced",
@@ -650,7 +695,6 @@
         "optionSmall": "The 38 small teams",
         "optionHiring": "The 7 that are hiring",
         "lines": {
-            "chief": "Morning check-in done.",
             "nova": "The draft is ready: 900 words, three sections.",
             "ledger": "October invoices",
             "pulse": "Approve the Lyon prospects",
@@ -800,6 +844,8 @@
         "monthly": "{amount} per month",
         "perWorkspace": "{amount} per workspace, taxes excluded",
         "perWorkspaceAndApps": "{workspace} per workspace and {apps} for Pro apps, taxes excluded",
+        "perWorkspaceAndMachines": "{workspace} per workspace and {machines} for larger machines, taxes excluded",
+        "perWorkspaceAppsAndMachines": "{workspace} per workspace, {apps} for Pro apps and {machines} for larger machines, taxes excluded",
         "renews": "Renews on {date}",
         "pastDue": "Your last payment failed",
         "endsOn": "Ends on {date}",
@@ -1265,11 +1311,17 @@
         "discard": "Discard",
         "fewer": "One account fewer for {app}",
         "more": "One more account for {app}",
+        "fewerCoworker": "One coworker fewer for {app}",
+        "moreCoworker": "One more coworker for {app}",
         "workspace": {
             "connected": "{accounts} of {slots, plural, one {# account} other {# accounts}} connected",
             "none": "No account connected yet",
-            "hint": "{price} per account per month, added to your white label bill. Your client connects up to this many accounts, under your brand.",
-            "hintManual": "{price} per account per month, added to the invoice of your contract. Your client connects up to this many accounts, under your brand."
+            "coworkers": "{coworkers} of {slots, plural, one {# coworker} other {# coworkers}} in Slack",
+            "noCoworker": "No coworker in Slack yet",
+            "price": "{price} per account per month",
+            "pricePerCoworker": "{price} per coworker per month",
+            "hint": "Added to your white label bill every month. Your client uses up to what you give, under your brand.",
+            "hintManual": "Added to the invoice of your contract every month. Your client uses up to what you give, under your brand."
         }
     }
 }
