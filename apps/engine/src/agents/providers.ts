@@ -8,7 +8,7 @@ import type { ContextOccupancy, McpServer, Provider, ReasoningEffort } from '@re
 import { env } from '../config/env.js'
 import { codexHasAgentsSwitch, codexPath } from '../runtime/codex-cli.js'
 import { codexHomeDir } from '../config/paths.js'
-import { CONNECTION_TOKEN_KEY, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf, trimBaseUrl } from '@rerun/contracts'
 import { childProcessEnv, envOverlay } from '../lib/child-env.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { claudeMcpConfig, codexMcpConfig, codexRelayOverrides, type CodexConfigOverrides, type ScreenshotLookup } from './cli-mcp-config.js'
@@ -318,7 +318,7 @@ function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers:
 // OpenAI's own API at the host the connection names, such as the European one a data-residency
 // project is served from. Empty leaves the SDK on its default, api.openai.com.
 function openaiOptions(agent: LoadedAgent, apiKey: string | undefined): Parameters<typeof createOpenAI>[0] {
-    const baseURL = (agent.resolved.connection?.config.baseUrl ?? '').trim().replace(/\/+$/, '')
+    const baseURL = trimBaseUrl(agent.resolved.connection?.config.baseUrl ?? '')
     return { apiKey, ...(baseURL ? { baseURL } : {}) }
 }
 

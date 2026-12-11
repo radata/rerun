@@ -130,6 +130,11 @@ export const ENGINE_CAPABILITY_CUSTOM = 'connections.custom'
 // the probe takes `headers`: an older engine would keep them without ever sending them.
 export const ENGINE_CAPABILITY_CUSTOM_HEADERS = 'connections.custom.headers'
 
+// An OpenAI connection sends its requests to the host its `baseUrl` names (a regional endpoint such as
+// eu.api.openai.com) and checks the stored key there when it changes: an older engine would keep the
+// address and still send everything to api.openai.com, outside the project's data residency.
+export const ENGINE_CAPABILITY_OPENAI_BASE_URL = 'connections.openai.baseUrl'
+
 // The box keeps the workspace's Vault and answers `/vault`: an account is signed in once and
 // attached to the coworkers that use it. A box without it keeps every connector per coworker.
 export const ENGINE_CAPABILITY_VAULT = 'vault'

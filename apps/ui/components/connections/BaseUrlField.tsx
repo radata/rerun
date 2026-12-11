@@ -19,7 +19,8 @@ const SETUP = {
 export type BaseUrlProvider = keyof typeof SETUP
 
 // An empty value is the way back to the provider's own host, so it is a legitimate value rather than a clear.
-export function BaseUrlField({ baseUrl, onCommit, provider = 'openrouter' }: { baseUrl: string; onCommit: (value: string) => void; provider?: BaseUrlProvider }) {
+// `onCommit` resolving to false means the address was refused: the field goes back to the saved one.
+export function BaseUrlField({ baseUrl, onCommit, provider = 'openrouter' }: { baseUrl: string; onCommit: (value: string) => void | Promise<boolean>; provider?: BaseUrlProvider }) {
     const setup = SETUP[provider]
     const t = useTranslations(setup.namespace)
     const id = `${provider}-custom-base-url`
@@ -28,12 +29,19 @@ export function BaseUrlField({ baseUrl, onCommit, provider = 'openrouter' }: { b
     const [custom, setCustom] = useState(Boolean(baseUrl))
     const [value, setValue] = useState(baseUrl)
 
+    // A refused suggestion stays in the open field: a project of another region replaces its host there.
+    const send = async (next: string, { revert = true } = {}) => {
+        if ((await onCommit(next)) !== false || !revert) return
+        setCustom(Boolean(baseUrl))
+        setValue(baseUrl)
+    }
+
     // A half-typed URL is not an error to report, it is an edit in progress: nothing is sent until
     // the value could be valid.
     const commit = () => {
         const trimmed = value.trim()
         if (trimmed && !/^https?:\/\//i.test(trimmed)) return
-        if (trimmed !== baseUrl) onCommit(trimmed)
+        if (trimmed !== baseUrl) void send(trimmed)
     }
 
     return (
@@ -46,10 +54,10 @@ export function BaseUrlField({ baseUrl, onCommit, provider = 'openrouter' }: { b
                         setCustom(checked)
                         if (!checked) {
                             setValue('')
-                            if (baseUrl) onCommit('')
+                            if (baseUrl) void send('')
                         } else if (setup.suggested && !value) {
                             setValue(setup.suggested)
-                            onCommit(setup.suggested)
+                            void send(setup.suggested, { revert: false })
                         }
                     }}
                     className="shrink-0"

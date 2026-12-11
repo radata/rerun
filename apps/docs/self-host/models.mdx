@@ -30,7 +30,7 @@ Open the workspace menu, the pill in the top left corner, click **AI providers**
 | Provider | Gives you |
 | --- | --- |
 | **Anthropic** | Claude models |
-| **OpenAI** | GPT models. For a project with data residency, switch on **Regional endpoint** to send its requests to that region's host, such as `https://eu.api.openai.com/v1`; the key is checked against it |
+| **OpenAI** | GPT models. For a project with data residency, switch on **Regional endpoint** to send its requests to that region's host, such as `https://eu.api.openai.com/v1`. The key is checked against that host, again whenever the endpoint changes on an existing connection |
 | **Google** | Gemini models |
 | **OpenRouter** | Every model OpenRouter carries. Also accepts a custom base URL and custom model ids, to point coworkers at your own router |
 | **Custom endpoint** | Any server that speaks the OpenAI chat format or the Responses API: your own model, or a provider not listed here. See below |
@@ -74,6 +74,8 @@ In the connection, under **Endpoint**:
 - **Use the Responses API** stays off by default, and Rerun speaks the OpenAI chat format. When the server refuses a model over chat and points at `/responses` (on Azure AI Foundry, the GPT reasoning models answer `Function tools with reasoning_effort are not supported … use /v1/responses`), Rerun sends the call again over the Responses API and keeps that model on it once it has answered there, while the other models of the connection stay on chat. A server that does not serve `/responses` leaves you the refusal of chat, and the model stays on chat. Turn the switch on to send every model of the connection over the Responses API.
 - Add a model the server serves but does not list by its id.
 
+When the server reports what it read from or wrote into its prompt cache (`prompt_tokens_details` over chat, `input_tokens_details` over the Responses API, as Azure OpenAI and OpenAI do on their own for a long prompt), the coworker's **Logs** show the input of each run and each step with the part read from the cache (`111.6K in (16.8K cached) · 3.2K out`), plus what a run wrote into the cache, and [Usage](/usage) in its **Cached** column and its CSV. Rerun does not price a custom endpoint: these numbers let you work the cost out at your provider's rates.
+
 Small models are uneven at calling tools, which every coworker does all the time. A model of 30B parameters or more, or a hosted one, gives far better results than a 4B one.
 
 On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach your computer. Expose a local server through a tunnel to use it there, as in [Your own Ollama](/agents/configure#your-own-ollama).
@@ -93,6 +95,8 @@ A coworker on a ChatGPT plan also generates and edits images, with the image too
 ### Claude
 
 Click **Open Claude**, approve the sign-in with your Claude account, then paste the code Claude shows. A code works once, and only for the last **Open Claude** you clicked: if Claude refuses it, Rerun says so and does not send it again. Click **Open Claude again** and paste the new code.
+
+A new Claude connection runs Sonnet 5.5 until you pick another model. Opus 5.5 is one pick away, but it spends the 5-hour limit of a Pro plan much faster, all the more when several coworkers work at once.
 
 ### Grok
 

@@ -70,6 +70,15 @@ export function planRings<W extends MeteredWindow>(windows: W[]): PlanRings<W> |
     return { inner: inner.usedPercent, outer: outer?.usedPercent ?? null, windows: outer ? [inner, outer] : [inner] }
 }
 
+// The colour of a usage gauge, on the web and in the app: the brand, a warning from 75 %, an alarm from 90 %.
+export type PlanLimitTone = 'brand' | 'warning' | 'destructive'
+
+export function planLimitTone(usedPercent: number): PlanLimitTone {
+    if (usedPercent >= 90) return 'destructive'
+    if (usedPercent >= 75) return 'warning'
+    return 'brand'
+}
+
 // Where a subscription stands against its plan, as last reported by its own CLI. Named "limits"
 // because "usage" on a connection already means what points at it.
 export const planLimitsSchema = z.object({
@@ -293,8 +302,10 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
     ],
     // Claude Code's own picker, id for id. `[1m]` is how the CLI names the 1M-context variant of a
     // model whose default window is smaller; Fable, Opus 5/5.5, Sonnet 5.5 and Haiku 5.5 are 1M
-    // natively and take no suffix.
+    // natively and take no suffix. Sonnet 5.5 leads: on Opus, coworkers and their sub-coworkers spent
+    // a Pro plan's 5-hour limit in minutes (RER-988). Opus stays one pick away.
     claude: [
+        'claude-sonnet-5-5',
         'claude-opus-5-5',
         'claude-fable-5-2',
         'claude-fable-5-1',
@@ -303,7 +314,6 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
         'claude-opus-4-8[1m]',
         'claude-opus-4-7[1m]',
         'claude-opus-4-6[1m]',
-        'claude-sonnet-5-5',
         'claude-sonnet-5[1m]',
         'claude-sonnet-4-6[1m]',
         'claude-sonnet-4-6',

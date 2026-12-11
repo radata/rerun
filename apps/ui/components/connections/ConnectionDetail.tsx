@@ -70,6 +70,15 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
 
     const patch = useCallback(async (next: UpdateBoxConnectionInput) => setError(await saveProblem(next)), [saveProblem])
 
+    const saveBaseUrl = useCallback(
+        async (baseUrl: string) => {
+            const problem = await saveProblem({ baseUrl })
+            setError(problem)
+            return !problem
+        },
+        [saveProblem]
+    )
+
     const saveHeaders = useCallback(
         async (change: { set?: Record<string, string>; remove?: string[] }) => {
             const result = await onUpdateKeys(connection.id, change)
@@ -120,7 +129,7 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 ) : (
                     <ModelBuckets connection={connection} defaultModel={defaultModel} readOnly={!!readOnlyReason} onModelsChange={models => patch({ models })} />
                 )}
-                {(isOpenRouter || connection.provider === 'openai') && <BaseUrlField provider={isOpenRouter ? 'openrouter' : 'openai'} baseUrl={connection.baseUrl ?? ''} onCommit={value => void patch({ baseUrl: value })} />}
+                {(isOpenRouter || connection.provider === 'openai') && <BaseUrlField provider={isOpenRouter ? 'openrouter' : 'openai'} baseUrl={connection.baseUrl ?? ''} onCommit={saveBaseUrl} />}
                 {isOpenRouter && connection.connected && <CustomModelList models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={catalog.models.map(m => m.id)} />}
                 {isCustom && <CustomModelList hint={t.rich('customModels.serverHint', { mono: chunks => <span className="font-mono">{chunks}</span> })} placeholder={t('customModels.idPlaceholder')} models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={[...connection.models, ...(connection.discoveredModels ?? []).map(m => m.id)]} />}
                 {isCustom && <CustomEndpointSettings key={connection.id} connection={connection} onPatch={next => void patch(next)} onBaseUrl={baseUrl => saveProblem({ baseUrl })} onKeys={saveHeaders} />}

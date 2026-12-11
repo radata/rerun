@@ -1,9 +1,19 @@
 import 'server-only'
 
-import { CONNECTION_TOKEN_KEY, OPENAI_DEFAULT_BASE_URL, OPENCODE_USAGE_URL, type Provider } from '@rerun/contracts'
+import { RERUN_CLOUD } from '@rerun/cloud/edition'
+import { CONNECTION_TOKEN_KEY, OPENAI_DEFAULT_BASE_URL, OPENCODE_USAGE_URL, openaiRegionProblem, trimBaseUrl, type Provider } from '@rerun/contracts'
 import type { ErrorCode, ErrorParams } from '@/lib/i18n/action-error'
+import { fetchPublic } from '@/lib/net/public-fetch'
 
 const VERIFY_TIMEOUT_MS = 5000
+
+// A host the user typed is called from Rerun Cloud's own network: every hop of it has to resolve to a
+// public address, or the check would turn the hub into a probe of that network. A self-hosted install
+// runs on its owner's network, like `assertPublicBaseUrl`.
+function keyFetch(baseUrl: string | undefined): typeof fetch {
+    if (!baseUrl || !RERUN_CLOUD) return fetch
+    return (url, init) => fetchPublic(String(url), init, { timeoutMs: VERIFY_TIMEOUT_MS })
+}
 
 export type KeyProblem = { code: ErrorCode; params?: ErrorParams }
 
@@ -33,7 +43,7 @@ const KEY_CHECKS: Partial<Record<Provider, KeyCheck>> = {
         name: 'OpenAI',
         // Asked at the connection's own host: a key of a project with European data residency is
         // meant for eu.api.openai.com.
-        request: (key, baseUrl) => [`${(baseUrl?.trim() || OPENAI_DEFAULT_BASE_URL).replace(/\/+$/, '')}/models`, { headers: { Authorization: `Bearer ${key}` } }],
+        request: (key, baseUrl) => [`${trimBaseUrl(baseUrl ?? '') || OPENAI_DEFAULT_BASE_URL}/models`, { headers: { Authorization: `Bearer ${key}` } }],
         // A restricted key without "Models: Read" gets a 401 here and still runs every completion.
         rejects: async res => (await deniedAuth(res)) && (await errorCode(res)) !== 'missing_scope',
     },
@@ -67,31 +77,15 @@ export async function providerKeyProblem(provider: Provider, keys: Record<string
     // A router of the user's own answers for its own keys, not openrouter.ai.
     if (provider === 'openrouter' && baseUrl) return null
 
+    const send = keyFetch(baseUrl)
     try {
         const [url, init] = check.request(key, baseUrl)
-        const res = await fetch(url, { ...init, signal: AbortSignal.timeout(VERIFY_TIMEOUT_MS) })
+        const res = await send(url, { ...init, signal: AbortSignal.timeout(VERIFY_TIMEOUT_MS) })
         if (await check.rejects(res)) return { code: 'providerKeyRejected', params: { provider: check.name } }
     } catch {
         return null
     }
-    if (provider === 'openai' && baseUrl?.trim()) return openaiRegionProblem(key, baseUrl)
-    return null
-}
-
-// A regional OpenAI host (eu.api.openai.com…) lists models to any valid key, and refuses only the
-// model calls of a project without that region's data residency, so the key would be saved and fail
-// every run. The file listing is the free read that host does refuse up front, with this sentence.
-// Matched on the sentence, not the status: a restricted key without Files: Read gets a 401 too.
-const OPENAI_NOT_REGIONAL = 'only accessible by projects with geography restrictions'
-
-async function openaiRegionProblem(key: string, baseUrl: string): Promise<KeyProblem | null> {
-    const base = baseUrl.trim().replace(/\/+$/, '')
-    if (base === OPENAI_DEFAULT_BASE_URL) return null
-    try {
-        const res = await fetch(`${base}/files?limit=1`, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(VERIFY_TIMEOUT_MS) })
-        if (res.status === 401 && (await res.text()).includes(OPENAI_NOT_REGIONAL)) return { code: 'openaiKeyNotRegional', params: { host: new URL(base).host } }
-    } catch {
-        return null
-    }
-    return null
+    if (provider !== 'openai' || !baseUrl) return null
+    const region = await openaiRegionProblem(baseUrl, key, send)
+    return region ? { code: 'openaiKeyNotRegional', params: region } : null
 }

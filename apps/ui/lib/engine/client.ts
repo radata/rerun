@@ -32,6 +32,7 @@ export {
     supportsMessageEdit,
     supportsMessagePaging,
     supportsOpencode,
+    supportsOpenaiBaseUrl,
     supportsRemoteComputers,
     supportsScheduleRename,
     supportsScheduleWeeks,
@@ -117,7 +118,7 @@ export type { ScheduleCreateParams, ScheduleUpdateParams } from './client/schedu
 export { createTrigger, deleteTrigger, fireTrigger, getTrigger, listTriggers, rotateTriggerToken, runHeldMessage, updateTrigger } from './client/triggers'
 export type { TriggerCreateParams, TriggerFireOutcome, TriggerFirePayload, TriggerUpdateParams } from './client/triggers'
 
-export { cancelRun, cancelSubRun, getAgentStats, getAgentUsage, getRun, getRunSteps, getRunTools, listAuditEvents, listRuns, listUsageRuns, recordAuditEvent } from './client/runs'
+export { cancelRun, cancelSubRun, getAgentStats, getAgentUsage, getRun, getRunSteps, getRunTools, listAuditEvents, listRuns, listUsageRuns, readEngineRewind, recordAuditEvent } from './client/runs'
 export type { RunFilter } from './client/runs'
 
 export {

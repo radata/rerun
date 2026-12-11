@@ -1,4 +1,4 @@
-import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_TOKEN_KEY, CUSTOM_DEFAULT_CONTEXT_WINDOW, customHeadersOf, errorMessage, type CustomProbeInput, type CustomProbeResult, type DiscoveredModel } from '@rerun/contracts'
+import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_TOKEN_KEY, CUSTOM_DEFAULT_CONTEXT_WINDOW, customHeadersOf, errorMessage, trimBaseUrl, type CustomProbeInput, type CustomProbeResult, type DiscoveredModel } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
 import type { LoadedConnection } from './types.js'
 
@@ -9,10 +9,6 @@ type Reading = { models: DiscoveredModel[]; at: number }
 const readings = new Map<string, Reading>()
 const attemptedAt = new Map<string, number>()
 const inFlight = new Map<string, Promise<void>>()
-
-export function trimBaseUrl(baseUrl: string): string {
-    return baseUrl.trim().replace(/\/+$/, '')
-}
 
 type Credentials = { apiKey?: string; headers?: Record<string, string> }
 

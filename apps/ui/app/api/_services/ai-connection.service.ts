@@ -44,6 +44,7 @@ import {
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsGrok,
+    supportsOpenaiBaseUrl,
     supportsOpencode,
     listConnections as engineListConnections,
     patchConnection as enginePatchConnection,
@@ -211,6 +212,13 @@ function assertNotPastedGrok(provider: CreateBoxConnectionInput['provider'], { s
 
 type SignInOrigin = { signedIn?: boolean }
 
+// An engine that predates regional OpenAI endpoints would keep the address and still send every
+// request to api.openai.com, outside the data residency the person switched it on for.
+async function assertOpenaiBaseUrlSupported(conn: EngineConnection, provider: string, baseUrl: string | undefined): Promise<void> {
+    if (provider !== 'openai' || !baseUrl) return
+    if (!(await supportsOpenaiBaseUrl(conn))) throw new ConnectionInputError('openaiRegionNeedsUpdate')
+}
+
 // Headers of a custom endpoint are keys of the connection (`CUSTOM_HEADER_<name>`). An engine that
 // does not send them would keep them without a word, so it is asked first.
 async function assertCustomHeaders(conn: EngineConnection, headers: Record<string, string>): Promise<void> {
@@ -229,6 +237,7 @@ export async function createAiConnection(workspaceId: number, params: CreateBoxC
     await assertClaudePlanOffered(workspaceId, params.provider)
     const conn = await connectionForCreate(workspaceId)
     await assertProviderOffered(params.provider, conn)
+    await assertOpenaiBaseUrlSupported(conn, params.provider, params.baseUrl)
     await assertCustomHeaders(conn, customHeadersOf(params.keys ?? {}))
     const keyProblem = await providerKeyProblem(params.provider, params.keys, params.baseUrl)
     if (keyProblem) throw new ConnectionInputError(keyProblem.code, keyProblem.params)
@@ -247,19 +256,27 @@ export async function probeCustomEndpoint(workspaceId: number, input: CustomProb
 
 export async function updateAiConnection(workspaceId: number, id: string, patch: UpdateBoxConnectionInput): Promise<BoxConnection> {
     await assertPublicBaseUrl(patch.baseUrl)
+    const conn = await getWorkspaceConnection(workspaceId)
+    if (patch.baseUrl) {
+        const target = (await engineListConnections(conn)).connections.find(c => c.id === id)
+        if (target) await assertOpenaiBaseUrlSupported(conn, target.provider, patch.baseUrl)
+    }
     try {
-        return brandConnection(await enginePatchConnection(await getWorkspaceConnection(workspaceId), id, patch), await getBrand())
+        return brandConnection(await enginePatchConnection(conn, id, patch), await getBrand())
     } catch (err) {
         throw editedAddressRefusal(err) ?? err
     }
 }
 
+const notRegionalRefusalSchema = z.object({ notRegional: z.object({ host: z.string() }) })
 const editedAddressRefusalSchema = z.object({ probe: customProbeResultSchema, model: z.string().optional(), keyGiven: z.boolean().default(true), headersGiven: z.boolean().default(false) })
 
-// The engine refuses an edited custom endpoint address with what its probe found there, said here
-// the way the form says it at creation.
+// The engine refuses an edited custom endpoint address with what its probe found there, and a regional
+// OpenAI host the stored key has no data residency for, said here the way the form says it at creation.
 function editedAddressRefusal(err: unknown): ConnectionInputError | null {
     if (!(err instanceof EngineRequestError) || err.status !== 422) return null
+    const notRegional = notRegionalRefusalSchema.safeParse(engineErrorBody(err))
+    if (notRegional.success) return new ConnectionInputError('openaiKeyNotRegional', notRegional.data.notRegional)
     const parsed = editedAddressRefusalSchema.safeParse(engineErrorBody(err))
     return parsed.success ? probeRefusal(parsed.data.probe, parsed.data.model, { keyGiven: parsed.data.keyGiven, headersGiven: parsed.data.headersGiven }) : null
 }
