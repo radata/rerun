@@ -126,6 +126,11 @@
         "helper": "أرسل الطلبات إلى موجّه خاص بك متوافق مع OpenRouter",
         "inputLabel": "عنوان URL الأساسي لـ OpenRouter"
     },
+    "openaiBaseUrl": {
+        "label": "نقطة نهاية إقليمية",
+        "helper": "لمشروع يفرض موقع تخزين البيانات، مثل eu.api.openai.com لأوروبا",
+        "inputLabel": "عنوان URL الأساسي لـ OpenAI"
+    },
     "planLimits": {
         "title": "استخدام الاشتراك",
         "empty": "يظهر الاستخدام هنا بعد التشغيل التالي على هذا الاشتراك.",

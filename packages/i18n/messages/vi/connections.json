@@ -126,6 +126,11 @@
         "helper": "Gửi yêu cầu đến bộ định tuyến tương thích OpenRouter của riêng bạn",
         "inputLabel": "Base URL của OpenRouter"
     },
+    "openaiBaseUrl": {
+        "label": "Endpoint theo khu vực",
+        "helper": "Dành cho dự án có lưu trú dữ liệu, chẳng hạn eu.api.openai.com cho châu Âu",
+        "inputLabel": "Base URL của OpenAI"
+    },
     "planLimits": {
         "title": "Mức sử dụng gói",
         "empty": "Mức sử dụng sẽ hiển thị ở đây sau lượt chạy tiếp theo trên gói này.",

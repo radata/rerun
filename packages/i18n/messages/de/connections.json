@@ -126,6 +126,11 @@
         "helper": "Anfragen an deinen eigenen OpenRouter-kompatiblen Router senden",
         "inputLabel": "OpenRouter-Basis-URL"
     },
+    "openaiBaseUrl": {
+        "label": "Regionaler Endpunkt",
+        "helper": "Für ein Projekt mit Datenresidenz, etwa eu.api.openai.com für Europa",
+        "inputLabel": "OpenAI-Basis-URL"
+    },
     "planLimits": {
         "title": "Tarifnutzung",
         "empty": "Die Nutzung erscheint hier nach der nächsten Ausführung mit diesem Tarif.",

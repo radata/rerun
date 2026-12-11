@@ -126,6 +126,11 @@
         "helper": "将请求发送到您自己的兼容 OpenRouter 的路由器",
         "inputLabel": "OpenRouter 基础 URL"
     },
+    "openaiBaseUrl": {
+        "label": "区域端点",
+        "helper": "用于启用数据驻留的项目，例如欧洲的 eu.api.openai.com",
+        "inputLabel": "OpenAI 基础 URL"
+    },
     "planLimits": {
         "title": "方案用量",
         "empty": "此方案下次运行后，用量会显示在这里。",

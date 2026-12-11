@@ -126,6 +126,11 @@
         "helper": "將請求傳送到您自己的相容 OpenRouter 路由器",
         "inputLabel": "OpenRouter 基礎網址"
     },
+    "openaiBaseUrl": {
+        "label": "區域端點",
+        "helper": "適用於啟用資料落地的專案，例如歐洲的 eu.api.openai.com",
+        "inputLabel": "OpenAI 基礎網址"
+    },
     "planLimits": {
         "title": "方案用量",
         "empty": "此方案下次執行後，用量就會顯示在這裡。",

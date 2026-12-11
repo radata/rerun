@@ -126,6 +126,11 @@
         "helper": "ご自身のOpenRouter互換ルーターにリクエストを送信します",
         "inputLabel": "OpenRouterのベースURL"
     },
+    "openaiBaseUrl": {
+        "label": "リージョンエンドポイント",
+        "helper": "データレジデンシーが有効なプロジェクト向け（例：ヨーロッパは eu.api.openai.com）",
+        "inputLabel": "OpenAIのベースURL"
+    },
     "planLimits": {
         "title": "プランの使用量",
         "empty": "このプランで次に実行すると、ここに使用量が表示されます。",

@@ -126,6 +126,11 @@
         "helper": "İstekleri kendi OpenRouter uyumlu yönlendiricinize gönderin",
         "inputLabel": "OpenRouter temel URL'si"
     },
+    "openaiBaseUrl": {
+        "label": "Bölgesel uç nokta",
+        "helper": "Veri yerleşimi olan bir proje için, örneğin Avrupa'da eu.api.openai.com",
+        "inputLabel": "OpenAI temel URL'si"
+    },
     "planLimits": {
         "title": "Plan kullanımı",
         "empty": "Kullanım, bu plandaki bir sonraki çalıştırmadan sonra burada görünür.",

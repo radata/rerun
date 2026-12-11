@@ -126,6 +126,11 @@
         "helper": "לשלוח בקשות לנתב משלך שתואם OpenRouter",
         "inputLabel": "כתובת בסיס של OpenRouter"
     },
+    "openaiBaseUrl": {
+        "label": "נקודת קצה אזורית",
+        "helper": "לפרויקט עם אחסון נתונים באזור מוגדר, כמו eu.api.openai.com לאירופה",
+        "inputLabel": "כתובת בסיס של OpenAI"
+    },
     "planLimits": {
         "title": "שימוש במנוי",
         "empty": "השימוש יופיע כאן אחרי ההרצה הבאה על המנוי הזה.",
