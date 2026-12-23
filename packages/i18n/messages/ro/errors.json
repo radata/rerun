@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Lipiți endpoint-ul resursei Azure AI Foundry, de exemplu https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure nu a acceptat această cheie. Copiați o cheie a aceleiași resurse.",
     "azureDeploymentMissing": "Această resursă nu are o implementare numită {deployment}.",
+    "azureDeploymentsUnlisted": "Azure nu a listat implementările acestei resurse. Scrieți numele lor la Implementări.",
     "azureResourceTaken": "Această resursă este deja conectată ca {name}.",
     "azureProbeFailed": "Azure nu a răspuns pentru această implementare: {reason}",
     "azureNotConfigured": "Conectarea cu Microsoft nu este configurată pe acest server. Folosiți un endpoint și o cheie.",

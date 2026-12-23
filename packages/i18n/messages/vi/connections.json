@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Endpoint",
         "deployments": "Bản triển khai",
+        "deploymentsHint": "Để trống để kết nối mọi mô hình trò chuyện mà tài nguyên đã triển khai.",
         "connect": "Kết nối",
         "endpointInvalid": "Dán endpoint của tài nguyên Azure AI Foundry của bạn.",
         "limits": "Giới hạn",

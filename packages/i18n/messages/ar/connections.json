@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "نقطة النهاية",
         "deployments": "عمليات النشر",
+        "deploymentsHint": "اتركه فارغًا لربط كل نماذج الدردشة التي نشرها المورد.",
         "connect": "اتصال",
         "endpointInvalid": "الصق نقطة نهاية مورد Azure AI Foundry لديك.",
         "limits": "الحدود",

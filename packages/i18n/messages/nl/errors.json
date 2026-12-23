@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Plak het endpoint van je Azure AI Foundry-resource, zoals https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure heeft deze sleutel niet geaccepteerd. Kopieer een sleutel van dezelfde resource.",
     "azureDeploymentMissing": "Deze resource heeft geen deployment met de naam {deployment}.",
+    "azureDeploymentsUnlisted": "Azure gaf de deployments van deze resource niet. Typ hun namen bij Deployments.",
     "azureResourceTaken": "Deze resource is al verbonden als {name}.",
     "azureProbeFailed": "Azure reageerde niet voor deze deployment: {reason}",
     "azureNotConfigured": "Inloggen met Microsoft is niet ingesteld op deze server. Gebruik een endpoint en een sleutel.",

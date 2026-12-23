@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Pega el endpoint de tu recurso de Azure AI Foundry, como https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure no aceptó esta clave. Copia una clave del mismo recurso.",
     "azureDeploymentMissing": "Este recurso no tiene ninguna implementación llamada {deployment}.",
+    "azureDeploymentsUnlisted": "Azure no listó las implementaciones de este recurso. Escribe sus nombres en Implementaciones.",
     "azureResourceTaken": "Este recurso ya está conectado como {name}.",
     "azureProbeFailed": "Azure no respondió para esta implementación: {reason}",
     "azureNotConfigured": "El inicio de sesión con Microsoft no está configurado en este servidor. Usa un endpoint y una clave.",

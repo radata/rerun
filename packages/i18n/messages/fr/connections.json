@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Point de terminaison",
         "deployments": "Déploiements",
+        "deploymentsHint": "Laissez vide pour connecter tous les modèles de chat déployés dans la ressource.",
         "connect": "Connecter",
         "endpointInvalid": "Collez le point de terminaison de votre ressource Azure AI Foundry.",
         "limits": "Limites",

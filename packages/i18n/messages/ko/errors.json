@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Azure AI Foundry 리소스의 엔드포인트를 붙여넣으세요. 예: https://name.services.ai.azure.com",
     "azureKeyRefused": "Azure에서 이 키를 받아주지 않았어요. 같은 리소스의 키를 복사하세요.",
     "azureDeploymentMissing": "이 리소스에는 이름이 {deployment}인 배포가 없어요.",
+    "azureDeploymentsUnlisted": "Azure가 이 리소스의 배포 목록을 보여 주지 않았어요. 배포에 이름을 입력하세요.",
     "azureResourceTaken": "이 리소스는 이미 {name}(으)로 연결되어 있어요.",
     "azureProbeFailed": "Azure가 이 배포에 응답하지 않았어요. 이유: {reason}",
     "azureNotConfigured": "이 서버에는 Microsoft 로그인이 설정되어 있지 않아요. 엔드포인트와 키를 사용하세요.",

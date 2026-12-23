@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Azure AI Foundry kaynağınızın uç noktasını yapıştırın, örneğin https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure bu anahtarı kabul etmedi. Aynı kaynaktan bir anahtar kopyalayın.",
     "azureDeploymentMissing": "Bu kaynakta {deployment} adlı bir dağıtım yok.",
+    "azureDeploymentsUnlisted": "Azure bu kaynağın dağıtımlarını listelemedi. Adlarını Dağıtımlar alanına yazın.",
     "azureResourceTaken": "Bu kaynak zaten {name} olarak bağlı.",
     "azureProbeFailed": "Azure bu dağıtım için yanıt vermedi: {reason}",
     "azureNotConfigured": "Microsoft ile oturum açma bu sunucuda kurulu değil. Bir uç nokta ve anahtar kullanın.",

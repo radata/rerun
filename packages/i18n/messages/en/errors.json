@@ -846,6 +846,7 @@
     "azureEndpointInvalid": "Paste the endpoint of your Azure AI Foundry resource, like https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure did not accept this key. Copy a key of the same resource.",
     "azureDeploymentMissing": "This resource has no deployment named {deployment}.",
+    "azureDeploymentsUnlisted": "Azure did not list this resource's deployments. Type their names under Deployments.",
     "azureResourceTaken": "This resource is already connected as {name}.",
     "azureProbeFailed": "Azure did not answer for this deployment: {reason}",
     "azureNotConfigured": "Signing in with Microsoft is not set up on this server. Use an endpoint and a key.",

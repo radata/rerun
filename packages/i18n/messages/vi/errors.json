@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Dán endpoint của tài nguyên Azure AI Foundry của bạn, ví dụ https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure không chấp nhận khóa này. Hãy sao chép khóa của cùng tài nguyên.",
     "azureDeploymentMissing": "Tài nguyên này không có bản triển khai nào tên {deployment}.",
+    "azureDeploymentsUnlisted": "Azure không liệt kê các bản triển khai của tài nguyên này. Nhập tên của chúng vào Bản triển khai.",
     "azureResourceTaken": "Tài nguyên này đã được kết nối với tên {name}.",
     "azureProbeFailed": "Azure không phản hồi cho bản triển khai này: {reason}",
     "azureNotConfigured": "Đăng nhập bằng Microsoft chưa được thiết lập trên máy chủ này. Hãy dùng endpoint và khóa.",

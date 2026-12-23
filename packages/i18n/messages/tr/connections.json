@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Uç nokta",
         "deployments": "Dağıtımlar",
+        "deploymentsHint": "Kaynakta dağıtılmış tüm sohbet modellerini bağlamak için boş bırakın.",
         "connect": "Bağlan",
         "endpointInvalid": "Azure AI Foundry kaynağınızın uç noktasını yapıştırın.",
         "limits": "Sınırlar",

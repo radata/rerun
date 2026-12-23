@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Cole o endpoint do seu recurso do Azure AI Foundry, como https://name.services.ai.azure.com.",
     "azureKeyRefused": "O Azure não aceitou esta chave. Copie uma chave do mesmo recurso.",
     "azureDeploymentMissing": "Este recurso não tem uma implantação chamada {deployment}.",
+    "azureDeploymentsUnlisted": "O Azure não listou as implantações deste recurso. Digite os nomes delas em Implantações.",
     "azureResourceTaken": "Este recurso já está conectado como {name}.",
     "azureProbeFailed": "O Azure não respondeu para esta implantação: {reason}",
     "azureNotConfigured": "O login com a Microsoft não está configurado neste servidor. Use um endpoint e uma chave.",

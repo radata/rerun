@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "الصق نقطة نهاية مورد Azure AI Foundry لديك، مثل https://name.services.ai.azure.com.",
     "azureKeyRefused": "لم يقبل Azure هذا المفتاح. انسخ مفتاحًا من المورد نفسه.",
     "azureDeploymentMissing": "لا يحتوي هذا المورد على عملية نشر باسم {deployment}.",
+    "azureDeploymentsUnlisted": "لم يعرض Azure عمليات النشر لهذا المورد. اكتب أسماءها في عمليات النشر.",
     "azureResourceTaken": "هذا المورد متصل بالفعل باسم {name}.",
     "azureProbeFailed": "لم يستجب Azure لعملية النشر هذه: {reason}",
     "azureNotConfigured": "تسجيل الدخول بحساب Microsoft غير مُعدّ على هذا الخادم. استخدم نقطة نهاية ومفتاحًا.",

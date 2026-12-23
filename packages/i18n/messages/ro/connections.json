@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Endpoint",
         "deployments": "Implementări",
+        "deploymentsHint": "Lăsați gol pentru a conecta toate modelele de chat implementate în resursă.",
         "connect": "Conectați",
         "endpointInvalid": "Lipiți endpoint-ul resursei Azure AI Foundry.",
         "limits": "Limite",

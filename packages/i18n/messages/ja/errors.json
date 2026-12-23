@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Azure AI Foundryリソースのエンドポイントを貼り付けてください（例：https://name.services.ai.azure.com）。",
     "azureKeyRefused": "Azureがこのキーを受け付けませんでした。同じリソースのキーをコピーしてください。",
     "azureDeploymentMissing": "このリソースには{deployment}という名前のデプロイがありません。",
+    "azureDeploymentsUnlisted": "Azureがこのリソースのデプロイを一覧表示しませんでした。「デプロイ」に名前を入力してください。",
     "azureResourceTaken": "このリソースはすでに{name}として接続されています。",
     "azureProbeFailed": "Azureがこのデプロイに応答しませんでした：{reason}",
     "azureNotConfigured": "このサーバーではMicrosoftでのサインインが設定されていません。エンドポイントとキーを使ってください。",

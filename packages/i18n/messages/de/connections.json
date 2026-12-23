@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Endpunkt",
         "deployments": "Bereitstellungen",
+        "deploymentsHint": "Leer lassen, um alle Chat-Modelle zu verbinden, die die Ressource bereitgestellt hat.",
         "connect": "Verbinden",
         "endpointInvalid": "Füge den Endpunkt deiner Azure-AI-Foundry-Ressource ein.",
         "limits": "Limits",

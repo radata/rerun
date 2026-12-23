@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "粘贴您的 Azure AI Foundry 资源的终结点，例如 https://name.services.ai.azure.com。",
     "azureKeyRefused": "Azure 未接受此密钥。请复制同一资源的密钥。",
     "azureDeploymentMissing": "此资源没有名为 {deployment} 的部署。",
+    "azureDeploymentsUnlisted": "Azure 未列出此资源的部署。请在“部署”中输入它们的名称。",
     "azureResourceTaken": "此资源已作为 {name} 连接。",
     "azureProbeFailed": "Azure 未响应此部署：{reason}",
     "azureNotConfigured": "此服务器未设置 Microsoft 登录。请使用终结点和密钥。",

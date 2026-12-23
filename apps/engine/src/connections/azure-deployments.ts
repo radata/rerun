@@ -1,5 +1,6 @@
 import {
     AZURE_DEPLOYMENT_MISSING,
+    AZURE_DEPLOYMENTS_UNLISTED,
     AZURE_KEY_REFUSED,
     AZURE_PROBE_REFUSED,
     AZURE_RESOURCE_TAKEN,
@@ -17,8 +18,7 @@ import { refusalMessageOf } from '../lib/refusal-body.js'
 import { listConnections } from './registry.js'
 import type { LoadedConnection } from './types.js'
 
-// A deployment typed by hand says nothing of the model behind it, and the key alone cannot list them:
-// the engine asks each one, once, with the smallest request each format takes. Measured on a Foundry
+// A deployment typed by hand says nothing of the model behind it: the engine asks each one, once, with the smallest request each format takes. Measured on a Foundry
 // resource (17/12/2026): Anthropic's route answers a Claude deployment, `400 unknown_model` for an OpenAI
 // one and `404 api_not_supported` for the others; chat completions answers every other deployment with
 // the model it runs (`gpt-5.4-mini-2026-03-17`, `grok-4.6`) and its limits in `x-ratelimit-limit-*`. A
@@ -130,14 +130,55 @@ async function assertAzureResourceFree(baseUrl: string): Promise<void> {
     if (taken) throw badRequest(`${AZURE_RESOURCE_TAKEN} (${taken.config.name})`)
 }
 
+// What a resource deploys besides chat models: embeddings, OCR, speech, images, video. Never a coworker's
+// model, so a listing leaves them out (a name typed by hand is still taken as it is).
+const NOT_A_CHAT_MODEL = /embedding|ocr|whisper|tts|transcribe|speech|audio|realtime|dall-e|image|sora/i
+
+type ListedDeployment = { id?: unknown; model?: unknown; status?: unknown }
+
+// The deployments of a resource, read with its key alone. Azure still answers the data-plane listing of
+// api-version 2022-12-01 (later versions dropped it), on the classic host and on the Foundry host alike
+// (measured 23/12/2026): `{ data: [{ id, model, status, ... }] }`, with `id` the deployment's name. Null
+// when Azure does not list them, so the names are typed instead; a key Azure turns away is said as such.
+export async function listAzureDeployments(baseUrl: string, apiKey: string, fetcher: typeof fetch = fetch): Promise<string[] | null> {
+    let answer: Answer
+    try {
+        const response = await fetcher(`${trimBaseUrl(baseUrl)}/openai/deployments?api-version=2022-12-01`, { headers: { 'api-key': apiKey }, signal: AbortSignal.timeout(PROBE_TIMEOUT_MS), redirect: 'error' })
+        answer = { status: response.status, text: await response.text(), headers: response.headers }
+    } catch {
+        return null
+    }
+    if (answer.status === 401 || answer.status === 403) throw badRequest(`${AZURE_KEY_REFUSED}: ${refusalMessageOf(answer.text)}`)
+    if (!answered(answer)) return null
+    let listed: unknown
+    try {
+        listed = (JSON.parse(answer.text) as { data?: unknown }).data
+    } catch {
+        return null
+    }
+    if (!Array.isArray(listed)) return null
+    return (listed as ListedDeployment[])
+        .filter(entry => typeof entry.id === 'string' && entry.id && (entry.status === undefined || entry.status === 'succeeded'))
+        .filter(entry => !NOT_A_CHAT_MODEL.test(typeof entry.model === 'string' ? entry.model : String(entry.id)))
+        .map(entry => entry.id as string)
+}
+
 // The deployments of a new Azure connection the hub did not describe (typed by hand) are each asked what
 // they are, in parallel, before the connection is written. One that is missing, or a key Azure turns
-// away, refuses the whole connection with Azure's reason.
+// away, refuses the whole connection with Azure's reason. None typed: the resource's own listing gives
+// them, its chat models only.
 export async function withProbedAzureDeployments(input: CreateConnectionInput, fetcher: typeof fetch = fetch): Promise<CreateConnectionInput> {
     if (input.provider !== 'azure') return input
     await assertAzureResourceFree(input.baseUrl ?? '')
-    const azure = await withProbed(input.azure, input.models, input.baseUrl ?? '', input.keys[CONNECTION_TOKEN_KEY.azure] ?? '', fetcher)
-    return azure === input.azure ? input : { ...input, azure }
+    const apiKey = input.keys[CONNECTION_TOKEN_KEY.azure] ?? ''
+    let models = input.models
+    if (!models.length && !input.azure?.deployments) {
+        const listed = await listAzureDeployments(input.baseUrl ?? '', apiKey, fetcher)
+        if (!listed?.length) throw badRequest(AZURE_DEPLOYMENTS_UNLISTED)
+        models = listed
+    }
+    const azure = await withProbed(input.azure, models, input.baseUrl ?? '', apiKey, fetcher)
+    return azure === input.azure && models === input.models ? input : { ...input, models, azure }
 }
 
 // A deployment added to a connection already there is asked the same way, with the key it holds.

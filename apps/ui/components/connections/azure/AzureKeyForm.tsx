@@ -19,9 +19,9 @@ type AzureKeyFormProps = {
     willBecomeBoxDefault: boolean
 }
 
-// An existing resource, by hand: its endpoint, its key and the names of its deployments, which the key
-// alone cannot list. The machine asks each deployment what it is before the connection exists, so a
-// wrong name or a refused key is said here rather than on the first run.
+// An existing resource, by hand: its endpoint, its key and, if wanted, the names of its deployments; left
+// empty, the machine lists the resource's chat models with the key. It asks each deployment what it is
+// before the connection exists, so a wrong name or a refused key is said here rather than on the first run.
 export function AzureKeyForm({ onCreate, onOpen, takenNames, willBecomeBoxDefault }: AzureKeyFormProps) {
     const t = useTranslations('connections')
     const tCommon = useTranslations('common')
@@ -36,7 +36,7 @@ export function AzureKeyForm({ onCreate, onOpen, takenNames, willBecomeBoxDefaul
     const [needsPlan, setNeedsPlan] = useState(false)
 
     const models = azureDeploymentNames(deployments)
-    const ready = !!name.trim() && !!apiKey.trim() && models.length > 0 && !!endpoint.trim()
+    const ready = !!name.trim() && !!apiKey.trim() && !!endpoint.trim()
 
     const connect = async () => {
         const baseUrl = azureEndpointOf(endpoint)
@@ -82,6 +82,7 @@ export function AzureKeyForm({ onCreate, onOpen, takenNames, willBecomeBoxDefaul
                 spellCheck={false}
                 className="h-8 font-mono text-xs"
             />
+            {models.length === 0 && <p className="-mt-2 text-[11px] text-muted-foreground">{t('azure.deploymentsHint')}</p>}
 
             {willBecomeBoxDefault && <p className="text-[11px] text-muted-foreground">{t('becomesDefault')}</p>}
             {needsPlan && <NoPlanNotice />}

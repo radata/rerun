@@ -701,6 +701,7 @@
     "azure": {
         "endpoint": "Endpoint",
         "deployments": "Deployments",
+        "deploymentsHint": "Leave empty to connect every chat model the resource has deployed.",
         "connect": "Connect",
         "endpointInvalid": "Paste the endpoint of your Azure AI Foundry resource.",
         "limits": "Limits",

@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Endpoint",
         "deployments": "Implementaciones",
+        "deploymentsHint": "Déjalo vacío para conectar todos los modelos de chat que el recurso tiene implementados.",
         "connect": "Conectar",
         "endpointInvalid": "Pega el endpoint de tu recurso de Azure AI Foundry.",
         "limits": "Límites",

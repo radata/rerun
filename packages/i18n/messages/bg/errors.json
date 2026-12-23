@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Постави крайната точка на ресурса си в Azure AI Foundry, напр. https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure не прие този ключ. Копирай ключ от същия ресурс.",
     "azureDeploymentMissing": "Този ресурс няма внедряване на име {deployment}.",
+    "azureDeploymentsUnlisted": "Azure не изброи внедряванията на този ресурс. Въведи имената им във „Внедрявания“.",
     "azureResourceTaken": "Този ресурс вече е свързан като {name}.",
     "azureProbeFailed": "Azure не отговори за това внедряване: {reason}",
     "azureNotConfigured": "Входът с Microsoft не е настроен на този сървър. Използвай крайна точка и ключ.",

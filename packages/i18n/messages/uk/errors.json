@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Вставте кінцеву точку вашого ресурсу Azure AI Foundry, наприклад https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure не прийняв цей ключ. Скопіюйте ключ того самого ресурсу.",
     "azureDeploymentMissing": "У цьому ресурсі немає розгортання з назвою {deployment}.",
+    "azureDeploymentsUnlisted": "Azure не показав розгортання цього ресурсу. Введіть їхні назви в полі «Розгортання».",
     "azureResourceTaken": "Цей ресурс уже підключено як {name}.",
     "azureProbeFailed": "Azure не відповів для цього розгортання: {reason}",
     "azureNotConfigured": "Вхід через Microsoft не налаштовано на цьому сервері. Використайте кінцеву точку та ключ.",

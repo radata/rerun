@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Füge den Endpunkt deiner Azure-AI-Foundry-Ressource ein, z. B. https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure lehnte den Schlüssel ab. Nimm einen derselben Ressource.",
     "azureDeploymentMissing": "Diese Ressource hat keine Bereitstellung namens {deployment}.",
+    "azureDeploymentsUnlisted": "Azure hat die Bereitstellungen dieser Ressource nicht aufgelistet. Gib ihre Namen unter Bereitstellungen ein.",
     "azureResourceTaken": "Diese Ressource ist bereits als {name} verbunden.",
     "azureProbeFailed": "Azure hat für diese Bereitstellung nicht geantwortet: {reason}",
     "azureNotConfigured": "Die Anmeldung mit Microsoft ist auf diesem Server nicht eingerichtet. Verwende einen Endpunkt und einen Schlüssel.",

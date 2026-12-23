@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "终结点",
         "deployments": "部署",
+        "deploymentsHint": "留空即可连接该资源已部署的所有聊天模型。",
         "connect": "连接",
         "endpointInvalid": "粘贴您的 Azure AI Foundry 资源的终结点。",
         "limits": "限制",

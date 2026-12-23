@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Endpoint",
         "deployments": "Deployments",
+        "deploymentsHint": "Laat leeg om elk chatmodel te koppelen dat de resource heeft gedeployed.",
         "connect": "Verbinden",
         "endpointInvalid": "Plak het endpoint van je Azure AI Foundry-resource.",
         "limits": "Limieten",

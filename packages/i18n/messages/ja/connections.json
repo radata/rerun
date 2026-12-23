@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "エンドポイント",
         "deployments": "デプロイ",
+        "deploymentsHint": "空欄のままにすると、リソースにデプロイされたすべてのチャットモデルを接続します。",
         "connect": "接続",
         "endpointInvalid": "Azure AI Foundryリソースのエンドポイントを貼り付けてください。",
         "limits": "上限",

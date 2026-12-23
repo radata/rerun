@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "Крайна точка",
         "deployments": "Внедрявания",
+        "deploymentsHint": "Остави празно, за да свържеш всички чат модели, внедрени в ресурса.",
         "connect": "Свързване",
         "endpointInvalid": "Постави крайната точка на ресурса си в Azure AI Foundry.",
         "limits": "Лимити",

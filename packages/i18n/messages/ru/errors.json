@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Вставьте эндпоинт вашего ресурса Azure AI Foundry, например https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure не принял этот ключ. Скопируйте ключ того же ресурса.",
     "azureDeploymentMissing": "В этом ресурсе нет развёртывания с названием {deployment}.",
+    "azureDeploymentsUnlisted": "Azure не показал развёртывания этого ресурса. Введите их названия в поле «Развёртывания».",
     "azureResourceTaken": "Этот ресурс уже подключён под названием {name}.",
     "azureProbeFailed": "Azure не ответил для этого развёртывания. Причина: {reason}",
     "azureNotConfigured": "Вход через Microsoft не настроен на этом сервере. Используйте эндпоинт и ключ.",

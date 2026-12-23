@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "Incolla l'endpoint della tua risorsa Azure AI Foundry, come https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure non ha accettato questa chiave. Copia una chiave della stessa risorsa.",
     "azureDeploymentMissing": "Questa risorsa non ha nessuna distribuzione chiamata {deployment}.",
+    "azureDeploymentsUnlisted": "Azure non ha elencato le distribuzioni di questa risorsa. Scrivi i loro nomi in Distribuzioni.",
     "azureResourceTaken": "Questa risorsa è già collegata come {name}.",
     "azureProbeFailed": "Azure non ha risposto per questa distribuzione: {reason}",
     "azureNotConfigured": "L'accesso con Microsoft non è configurato su questo server. Usa un endpoint e una chiave.",

@@ -740,6 +740,7 @@
     "azureEndpointInvalid": "הדבק את נקודת הקצה של משאב Azure AI Foundry שלך, כמו https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure לא קיבל את המפתח הזה. העתק מפתח מאותו משאב.",
     "azureDeploymentMissing": "במשאב הזה אין פריסה בשם {deployment}.",
+    "azureDeploymentsUnlisted": "Azure לא הציג את הפריסות של המשאב הזה. הקלד את שמותיהן בפריסות.",
     "azureResourceTaken": "המשאב הזה כבר מחובר בשם {name}.",
     "azureProbeFailed": "Azure לא ענה עבור הפריסה הזו: {reason}",
     "azureNotConfigured": "ההתחברות עם Microsoft לא מוגדרת בשרת הזה. השתמש בנקודת קצה ובמפתח.",

@@ -56,7 +56,7 @@ Under **API keys**, pick **Microsoft Azure** to run coworkers on an Azure AI Fou
 - A Claude model asks for your organization, its country and its industry, as Anthropic requires on Azure.
 - **May run outside the EU** marks a model Azure only deploys globally.
 
-**Use an endpoint and a key** adds a resource you already run: paste its endpoint (any of the three the portal shows), one of its keys, and the names of its deployments, separated by commas. The engine asks each deployment which model it serves before it saves the connection: a deployment that does not exist, or a key Azure refuses, is said there. One connection per resource: the same resource a second time is refused.
+**Use an endpoint and a key** adds a resource you already run: paste its endpoint (any of the three the portal shows), one of its keys, and the names of its deployments, separated by commas. Leave **Deployments** empty to take every chat deployment of the resource: the engine lists them with the key and leaves out embeddings, OCR, speech, image and video models. The engine asks each deployment which model it serves before it saves the connection: a deployment that does not exist, or a key Azure refuses, is said there. One connection per resource: the same resource a second time is refused.
 
 - OpenAI's models are spoken to over the Responses API, Claude over Anthropic's Messages API, the others (Grok, DeepSeek, Mistral, Kimi, MAI) over chat completions.
 - OpenAI's models, Claude and Grok read images. A deployment that cannot sends its images to the first deployment of the connection that can.

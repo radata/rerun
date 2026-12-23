@@ -613,6 +613,7 @@
     "azure": {
         "endpoint": "נקודת קצה",
         "deployments": "פריסות",
+        "deploymentsHint": "השאר ריק כדי לחבר את כל מודלי הצ'אט שנפרסו במשאב.",
         "connect": "להתחבר",
         "endpointInvalid": "הדבק את נקודת הקצה של משאב Azure AI Foundry שלך.",
         "limits": "מגבלות",

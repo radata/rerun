@@ -47,6 +47,9 @@ export type AzureConfig = z.infer<typeof azureConfigSchema>
 export const AZURE_PROBE_REFUSED = 'Azure could not tell what this deployment is'
 // One connection per resource: a second one would show every deployment twice in the picker.
 export const AZURE_RESOURCE_TAKEN = 'This Azure resource is already connected here'
+// A connection made with no deployment named, on a resource that would not list its own (or lists no
+// chat model): the names have to be typed.
+export const AZURE_DEPLOYMENTS_UNLISTED = 'Azure did not list the deployments of this resource'
 
 // Microsoft's form to raise the quota of a model on a subscription.
 export const AZURE_QUOTA_REQUEST_URL = 'https://aka.ms/oai/stuquotarequest'
